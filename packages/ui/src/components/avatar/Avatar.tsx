@@ -39,7 +39,12 @@ export function Avatar({color = 'gray', size = 1, ...props}: AvatarProps) {
           onError={() => setError(true)}
         />
       ) : (
-        <Text role="img" weight="semibold" aria-label={ariaLabel || name}>
+        <Text
+          role="img"
+          weight="semibold"
+          className="sui-text-trim-edge"
+          aria-label={ariaLabel || name}
+        >
           {name.slice(0, 1)}
         </Text>
       )}
