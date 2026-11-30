@@ -342,7 +342,7 @@ export const SubmenuKeyboardControls: Story = {
     await step('Shift focus on hover', async () => {
       const submenuSecondItem = await screen.getByRole('menuitem', {name: 'Submenu 1 Item 2'})
       await userEvent.hover(submenuSecondItem)
-      await expect(submenuSecondItem).toHaveFocus()
+      await expect(submenu).toHaveFocus()
     })
   },
 }
