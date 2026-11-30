@@ -61,7 +61,10 @@ const handleTriggerKeyDownOpen = (
 
   const menu = e.currentTarget.popoverTargetElement
 
-  if (!(menu instanceof HTMLElement) || menu.matches(':popover-open')) {
+  if (
+    !(menu instanceof HTMLElement) ||
+    (menu.matches(':popover-open') && orientation !== 'horizontal')
+  ) {
     return
   }
 
