@@ -46,13 +46,11 @@ export default meta
 type Story = StoryObj<typeof Popover>
 
 export const Default: Story = {
-  render: (props) => {
-    return (
-      <Popover {...props} content="Popover Content">
-        <Button text="Open Popover" />
-      </Popover>
-    )
-  },
+  render: (props) => (
+    <Popover {...props} content={<Text>Popover Content</Text>}>
+      <Button text="Open Popover" />
+    </Popover>
+  ),
   play: async ({canvas}) => {
     const trigger = await canvas.findByRole('button', {name: 'Open Popover'})
 
