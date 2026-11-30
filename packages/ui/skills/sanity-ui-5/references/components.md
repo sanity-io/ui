@@ -13,7 +13,7 @@ Read this file when you choose a component, check whether it exists, or look for
 
 ## How to check a component before you use it
 
-1. Check its status in the table below, or in `docs/overview/component-reference.dsds.yaml`.
+1. Check its status in the table below, or in the status table in `docs/overview/getting-started.dsds.yaml`.
 2. Check the export with the listing in `setup.md`. An unexported import is a build error.
 3. Read its constraints in `docs/components/<id>.dsds.yaml`.
 

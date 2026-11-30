@@ -55,7 +55,7 @@ sections:
     framing: how-to-use
     items:
       - refs:
-          - to: api-essentials#sizing-is-a-css-string
+          - to: getting-started#sizing-is-a-css-string
             rel: same-as
       - id: flex-start-alignment-default
         level: should
@@ -134,7 +134,7 @@ sections:
           - to: semantics#list-semantics
             rel: same-as
       - refs:
-          - to: api-essentials#responsive-array-undefined-slot
+          - to: getting-started#responsive-array-undefined-slot
             rel: same-as
       - level: should
         statement: Flex provides layout along an axis. It does not add keyboard handling, focus management, or ARIA state. If you render Flex as a semantic element via `as`, you own the behavior that element requires.

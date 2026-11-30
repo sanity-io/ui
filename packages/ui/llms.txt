@@ -7,13 +7,7 @@ Each document is a DSDS file, written as YAML. Its `guidelines` carry a level: `
 
 ## Start here
 
-- [Installation](docs/overview/installation.dsds.yaml): Everything needed to set up a React project for Sanity UI 5 — install, project files, TypeScript configuration and the entry file. The one place setup is documented.
-- [API essentials](docs/overview/api-essentials.dsds.yaml): Cross-cutting rules for writing Sanity UI 5. Covers prop value types, prop ownership, and import shapes.
-- [Component reference](docs/overview/component-reference.dsds.yaml): The index of what to build with — every documented Sanity UI component, grouped by taxonomy category, with its status in Sanity UI 5 (stable, beta or unavailable).
-- [Quick start](docs/overview/quick-start.dsds.yaml): A step-by-step tutorial for building a three-region admin interface with Sanity UI, covering layout, accessibility, and key component patterns.
-- [Sanity Design System's design contribution model](docs/overview/designer-contribution-model.dsds.yaml): How designers propose and graduate a recipe into the core Sanity Design System through a three-step, low-process contribution model.
-- [Developer contribution model](docs/overview/developer-contribution-model.dsds.yaml): How a developer moves a working recipe into a pull request against @sanity/ui, and what that PR must include: branch naming, PR description, code formatting, Storybook stories, prop documentation, tests, and docs.
-- [Resources](docs/overview/resources.dsds.yaml): Links to Sanity UI's project tracking, code repositories, package registry, and Figma libraries.
+- [Getting started](docs/overview/getting-started.dsds.yaml): Everything needed to start with Sanity UI 5: the component status table and exports, project setup, the props rules, and a three-region admin layout that follows the accessibility and responsive patterns.
 
 ## Components
 
