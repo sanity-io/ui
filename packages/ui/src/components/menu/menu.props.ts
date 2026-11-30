@@ -7,7 +7,7 @@ import type {PopoverProps} from '../popover/popover.props'
 /** @beta */
 export interface MenuProps extends Omit<PopoverProps, 'content'> {
   /** Menu content */
-  menu?: React.ReactNode
+  menu: React.ReactNode
 }
 
 /** @beta */

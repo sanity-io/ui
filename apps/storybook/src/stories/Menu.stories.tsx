@@ -39,13 +39,11 @@ export const Default: Story = {
       </Menu>
     )
   },
-  play: async ({canvas}) => {
-    const trigger = await canvas.getByRole('button', {name: 'Open Menu'})
-    await userEvent.click(trigger)
-    const menu = await canvas.findByLabelText('Menu')
-    await waitFor(async () => await expect(menu).toBeVisible(), {timeout: 500})
-    await userEvent.click(trigger)
-    trigger.blur()
+  play: async ({step}) => {
+    await step(
+      'Interaction tests are in MenuDefaultControls and MenuKeyboardControls (hidden in the sidebar and run via Vitest).',
+      async () => {},
+    )
   },
 }
 
@@ -81,6 +79,69 @@ export const WithSubmenus: Story = {
               }
             >
               <Menu.Button text="Submenu 2" />
+            </Menu.Submenu>
+          </Menu.Content>
+        }
+      >
+        <Button text="Open Menu" level="tertiary" />
+      </Menu>
+    )
+  },
+  play: async ({step}) => {
+    await step(
+      'Interaction tests are in SubmenuDefaultControls and SubmenuKeyboardControls (hidden in the sidebar and run via Vitest).',
+      async () => {},
+    )
+  },
+}
+
+export const MenuDefaultControls: Story = {
+  tags: ['!dev', '!autodocs'],
+  render: () => {
+    return (
+      <Menu
+        menu={
+          <Menu.Content aria-label="Menu">
+            {Array.from({length: 5}, (_value, i) => (
+              <Menu.Button key={i} text={`Menu Item ${i + 1}`} />
+            ))}
+          </Menu.Content>
+        }
+      >
+        <Button text="Open Menu" level="tertiary" />
+      </Menu>
+    )
+  },
+  play: async ({canvas}) => {
+    const trigger = await canvas.getByRole('button', {name: 'Open Menu'})
+    await userEvent.click(trigger)
+    const menu = await canvas.findByLabelText('Menu')
+    await waitFor(async () => await expect(menu).toBeVisible(), {timeout: 500})
+    await userEvent.click(trigger)
+    trigger.blur()
+  },
+}
+
+export const SubmenuDefaultControls: Story = {
+  tags: ['!dev', '!autodocs'],
+  render: () => {
+    return (
+      <Menu
+        menu={
+          <Menu.Content aria-label="Menu">
+            {Array.from({length: 2}, (_value, i) => (
+              <Menu.Button key={i} text={`Menu Item ${i + 1}`} />
+            ))}
+            <Menu.Submenu
+              menu={
+                <Menu.Content aria-label="Submenu 1">
+                  {Array.from({length: 3}, (_value, i) => (
+                    <Menu.Button key={i} text={`Submenu 1 Item ${i + 1}`} />
+                  ))}
+                </Menu.Content>
+              }
+            >
+              <Menu.Button text="Submenu 1" />
             </Menu.Submenu>
           </Menu.Content>
         }
@@ -141,6 +202,7 @@ export const MenuKeyboardControls: Story = {
     const trigger = await canvas.getByRole('button', {name: 'Open Menu'})
     let menu: HTMLElement | undefined
     let firstItem: HTMLElement | undefined
+    let secondItem: HTMLElement | undefined
 
     await step('Open, focus, and navigate on arrow down', async () => {
       trigger.focus()
@@ -148,7 +210,7 @@ export const MenuKeyboardControls: Story = {
       menu = await canvas.findByLabelText('Menu')
       await waitFor(async () => await expect(menu).toBeVisible(), {timeout: 500})
       firstItem = await canvas.findByRole('menuitem', {name: 'Menu Item 1'})
-      const secondItem = await canvas.getByRole('menuitem', {name: 'Menu Item 2'})
+      secondItem = await canvas.getByRole('menuitem', {name: 'Menu Item 2'})
       await expect(firstItem).toHaveFocus()
       await userEvent.keyboard('{ArrowDown}')
       await expect(secondItem).toHaveFocus()
@@ -179,6 +241,35 @@ export const MenuKeyboardControls: Story = {
       trigger.focus()
       await userEvent.keyboard('{Enter}')
       await waitFor(async () => await expect(menu).toBeVisible(), {timeout: 500})
+      await expect(firstItem).toHaveFocus()
+    })
+
+    await step('Close on tab', async () => {
+      await userEvent.keyboard('{Tab}')
+      await expect(menu).not.toBeVisible()
+    })
+
+    await step('Open on click and navigate on arrow down', async () => {
+      await userEvent.click(trigger)
+      await waitFor(async () => await expect(menu).toBeVisible(), {timeout: 500})
+      await expect(menu).toHaveFocus()
+      await userEvent.keyboard('{ArrowDown}')
+      await expect(firstItem).toHaveFocus()
+    })
+
+    await step('Close on tab', async () => {
+      await userEvent.keyboard('{Tab}')
+      await expect(menu).not.toBeVisible()
+    })
+
+    await step('Open on click and navigate on arrow down after hover', async () => {
+      await userEvent.click(trigger)
+      await waitFor(async () => await expect(menu).toBeVisible(), {timeout: 500})
+      await expect(menu).toHaveFocus()
+      if (secondItem) {
+        await userEvent.hover(secondItem)
+      }
+      await userEvent.keyboard('{ArrowDown}')
       await expect(firstItem).toHaveFocus()
     })
   },
@@ -251,7 +342,7 @@ export const SubmenuKeyboardControls: Story = {
     await step('Shift focus on hover', async () => {
       const submenuSecondItem = await screen.getByRole('menuitem', {name: 'Submenu 1 Item 2'})
       await userEvent.hover(submenuSecondItem)
-      await expect(submenu).toHaveFocus()
+      await expect(submenuSecondItem).toHaveFocus()
     })
   },
 }

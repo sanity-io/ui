@@ -29,7 +29,29 @@ function getTrigger(menu: HTMLElement) {
   return null
 }
 
-const handleKeyDownOpen = (
+const handleTriggerClick = (e: MouseEvent<HTMLButtonElement>, shouldFocus?: boolean) => {
+  const menu = e.currentTarget.popoverTargetElement
+
+  if (!(menu instanceof HTMLElement)) {
+    return
+  }
+
+  if (!menu.matches(':popover-open')) {
+    e.preventDefault()
+    menu.showPopover({source: e.currentTarget})
+
+    if (!shouldFocus) {
+      menu.querySelector<HTMLElement>('[role="menu"]')?.focus({focusVisible: false})
+    }
+  }
+
+  if (shouldFocus) {
+    const items = Array.from(menu.querySelectorAll<HTMLElement>('[role="menuitem"]'))
+    items[0]?.focus()
+  }
+}
+
+const handleTriggerKeyDownOpen = (
   e: KeyboardEvent<HTMLButtonElement>,
   orientation: 'horizontal' | 'vertical' = 'vertical',
 ) => {
@@ -59,7 +81,17 @@ const handleKeyDownOpen = (
   }
 }
 
-const handleKeyDownClose = (
+const handleTriggerPointerEnterOpen = (e: PointerEvent<HTMLButtonElement>) => {
+  const menu = e.currentTarget.popoverTargetElement
+
+  if (!(menu instanceof HTMLElement) || menu.matches(':popover-open')) {
+    return
+  }
+
+  menu.showPopover({source: e.currentTarget})
+}
+
+const handlePopoverKeyDownClose = (
   e: KeyboardEvent<HTMLDivElement>,
   orientation: 'horizontal' | 'vertical' = 'vertical',
 ) => {
@@ -86,17 +118,7 @@ const handleKeyDownClose = (
   }
 }
 
-const handlePointerEnterOpen = (e: PointerEvent<HTMLButtonElement>) => {
-  const menu = e.currentTarget.popoverTargetElement
-
-  if (!(menu instanceof HTMLElement) || menu.matches(':popover-open')) {
-    return
-  }
-
-  menu.showPopover({source: e.currentTarget})
-}
-
-function handlePointerEnterClose(e: PointerEvent<HTMLButtonElement>) {
+function handleItemPointerEnterCloseActive(e: PointerEvent<HTMLButtonElement>) {
   const menu = e.currentTarget.closest('[role="menu"]')
 
   if (!(menu instanceof HTMLElement)) {
@@ -116,7 +138,7 @@ function handlePointerEnterClose(e: PointerEvent<HTMLButtonElement>) {
   }
 }
 
-function handlePointerEnterFocus(e: PointerEvent<HTMLButtonElement>) {
+function handleItemPointerEnterFocus(e: PointerEvent<HTMLButtonElement>) {
   const menu = e.currentTarget.closest('[role="menu"]')
 
   if (!(menu instanceof HTMLElement)) {
@@ -130,22 +152,6 @@ function handlePointerEnterFocus(e: PointerEvent<HTMLButtonElement>) {
   }
 }
 
-const handleClickFocus = (e: MouseEvent<HTMLButtonElement>) => {
-  const menu = e.currentTarget.popoverTargetElement
-
-  if (!(menu instanceof HTMLElement)) {
-    return
-  }
-
-  if (!menu.matches(':popover-open')) {
-    e.preventDefault()
-    menu.showPopover({source: e.currentTarget})
-  }
-
-  const items = Array.from(menu.querySelectorAll<HTMLElement>('[role="menuitem"]'))
-  items[0]?.focus()
-}
-
 function MenuRoot({menu, children, className, onKeyDown, ...props}: MenuProps) {
   return (
     <Popover
@@ -155,11 +161,12 @@ function MenuRoot({menu, children, className, onKeyDown, ...props}: MenuProps) {
       fullBleed
       triggerProps={{
         'aria-haspopup': 'menu',
-        'onKeyDown': handleKeyDownOpen,
+        'onClick': handleTriggerClick,
+        'onKeyDown': handleTriggerKeyDownOpen,
       }}
       onKeyDown={(e) => {
         handleKeyDownFocus(e, '[role="menuitem"]', 'vertical')
-        handleKeyDownClose(e)
+        handlePopoverKeyDownClose(e)
         onKeyDown?.(e)
       }}
       {...props}
@@ -194,8 +201,8 @@ function MenuButton<T extends ElementType = 'button'>({...props}: MenuButtonProp
       tabIndex={-1}
       className={clsx(menuButtonClassName, 'sui-text-body1 sui-weight-medium', props['className'])}
       onPointerEnter={(e: PointerEvent<HTMLButtonElement>) => {
-        handlePointerEnterClose(e)
-        handlePointerEnterFocus(e)
+        handleItemPointerEnterCloseActive(e)
+        handleItemPointerEnterFocus(e)
         props['onPointerEnter']?.(e)
       }}
     />
@@ -221,11 +228,11 @@ function MenuSubmenu({
       triggerProps={{
         'popoverTargetAction': 'show',
         'aria-haspopup': 'menu',
-        'onPointerEnter': handlePointerEnterOpen,
+        'onPointerEnter': handleTriggerPointerEnterOpen,
         'onKeyDown': (e: KeyboardEvent<HTMLButtonElement>) => {
-          handleKeyDownOpen(e, 'horizontal')
+          handleTriggerKeyDownOpen(e, 'horizontal')
         },
-        'onClick': handleClickFocus,
+        'onClick': (e: MouseEvent<HTMLButtonElement>) => handleTriggerClick(e, true),
         'end': (
           <Icon icon={ChevronRightIcon} size={1} marginRight={-1} style={{margin: '-0.375rem'}} />
         ),
@@ -233,7 +240,7 @@ function MenuSubmenu({
       onKeyDown={(e) => {
         e.stopPropagation()
         handleKeyDownFocus(e, '[role="menuitem"]')
-        handleKeyDownClose(e, 'horizontal')
+        handlePopoverKeyDownClose(e, 'horizontal')
         onKeyDown?.(e)
       }}
       {...props}
