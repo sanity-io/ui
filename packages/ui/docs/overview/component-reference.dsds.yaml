@@ -83,13 +83,10 @@ sections:
           - to: list-item
             rel: relates-to
             role: beta
-          - to: list-item-text
-            rel: relates-to
-            role: beta
           - to: list-item-image
             rel: relates-to
             role: beta
-          - to: list-button-item
+          - to: list-item-button
             rel: relates-to
             role: beta
           - to: avatar-stack
@@ -184,6 +181,9 @@ sections:
           - to: text-input
             rel: relates-to
             role: beta
+          - to: search-input
+            rel: relates-to
+            role: beta
           - to: text-area
             rel: relates-to
             role: beta
@@ -203,7 +203,11 @@ sections:
             rel: relates-to
             role: beta
       - title: Messaging
-        body: Proactively communicates information. No components confirmed in the source taxonomy yet.
+        body: Proactively communicates information.
+        refs:
+          - to: indicator-stack
+            rel: relates-to
+            role: beta
       - title: See also
         body: Shared props (spacing, tone, sizing and positioning) are described in `docs/overview/api-essentials.dsds.yaml`.
   - kind: section
