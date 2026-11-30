@@ -14,6 +14,7 @@
 
 @supports (align-self: anchor-center) {
   @position-try --left-center {
+    inset: auto;
     top: auto;
     right: anchor(left);
     translate: none;
@@ -50,6 +51,7 @@
 
 @supports (align-self: anchor-center) {
   @position-try --right-center {
+    inset: auto;
     top: auto;
     left: anchor(right);
     translate: none;
