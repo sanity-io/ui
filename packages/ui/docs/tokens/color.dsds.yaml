@@ -1,4 +1,4 @@
-schemaVersion: '0.23.1'
+schemaVersion: '0.23.2'
 name: Sanity UI
 entries:
   - kind: token

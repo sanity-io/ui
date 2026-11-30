@@ -45,7 +45,7 @@ sections:
         alternatives:
           - to: switch
           - to: checkbox
-      - refs:
+        refs:
           - to: forms#no-pressed-for-form-values
             rel: relates-to
       - id: buttons-only-display-icon-text

@@ -2,7 +2,7 @@
 
 > Sanity UI 5 is a React component library. This file lists the documentation shipped in this package. Read the documents under `docs/` before you write code. Read the skills under `skills/` for the build workflow.
 
-The schema is DSDS, the Design System Documentation Spec, version 0.23.1. `docs/index.dsds.yaml` names it in its `$schema` and `schemaVersion` fields.
+The schema is DSDS, the Design System Documentation Spec, version 0.23.2. `docs/index.dsds.yaml` names it in its `$schema` and `schemaVersion` fields.
 Each document is a DSDS file, written as YAML. Its `guidelines` carry a level: `must`, `should`, `may`, `should-not`, or `must-not`. Its `$extensions` hold migration notes from v3.
 
 ## Start here

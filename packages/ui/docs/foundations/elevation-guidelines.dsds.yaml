@@ -50,9 +50,6 @@ sections:
       - id: animate-with-motion-values
         level: must
         statement: Animate elevation changes with the shipped motion values, `--hover-transition` and the per-component durations.
-        refs:
-          - to: motion-guidelines#reuse-shipped-motion-values
-            rel: relates-to
       - id: use-lowest-level
         level: should
         statement: Use the lowest level that separates the surfaces. If everything is raised, nothing is.
