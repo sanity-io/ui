@@ -233,9 +233,7 @@ function MenuSubmenu({
           handleTriggerKeyDownOpen(e, 'horizontal')
         },
         'onClick': (e: MouseEvent<HTMLButtonElement>) => handleTriggerClick(e, true),
-        'end': (
-          <Icon icon={ChevronRightIcon} size={1} marginRight={-1} style={{margin: '-0.375rem'}} />
-        ),
+        'end': <Icon icon={ChevronRightIcon} size={1} trim />,
       }}
       onKeyDown={(e) => {
         e.stopPropagation()

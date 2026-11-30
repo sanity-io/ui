@@ -121,7 +121,7 @@ export const AsMenu: Story = {
         <List.Item>
           <List.ItemButton
             density="loose"
-            start={<Icon size={1} icon={SparkleIcon} style={{margin: '-0.375rem'}} />}
+            start={<Icon size={1} icon={SparkleIcon} trim />}
             text="Content Agent"
             current
           />
@@ -130,7 +130,7 @@ export const AsMenu: Story = {
         <List.Item>
           <List.ItemButton
             density="loose"
-            start={<Icon size={1} icon={ComposeIcon} style={{margin: '-0.375rem'}} />}
+            start={<Icon size={1} icon={ComposeIcon} trim />}
             text="Canvas"
           />
         </List.Item>
@@ -138,7 +138,7 @@ export const AsMenu: Story = {
         <List.Item>
           <List.ItemButton
             density="loose"
-            start={<Icon size={1} icon={ImageIcon} style={{margin: '-0.375rem'}} />}
+            start={<Icon size={1} icon={ImageIcon} trim />}
             text="Media Library"
           />
         </List.Item>
