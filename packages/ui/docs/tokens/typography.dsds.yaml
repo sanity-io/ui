@@ -11,7 +11,7 @@ entries:
       group: typography
     tokenType: typography
     source:
-      href: ./dtcg/json/typography.tokens.json#body-0
+      href: https://github.com/sanity-labs/design-tokens/blob/v0.0.2-alpha.12/dist/json/typography.tokens.json#body-0
   - kind: token
     id: body-1
     name: body-1
@@ -22,7 +22,7 @@ entries:
       group: typography
     tokenType: typography
     source:
-      href: ./dtcg/json/typography.tokens.json#body-1
+      href: https://github.com/sanity-labs/design-tokens/blob/v0.0.2-alpha.12/dist/json/typography.tokens.json#body-1
   - kind: token
     id: body-2
     name: body-2
@@ -33,7 +33,7 @@ entries:
       group: typography
     tokenType: typography
     source:
-      href: ./dtcg/json/typography.tokens.json#body-2
+      href: https://github.com/sanity-labs/design-tokens/blob/v0.0.2-alpha.12/dist/json/typography.tokens.json#body-2
   - kind: token
     id: body-3
     name: body-3
@@ -44,7 +44,7 @@ entries:
       group: typography
     tokenType: typography
     source:
-      href: ./dtcg/json/typography.tokens.json#body-3
+      href: https://github.com/sanity-labs/design-tokens/blob/v0.0.2-alpha.12/dist/json/typography.tokens.json#body-3
   - kind: token
     id: body-4
     name: body-4
@@ -55,7 +55,7 @@ entries:
       group: typography
     tokenType: typography
     source:
-      href: ./dtcg/json/typography.tokens.json#body-4
+      href: https://github.com/sanity-labs/design-tokens/blob/v0.0.2-alpha.12/dist/json/typography.tokens.json#body-4
   - kind: token
     id: code-0
     name: code-0
@@ -66,7 +66,7 @@ entries:
       group: typography
     tokenType: typography
     source:
-      href: ./dtcg/json/typography.tokens.json#code-0
+      href: https://github.com/sanity-labs/design-tokens/blob/v0.0.2-alpha.12/dist/json/typography.tokens.json#code-0
   - kind: token
     id: code-1
     name: code-1
@@ -77,7 +77,7 @@ entries:
       group: typography
     tokenType: typography
     source:
-      href: ./dtcg/json/typography.tokens.json#code-1
+      href: https://github.com/sanity-labs/design-tokens/blob/v0.0.2-alpha.12/dist/json/typography.tokens.json#code-1
   - kind: token
     id: code-2
     name: code-2
@@ -88,7 +88,7 @@ entries:
       group: typography
     tokenType: typography
     source:
-      href: ./dtcg/json/typography.tokens.json#code-2
+      href: https://github.com/sanity-labs/design-tokens/blob/v0.0.2-alpha.12/dist/json/typography.tokens.json#code-2
   - kind: token
     id: code-3
     name: code-3
@@ -99,7 +99,7 @@ entries:
       group: typography
     tokenType: typography
     source:
-      href: ./dtcg/json/typography.tokens.json#code-3
+      href: https://github.com/sanity-labs/design-tokens/blob/v0.0.2-alpha.12/dist/json/typography.tokens.json#code-3
   - kind: token
     id: code-4
     name: code-4
@@ -110,7 +110,7 @@ entries:
       group: typography
     tokenType: typography
     source:
-      href: ./dtcg/json/typography.tokens.json#code-4
+      href: https://github.com/sanity-labs/design-tokens/blob/v0.0.2-alpha.12/dist/json/typography.tokens.json#code-4
   - kind: token
     id: heading-0
     name: heading-0
@@ -121,7 +121,7 @@ entries:
       group: typography
     tokenType: typography
     source:
-      href: ./dtcg/json/typography.tokens.json#heading-0
+      href: https://github.com/sanity-labs/design-tokens/blob/v0.0.2-alpha.12/dist/json/typography.tokens.json#heading-0
   - kind: token
     id: heading-1
     name: heading-1
@@ -132,7 +132,7 @@ entries:
       group: typography
     tokenType: typography
     source:
-      href: ./dtcg/json/typography.tokens.json#heading-1
+      href: https://github.com/sanity-labs/design-tokens/blob/v0.0.2-alpha.12/dist/json/typography.tokens.json#heading-1
   - kind: token
     id: heading-2
     name: heading-2
@@ -143,7 +143,7 @@ entries:
       group: typography
     tokenType: typography
     source:
-      href: ./dtcg/json/typography.tokens.json#heading-2
+      href: https://github.com/sanity-labs/design-tokens/blob/v0.0.2-alpha.12/dist/json/typography.tokens.json#heading-2
   - kind: token
     id: heading-3
     name: heading-3
@@ -154,7 +154,7 @@ entries:
       group: typography
     tokenType: typography
     source:
-      href: ./dtcg/json/typography.tokens.json#heading-3
+      href: https://github.com/sanity-labs/design-tokens/blob/v0.0.2-alpha.12/dist/json/typography.tokens.json#heading-3
   - kind: token
     id: heading-4
     name: heading-4
@@ -165,7 +165,7 @@ entries:
       group: typography
     tokenType: typography
     source:
-      href: ./dtcg/json/typography.tokens.json#heading-4
+      href: https://github.com/sanity-labs/design-tokens/blob/v0.0.2-alpha.12/dist/json/typography.tokens.json#heading-4
   - kind: token
     id: heading-5
     name: heading-5
@@ -176,7 +176,7 @@ entries:
       group: typography
     tokenType: typography
     source:
-      href: ./dtcg/json/typography.tokens.json#heading-5
+      href: https://github.com/sanity-labs/design-tokens/blob/v0.0.2-alpha.12/dist/json/typography.tokens.json#heading-5
   - kind: token
     id: eyebrow-0
     name: eyebrow-0
@@ -187,7 +187,7 @@ entries:
       group: typography
     tokenType: typography
     source:
-      href: ./dtcg/json/typography.tokens.json#eyebrow-0
+      href: https://github.com/sanity-labs/design-tokens/blob/v0.0.2-alpha.12/dist/json/typography.tokens.json#eyebrow-0
   - kind: token
     id: eyebrow-1
     name: eyebrow-1
@@ -198,7 +198,7 @@ entries:
       group: typography
     tokenType: typography
     source:
-      href: ./dtcg/json/typography.tokens.json#eyebrow-1
+      href: https://github.com/sanity-labs/design-tokens/blob/v0.0.2-alpha.12/dist/json/typography.tokens.json#eyebrow-1
   - kind: token
     id: eyebrow-2
     name: eyebrow-2
@@ -209,7 +209,7 @@ entries:
       group: typography
     tokenType: typography
     source:
-      href: ./dtcg/json/typography.tokens.json#eyebrow-2
+      href: https://github.com/sanity-labs/design-tokens/blob/v0.0.2-alpha.12/dist/json/typography.tokens.json#eyebrow-2
   - kind: token
     id: eyebrow-3
     name: eyebrow-3
@@ -220,7 +220,7 @@ entries:
       group: typography
     tokenType: typography
     source:
-      href: ./dtcg/json/typography.tokens.json#eyebrow-3
+      href: https://github.com/sanity-labs/design-tokens/blob/v0.0.2-alpha.12/dist/json/typography.tokens.json#eyebrow-3
   - kind: token
     id: eyebrow-4
     name: eyebrow-4
@@ -231,7 +231,7 @@ entries:
       group: typography
     tokenType: typography
     source:
-      href: ./dtcg/json/typography.tokens.json#eyebrow-4
+      href: https://github.com/sanity-labs/design-tokens/blob/v0.0.2-alpha.12/dist/json/typography.tokens.json#eyebrow-4
   - kind: token
     id: eyebrow-5
     name: eyebrow-5
@@ -242,7 +242,7 @@ entries:
       group: typography
     tokenType: typography
     source:
-      href: ./dtcg/json/typography.tokens.json#eyebrow-5
+      href: https://github.com/sanity-labs/design-tokens/blob/v0.0.2-alpha.12/dist/json/typography.tokens.json#eyebrow-5
   - kind: entry
     id: typography
     name: Typography styles
@@ -290,7 +290,7 @@ entries:
               `heading` runs `0`–`5`, and Heading's `size` accepts all six steps. `body` and `code` run `0`–`4`. `eyebrow` runs `0`–`5`, and Eyebrow's `size` uses steps `0`–`4`. The `eyebrow` role belongs to Eyebrow.
           - title: Sizes
             body: |-
-              Each step is one token, named by role and step: `body-2`, `heading-4`, `eyebrow-1`. The size, line height and letter spacing of each live in `docs/tokens/dtcg/json/typography.tokens.json`. Read a role, such as `heading`, to see a whole ramp. Larger heading steps carry negative letter spacing.
+              Each step is one token, named by role and step: `body-2`, `heading-4`, `eyebrow-1`. The size, line height and letter spacing of each live in `https://github.com/sanity-labs/design-tokens/blob/v0.0.2-alpha.12/dist/json/typography.tokens.json`. Read a role, such as `heading`, to see a whole ramp. Larger heading steps carry negative letter spacing.
 
               | Role | Steps | Tokens |
               | --- | --- | --- |
@@ -311,6 +311,6 @@ entries:
           - title: Intent
             body: Choose a type style by role (Text, Code, Heading, Eyebrow) and step. Use the fewest roles a layout needs.
     refs:
-      - href: ./dtcg/json/typography.tokens.json
+      - href: https://github.com/sanity-labs/design-tokens/blob/v0.0.2-alpha.12/dist/json/typography.tokens.json
         rel: source
         role: DTCG source

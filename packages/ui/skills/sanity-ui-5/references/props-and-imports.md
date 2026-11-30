@@ -58,7 +58,7 @@ Choose `shadow` by the surface's role:
 
 Never write a `box-shadow` in `style`.
 
-Read `docs/tokens/dtcg/json/` for the real values behind each step. Pass `space`, `radius`, `shadow`, `typography`, `font-family`, `font-weight`, `container`, `semantic`, or a color name such as `blue`.
+Open the `source` link of each token in `docs/tokens/` for the real values behind each step. `semantic` is the exception: its values are in the CSS in `packages/ui/src/css/tokens/`. Pass `space`, `radius`, `shadow`, `typography`, `font-family`, `font-weight`, `container`, `semantic`, or a color name such as `blue`.
 
 ## Which component accepts which prop
 

@@ -11,7 +11,7 @@ entries:
       group: font-family
     tokenType: fontFamily
     source:
-      href: ./dtcg/json/fontFamily.tokens.json#sans
+      href: https://github.com/sanity-labs/design-tokens/blob/v0.0.2-alpha.12/dist/json/fontFamily.tokens.json#sans
   - kind: token
     id: mono
     name: mono
@@ -22,7 +22,7 @@ entries:
       group: font-family
     tokenType: fontFamily
     source:
-      href: ./dtcg/json/fontFamily.tokens.json#mono
+      href: https://github.com/sanity-labs/design-tokens/blob/v0.0.2-alpha.12/dist/json/fontFamily.tokens.json#mono
   - kind: entry
     id: font-family
     name: Font families
@@ -74,6 +74,6 @@ entries:
           - title: Intent
             body: Choose `sans` for UI text and `mono` for code. Prefer the matching component over setting a family directly.
     refs:
-      - href: ./dtcg/json/fontFamily.tokens.json
+      - href: https://github.com/sanity-labs/design-tokens/blob/v0.0.2-alpha.12/dist/json/fontFamily.tokens.json
         rel: source
         role: DTCG source
