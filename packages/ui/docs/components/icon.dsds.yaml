@@ -60,10 +60,14 @@ sections:
           title: How to satisfy this
           description: Inspect the Icon and Text props in code and confirm muted is set on both. Review the rendered UI and confirm the icon and text share the same reduced-contrast appearance.
         checkedBy: manual
+      - id: icon-trim-against-edges
+        level: should
+        statement: >-
+          Add `trim` to remove an icon's internal padding when placed in tight spacing or when the container is managing gap between elements.
       - id: pass-icon-component-itself-instance
         level: should
         statement: >-
-          Pass the icon component: `<Icon icon={SearchIcon} />`. From 5.0.0-alpha.12, an element works too: `<Icon icon={<SearchIcon />} />`. Icon clones the element, merges its `className` and `style` with its own, and keeps its `aria-label`. Use the element form only when the icon needs props of its own.
+          Pass the icon component: `<Icon icon={SearchIcon} />`. An element works too: `<Icon icon={<SearchIcon />} />`. Use the element form only when the icon needs props of its own.
       - id: choose-from-icons-entry
         level: should
         statement: >-
@@ -203,6 +207,10 @@ traits:
     kind: boolean
     id: muted
     description: Reduces visual prominence for secondary or decorative icons.
+  - traitType: variant
+    kind: boolean
+    id: trim
+    description: Removes the icon's built-in padding, so its box matches the glyph. The negative margin scales with size.
 $extensions:
   com.sanity.ui:
     implementationStatus:
