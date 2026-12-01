@@ -50,6 +50,8 @@ sections:
       - level: must
         statement: Pass the trigger as children, and pass the list of actions in the `menu` prop, as a Menu.Content.
       - level: must
+        statement: Menu does not close on its own after an item is chosen, and it has no open or close prop. Close it in the item's handler, for example by unmounting the Menu.
+      - level: must
         statement: Put only Menu.Button, Menu.Submenu and Menu.Divider inside Menu.Content. Any other element breaks the ARIA tree.
       - level: must-not
         statement: Don't put a Button, Link or Text directly in Menu or Menu.Content. Use Menu.Button for each action.
