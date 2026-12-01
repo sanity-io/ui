@@ -61,7 +61,7 @@ sections:
     framing: how-to-use
     items:
       - level: must
-        statement: Tooltip needs the entry-file setup in the `installation` guide. It is built on the Interest Invokers API, which is not yet in every browser, and without that setup tooltips do not show where it is missing.
+        statement: Tooltip needs the entry-file setup in the `getting-started` guide. It is built on the Interest Invokers API, which is not yet in every browser, and without that setup tooltips do not show where it is missing.
       - level: must
         statement: Tooltip must appear on both hover and keyboard focus — not hover-only.
         tags: [accessibility]
@@ -99,7 +99,7 @@ sections:
     freeform:
       - title: Setup
         body: |-
-          Tooltip is built on the Interest Invokers API (the `interestfor` attribute), which is not yet available in every browser. The entry-file setup in the `installation` guide loads a polyfill, only where the browser lacks native support. Without it, tooltips will not show in those browsers.
+          Tooltip is built on the Interest Invokers API (the `interestfor` attribute), which is not yet available in every browser. The entry-file setup in the `getting-started` guide loads a polyfill, only where the browser lacks native support. Without it, tooltips will not show in those browsers.
 
 alternatives:
   - to: popover

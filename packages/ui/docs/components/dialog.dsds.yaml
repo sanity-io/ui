@@ -102,7 +102,7 @@ sections:
     items:
       - level: must
         statement: >-
-          Dialog needs the entry-file setup in the `installation` guide. Without it, backdrop-click dismissal does not work in Safari; Escape and the close button still do.
+          Dialog needs the entry-file setup in the `getting-started` guide. Without it, backdrop-click dismissal does not work in Safari; Escape and the close button still do.
       - level: must
         statement: The component is called Dialog as of @sanity/ui@5.0.0-alpha.7. Modal, Modal.Content, Modal.Footer, and ModalProps no longer exist and there is no alias.
       - level: must
@@ -212,7 +212,7 @@ sections:
 
           `onClose` is bound to the element's native `close` event, so it fires for every close cause: Escape, the close button, a backdrop click, or a programmatic `close()`.
 
-          `closedby="any"` is what makes a backdrop click dismiss the dialog. That attribute is not yet in Safari. v5 ships `dialog-closedby-polyfill` and applies it as part of the entry-file setup in the `installation` guide.
+          `closedby="any"` is what makes a backdrop click dismiss the dialog. That attribute is not yet in Safari. v5 ships `dialog-closedby-polyfill` and applies it as part of the entry-file setup in the `getting-started` guide.
 
           `size` maps to the shared container class, setting `max-width` only. The dialog's width is `calc(100dvw - 2rem)` and its height is capped at `calc(100dvh - 2rem)`.
   - kind: section
@@ -220,7 +220,7 @@ sections:
     freeform:
       - title: Setup
         body: |-
-          Dialog sets `closedby="any"` on the element so the browser dismisses it on a backdrop click. That attribute is not yet in Safari. v5 ships `dialog-closedby-polyfill` as a dependency and applies it through the entry-file setup in the `installation` guide, only where the attribute is missing. Without it, backdrop clicks will not dismiss the dialog in Safari; Escape and the close button still work.
+          Dialog sets `closedby="any"` on the element so the browser dismisses it on a backdrop click. That attribute is not yet in Safari. v5 ships `dialog-closedby-polyfill` as a dependency and applies it through the entry-file setup in the `getting-started` guide, only where the attribute is missing. Without it, backdrop clicks will not dismiss the dialog in Safari; Escape and the close button still work.
 alternatives:
   - to: popover
     note: Use for non-essential secondary content that should not block the page
