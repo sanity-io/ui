@@ -27,9 +27,11 @@ sections:
     framing: how-to-use
     items:
       - level: must
-        statement: Give the submenu's trigger a label as children. It is the accessible name for the trigger.
+        statement: Pass one Menu.Button as the child of Menu.Submenu, and give it the label in `text`. The Menu.Button is the trigger, and its text is the trigger's accessible name.
       - level: should
         statement: Keep the trigger label short. It names the group of actions inside it.
+      - level: must
+        statement: Pass one element as the child, such as a Menu.Button. Menu.Submenu clones that element to add the popover trigger, its open handlers and the chevron. A string or two sibling elements fails.
       - level: must-not
         statement: Don't add an icon at the end of the trigger. Menu.Submenu renders a chevron on its own.
   - kind: guidelines
@@ -38,6 +40,10 @@ sections:
     items:
       - level: must
         statement: Pass a Menu.Content in the `menu` prop, with its own `aria-label` or `aria-labelledby`.
+      - level: must
+        statement: Write the trigger as a Menu.Button child, for example <Menu.Submenu menu={<Menu.Content aria-label="Submenu 1">…</Menu.Content>}><Menu.Button text="Submenu 1" /></Menu.Submenu>.
+      - level: must
+        statement: Menu.Submenu takes the same props as Menu, including the required `menu` prop and the Popover props Menu passes through. Read the `menu` entry for those props.
 alternatives:
   - to: menu-button
 refs:

@@ -21,6 +21,8 @@ sections:
     for: agent
     framing: how-to-use
     items:
+      - level: must
+        statement: Menu.Content accepts any `div` prop except `role`. It needs `aria-label` or `aria-labelledby`.
       - level: must-not
         statement: Don't set `role` on Menu.Content. It sets role="menu" itself.
   - kind: guidelines
