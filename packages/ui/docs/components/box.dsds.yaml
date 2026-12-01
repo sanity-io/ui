@@ -54,7 +54,7 @@ sections:
     framing: how-to-use
     items:
       - refs:
-          - to: api-essentials#sizing-is-a-css-string
+          - to: getting-started#sizing-is-a-css-string
             rel: same-as
       - id: box-styling-props
         level: should
