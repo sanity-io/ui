@@ -1,0 +1,45 @@
+.sui-Toaster {
+  inset: auto 0 0 auto;
+  max-width: 420px;
+  overflow: visible;
+  background-color: transparent;
+  pointer-events: none;
+}
+
+.sui-Toaster ol {
+  list-style: none;
+}
+
+.sui-Toaster li {
+  pointer-events: auto;
+}
+
+/* A toast enters */
+::view-transition-new(*.sui-toast):only-child {
+  animation: sui-toast-in 420ms var(--timing-lazy) both;
+}
+
+/* A toast exits */
+::view-transition-old(*.sui-toast):only-child {
+  animation: sui-toast-out 130ms ease-in both;
+}
+
+/* A toast moves, or its content changes */
+::view-transition-group(*.sui-toast) {
+  animation-duration: 420ms;
+  animation-timing-function: var(--timing-lazy);
+}
+
+@keyframes sui-toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(32px) scale(0.5);
+  }
+}
+
+@keyframes sui-toast-out {
+  to {
+    opacity: 0;
+    transform: scale(0.75);
+  }
+}

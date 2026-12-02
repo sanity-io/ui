@@ -3,8 +3,8 @@ import type {ComponentProps} from 'react'
 import type {PropDef} from '../../types/PropDef'
 import {TOAST_TONE, type ToastTone} from '../../types/Toast'
 
-/** @beta */
-export interface ToastProps extends ComponentProps<'div'> {
+/** @internal */
+export interface ToastOwnProps {
   /** A short title to be shown on the Toast */
   title: string
   /** An optional brief description, used to provide supplemental information or context */
@@ -13,9 +13,13 @@ export interface ToastProps extends ComponentProps<'div'> {
   closable?: boolean
   /** A subset of the global tones. Has accessibility implications - please see the Toast docs. */
   tone?: ToastTone
-  /** Called when the user clicks the close button. Only applies when `closable` is `true`. */
+  /** Called when the user clicks the close button or the toast’s duration elapses. */
   onClose?: () => void
 }
+
+/** @internal */
+export interface ToastProps
+  extends Omit<ComponentProps<'div'>, keyof ToastOwnProps>, ToastOwnProps {}
 
 export const toastProps: Record<string, PropDef> = {
   title: {
