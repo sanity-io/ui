@@ -5,11 +5,6 @@ import type {PropDef} from '../../types/PropDef'
 
 /** @beta */
 export interface PopoverProps {
-  /**
-   * Shared anchor identifier.
-   * @remarks A nested `Tooltip` inherits this when `anchorName` is omitted on the tooltip.
-   */
-  anchorName?: ReactNode
   /** Sets the `id` on the popover element (and `popoverTarget` on the trigger). */
   id?: string
   children?: ReactNode

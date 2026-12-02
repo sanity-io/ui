@@ -1,5 +1,5 @@
 import clsx from 'clsx'
-import {cloneElement, useId, useState, type ReactNode, type ToggleEvent} from 'react'
+import {cloneElement, useId, useState, type ToggleEvent} from 'react'
 
 import {useIsClient} from '../../hooks/useIsClient'
 import {getProps} from '../../utils/getProps'
@@ -10,22 +10,6 @@ import {usePopoverContext} from '../popover/popover-context'
 import {type TooltipProps, tooltipProps} from './tooltip.props'
 
 const tooltipClassName = suffixClassName('sui-Tooltip')
-
-function resolveTooltipAnchorName(
-  anchorName: ReactNode | undefined,
-  tooltipId: string,
-  popoverContext: ReturnType<typeof usePopoverContext>,
-) {
-  if (anchorName) {
-    return anchorName
-  }
-
-  if (popoverContext) {
-    return popoverContext.anchorName || popoverContext.id
-  }
-
-  return tooltipId
-}
 
 function TooltipRoot({
   placement = 'bottom',
@@ -38,7 +22,6 @@ function TooltipRoot({
     className,
     style,
     id: idProp,
-    anchorName,
     content,
     portal,
     triggerProps: forwardedTriggerProps,
@@ -47,14 +30,14 @@ function TooltipRoot({
   const reactId = useId()
   const id = idProp || reactId
   const popoverContext = usePopoverContext()
-  const resolvedAnchorName = resolveTooltipAnchorName(anchorName, id, popoverContext)
+  const anchorId = popoverContext?.id ?? id
   const [dismissed, setDismissed] = useState(false)
   const isClient = useIsClient()
 
   const triggerProps = {
     'aria-describedby': id,
     'interestfor': id,
-    'style': {anchorName: `--anchor-${resolvedAnchorName}`},
+    'style': {anchorName: `--anchor-${anchorId}`},
     'onMouseLeave': () => {
       setDismissed(false)
     },
@@ -90,7 +73,7 @@ function TooltipRoot({
           )}
           style={{
             ...style,
-            positionAnchor: `--anchor-${resolvedAnchorName}`,
+            positionAnchor: `--anchor-${anchorId}`,
           }}
           data-ui="Tooltip"
           role="tooltip"

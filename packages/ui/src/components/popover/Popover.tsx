@@ -17,25 +17,21 @@ import {
 
 const popoverClassName = suffixClassName('sui-Popover')
 
-function PopoverRoot({id: idProp, anchorName, children}: PopoverProps) {
+function PopoverRoot({id: idProp, children}: PopoverProps) {
   const reactId = useId()
   const id = idProp || reactId
   const [open, setOpen] = useState(false)
 
-  return (
-    <PopoverContext.Provider value={{anchorName, id, open, setOpen}}>
-      {children}
-    </PopoverContext.Provider>
-  )
+  return <PopoverContext.Provider value={{id, open, setOpen}}>{children}</PopoverContext.Provider>
 }
 
 function PopoverTrigger({children}: PopoverTriggerProps) {
-  const {anchorName, id, open} = usePopover('Popover.Trigger')
+  const {id, open} = usePopover('Popover.Trigger')
   const child = Children.only(children)
 
   const popoverTriggerProps = {
     'popoverTarget': id,
-    'style': {anchorName: `--anchor-${anchorName || id}`},
+    'style': {anchorName: `--anchor-${id}`},
     'aria-expanded': open,
   }
 
@@ -66,7 +62,7 @@ function PopoverContent({
     {placement, fullBleed, ...props},
     popoverContentProps,
   )
-  const {anchorName, id, setOpen} = usePopover('Popover.Content')
+  const {id, setOpen} = usePopover('Popover.Content')
   const [load, setLoad] = useState(false)
   const isClient = useIsClient()
 
@@ -80,7 +76,7 @@ function PopoverContent({
       )}
       style={{
         ...style,
-        positionAnchor: `--anchor-${anchorName || id}`,
+        positionAnchor: `--anchor-${id}`,
       }}
       data-ui="Popover"
       popover="auto"
