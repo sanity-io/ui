@@ -1,5 +1,5 @@
 import clsx from 'clsx'
-import {cloneElement, useId, useState, type ToggleEvent} from 'react'
+import {cloneElement, useId, useState} from 'react'
 
 import {useIsClient} from '../../hooks/useIsClient'
 import {getProps} from '../../utils/getProps'
@@ -24,7 +24,8 @@ function TooltipRoot({
     id: idProp,
     content,
     portal,
-    triggerProps: forwardedTriggerProps,
+    onBeforeToggle,
+    triggerProps,
     ...rest
   } = getProps({placement, ...props}, tooltipProps)
   const reactId = useId()
@@ -34,31 +35,24 @@ function TooltipRoot({
   const [dismissed, setDismissed] = useState(false)
   const isClient = useIsClient()
 
-  const triggerProps = {
-    'aria-describedby': id,
-    'interestfor': id,
-    'style': {anchorName: `--anchor-${anchorId}`},
-    'onMouseLeave': () => {
-      setDismissed(false)
-    },
-    'onBlur': () => {
-      setDismissed(false)
-    },
-    'onClick': () => {
-      setDismissed(true)
-      document.getElementById(id)?.hidePopover()
-    },
-  }
-
-  const trigger = children.type.forwardsTriggerProps
-    ? cloneElement(children, {triggerProps})
-    : cloneElement(children, mergeTriggerProps(children.props, forwardedTriggerProps, triggerProps))
-
-  const handleBeforeToggle = (e: ToggleEvent) => {
-    if (e.newState === 'open' && dismissed) {
-      e.preventDefault()
-    }
-  }
+  const trigger = cloneElement(
+    children,
+    mergeTriggerProps(children.props, triggerProps, {
+      'aria-describedby': id,
+      'interestfor': id,
+      'style': {anchorName: `--anchor-${anchorId}`},
+      'onMouseLeave': () => {
+        setDismissed(false)
+      },
+      'onBlur': () => {
+        setDismissed(false)
+      },
+      'onClick': () => {
+        setDismissed(true)
+        document.getElementById(id)?.hidePopover()
+      },
+    }),
+  )
 
   return (
     <>
@@ -79,7 +73,12 @@ function TooltipRoot({
           role="tooltip"
           popover="hint"
           id={id}
-          onBeforeToggle={handleBeforeToggle}
+          onBeforeToggle={(e) => {
+            if (e.newState === 'open' && dismissed) {
+              e.preventDefault()
+            }
+            onBeforeToggle?.(e)
+          }}
           {...rest}
         >
           {content}
