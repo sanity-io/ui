@@ -8,7 +8,6 @@ metadata:
   aliases:
     - Hidden
     - Invisible
-    - false
 refs:
   - href: https://github.com/sanity-io/icons/blob/main/packages/icons/src/eye-closed.svg
     rel: source

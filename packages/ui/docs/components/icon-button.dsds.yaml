@@ -28,9 +28,6 @@ sections:
         statement: In dialogs or confirmation prompts. Use Button with a visible label.
         alternatives:
           - to: button
-      - refs:
-          - to: forms#no-pressed-for-form-values
-            rel: relates-to
   - kind: guidelines
     for: all
     framing: how-to-use

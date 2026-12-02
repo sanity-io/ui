@@ -64,7 +64,7 @@ sections:
           - to: shared-foundations#tone-signals-state
             rel: same-as
   - kind: guidelines
-    for: agents
+    for: agent
     framing: how-to-use
     items:
       - level: must-not
