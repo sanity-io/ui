@@ -34,14 +34,7 @@ export default meta
 type Story = StoryObj<typeof TextInput>
 
 export const Default: Story = {
-  render: (props) => (
-    <TextInput
-      {...props}
-      id="default-text-input"
-      aria-label="Text input"
-      density={['loose', 'regular']}
-    />
-  ),
+  render: (props) => <TextInput {...props} id="default-text-input" aria-label="Text input" />,
   play: async ({canvas}) => {
     // Renders a native text input with an accessible name.
     const input = (await canvas.findByRole('textbox', {name: 'Text input'})) as HTMLInputElement
