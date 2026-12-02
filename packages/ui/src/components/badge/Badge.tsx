@@ -10,7 +10,11 @@ import {type BadgeProps, badgeProps} from './badge.props'
 const badgeClassName = suffixClassName('sui-Badge')
 
 /** @public */
-export function Badge<T extends ElementType = 'span'>({tone = 'neutral', ...props}: BadgeProps<T>) {
+export function Badge<T extends ElementType = 'span'>({
+  density = 'regular',
+  tone = 'neutral',
+  ...props
+}: BadgeProps<T>) {
   const {
     as,
     children,
@@ -22,7 +26,8 @@ export function Badge<T extends ElementType = 'span'>({tone = 'neutral', ...prop
   } = getProps({tone, ...props}, badgeProps)
   const Component = as || 'span'
 
-  const paddingClasses = IconStart ? 'sui-p1' : 'sui-px2 sui-py1'
+  const isCompact = density === 'compact'
+  const paddingClasses = IconStart || isCompact ? 'sui-p1' : 'sui-px2 sui-py1'
 
   const badgeClasses = clsx(
     badgeClassName,
@@ -38,7 +43,7 @@ export function Badge<T extends ElementType = 'span'>({tone = 'neutral', ...prop
           <Icon icon={IconStart} marginX={-1} marginY={-2} size={0} />
         ))}
       {text && (
-        <Text size={1} trim>
+        <Text size={isCompact ? 0 : 1} trim>
           {text}
         </Text>
       )}
