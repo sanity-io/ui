@@ -7,7 +7,8 @@ import type {PropDef} from '../../types/PropDef'
 export interface PopoverProps {
   /**
    * Shared anchor identifier.
-   * @remarks Set the same value on a Tooltip and a Popover to point both at one trigger.
+   * @remarks With compound `PopoverWithContext`, a nested `Tooltip` inherits this when `anchorName` is omitted.
+   * For the `Popover` convenience API, set the same value on both components.
    */
   anchorName?: ReactNode
   /** Sets the `id` on the popover element (and `popoverTarget` on the trigger). */

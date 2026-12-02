@@ -1,5 +1,5 @@
 import clsx from 'clsx'
-import {Children, cloneElement, createContext, useContext, useId, useState} from 'react'
+import {Children, cloneElement, useId, useState} from 'react'
 import {flushSync} from 'react-dom'
 
 import {useIsClient} from '../../hooks/useIsClient'
@@ -7,6 +7,7 @@ import {getProps} from '../../utils/getProps'
 import {mergeTriggerProps} from '../../utils/mergeTriggerProps'
 import {renderPortal} from '../../utils/renderPortal'
 import {suffixClassName} from '../../utils/suffixClassName'
+import {PopoverContext, usePopover} from './popover-context'
 import {
   type PopoverContentProps,
   type PopoverProps,
@@ -15,25 +16,6 @@ import {
 } from './popover-with-context.props'
 
 const popoverClassName = suffixClassName('sui-Popover')
-
-type PopoverContextValue = {
-  anchorName: PopoverProps['anchorName']
-  id: string
-  open: boolean
-  setOpen: (open: boolean) => void
-}
-
-const PopoverContext = createContext<PopoverContextValue | null>(null)
-
-function usePopover(name: string) {
-  const context = useContext(PopoverContext)
-
-  if (!context) {
-    throw new Error(`${name} must be rendered inside Popover`)
-  }
-
-  return context
-}
 
 function PopoverRoot({id: idProp, anchorName, children}: PopoverProps) {
   const reactId = useId()

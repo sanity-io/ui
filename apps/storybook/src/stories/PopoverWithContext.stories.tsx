@@ -187,9 +187,9 @@ export const WithPortal: Story = {
 
 export const WithTooltip: Story = {
   render: (props) => (
-    <PopoverWithContext {...props} anchorName="popover-tooltip-context">
+    <PopoverWithContext {...props}>
       <PopoverWithContext.Trigger>
-        <Tooltip anchorName="popover-tooltip-context" content="Tooltip Content">
+        <Tooltip content="Tooltip Content">
           <Button text="Open Tooltip or Popover" />
         </Tooltip>
       </PopoverWithContext.Trigger>

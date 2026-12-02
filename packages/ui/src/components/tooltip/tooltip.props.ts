@@ -8,6 +8,7 @@ export interface TooltipProps
   extends Omit<ComponentProps<'div'>, 'children' | 'content'>, PlacementProps {
   /**
    * Shared anchor identifier.
+   * @remarks When nested in `PopoverWithContext`, inherits the popover anchor when omitted.
    */
   anchorName?: ReactNode
   /**
