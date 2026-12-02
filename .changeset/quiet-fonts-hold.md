@@ -2,4 +2,4 @@
 '@sanity/ui': patch
 ---
 
-keep text from reflowing when Inter replaces the fallback font
+add an Inter fallback font face with Inter's metrics
