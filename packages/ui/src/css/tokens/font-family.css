@@ -1,7 +1,0 @@
-/* `@sanity-labs/design-tokens` defines `--sans`; this adds the fallback face from `global/font-face.css`
-   right after Inter. Keep the rest of the stack in sync with the token. */
-:root {
-  --sans:
-    Inter, 'Inter Fallback', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue',
-    'Liberation Sans', sans-serif;
-}
