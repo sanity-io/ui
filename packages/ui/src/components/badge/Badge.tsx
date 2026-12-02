@@ -35,10 +35,10 @@ export function Badge<T extends ElementType = 'span'>({tone = 'neutral', ...prop
         (isValidElement(IconStart) ? (
           IconStart
         ) : (
-          <Icon icon={IconStart} marginX={-1} marginY={-2} size={0} />
+          <Icon icon={IconStart} marginX={-1} marginY={-2} size={0} tone={tone} />
         ))}
       {text && (
-        <Text size={1} trim>
+        <Text size={1} tone={tone} trim>
           {text}
         </Text>
       )}
