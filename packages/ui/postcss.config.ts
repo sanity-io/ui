@@ -7,6 +7,7 @@ import postcssImport from 'postcss-import'
 import prefixer from 'postcss-prefix-selector'
 
 import breakpoints from './postcss-breakpoints'
+import interFallback from './postcss-inter-fallback'
 import {suffixSelectors} from './postcss-suffix-selectors'
 import {HASH} from './src/version'
 
@@ -15,6 +16,7 @@ const config = {
     postcssImport({
       path: [path.relative(process.cwd(), '../')],
     }),
+    interFallback,
     prefixer({
       prefix: HASH,
       transform: suffixSelectors,
