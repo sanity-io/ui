@@ -5,6 +5,10 @@ import type {PropDef} from '../../types/PropDef'
 
 /** @beta */
 export interface PopoverProps {
+  /**
+   * Shared anchor identifier.
+   * @remarks Set the same value on a Tooltip and a Popover to point both at one trigger.
+   */
   anchorName?: ReactNode
   /** Sets the `id` on the popover element (and `popoverTarget` on the trigger). */
   id?: string
@@ -17,8 +21,15 @@ export interface PopoverTriggerProps {
 }
 
 /** @beta */
-export interface PopoverContentProps extends ComponentProps<'div'>, PlacementProps {
+export interface PopoverContentProps
+  extends Omit<ComponentProps<'div'>, 'id' | 'popover'>, PlacementProps {
+  /**
+   * Removes popover padding.
+   */
   fullBleed?: boolean
+  /**
+   * Renders the content into `document.body` through a React portal instead of inline.
+   */
   portal?: boolean
 }
 

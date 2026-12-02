@@ -1,13 +1,5 @@
 import clsx from 'clsx'
-import {
-  Children,
-  cloneElement,
-  createContext,
-  useContext,
-  useId,
-  useState,
-  type ReactElement,
-} from 'react'
+import {Children, cloneElement, createContext, useContext, useId, useState} from 'react'
 import {flushSync} from 'react-dom'
 
 import {useIsClient} from '../../hooks/useIsClient'
@@ -55,16 +47,11 @@ function PopoverRoot({id: idProp, anchorName, children}: PopoverProps) {
   )
 }
 
-function PopoverTrigger({
-  children,
-  triggerProps: forwardedTriggerProps,
-}: PopoverTriggerProps & {
-  triggerProps?: Record<string, unknown>
-}) {
+function PopoverTrigger({children}: PopoverTriggerProps) {
   const {anchorName, id, open} = usePopover('Popover.Trigger')
-  const child = Children.only(children) as ReactElement<Record<string, unknown>>
+  const child = Children.only(children)
 
-  const triggerProps = {
+  const popoverTriggerProps = {
     'popoverTarget': id,
     'style': {anchorName: `--anchor-${anchorName || id}`},
     'aria-expanded': open,
@@ -73,32 +60,37 @@ function PopoverTrigger({
   const elementType = child.type as {forwardsTriggerProps?: boolean}
 
   if (elementType.forwardsTriggerProps) {
-    return cloneElement(child, {triggerProps})
+    return cloneElement(child, {
+      triggerProps: mergeTriggerProps(
+        (child.props['triggerProps'] as Record<string, unknown> | undefined) ?? {},
+        undefined,
+        popoverTriggerProps,
+      ),
+    })
   }
 
-  return cloneElement(child, mergeTriggerProps(child.props, forwardedTriggerProps, triggerProps))
+  return cloneElement(child, mergeTriggerProps(child.props, undefined, popoverTriggerProps))
 }
 
 function PopoverContent({
   children,
   placement = 'bottom',
   fullBleed = false,
-  onBeforeToggle: onBeforeToggleProp,
-  onToggle: onToggleProp,
+  onBeforeToggle,
+  onToggle,
   ...props
 }: PopoverContentProps) {
+  const {className, style, portal, ...rest} = getProps(
+    {placement, fullBleed, ...props},
+    popoverContentProps,
+  )
   const {anchorName, id, setOpen} = usePopover('Popover.Content')
   const [load, setLoad] = useState(false)
   const isClient = useIsClient()
 
-  const {className, style, portal, ...contentRest} = getProps(
-    {placement, fullBleed, ...props},
-    popoverContentProps,
-  )
-
   return renderPortal(
     <div
-      {...contentRest}
+      {...rest}
       className={clsx(
         popoverClassName,
         'sui-radius3 sui-position-fixed sui-shadow2 sui-text-body1 sui-text-trim-edge',
@@ -113,13 +105,13 @@ function PopoverContent({
       id={id}
       onToggle={(e) => {
         setOpen(e.currentTarget.matches(':popover-open'))
-        onToggleProp?.(e)
+        onToggle?.(e)
       }}
       onBeforeToggle={(e) => {
         if (e.newState === 'open') {
           flushSync(() => setLoad(true))
         }
-        onBeforeToggleProp?.(e)
+        onBeforeToggle?.(e)
       }}
     >
       {load && children}
@@ -133,7 +125,6 @@ function PopoverContent({
 export const PopoverWithContext = Object.assign(PopoverRoot, {
   Trigger: PopoverTrigger,
   Content: PopoverContent,
-  forwardsTriggerProps: true,
 })
 
 export type {

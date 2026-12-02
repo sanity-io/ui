@@ -1,28 +1,31 @@
 import {ChevronRightIcon} from '@sanity/icons/ChevronRight'
 import clsx from 'clsx'
 import {
+  Children,
+  cloneElement,
   createContext,
   useContext,
   type ElementType,
   type KeyboardEvent,
   type MouseEvent,
   type PointerEvent,
+  type ReactElement,
 } from 'react'
 
 import {handleKeyDownFocus} from '../../utils/handleKeyDownFocus'
+import {mergeTriggerProps} from '../../utils/mergeTriggerProps'
 import {suffixClassName} from '../../utils/suffixClassName'
 import {Divider} from '../divider/Divider'
 import {Flex} from '../flex/Flex'
 import {Icon} from '../icon/Icon'
 import {List} from '../list/List'
-import type {PopoverContentProps} from '../popover/popover-with-context.props'
 import {PopoverWithContext} from '../popover/PopoverWithContext'
 import {
-  type MenuPopoverWithContextButtonProps,
-  type MenuPopoverWithContextContentProps,
-  type MenuPopoverWithContextProps,
-  type MenuPopoverWithContextSubmenuProps,
-  type MenuPopoverWithContextTriggerProps,
+  type MenuButtonProps,
+  type MenuContentProps,
+  type MenuProps,
+  type MenuSubmenuProps,
+  type MenuTriggerProps,
 } from './menu-popover-with-context.props'
 import type {MenuDividerProps} from './menu.props'
 import {
@@ -51,64 +54,50 @@ const submenuMenuTriggerProps = {
   'end': <Icon icon={ChevronRightIcon} size={1} trim />,
 } as const
 
-type MenuPopoverWithContextSubmenuContextValue = {
-  className?: string
-  onKeyDown?: PopoverContentProps['onKeyDown']
-  placement: NonNullable<PopoverContentProps['placement']>
-  triggerProps: typeof submenuMenuTriggerProps
-}
-
-const MenuPopoverWithContextSubmenuContext =
-  createContext<MenuPopoverWithContextSubmenuContextValue | null>(null)
+const MenuSubmenuContext = createContext(false)
 
 const menuClassName = suffixClassName('sui-Menu')
 const menuButtonClassName = suffixClassName('sui-MenuButton')
 const menuSubmenuClassName = suffixClassName('sui-MenuSubmenu')
 
-function MenuPopoverWithContextRoot({children, ...props}: MenuPopoverWithContextProps) {
+function MenuRoot({children, ...props}: MenuProps) {
   return <PopoverWithContext {...props}>{children}</PopoverWithContext>
 }
 
-function MenuPopoverWithContextTrigger({children, ...props}: MenuPopoverWithContextTriggerProps) {
-  const submenu = useContext(MenuPopoverWithContextSubmenuContext)
+function MenuTrigger({children}: MenuTriggerProps) {
+  const submenu = useContext(MenuSubmenuContext)
+  const child = Children.only(children) as ReactElement<Record<string, unknown>>
+  const menuTriggerProps = submenu ? submenuMenuTriggerProps : rootMenuTriggerProps
 
   return (
-    <PopoverWithContext.Trigger
-      {...props}
-      triggerProps={submenu?.triggerProps ?? rootMenuTriggerProps}
-    >
-      {children}
+    <PopoverWithContext.Trigger>
+      {cloneElement(child, mergeTriggerProps(child.props, undefined, menuTriggerProps))}
     </PopoverWithContext.Trigger>
   )
 }
 
-function MenuPopoverWithContextContent({
+function MenuContent({
   children,
   portal,
   placement,
   className,
   onKeyDown,
   ...props
-}: MenuPopoverWithContextContentProps) {
-  const submenu = useContext(MenuPopoverWithContextSubmenuContext)
+}: MenuContentProps) {
+  const submenu = useContext(MenuSubmenuContext)
 
   return (
     <PopoverWithContext.Content
       fullBleed
-      placement={placement ?? submenu?.placement}
+      placement={placement ?? (submenu ? 'right-start' : undefined)}
       portal={portal !== undefined ? portal : submenu ? true : undefined}
-      className={clsx(
-        submenu ? menuSubmenuClassName : menuClassName,
-        submenu?.className,
-        className,
-      )}
+      className={clsx(submenu ? menuSubmenuClassName : menuClassName, className)}
       data-ui={submenu ? 'MenuSubmenu' : 'Menu'}
       onKeyDown={(e) => {
         if (submenu) {
           e.stopPropagation()
           handleKeyDownFocus(e, '[role="menuitem"]')
           handlePopoverKeyDownClose(e, 'horizontal')
-          submenu.onKeyDown?.(e)
         } else {
           handleKeyDownFocus(e, '[role="menuitem"]', 'vertical')
           handlePopoverKeyDownClose(e)
@@ -132,9 +121,7 @@ function MenuPopoverWithContextContent({
   )
 }
 
-function MenuPopoverWithContextButton<T extends ElementType = 'button'>({
-  ...props
-}: MenuPopoverWithContextButtonProps<T>) {
+function MenuButton<T extends ElementType = 'button'>({...props}: MenuButtonProps<T>) {
   return (
     <List.ItemButton<T>
       density="loose"
@@ -152,39 +139,31 @@ function MenuPopoverWithContextButton<T extends ElementType = 'button'>({
   )
 }
 
-function MenuPopoverWithContextSubmenu({
-  className,
-  onKeyDown,
-  children,
-  placement = 'right-start',
-  ...props
-}: MenuPopoverWithContextSubmenuProps) {
+function MenuSubmenu({children, ...props}: MenuSubmenuProps) {
   return (
-    <MenuPopoverWithContextSubmenuContext.Provider
-      value={{placement, className, onKeyDown, triggerProps: submenuMenuTriggerProps}}
-    >
+    <MenuSubmenuContext.Provider value={true}>
       <PopoverWithContext {...props}>{children}</PopoverWithContext>
-    </MenuPopoverWithContextSubmenuContext.Provider>
+    </MenuSubmenuContext.Provider>
   )
 }
 
-function MenuPopoverWithContextDivider(props: MenuDividerProps) {
+function MenuDivider(props: MenuDividerProps) {
   return <Divider {...props} />
 }
 
 /** @beta */
-export const MenuPopoverWithContext = Object.assign(MenuPopoverWithContextRoot, {
-  Trigger: MenuPopoverWithContextTrigger,
-  Content: MenuPopoverWithContextContent,
-  Button: MenuPopoverWithContextButton,
-  Submenu: MenuPopoverWithContextSubmenu,
-  Divider: MenuPopoverWithContextDivider,
+export const MenuPopoverWithContext = Object.assign(MenuRoot, {
+  Trigger: MenuTrigger,
+  Content: MenuContent,
+  Button: MenuButton,
+  Submenu: MenuSubmenu,
+  Divider: MenuDivider,
 })
 
 export type {
-  MenuPopoverWithContextProps,
-  MenuPopoverWithContextTriggerProps,
-  MenuPopoverWithContextContentProps,
-  MenuPopoverWithContextButtonProps,
-  MenuPopoverWithContextSubmenuProps,
+  MenuProps as MenuPopoverWithContextProps,
+  MenuTriggerProps as MenuPopoverWithContextTriggerProps,
+  MenuContentProps as MenuPopoverWithContextContentProps,
+  MenuButtonProps as MenuPopoverWithContextButtonProps,
+  MenuSubmenuProps as MenuPopoverWithContextSubmenuProps,
 }

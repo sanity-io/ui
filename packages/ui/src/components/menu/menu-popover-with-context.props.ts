@@ -1,4 +1,4 @@
-import type {ElementType} from 'react'
+import type {ComponentProps, ElementType} from 'react'
 
 import type {ListItemButtonProps} from '../list/list.props'
 import type {
@@ -8,13 +8,13 @@ import type {
 } from '../popover/popover-with-context.props'
 
 /** @beta */
-export interface MenuPopoverWithContextProps extends PopoverProps {}
+export interface MenuProps extends PopoverProps {}
 
 /** @beta */
-export type MenuPopoverWithContextTriggerProps = PopoverTriggerProps
+export type MenuTriggerProps = PopoverTriggerProps
 
 /** @beta */
-export type MenuPopoverWithContextContentProps = Omit<React.ComponentProps<'div'>, 'role'> &
+export type MenuContentProps = Omit<ComponentProps<'div'>, 'role'> &
   Pick<PopoverContentProps, 'portal' | 'placement' | 'className' | 'onKeyDown'> &
   (
     | {'aria-labelledby': string; 'aria-label'?: never}
@@ -22,12 +22,7 @@ export type MenuPopoverWithContextContentProps = Omit<React.ComponentProps<'div'
   )
 
 /** @beta */
-export type MenuPopoverWithContextButtonProps<T extends ElementType = 'button'> =
-  ListItemButtonProps<T>
+export type MenuButtonProps<T extends ElementType = 'button'> = ListItemButtonProps<T>
 
 /** @beta */
-export interface MenuPopoverWithContextSubmenuProps extends MenuPopoverWithContextProps {
-  className?: string
-  onKeyDown?: PopoverContentProps['onKeyDown']
-  placement?: PopoverContentProps['placement']
-}
+export interface MenuSubmenuProps extends MenuProps {}
