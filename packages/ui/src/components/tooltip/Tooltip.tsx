@@ -25,7 +25,7 @@ function TooltipRoot({
     content,
     portal,
     onBeforeToggle,
-    triggerProps,
+    triggerProps: forwardedTriggerProps,
     ...rest
   } = getProps({placement, ...props}, tooltipProps)
   const reactId = useId()
@@ -37,21 +37,25 @@ function TooltipRoot({
 
   const trigger = cloneElement(
     children,
-    mergeTriggerProps(children.props, triggerProps, {
-      'aria-describedby': id,
-      'interestfor': id,
-      'style': {anchorName: `--anchor-${anchorId}`},
-      'onMouseLeave': () => {
-        setDismissed(false)
+    mergeTriggerProps(
+      children.props,
+      {
+        'aria-describedby': id,
+        'interestfor': id,
+        'style': {anchorName: `--anchor-${anchorId}`},
+        'onMouseLeave': () => {
+          setDismissed(false)
+        },
+        'onBlur': () => {
+          setDismissed(false)
+        },
+        'onClick': () => {
+          setDismissed(true)
+          document.getElementById(id)?.hidePopover()
+        },
       },
-      'onBlur': () => {
-        setDismissed(false)
-      },
-      'onClick': () => {
-        setDismissed(true)
-        document.getElementById(id)?.hidePopover()
-      },
-    }),
+      forwardedTriggerProps,
+    ),
   )
 
   return (

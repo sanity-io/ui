@@ -71,7 +71,7 @@ function MenuTrigger({children}: MenuTriggerProps) {
 
   return (
     <Popover.Trigger>
-      {cloneElement(child, mergeTriggerProps(child.props, undefined, menuTriggerProps))}
+      {cloneElement(child, mergeTriggerProps(child.props, menuTriggerProps))}
     </Popover.Trigger>
   )
 }

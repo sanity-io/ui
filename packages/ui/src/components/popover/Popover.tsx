@@ -41,13 +41,12 @@ function PopoverTrigger({children}: PopoverTriggerProps) {
     return cloneElement(child, {
       triggerProps: mergeTriggerProps(
         (child.props['triggerProps'] as Record<string, unknown> | undefined) ?? {},
-        undefined,
         popoverTriggerProps,
       ),
     })
   }
 
-  return cloneElement(child, mergeTriggerProps(child.props, undefined, popoverTriggerProps))
+  return cloneElement(child, mergeTriggerProps(child.props, popoverTriggerProps))
 }
 
 function PopoverContent({

@@ -24,8 +24,8 @@ function chainEventHandlers<E>(
 
 export function mergeTriggerProps(
   childProps: Record<string, unknown>,
-  forwardedProps?: Record<string, unknown>,
   ownProps?: Record<string, unknown>,
+  forwardedProps?: Record<string, unknown>,
 ) {
   const result: Record<string, unknown> = {}
 
