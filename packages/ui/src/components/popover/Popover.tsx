@@ -1,5 +1,5 @@
 import clsx from 'clsx'
-import {cloneElement, useId, useState, type ToggleEvent} from 'react'
+import {Children, cloneElement, useId, useState} from 'react'
 import {flushSync} from 'react-dom'
 
 import {useIsClient} from '../../hooks/useIsClient'
@@ -7,93 +7,106 @@ import {getProps} from '../../utils/getProps'
 import {mergeTriggerProps} from '../../utils/mergeTriggerProps'
 import {renderPortal} from '../../utils/renderPortal'
 import {suffixClassName} from '../../utils/suffixClassName'
-import {type PopoverProps, popoverProps} from './popover.props'
+import {PopoverContext, usePopover} from './popover-context'
+import {
+  type PopoverContentProps,
+  type PopoverProps,
+  type PopoverTriggerProps,
+  popoverContentProps,
+} from './popover.props'
 
 const popoverClassName = suffixClassName('sui-Popover')
 
-function PopoverRoot({
-  placement = 'bottom',
-  fullBleed = false,
-  ...props
-}: PopoverProps & {
-  triggerProps?: Record<string, unknown>
-}) {
-  const {
-    children,
-    className,
-    style,
-    id: idProp,
-    anchorName,
-    content,
-    portal,
-    onBeforeToggle: onBeforeToggleProp,
-    onToggle: onToggleProp,
-    triggerProps: forwardedTriggerProps,
-    ...rest
-  } = getProps({placement, fullBleed, ...props}, popoverProps)
+function PopoverRoot({id: idProp, anchorName, children}: PopoverProps) {
   const reactId = useId()
   const id = idProp || reactId
   const [open, setOpen] = useState(false)
-  const [load, setLoad] = useState(false)
-  const isClient = useIsClient()
 
-  const handleBeforeToggle = (e: ToggleEvent<HTMLDivElement>) => {
-    if (e.newState === 'open') {
-      flushSync(() => setLoad(true))
-    }
-    onBeforeToggleProp?.(e)
-  }
+  return (
+    <PopoverContext.Provider value={{anchorName, id, open, setOpen}}>
+      {children}
+    </PopoverContext.Provider>
+  )
+}
 
-  const handleToggle = (e: ToggleEvent<HTMLDivElement>) => {
-    const popover = e.currentTarget
-    setOpen(popover.matches(':popover-open'))
-    onToggleProp?.(e)
-  }
+function PopoverTrigger({children}: PopoverTriggerProps) {
+  const {anchorName, id, open} = usePopover('Popover.Trigger')
+  const child = Children.only(children)
 
-  const triggerProps = {
+  const popoverTriggerProps = {
     'popoverTarget': id,
     'style': {anchorName: `--anchor-${anchorName || id}`},
     'aria-expanded': open,
   }
 
-  const trigger = children.type.forwardsTriggerProps
-    ? cloneElement(children, {triggerProps})
-    : cloneElement(children, mergeTriggerProps(children.props, forwardedTriggerProps, triggerProps))
+  const elementType = child.type as {forwardsTriggerProps?: boolean}
 
-  return (
-    <>
-      {trigger}
+  if (elementType.forwardsTriggerProps) {
+    return cloneElement(child, {
+      triggerProps: mergeTriggerProps(
+        (child.props['triggerProps'] as Record<string, unknown> | undefined) ?? {},
+        undefined,
+        popoverTriggerProps,
+      ),
+    })
+  }
 
-      {renderPortal(
-        <div
-          className={clsx(
-            popoverClassName,
-            'sui-radius3 sui-position-fixed sui-shadow2 sui-text-body1 sui-text-trim-edge',
-            className,
-          )}
-          style={{
-            ...style,
-            positionAnchor: `--anchor-${anchorName || id}`,
-          }}
-          data-ui="Popover"
-          popover="auto"
-          id={id}
-          onToggle={handleToggle}
-          onBeforeToggle={handleBeforeToggle}
-          {...rest}
-        >
-          {load && content}
-        </div>,
-        isClient,
-        portal,
+  return cloneElement(child, mergeTriggerProps(child.props, undefined, popoverTriggerProps))
+}
+
+function PopoverContent({
+  children,
+  placement = 'bottom',
+  fullBleed = false,
+  onBeforeToggle,
+  onToggle,
+  ...props
+}: PopoverContentProps) {
+  const {className, style, portal, ...rest} = getProps(
+    {placement, fullBleed, ...props},
+    popoverContentProps,
+  )
+  const {anchorName, id, setOpen} = usePopover('Popover.Content')
+  const [load, setLoad] = useState(false)
+  const isClient = useIsClient()
+
+  return renderPortal(
+    <div
+      {...rest}
+      className={clsx(
+        popoverClassName,
+        'sui-radius3 sui-position-fixed sui-shadow2 sui-text-body1 sui-text-trim-edge',
+        className,
       )}
-    </>
+      style={{
+        ...style,
+        positionAnchor: `--anchor-${anchorName || id}`,
+      }}
+      data-ui="Popover"
+      popover="auto"
+      id={id}
+      onToggle={(e) => {
+        setOpen(e.currentTarget.matches(':popover-open'))
+        onToggle?.(e)
+      }}
+      onBeforeToggle={(e) => {
+        if (e.newState === 'open') {
+          flushSync(() => setLoad(true))
+        }
+        onBeforeToggle?.(e)
+      }}
+    >
+      {load && children}
+    </div>,
+    isClient,
+    portal,
   )
 }
 
 /** @beta */
 export const Popover = Object.assign(PopoverRoot, {
-  forwardsTriggerProps: true,
+  Trigger: PopoverTrigger,
+  Content: PopoverContent,
 })
 
-export type {PopoverProps}
+export type {PopoverProps, PopoverTriggerProps, PopoverContentProps}

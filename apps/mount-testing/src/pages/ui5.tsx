@@ -41,9 +41,7 @@ import {
   VisuallyHidden,
   VStack,
   Popover,
-  PopoverWithContext,
   Menu,
-  MenuPopoverWithContext,
 } from '@sanity/ui'
 import {Profiler} from 'react'
 
@@ -418,70 +416,35 @@ export default function Ui5() {
       <h2>{count} Popover</h2>
       <Profiler id="Popover" onRender={handleOnRender}>
         {iterator.map((i) => (
-          <Popover key={i} content="Popover Content">
-            <Button level="tertiary" text="Open Popover" />
-          </Popover>
-        ))}
-      </Profiler>
-
-      <h2>{count} PopoverWithContext</h2>
-      <Profiler id="PopoverWithContext" onRender={handleOnRender}>
-        {iterator.map((i) => (
-          <PopoverWithContext key={i}>
-            <PopoverWithContext.Trigger>
+          <Popover key={i}>
+            <Popover.Trigger>
               <Button level="tertiary" text="Open Popover" />
-            </PopoverWithContext.Trigger>
-            <PopoverWithContext.Content>Popover Content</PopoverWithContext.Content>
-          </PopoverWithContext>
+            </Popover.Trigger>
+            <Popover.Content>Popover Content</Popover.Content>
+          </Popover>
         ))}
       </Profiler>
 
       <h2>{count} Menu</h2>
       <Profiler id="Menu" onRender={handleOnRender}>
         {iterator.map((i) => (
-          <Menu
-            key={i}
-            menu={
-              <Menu.Content aria-label="Menu">
-                <Menu.Button text="Item 1" />
-                <Menu.Divider />
-                <Menu.Submenu
-                  menu={
-                    <Menu.Content aria-label="Submenu">
-                      <Menu.Button text="Submenu Item 1" />
-                    </Menu.Content>
-                  }
-                >
-                  <Menu.Button text="Open Submenu" />
-                </Menu.Submenu>
-              </Menu.Content>
-            }
-          >
-            <Button level="tertiary" text="Open Menu" />
-          </Menu>
-        ))}
-      </Profiler>
-
-      <h2>{count} MenuPopoverWithContext</h2>
-      <Profiler id="MenuPopoverWithContext" onRender={handleOnRender}>
-        {iterator.map((i) => (
-          <MenuPopoverWithContext key={i}>
-            <MenuPopoverWithContext.Trigger>
+          <Menu key={i}>
+            <Menu.Trigger>
               <Button level="tertiary" text="Open Menu" />
-            </MenuPopoverWithContext.Trigger>
-            <MenuPopoverWithContext.Content aria-label="Menu">
-              <MenuPopoverWithContext.Button text="Item 1" />
-              <MenuPopoverWithContext.Divider />
-              <MenuPopoverWithContext.Submenu>
-                <MenuPopoverWithContext.Trigger>
-                  <MenuPopoverWithContext.Button text="Open Submenu" />
-                </MenuPopoverWithContext.Trigger>
-                <MenuPopoverWithContext.Content aria-label="Submenu">
-                  <MenuPopoverWithContext.Button text="Submenu Item 1" />
-                </MenuPopoverWithContext.Content>
-              </MenuPopoverWithContext.Submenu>
-            </MenuPopoverWithContext.Content>
-          </MenuPopoverWithContext>
+            </Menu.Trigger>
+            <Menu.Content aria-label="Menu">
+              <Menu.Button text="Item 1" />
+              <Menu.Divider />
+              <Menu.Submenu>
+                <Menu.Trigger>
+                  <Menu.Button text="Open Submenu" />
+                </Menu.Trigger>
+                <Menu.Content aria-label="Submenu">
+                  <Menu.Button text="Submenu Item 1" />
+                </Menu.Content>
+              </Menu.Submenu>
+            </Menu.Content>
+          </Menu>
         ))}
       </Profiler>
     </div>

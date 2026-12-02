@@ -1,6 +1,6 @@
 import {createContext, useContext} from 'react'
 
-import type {PopoverProps} from './popover-with-context.props'
+import type {PopoverProps} from './popover.props'
 
 export type PopoverContextValue = {
   anchorName: PopoverProps['anchorName']

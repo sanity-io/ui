@@ -25,17 +25,16 @@ type Story = StoryObj<typeof Menu>
 export const Default: Story = {
   render: (props) => {
     return (
-      <Menu
-        {...props}
-        menu={
-          <Menu.Content aria-label="Menu">
-            {Array.from({length: 5}, (_value, i) => (
-              <Menu.Button key={i} text={`Menu Item ${i + 1}`} />
-            ))}
-          </Menu.Content>
-        }
-      >
-        <Button text="Open Menu" level="tertiary" />
+      <Menu {...props}>
+        <Menu.Trigger>
+          <Button text="Open Menu" level="tertiary" />
+        </Menu.Trigger>
+
+        <Menu.Content aria-label="Menu">
+          {Array.from({length: 5}, (_value, i) => (
+            <Menu.Button key={i} text={`Menu Item ${i + 1}`} />
+          ))}
+        </Menu.Content>
       </Menu>
     )
   },
@@ -50,40 +49,40 @@ export const Default: Story = {
 export const WithSubmenus: Story = {
   render: (props) => {
     return (
-      <Menu
-        {...props}
-        portal
-        menu={
-          <Menu.Content aria-label="Menu">
-            {Array.from({length: 3}, (_value, i) => (
-              <Menu.Button key={i} text={`Menu Item ${i + 1}`} />
-            ))}
-            <Menu.Submenu
-              menu={
-                <Menu.Content aria-label="Submenu 1">
-                  {Array.from({length: 10}, (_value, i) => (
-                    <Menu.Button key={i} text={`Submenu 1 Item ${i + 1}`} />
-                  ))}
-                </Menu.Content>
-              }
-            >
+      <Menu {...props}>
+        <Menu.Trigger>
+          <Button text="Open Menu" level="tertiary" />
+        </Menu.Trigger>
+
+        <Menu.Content aria-label="Menu" portal>
+          {Array.from({length: 3}, (_value, i) => (
+            <Menu.Button key={i} text={`Menu Item ${i + 1}`} />
+          ))}
+
+          <Menu.Submenu>
+            <Menu.Trigger>
               <Menu.Button text="Submenu 1" />
-            </Menu.Submenu>
-            <Menu.Submenu
-              menu={
-                <Menu.Content aria-label="Submenu 2">
-                  {Array.from({length: 20}, (_value, i) => (
-                    <Menu.Button key={i} text={`Submenu 2 Item ${i + 1}`} />
-                  ))}
-                </Menu.Content>
-              }
-            >
+            </Menu.Trigger>
+
+            <Menu.Content aria-label="Submenu 1">
+              {Array.from({length: 10}, (_value, i) => (
+                <Menu.Button key={i} text={`Submenu 1 Item ${i + 1}`} />
+              ))}
+            </Menu.Content>
+          </Menu.Submenu>
+
+          <Menu.Submenu>
+            <Menu.Trigger>
               <Menu.Button text="Submenu 2" />
-            </Menu.Submenu>
-          </Menu.Content>
-        }
-      >
-        <Button text="Open Menu" level="tertiary" />
+            </Menu.Trigger>
+
+            <Menu.Content aria-label="Submenu 2">
+              {Array.from({length: 20}, (_value, i) => (
+                <Menu.Button key={i} text={`Submenu 2 Item ${i + 1}`} />
+              ))}
+            </Menu.Content>
+          </Menu.Submenu>
+        </Menu.Content>
       </Menu>
     )
   },
@@ -99,16 +98,16 @@ export const MenuDefaultControls: Story = {
   tags: ['!dev', '!autodocs'],
   render: () => {
     return (
-      <Menu
-        menu={
-          <Menu.Content aria-label="Menu">
-            {Array.from({length: 5}, (_value, i) => (
-              <Menu.Button key={i} text={`Menu Item ${i + 1}`} />
-            ))}
-          </Menu.Content>
-        }
-      >
-        <Button text="Open Menu" level="tertiary" />
+      <Menu>
+        <Menu.Trigger>
+          <Button text="Open Menu" level="tertiary" />
+        </Menu.Trigger>
+
+        <Menu.Content aria-label="Menu">
+          {Array.from({length: 5}, (_value, i) => (
+            <Menu.Button key={i} text={`Menu Item ${i + 1}`} />
+          ))}
+        </Menu.Content>
       </Menu>
     )
   },
@@ -126,27 +125,28 @@ export const SubmenuDefaultControls: Story = {
   tags: ['!dev', '!autodocs'],
   render: () => {
     return (
-      <Menu
-        menu={
-          <Menu.Content aria-label="Menu">
-            {Array.from({length: 2}, (_value, i) => (
-              <Menu.Button key={i} text={`Menu Item ${i + 1}`} />
-            ))}
-            <Menu.Submenu
-              menu={
-                <Menu.Content aria-label="Submenu 1">
-                  {Array.from({length: 3}, (_value, i) => (
-                    <Menu.Button key={i} text={`Submenu 1 Item ${i + 1}`} />
-                  ))}
-                </Menu.Content>
-              }
-            >
+      <Menu>
+        <Menu.Trigger>
+          <Button text="Open Menu" level="tertiary" />
+        </Menu.Trigger>
+
+        <Menu.Content aria-label="Menu">
+          {Array.from({length: 2}, (_value, i) => (
+            <Menu.Button key={i} text={`Menu Item ${i + 1}`} />
+          ))}
+
+          <Menu.Submenu>
+            <Menu.Trigger>
               <Menu.Button text="Submenu 1" />
-            </Menu.Submenu>
-          </Menu.Content>
-        }
-      >
-        <Button text="Open Menu" level="tertiary" />
+            </Menu.Trigger>
+
+            <Menu.Content aria-label="Submenu 1">
+              {Array.from({length: 3}, (_value, i) => (
+                <Menu.Button key={i} text={`Submenu 1 Item ${i + 1}`} />
+              ))}
+            </Menu.Content>
+          </Menu.Submenu>
+        </Menu.Content>
       </Menu>
     )
   },
@@ -185,16 +185,16 @@ export const MenuKeyboardControls: Story = {
   tags: ['!dev', '!autodocs'],
   render: () => {
     return (
-      <Menu
-        menu={
-          <Menu.Content aria-label="Menu">
-            {Array.from({length: 5}, (_value, i) => (
-              <Menu.Button key={i} text={`Menu Item ${i + 1}`} />
-            ))}
-          </Menu.Content>
-        }
-      >
-        <Button text="Open Menu" level="tertiary" />
+      <Menu>
+        <Menu.Trigger>
+          <Button text="Open Menu" level="tertiary" />
+        </Menu.Trigger>
+
+        <Menu.Content aria-label="Menu">
+          {Array.from({length: 5}, (_value, i) => (
+            <Menu.Button key={i} text={`Menu Item ${i + 1}`} />
+          ))}
+        </Menu.Content>
       </Menu>
     )
   },
@@ -279,27 +279,28 @@ export const SubmenuKeyboardControls: Story = {
   tags: ['!dev', '!autodocs'],
   render: () => {
     return (
-      <Menu
-        menu={
-          <Menu.Content aria-label="Menu">
-            {Array.from({length: 2}, (_value, i) => (
-              <Menu.Button key={i} text={`Menu Item ${i + 1}`} />
-            ))}
-            <Menu.Submenu
-              menu={
-                <Menu.Content aria-label="Submenu 1">
-                  {Array.from({length: 3}, (_value, i) => (
-                    <Menu.Button key={i} text={`Submenu 1 Item ${i + 1}`} />
-                  ))}
-                </Menu.Content>
-              }
-            >
+      <Menu>
+        <Menu.Trigger>
+          <Button text="Open Menu" level="tertiary" />
+        </Menu.Trigger>
+
+        <Menu.Content aria-label="Menu">
+          {Array.from({length: 2}, (_value, i) => (
+            <Menu.Button key={i} text={`Menu Item ${i + 1}`} />
+          ))}
+
+          <Menu.Submenu>
+            <Menu.Trigger>
               <Menu.Button text="Submenu 1" />
-            </Menu.Submenu>
-          </Menu.Content>
-        }
-      >
-        <Button text="Open Menu" level="tertiary" />
+            </Menu.Trigger>
+
+            <Menu.Content aria-label="Submenu 1">
+              {Array.from({length: 3}, (_value, i) => (
+                <Menu.Button key={i} text={`Submenu 1 Item ${i + 1}`} />
+              ))}
+            </Menu.Content>
+          </Menu.Submenu>
+        </Menu.Content>
       </Menu>
     )
   },

@@ -13,9 +13,7 @@ import {
   Heading,
   HStack,
   Menu,
-  MenuPopoverWithContext,
   Popover,
-  PopoverWithContext,
   Radio,
   SearchInput,
   Switch,
@@ -267,8 +265,11 @@ function PopoverMountSection() {
           <div style={scrollAreaStyle}>
             <HStack gap={2}>
               {Array.from({length: POPOVER_COUNT}, (_, index) => (
-                <Popover key={index} content="Popover content">
-                  <Button text="Open Popover" />
+                <Popover key={index}>
+                  <Popover.Trigger>
+                    <Button text="Open Popover" />
+                  </Popover.Trigger>
+                  <Popover.Content>Popover content</Popover.Content>
                 </Popover>
               ))}
             </HStack>
@@ -288,95 +289,23 @@ function MenuInteractionSection() {
         </Text>
         <Text size={1}>Click to open menu.</Text>
 
-        <Menu
-          menu={
-            <Menu.Content aria-label="Menu">
-              <Menu.Button text="Item 1" />
-              <Menu.Divider />
-              <Menu.Submenu
-                menu={
-                  <Menu.Content aria-label="Submenu">
-                    <Menu.Button text="Submenu Item 1" />
-                  </Menu.Content>
-                }
-              >
-                <Menu.Button text="Open Submenu" />
-              </Menu.Submenu>
-            </Menu.Content>
-          }
-          placement="bottom-start"
-        >
-          <Button level="tertiary" text="Menu Popover" />
-        </Menu>
-      </Flex>
-    </Card>
-  )
-}
-
-function PopoverWithContextMountSection() {
-  const [open, setOpen] = useState(false)
-
-  return (
-    <Card density="regular">
-      <VStack gap={3}>
-        <Text size={1} weight="semibold">
-          6. PopoverWithContext mount ({POPOVER_COUNT} popovers)
-        </Text>
-        <Text size={1}>
-          One click mounts or unmounts {POPOVER_COUNT} compound popover-wrapped buttons.
-        </Text>
-        <HStack gap={2}>
-          <Button
-            text={open ? 'Close panel' : 'Open panel'}
-            onClick={() => setOpen((value) => !value)}
-          />
-        </HStack>
-
-        {open && (
-          <div style={scrollAreaStyle}>
-            <HStack gap={2}>
-              {Array.from({length: POPOVER_COUNT}, (_, index) => (
-                <PopoverWithContext key={index}>
-                  <PopoverWithContext.Trigger>
-                    <Button text="Open Popover" />
-                  </PopoverWithContext.Trigger>
-                  <PopoverWithContext.Content>Popover content</PopoverWithContext.Content>
-                </PopoverWithContext>
-              ))}
-            </HStack>
-          </div>
-        )}
-      </VStack>
-    </Card>
-  )
-}
-
-function MenuPopoverWithContextInteractionSection() {
-  return (
-    <Card density="regular">
-      <Flex gap={3} flexDirection="column" alignItems="flex-start">
-        <Text size={1} weight="semibold">
-          7b. MenuPopoverWithContext interaction
-        </Text>
-        <Text size={1}>Click to open compound menu.</Text>
-
-        <MenuPopoverWithContext>
-          <MenuPopoverWithContext.Trigger>
+        <Menu>
+          <Menu.Trigger>
             <Button level="tertiary" text="Menu Popover" />
-          </MenuPopoverWithContext.Trigger>
-          <MenuPopoverWithContext.Content aria-label="Menu" placement="bottom-start">
-            <MenuPopoverWithContext.Button text="Item 1" />
-            <MenuPopoverWithContext.Divider />
-            <MenuPopoverWithContext.Submenu>
-              <MenuPopoverWithContext.Trigger>
-                <MenuPopoverWithContext.Button text="Open Submenu" />
-              </MenuPopoverWithContext.Trigger>
-              <MenuPopoverWithContext.Content aria-label="Submenu">
-                <MenuPopoverWithContext.Button text="Submenu Item 1" />
-              </MenuPopoverWithContext.Content>
-            </MenuPopoverWithContext.Submenu>
-          </MenuPopoverWithContext.Content>
-        </MenuPopoverWithContext>
+          </Menu.Trigger>
+          <Menu.Content aria-label="Menu" placement="bottom-start">
+            <Menu.Button text="Item 1" />
+            <Menu.Divider />
+            <Menu.Submenu>
+              <Menu.Trigger>
+                <Menu.Button text="Open Submenu" />
+              </Menu.Trigger>
+              <Menu.Content aria-label="Submenu">
+                <Menu.Button text="Submenu Item 1" />
+              </Menu.Content>
+            </Menu.Submenu>
+          </Menu.Content>
+        </Menu>
       </Flex>
     </Card>
   )
@@ -502,9 +431,7 @@ function Ui5() {
       <PanelSwapSection />
       <TooltipMountSection />
       <PopoverMountSection />
-      <PopoverWithContextMountSection />
       <MenuInteractionSection />
-      <MenuPopoverWithContextInteractionSection />
       <BadgeToneToggleSection />
       <AvatarShuffleSection />
       <TabSwitchSection />
