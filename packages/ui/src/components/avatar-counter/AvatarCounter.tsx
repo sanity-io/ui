@@ -28,12 +28,7 @@ export function AvatarCounter({size = 1, ...props}: AvatarCounterProps) {
       data-ui="AvatarCounter"
       {...rest}
     >
-      <Text
-        role="img"
-        weight="semibold"
-        className="sui-text-trim-edge"
-        aria-label={ariaLabel || `+ ${count} more`}
-      >
+      <Text role="img" weight="semibold" trim aria-label={ariaLabel || `+ ${count} more`}>
         {count}
       </Text>
     </figure>
