@@ -1,5 +1,5 @@
 import clsx from 'clsx'
-import {cloneElement, useId, useState} from 'react'
+import {Children, cloneElement, useId, useState} from 'react'
 
 import {useIsClient} from '../../hooks/useIsClient'
 import {getProps} from '../../utils/getProps'
@@ -29,16 +29,17 @@ function TooltipRoot({
     ...rest
   } = getProps({placement, ...props}, tooltipProps)
   const reactId = useId()
-  const id = idProp || reactId
   const popoverContext = usePopoverContext()
-  const anchorId = popoverContext?.id ?? id
-  const [dismissed, setDismissed] = useState(false)
   const isClient = useIsClient()
+  const [dismissed, setDismissed] = useState(false)
+  const id = idProp || reactId
+  const anchorId = popoverContext?.id ?? id
+  const child = Children.only(children)
 
   const trigger = cloneElement(
-    children,
+    child,
     mergeTriggerProps(
-      children.props,
+      child.props,
       {
         'aria-describedby': id,
         'interestfor': id,

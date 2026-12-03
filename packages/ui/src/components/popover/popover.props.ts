@@ -5,13 +5,22 @@ import type {PropDef} from '../../types/PropDef'
 
 /** @beta */
 export interface PopoverProps {
-  /** Sets the `id` on the popover element (and `popoverTarget` on the trigger). */
+  /**
+   * Sets the `id` on content and `popoverTarget` on trigger.
+   */
   id?: string
+  /**
+   * The trigger and content nodes.
+   */
   children?: ReactNode
 }
 
 /** @beta */
 export interface PopoverTriggerProps {
+  /**
+   * The trigger element.
+   * @remarks Popover clones it and attaches the `popovertarget` attribute that opens the floating layer.
+   */
   children: ReactElement<Record<string, unknown>>
 }
 

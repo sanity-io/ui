@@ -1,4 +1,4 @@
-import type {ComponentProps, ElementType} from 'react'
+import type {ElementType} from 'react'
 
 import type {DividerProps} from '../divider/divider.props'
 import type {ListItemButtonProps} from '../list/list.props'
@@ -11,8 +11,10 @@ export interface MenuProps extends PopoverProps {}
 export type MenuTriggerProps = PopoverTriggerProps
 
 /** @beta */
-export type MenuContentProps = Omit<ComponentProps<'div'>, 'role'> &
-  Pick<PopoverContentProps, 'portal' | 'placement' | 'className' | 'onKeyDown'> &
+export type MenuContentProps = Omit<
+  PopoverContentProps,
+  'aria-label' | 'aria-labelledby' | 'fullBleed' | 'role'
+> &
   (
     | {'aria-labelledby': string; 'aria-label'?: never}
     | {'aria-label': string; 'aria-labelledby'?: never}

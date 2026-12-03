@@ -25,28 +25,26 @@ function PopoverRoot({id: idProp, children}: PopoverProps) {
   return <PopoverContext.Provider value={{id, open, setOpen}}>{children}</PopoverContext.Provider>
 }
 
-function PopoverTrigger({children}: PopoverTriggerProps) {
+function PopoverTrigger({
+  children,
+  triggerProps: forwardedTriggerProps,
+}: PopoverTriggerProps & {triggerProps?: Record<string, unknown>}) {
   const {id, open} = usePopover('Popover.Trigger')
   const child = Children.only(children)
 
-  const popoverTriggerProps = {
+  const triggerProps = {
     'popoverTarget': id,
     'style': {anchorName: `--anchor-${id}`},
     'aria-expanded': open,
   }
 
-  const elementType = child.type as {forwardsTriggerProps?: boolean}
-
-  if (elementType.forwardsTriggerProps) {
+  if ((child.type as {forwardsTriggerProps?: boolean}).forwardsTriggerProps) {
     return cloneElement(child, {
-      triggerProps: mergeTriggerProps(
-        (child.props['triggerProps'] as Record<string, unknown> | undefined) ?? {},
-        popoverTriggerProps,
-      ),
+      triggerProps: mergeTriggerProps({}, triggerProps, forwardedTriggerProps),
     })
   }
 
-  return cloneElement(child, mergeTriggerProps(child.props, popoverTriggerProps))
+  return cloneElement(child, mergeTriggerProps(child.props, triggerProps, forwardedTriggerProps))
 }
 
 function PopoverContent({

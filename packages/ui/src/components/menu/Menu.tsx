@@ -1,19 +1,15 @@
 import {ChevronRightIcon} from '@sanity/icons/ChevronRight'
 import clsx from 'clsx'
 import {
-  Children,
-  cloneElement,
   createContext,
   useContext,
   type ElementType,
   type KeyboardEvent,
   type MouseEvent,
   type PointerEvent,
-  type ReactElement,
 } from 'react'
 
 import {handleKeyDownFocus} from '../../utils/handleKeyDownFocus'
-import {mergeTriggerProps} from '../../utils/mergeTriggerProps'
 import {suffixClassName} from '../../utils/suffixClassName'
 import {Divider} from '../divider/Divider'
 import {Flex} from '../flex/Flex'
@@ -28,16 +24,150 @@ import {
   type MenuSubmenuProps,
   type MenuTriggerProps,
 } from './menu.props'
-import {
-  handleItemPointerEnterCloseActive,
-  handleItemPointerEnterFocus,
-  handlePopoverKeyDownClose,
-  handleTriggerClick,
-  handleTriggerKeyDownOpen,
-  handleTriggerPointerEnterOpen,
-} from './menuPopoverBehavior'
 
-const rootMenuTriggerProps = {
+const menuClassName = suffixClassName('sui-Menu')
+const menuButtonClassName = suffixClassName('sui-MenuButton')
+const menuSubmenuClassName = suffixClassName('sui-MenuSubmenu')
+
+const MenuSubmenuContext = createContext(false)
+
+function getTrigger(menu: HTMLElement) {
+  for (const el of document.querySelectorAll<HTMLButtonElement>('[popovertarget]')) {
+    if (el.popoverTargetElement === menu) return el
+  }
+
+  return null
+}
+
+const handleTriggerClick = (e: MouseEvent<HTMLButtonElement>, shouldFocus?: boolean) => {
+  const menu = e.currentTarget.popoverTargetElement
+
+  console.log('menu', menu)
+
+  if (!(menu instanceof HTMLElement)) {
+    return
+  }
+
+  if (!menu.matches(':popover-open')) {
+    e.preventDefault()
+    menu.showPopover({source: e.currentTarget})
+
+    if (!shouldFocus) {
+      menu.querySelector<HTMLElement>('[role="menu"]')?.focus({focusVisible: false})
+    }
+  }
+
+  if (shouldFocus) {
+    const items = Array.from(menu.querySelectorAll<HTMLElement>('[role="menuitem"]'))
+    items[0]?.focus()
+  }
+}
+
+const handleTriggerKeyDownOpen = (
+  e: KeyboardEvent<HTMLButtonElement>,
+  orientation: 'horizontal' | 'vertical' = 'vertical',
+) => {
+  if (e.altKey || e.ctrlKey || e.metaKey) {
+    return
+  }
+
+  const menu = e.currentTarget.popoverTargetElement
+
+  if (
+    !(menu instanceof HTMLElement) ||
+    (menu.matches(':popover-open') && orientation !== 'horizontal')
+  ) {
+    return
+  }
+
+  if (
+    e.key === 'Enter' ||
+    e.key === ' ' ||
+    (orientation === 'horizontal' && e.key === 'ArrowRight') ||
+    (orientation === 'vertical' && e.key === 'ArrowDown') ||
+    (orientation === 'vertical' && e.key === 'ArrowUp')
+  ) {
+    e.preventDefault()
+    menu.showPopover({source: e.currentTarget})
+
+    const items = Array.from(menu.querySelectorAll<HTMLElement>('[role="menuitem"]'))
+    const focusIndex = e.key === 'ArrowUp' ? items.length - 1 : 0
+    items[focusIndex]?.focus()
+  }
+}
+
+const handleTriggerPointerEnterOpen = (e: PointerEvent<HTMLButtonElement>) => {
+  const menu = e.currentTarget.popoverTargetElement
+
+  if (!(menu instanceof HTMLElement) || menu.matches(':popover-open')) {
+    return
+  }
+
+  menu.showPopover({source: e.currentTarget})
+}
+
+const handlePopoverKeyDownClose = (
+  e: KeyboardEvent<HTMLDivElement>,
+  orientation: 'horizontal' | 'vertical' = 'vertical',
+) => {
+  const menu = e.currentTarget
+
+  if (!menu.matches(':popover-open')) {
+    return
+  }
+
+  if (orientation === 'horizontal' && e.key === 'ArrowLeft') {
+    e.preventDefault()
+    getTrigger(menu)?.focus()
+    menu.hidePopover()
+  }
+
+  if (e.key === 'Tab') {
+    for (
+      let popover: HTMLElement | null = menu;
+      popover?.matches(':popover-open');
+      popover = getTrigger(popover)?.closest<HTMLElement>('[popover]:popover-open') || null
+    ) {
+      popover.hidePopover()
+    }
+  }
+}
+
+function handleItemPointerEnterCloseActive(e: PointerEvent<HTMLButtonElement>) {
+  const menu = e.currentTarget.closest('[role="menu"]')
+
+  if (!(menu instanceof HTMLElement)) {
+    return
+  }
+
+  for (const trigger of menu.querySelectorAll<HTMLButtonElement>('[popovertarget]')) {
+    if (trigger === e.currentTarget) {
+      continue
+    }
+
+    const popover = trigger.popoverTargetElement
+
+    if (popover instanceof HTMLElement && popover.matches(':popover-open')) {
+      popover.hidePopover()
+    }
+  }
+}
+
+function handleItemPointerEnterFocus(e: PointerEvent<HTMLButtonElement>) {
+  const menu = e.currentTarget.closest('[role="menu"]')
+
+  if (!(menu instanceof HTMLElement)) {
+    return
+  }
+
+  const active = document.activeElement
+
+  if (active !== menu && active instanceof HTMLElement && menu.contains(active)) {
+    menu.focus({focusVisible: false})
+  }
+}
+
+const menuTriggerProps = {
   'aria-haspopup': 'menu',
   'onClick': handleTriggerClick,
   'onKeyDown': handleTriggerKeyDownOpen,
@@ -54,40 +184,32 @@ const submenuMenuTriggerProps = {
   'end': <Icon icon={ChevronRightIcon} size={1} trim />,
 } as const
 
-const MenuSubmenuContext = createContext(false)
-
-const menuClassName = suffixClassName('sui-Menu')
-const menuButtonClassName = suffixClassName('sui-MenuButton')
-const menuSubmenuClassName = suffixClassName('sui-MenuSubmenu')
-
 function MenuRoot({children, ...props}: MenuProps) {
   return <Popover {...props}>{children}</Popover>
 }
 
 function MenuTrigger({children}: MenuTriggerProps) {
   const submenu = useContext(MenuSubmenuContext)
-  const child = Children.only(children) as ReactElement<Record<string, unknown>>
-  const menuTriggerProps = submenu ? submenuMenuTriggerProps : rootMenuTriggerProps
+  const triggerProps = submenu ? submenuMenuTriggerProps : menuTriggerProps
 
-  return (
-    <Popover.Trigger>
-      {cloneElement(child, mergeTriggerProps(child.props, menuTriggerProps))}
-    </Popover.Trigger>
-  )
+  return <Popover.Trigger triggerProps={triggerProps}>{children}</Popover.Trigger>
 }
 
 function MenuContent({
   children,
-  portal,
-  placement,
+  'aria-label': ariaLabel,
+  'aria-labelledby': ariaLabelledBy,
   className,
   onKeyDown,
-  ...props
+  placement,
+  portal,
+  ...popoverProps
 }: MenuContentProps) {
   const submenu = useContext(MenuSubmenuContext)
 
   return (
     <Popover.Content
+      {...popoverProps}
       fullBleed
       placement={placement ?? (submenu ? 'right-start' : undefined)}
       portal={portal !== undefined ? portal : submenu ? true : undefined}
@@ -108,12 +230,13 @@ function MenuContent({
       <Flex
         data-ui="MenuContent"
         role="menu"
+        aria-label={ariaLabel}
+        aria-labelledby={ariaLabelledBy}
         aria-orientation="vertical"
         flexDirection="column"
         padding={1}
         gap={1}
         tabIndex={-1}
-        {...props}
       >
         {children}
       </Flex>
