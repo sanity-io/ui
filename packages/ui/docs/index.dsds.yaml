@@ -469,9 +469,6 @@ refs:
   - href: ./tokens/container-widths.dsds.yaml
     rel: file
     role: Container widths
-  - href: ./tokens/content.dsds.yaml
-    rel: file
-    role: Content tokens (demo)
   - href: ./tokens/font-family.dsds.yaml
     rel: file
     role: Font families

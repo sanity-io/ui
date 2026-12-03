@@ -242,9 +242,6 @@ sections:
 
           - Release scheduling. "Content Release," "Release," "Scheduled Draft," and "Scheduled publish" all appear for what looks like overlapping parts of one feature area. Resolve the taxonomy with the product team before naming it here.
 
-          ### A demo of this catalog as tokens
-
-          dsds/tokens/content.dsds.json (with its source content.tokens.json) shows what this catalog looks like encoded as DTCG tokens instead of prose tables — one canonical value per concept, retired synonyms and audit evidence attached as metadata. It is a proposal, not a shipped part of @sanity-labs/design-tokens, and it is not wired into the main documentation bundle for that reason.
   - kind: section
     for: all
     freeform:
