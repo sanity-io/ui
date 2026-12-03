@@ -47,14 +47,14 @@ export function Toast({
           )}
         </Flex>
         {closable && (
-          <Box padding={1} flexShrink={0}>
+          <Flex padding={1} flexShrink={0} alignItems="center">
             <IconButton
               level="tertiary"
               icon={CloseIcon}
               aria-label={`Dismiss: ${title}`}
               onClick={onClose}
             />
-          </Box>
+          </Flex>
         )}
       </Flex>
     </div>
