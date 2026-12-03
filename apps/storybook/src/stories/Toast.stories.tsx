@@ -1,3 +1,5 @@
+import {CheckmarkCircleIcon} from '@sanity/icons/CheckmarkCircle'
+import HelpCircleIcon from '@sanity/icons/HelpCircle'
 import type {Meta, StoryObj} from '@storybook/react-vite'
 import {expect} from 'storybook/test'
 
@@ -54,7 +56,15 @@ export const Tones: Story = {
 
 export const AllProps: Story = {
   render: (props) => {
-    return <Toast description="Two slices, golden brown" closable {...props} />
+    return (
+      <Toast description="Two slices, golden brown" closable icon={HelpCircleIcon} {...props} />
+    )
+  },
+}
+
+export const WithIcon: Story = {
+  render: (props) => {
+    return <Toast {...props} title="Icon component" icon={CheckmarkCircleIcon} />
   },
 }
 

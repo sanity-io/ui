@@ -1,4 +1,4 @@
-import type {ComponentProps} from 'react'
+import type {ComponentProps, ElementType, ReactNode} from 'react'
 
 import type {PropDef} from '../../types/PropDef'
 import {TOAST_TONE, type ToastTone} from '../../types/Toast'
@@ -11,6 +11,8 @@ export interface ToastOwnProps {
   description?: string
   /** If true, users can dismiss the Toast manually via a close button */
   closable?: boolean
+  /** Optional icon for the Toast */
+  icon?: ElementType | ReactNode
   /** A subset of the global tones. Has accessibility implications - please see the Toast docs. */
   tone?: ToastTone
   /** Called when the user clicks the close button or the toast’s duration elapses. */
@@ -30,6 +32,9 @@ export const toastProps: Record<string, PropDef> = {
   },
   closable: {
     type: 'boolean',
+  },
+  icon: {
+    type: 'string',
   },
   tone: {
     type: 'union',

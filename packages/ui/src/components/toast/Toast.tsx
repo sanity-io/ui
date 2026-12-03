@@ -1,11 +1,13 @@
 import CloseIcon from '@sanity/icons/Close'
 import clsx from 'clsx'
+import {isValidElement} from 'react'
 
 import {getProps} from '../../utils/getProps'
 import {suffixClassName} from '../../utils/suffixClassName'
-import {Box} from '../box/Box'
 import {Flex} from '../flex/Flex'
+import {HStack} from '../h-stack/HStack'
 import {IconButton} from '../icon-button/IconButton'
+import {Icon} from '../icon/Icon'
 import {Text} from '../text/Text'
 import {type ToastProps, toastProps, type ToastOwnProps} from './toast.props'
 
@@ -20,7 +22,7 @@ export function Toast({
   onClose,
   ...props
 }: ToastProps) {
-  const {className, style, ...rest} = getProps({tone, ...props}, toastProps)
+  const {className, style, icon: IconProp, ...rest} = getProps({tone, ...props}, toastProps)
 
   const toastClasses = clsx(
     'sui-display-flex',
@@ -32,16 +34,26 @@ export function Toast({
     className,
   )
 
+  const contentTone = tone === 'default' ? undefined : tone
+
   // This is the presentational component for Toasts; timers and state are handled in ToasterItem, rendered by Toaster. Screen reader announcements handled in ToastAnnouncer, also rendered by Toaster.
   return (
     <div {...rest} className={toastClasses} style={style} data-ui="Toast">
       <Flex gap={3} alignItems="flex-start" justifyContent="space-between">
         <Flex flexDirection="column" padding={3} gap={3}>
-          <Text trim size={1} weight="medium">
-            {title}
-          </Text>
+          <HStack gap={2}>
+            {IconProp &&
+              (isValidElement(IconProp) ? (
+                IconProp
+              ) : (
+                <Icon icon={IconProp} marginX={-1} marginY={-2} size={1} tone={contentTone} />
+              ))}
+            <Text trim size={1} weight="medium" tone={contentTone}>
+              {title}
+            </Text>
+          </HStack>
           {description && (
-            <Text trim size={1}>
+            <Text trim size={1} tone={contentTone}>
               {description}
             </Text>
           )}
