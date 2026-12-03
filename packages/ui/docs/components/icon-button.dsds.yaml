@@ -215,9 +215,3 @@ traits:
     kind: boolean
     id: disabled
     description: Interaction is blocked. Removed from tab order via HTML disabled. Only use when the action could be harmful. Icon-only buttons give no context when disabled — add a nearby status message or info icon to explain why the action is blocked.
-
-$extensions:
-  com.sanity.ui:
-    implementationStatus:
-      context: Implementation status. Lets a tool tell a component that is coming from one that does not exist, without parsing the status note.
-      implemented: true

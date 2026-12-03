@@ -169,9 +169,6 @@ traits:
       Renders the floating label into document.body through a React portal instead of inline. Rarely needed — the label already sits in the browser's top layer, so overflow ancestors do not clip it. Reach for it when an ancestor with transform, filter, or contain creates a containing block that breaks anchor positioning. Portalled content does not render during server-side rendering.
 $extensions:
   com.sanity.ui:
-    implementationStatus:
-      context: Implementation status. Lets a tool tell a component that is coming from one that does not exist, without parsing the status note.
-      implemented: true
     migrationGuide:
       context: 'Migration guide for this component, covering the codemod and the changes it cannot make. Held as an extension because it is temporary: migration tooling and porting agents read it, and it should be dropped when Sanity UI 3 support ends.'
       guidance: |-

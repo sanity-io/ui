@@ -70,9 +70,3 @@ imports:
   - platform: react
     code: import { List } from '@sanity/ui'
     package: '@sanity/ui'
-
-$extensions:
-  com.sanity.ui:
-    implementationStatus:
-      context: Implementation status. Lets a tool tell a component that is coming from one that does not exist, without parsing the status note.
-      implemented: true

@@ -68,8 +68,3 @@ refs:
 source:
   - platform: react
     href: packages/ui/src/components/kbd/KBD.tsx
-$extensions:
-  com.sanity.ui:
-    implementationStatus:
-      context: Implementation status. Lets a tool tell a component that is coming from one that does not exist, without parsing the status note.
-      implemented: true

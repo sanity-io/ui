@@ -227,9 +227,3 @@ traits:
     kind: boolean
     id: disabled-link
     description: "On the <a> form: no native disabled exists. Use aria-disabled='true' and suppress navigation in onClick."
-
-$extensions:
-  com.sanity.ui:
-    implementationStatus:
-      context: Implementation status. Lets a tool tell a component that is coming from one that does not exist, without parsing the status note.
-      implemented: true

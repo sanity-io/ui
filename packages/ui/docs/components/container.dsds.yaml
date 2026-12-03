@@ -124,9 +124,6 @@ traits:
         description: Width {container-5} — full-screen wide content.
 $extensions:
   com.sanity.ui:
-    implementationStatus:
-      context: Implementation status. Lets a tool tell a component that is coming from one that does not exist, without parsing the status note.
-      implemented: true
     migrationGuide:
       context: 'Migration guide for this component, covering the codemod and the changes it cannot make. Held as an extension because it is temporary: migration tooling and porting agents read it, and it should be dropped when Sanity UI 3 support ends.'
       codemod: |-

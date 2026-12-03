@@ -120,8 +120,3 @@ traits:
         description: Yellow/amber. Needs attention, in review.
       - id: critical
         description: Red. Error, failed, rejected, deprecated.
-$extensions:
-  com.sanity.ui:
-    implementationStatus:
-      context: Implementation status. Lets a tool tell a component that is coming from one that does not exist, without parsing the status note.
-      implemented: true

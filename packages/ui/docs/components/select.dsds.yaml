@@ -181,9 +181,6 @@ traits:
     description: Set with the `hasError` prop. The border turns the error separator color, the text turns the error foreground color, and the select gains `aria-invalid="true"`. It carries no message — supply that yourself.
 $extensions:
   com.sanity.ui:
-    implementationStatus:
-      context: Implementation status. Lets a tool tell a component that is coming from one that does not exist, without parsing the status note.
-      implemented: true
     migrationGuide:
       context: 'Migration guide for this component, covering the codemod and the changes it cannot make. Held as an extension because it is temporary: migration tooling and porting agents read it, and it should be dropped when Sanity UI 3 support ends.'
       guidance: |-

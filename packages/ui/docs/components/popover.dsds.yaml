@@ -164,9 +164,6 @@ traits:
       Removes the content box padding, so the content reaches the edges of the floating layer. Use for setting custom spacing within Popover or content that should take up the entire space, such as an image. Padding is on by default.
 $extensions:
   com.sanity.ui:
-    implementationStatus:
-      context: Implementation status. Lets a tool tell a component that is coming from one that does not exist, without parsing the status note.
-      implemented: true
     migrationGuide:
       context: 'Migration guide for this component, covering the codemod and the changes it cannot make. Held as an extension because it is temporary: migration tooling and porting agents read it, and it should be dropped when Sanity UI 3 support ends.'
       guidance: |-
