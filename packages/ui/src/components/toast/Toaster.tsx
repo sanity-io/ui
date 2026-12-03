@@ -70,11 +70,16 @@ export function Toaster({children}: ToasterProps) {
     }
   }
 
-  // Passed to ToasterItems for onDismiss
+  // Restores focus, initiates a toast's closing animation, and unsets hover
   const dismiss = (id: string, item: HTMLLIElement | null) => {
     if (item) restoreFocus(item)
-    setToasts((prev) => prev.filter((toast) => toast.id !== id))
+    setToasts((prev) => prev.map((toast) => (toast.id === id ? {...toast, closing: true} : toast)))
     setIsHovered(false)
+  }
+
+  // Removes a toast after the exit animation
+  const remove = (id: string) => {
+    setToasts((prev) => prev.filter((toast) => toast.id !== id))
   }
 
   // Unpause only when focus leaves the Toaster. When focus moves between toasts,
@@ -111,19 +116,25 @@ export function Toaster({children}: ToasterProps) {
         className={toasterClasses}
         data-ui="Toaster"
       >
-        <ol className="sui-display-flex sui-flex-direction-column sui-gap3">
+        <ol className="sui-display-flex sui-flex-direction-column">
           {toasts.map((entry) => (
-            <ToasterItem key={entry.id} entry={entry} onDismiss={dismiss} paused={paused} />
+            <ToasterItem
+              key={entry.id}
+              entry={entry}
+              onDismiss={dismiss}
+              onRemove={remove}
+              paused={paused}
+            />
           ))}
         </ol>
       </section>
-      <ToastAnnouncer toasts={toasts} />
+      <ToastAnnouncer toasts={toasts.filter((toast) => !toast.closing)} />
     </ToastContext.Provider>
   )
 }
 
-function ToasterItem({entry, onDismiss, paused}: ToasterItemProps) {
-  const {id, duration, updatedAt, onClose, ...toastProps} = entry
+function ToasterItem({entry, onDismiss, onRemove, paused}: ToasterItemProps) {
+  const {id, closing, duration, updatedAt, onClose, ...toastProps} = entry
   const timerState = useRef({updatedAt, remaining: duration})
   const itemRef = useRef<HTMLLIElement>(null)
 
@@ -141,8 +152,8 @@ function ToasterItem({entry, onDismiss, paused}: ToasterItemProps) {
       timerState.current = {updatedAt, remaining: duration}
     }
 
-    // Don't start a timer while paused, or if the Toast has an infinite duration
-    if (paused || !Number.isFinite(duration)) return
+    // Don't start a timer while paused, closing, or if the Toast has an infinite duration
+    if (paused || closing || !Number.isFinite(duration)) return
 
     // Get the starting time for the timer
     const startedAt = Date.now()
@@ -161,10 +172,17 @@ function ToasterItem({entry, onDismiss, paused}: ToasterItemProps) {
       const elapsed = Date.now() - startedAt
       timerState.current.remaining -= elapsed
     }
-  }, [paused, duration, updatedAt])
+  }, [paused, closing, duration, updatedAt])
 
   return (
-    <li ref={itemRef}>
+    <li
+      ref={itemRef}
+      data-closing={closing ? '' : undefined}
+      inert={closing}
+      onAnimationEnd={(event) => {
+        if (closing && event.animationName === 'sui-toast-collapse') onRemove(id)
+      }}
+    >
       <Toast {...toastProps} onClose={close} />
     </li>
   )

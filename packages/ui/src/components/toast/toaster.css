@@ -10,36 +10,60 @@
   list-style: none;
 }
 
+/* Entrance animations run in two staggered phases:
+ *   1. sui-toast-grow animates the row size from 0 to 1fr + padding
+ *   2. sui-toast-appear animates the Toast in with opacity and scale
+ */
 .sui-Toaster li {
+  display: grid;
+  grid-template-rows: 1fr;
+  padding-block-start: var(--space-3);
   pointer-events: auto;
+  animation:
+    sui-toast-grow 230ms var(--timing-lazy),
+    /* `backwards` keeps the toast hidden during its delay */
+    sui-toast-appear 230ms var(--timing-lazy) 115ms backwards;
 }
 
-/* A toast enters */
-::view-transition-new(*.sui-toast):only-child {
-  animation: sui-toast-in 420ms var(--timing-lazy) both;
+.sui-Toaster li > .sui-Toast {
+  min-height: 0;
+  overflow: hidden;
 }
 
-/* A toast exits */
-::view-transition-old(*.sui-toast):only-child {
-  animation: sui-toast-out 130ms ease-in both;
+/* Exit animations also run in two staggered phases:
+ *   1. sui-toast-fade-out animates the Toast out with opacity and scale
+ *   2. sui-toast-collapse animates the row height back to 0
+ */
+.sui-Toaster li[data-closing] {
+  animation:
+    sui-toast-fade-out 130ms ease-out forwards,
+    sui-toast-collapse 130ms ease-out 65ms forwards;
 }
 
-/* A toast moves, or its content changes */
-::view-transition-group(*.sui-toast) {
-  animation-duration: 420ms;
-  animation-timing-function: var(--timing-lazy);
-}
-
-@keyframes sui-toast-in {
+@keyframes sui-toast-grow {
   from {
-    opacity: 0;
-    transform: translateY(32px) scale(0.5);
+    grid-template-rows: 0fr;
+    padding-block-start: 0;
   }
 }
 
-@keyframes sui-toast-out {
+@keyframes sui-toast-appear {
+  from {
+    opacity: 0;
+    transform: translateY(32px) scale(0.75);
+  }
+}
+
+@keyframes sui-toast-fade-out {
   to {
     opacity: 0;
     transform: scale(0.75);
+  }
+}
+
+@keyframes sui-toast-collapse {
+  to {
+    grid-template-rows: 0fr;
+    padding-block-start: 0;
   }
 }

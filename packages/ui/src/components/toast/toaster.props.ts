@@ -13,8 +13,10 @@ export type ToastParams = ToastOwnProps & {
 
 /** @internal */
 export type ToastEntry = ToastParams & {
-  id: string
+  /** true while the exit animation runs; entry is removed when animation ends */
+  closing?: boolean
   duration: number
+  id: string
   tone: ToastTone
   updatedAt: number
 }
@@ -23,6 +25,7 @@ export type ToastEntry = ToastParams & {
 export interface ToasterItemProps {
   entry: ToastEntry
   onDismiss: (id: string, item: HTMLLIElement | null) => void
+  onRemove: (id: string) => void
   paused: boolean
 }
 
