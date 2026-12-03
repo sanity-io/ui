@@ -46,6 +46,1035 @@ entries:
             statement: Do not substitute emoji, third-party icon sets, or hand-crafted SVGs for icons from @sanity/icons. This set is the single source of truth for Sanity product iconography.
             checks:
               - kind: manual
+      - kind: definitions
+        for: all
+        title: Icon set
+        description: Any icon without a note is decorative and should only be used in cases where no other icon applies.
+        items:
+          - refs:
+              - to: icon-access-denied
+                rel: relates-to
+                role: AccessDeniedIcon
+                note: It conveys a status or runs an action on its own, so give it an accessible name.
+          - refs:
+              - to: icon-activity
+                rel: relates-to
+                role: ActivityIcon
+          - refs:
+              - to: icon-add
+                rel: relates-to
+                role: AddIcon
+                note: It conveys a status or runs an action on its own, so give it an accessible name.
+          - refs:
+              - to: icon-add-circle
+                rel: relates-to
+                role: AddCircleIcon
+                note: It conveys a status or runs an action on its own, so give it an accessible name.
+          - refs:
+              - to: icon-add-comment
+                rel: relates-to
+                role: AddCommentIcon
+          - refs:
+              - to: icon-add-document
+                rel: relates-to
+                role: AddDocumentIcon
+          - refs:
+              - to: icon-add-user
+                rel: relates-to
+                role: AddUserIcon
+          - refs:
+              - to: icon-api
+                rel: relates-to
+                role: ApiIcon
+          - refs:
+              - to: icon-archive
+                rel: relates-to
+                role: ArchiveIcon
+                note: It conveys a status or runs an action on its own, so give it an accessible name.
+          - refs:
+              - to: icon-arrow-down
+                rel: relates-to
+                role: ArrowDownIcon
+          - refs:
+              - to: icon-arrow-left
+                rel: relates-to
+                role: ArrowLeftIcon
+          - refs:
+              - to: icon-arrow-right
+                rel: relates-to
+                role: ArrowRightIcon
+          - refs:
+              - to: icon-arrow-top-right
+                rel: relates-to
+                role: ArrowTopRightIcon
+          - refs:
+              - to: icon-arrow-up
+                rel: relates-to
+                role: ArrowUpIcon
+          - refs:
+              - to: icon-asterisk
+                rel: relates-to
+                role: AsteriskIcon
+          - refs:
+              - to: icon-bar-chart
+                rel: relates-to
+                role: BarChartIcon
+          - refs:
+              - to: icon-basket
+                rel: relates-to
+                role: BasketIcon
+          - refs:
+              - to: icon-bell
+                rel: relates-to
+                role: BellIcon
+          - refs:
+              - to: icon-bill
+                rel: relates-to
+                role: BillIcon
+          - refs:
+              - to: icon-binary-document
+                rel: relates-to
+                role: BinaryDocumentIcon
+          - refs:
+              - to: icon-block-content
+                rel: relates-to
+                role: BlockContentIcon
+          - refs:
+              - to: icon-block-element
+                rel: relates-to
+                role: BlockElementIcon
+          - refs:
+              - to: icon-blockquote
+                rel: relates-to
+                role: BlockquoteIcon
+          - refs:
+              - to: icon-bold
+                rel: relates-to
+                role: BoldIcon
+          - refs:
+              - to: icon-bolt
+                rel: relates-to
+                role: BoltIcon
+          - refs:
+              - to: icon-book
+                rel: relates-to
+                role: BookIcon
+          - refs:
+              - to: icon-bookmark
+                rel: relates-to
+                role: BookmarkIcon
+                note: It conveys a status or runs an action on its own, so give it an accessible name.
+          - refs:
+              - to: icon-bookmark-filled
+                rel: relates-to
+                role: BookmarkFilledIcon
+                note: It conveys a status or runs an action on its own, so give it an accessible name.
+          - refs:
+              - to: icon-bottle
+                rel: relates-to
+                role: BottleIcon
+          - refs:
+              - to: icon-bug
+                rel: relates-to
+                role: BugIcon
+          - refs:
+              - to: icon-bulb-filled
+                rel: relates-to
+                role: BulbFilledIcon
+          - refs:
+              - to: icon-bulb-outline
+                rel: relates-to
+                role: BulbOutlineIcon
+          - refs:
+              - to: icon-calendar
+                rel: relates-to
+                role: CalendarIcon
+          - refs:
+              - to: icon-case
+                rel: relates-to
+                role: CaseIcon
+          - refs:
+              - to: icon-chart-upward
+                rel: relates-to
+                role: ChartUpwardIcon
+          - refs:
+              - to: icon-checkmark
+                rel: relates-to
+                role: CheckmarkIcon
+                note: It conveys a status or runs an action on its own, so give it an accessible name.
+          - refs:
+              - to: icon-checkmark-circle
+                rel: relates-to
+                role: CheckmarkCircleIcon
+                note: It conveys a status or runs an action on its own, so give it an accessible name.
+          - refs:
+              - to: icon-chevron-down
+                rel: relates-to
+                role: ChevronDownIcon
+          - refs:
+              - to: icon-chevron-left
+                rel: relates-to
+                role: ChevronLeftIcon
+          - refs:
+              - to: icon-chevron-right
+                rel: relates-to
+                role: ChevronRightIcon
+          - refs:
+              - to: icon-chevron-up
+                rel: relates-to
+                role: ChevronUpIcon
+          - refs:
+              - to: icon-circle
+                rel: relates-to
+                role: CircleIcon
+          - refs:
+              - to: icon-clipboard
+                rel: relates-to
+                role: ClipboardIcon
+          - refs:
+              - to: icon-clipboard-image
+                rel: relates-to
+                role: ClipboardImageIcon
+          - refs:
+              - to: icon-clock
+                rel: relates-to
+                role: ClockIcon
+          - refs:
+              - to: icon-close
+                rel: relates-to
+                role: CloseIcon
+                note: It conveys a status or runs an action on its own, so give it an accessible name.
+          - refs:
+              - to: icon-close-circle
+                rel: relates-to
+                role: CloseCircleIcon
+                note: It conveys a status or runs an action on its own, so give it an accessible name.
+          - refs:
+              - to: icon-code
+                rel: relates-to
+                role: CodeIcon
+          - refs:
+              - to: icon-code-block
+                rel: relates-to
+                role: CodeBlockIcon
+          - refs:
+              - to: icon-cog
+                rel: relates-to
+                role: CogIcon
+          - refs:
+              - to: icon-collapse
+                rel: relates-to
+                role: CollapseIcon
+                note: It conveys a status or runs an action on its own, so give it an accessible name.
+          - refs:
+              - to: icon-color-wheel
+                rel: relates-to
+                role: ColorWheelIcon
+          - refs:
+              - to: icon-comment
+                rel: relates-to
+                role: CommentIcon
+          - refs:
+              - to: icon-component
+                rel: relates-to
+                role: ComponentIcon
+          - refs:
+              - to: icon-compose
+                rel: relates-to
+                role: ComposeIcon
+          - refs:
+              - to: icon-compose-sparkles
+                rel: relates-to
+                role: ComposeSparklesIcon
+          - refs:
+              - to: icon-confetti
+                rel: relates-to
+                role: ConfettiIcon
+          - refs:
+              - to: icon-controls
+                rel: relates-to
+                role: ControlsIcon
+          - refs:
+              - to: icon-copy
+                rel: relates-to
+                role: CopyIcon
+                note: It conveys a status or runs an action on its own, so give it an accessible name.
+          - refs:
+              - to: icon-credit-card
+                rel: relates-to
+                role: CreditCardIcon
+          - refs:
+              - to: icon-crop
+                rel: relates-to
+                role: CropIcon
+          - refs:
+              - to: icon-cube
+                rel: relates-to
+                role: CubeIcon
+          - refs:
+              - to: icon-dashboard
+                rel: relates-to
+                role: DashboardIcon
+          - refs:
+              - to: icon-database
+                rel: relates-to
+                role: DatabaseIcon
+          - refs:
+              - to: icon-desktop
+                rel: relates-to
+                role: DesktopIcon
+          - refs:
+              - to: icon-diamond
+                rel: relates-to
+                role: DiamondIcon
+          - refs:
+              - to: icon-document
+                rel: relates-to
+                role: DocumentIcon
+          - refs:
+              - to: icon-document-pdf
+                rel: relates-to
+                role: DocumentPdfIcon
+          - refs:
+              - to: icon-document-remove
+                rel: relates-to
+                role: DocumentRemoveIcon
+          - refs:
+              - to: icon-documents
+                rel: relates-to
+                role: DocumentsIcon
+          - refs:
+              - to: icon-document-sheet
+                rel: relates-to
+                role: DocumentSheetIcon
+          - refs:
+              - to: icon-document-text
+                rel: relates-to
+                role: DocumentTextIcon
+          - refs:
+              - to: icon-document-video
+                rel: relates-to
+                role: DocumentVideoIcon
+          - refs:
+              - to: icon-document-word
+                rel: relates-to
+                role: DocumentWordIcon
+          - refs:
+              - to: icon-document-zip
+                rel: relates-to
+                role: DocumentZipIcon
+          - refs:
+              - to: icon-dot
+                rel: relates-to
+                role: DotIcon
+          - refs:
+              - to: icon-double-chevron-down
+                rel: relates-to
+                role: DoubleChevronDownIcon
+          - refs:
+              - to: icon-double-chevron-left
+                rel: relates-to
+                role: DoubleChevronLeftIcon
+          - refs:
+              - to: icon-double-chevron-right
+                rel: relates-to
+                role: DoubleChevronRightIcon
+          - refs:
+              - to: icon-double-chevron-up
+                rel: relates-to
+                role: DoubleChevronUpIcon
+          - refs:
+              - to: icon-double-quote
+                rel: relates-to
+                role: DoubleQuoteIcon
+          - refs:
+              - to: icon-download
+                rel: relates-to
+                role: DownloadIcon
+                note: It conveys a status or runs an action on its own, so give it an accessible name.
+          - refs:
+              - to: icon-drag-handle
+                rel: relates-to
+                role: DragHandleIcon
+                note: It conveys a status or runs an action on its own, so give it an accessible name.
+          - refs:
+              - to: icon-drop
+                rel: relates-to
+                role: DropIcon
+          - refs:
+              - to: icon-earth-americas
+                rel: relates-to
+                role: EarthAmericasIcon
+          - refs:
+              - to: icon-earth-globe
+                rel: relates-to
+                role: EarthGlobeIcon
+          - refs:
+              - to: icon-edit
+                rel: relates-to
+                role: EditIcon
+                note: It conveys a status or runs an action on its own, so give it an accessible name.
+          - refs:
+              - to: icon-ellipsis-horizontal
+                rel: relates-to
+                role: EllipsisHorizontalIcon
+                note: It conveys a status or runs an action on its own, so give it an accessible name.
+          - refs:
+              - to: icon-ellipsis-vertical
+                rel: relates-to
+                role: EllipsisVerticalIcon
+                note: It conveys a status or runs an action on its own, so give it an accessible name.
+          - refs:
+              - to: icon-empty
+                rel: relates-to
+                role: EmptyIcon
+          - refs:
+              - to: icon-enter
+                rel: relates-to
+                role: EnterIcon
+                note: It conveys a status or runs an action on its own, so give it an accessible name.
+          - refs:
+              - to: icon-enter-right
+                rel: relates-to
+                role: EnterRightIcon
+                note: It conveys a status or runs an action on its own, so give it an accessible name.
+          - refs:
+              - to: icon-envelope
+                rel: relates-to
+                role: EnvelopeIcon
+          - refs:
+              - to: icon-equal
+                rel: relates-to
+                role: EqualIcon
+          - refs:
+              - to: icon-error-filled
+                rel: relates-to
+                role: ErrorFilledIcon
+                note: It conveys a status or runs an action on its own, so give it an accessible name.
+          - refs:
+              - to: icon-error-outline
+                rel: relates-to
+                role: ErrorOutlineIcon
+                note: It conveys a status or runs an action on its own, so give it an accessible name.
+          - refs:
+              - to: icon-error-screen
+                rel: relates-to
+                role: ErrorScreenIcon
+                note: It conveys a status or runs an action on its own, so give it an accessible name.
+          - refs:
+              - to: icon-expand
+                rel: relates-to
+                role: ExpandIcon
+                note: It conveys a status or runs an action on its own, so give it an accessible name.
+          - refs:
+              - to: icon-eye-closed
+                rel: relates-to
+                role: EyeClosedIcon
+                note: It conveys a status or runs an action on its own, so give it an accessible name.
+          - refs:
+              - to: icon-eye-open
+                rel: relates-to
+                role: EyeOpenIcon
+                note: It conveys a status or runs an action on its own, so give it an accessible name.
+          - refs:
+              - to: icon-face-happy
+                rel: relates-to
+                role: FaceHappyIcon
+                note: It conveys a status or runs an action on its own, so give it an accessible name.
+          - refs:
+              - to: icon-face-indifferent
+                rel: relates-to
+                role: FaceIndifferentIcon
+                note: It conveys a status or runs an action on its own, so give it an accessible name.
+          - refs:
+              - to: icon-face-sad
+                rel: relates-to
+                role: FaceSadIcon
+                note: It conveys a status or runs an action on its own, so give it an accessible name.
+          - refs:
+              - to: icon-feedback
+                rel: relates-to
+                role: FeedbackIcon
+          - refs:
+              - to: icon-filter
+                rel: relates-to
+                role: FilterIcon
+                note: It conveys a status or runs an action on its own, so give it an accessible name.
+          - refs:
+              - to: icon-folder
+                rel: relates-to
+                role: FolderIcon
+          - refs:
+              - to: icon-generate
+                rel: relates-to
+                role: GenerateIcon
+          - refs:
+              - to: icon-github
+                rel: relates-to
+                role: GithubIcon
+          - refs:
+              - to: icon-groq
+                rel: relates-to
+                role: GroqIcon
+          - refs:
+              - to: icon-hash
+                rel: relates-to
+                role: HashIcon
+          - refs:
+              - to: icon-heart
+                rel: relates-to
+                role: HeartIcon
+                note: It conveys a status or runs an action on its own, so give it an accessible name.
+          - refs:
+              - to: icon-heart-filled
+                rel: relates-to
+                role: HeartFilledIcon
+                note: It conveys a status or runs an action on its own, so give it an accessible name.
+          - refs:
+              - to: icon-help-circle
+                rel: relates-to
+                role: HelpCircleIcon
+                note: It conveys a status or runs an action on its own, so give it an accessible name.
+          - refs:
+              - to: icon-highlight
+                rel: relates-to
+                role: HighlightIcon
+          - refs:
+              - to: icon-home
+                rel: relates-to
+                role: HomeIcon
+          - refs:
+              - to: icon-ice-cream
+                rel: relates-to
+                role: IceCreamIcon
+          - refs:
+              - to: icon-image
+                rel: relates-to
+                role: ImageIcon
+          - refs:
+              - to: icon-image-remove
+                rel: relates-to
+                role: ImageRemoveIcon
+                note: It conveys a status or runs an action on its own, so give it an accessible name.
+          - refs:
+              - to: icon-images
+                rel: relates-to
+                role: ImagesIcon
+          - refs:
+              - to: icon-inbox
+                rel: relates-to
+                role: InboxIcon
+          - refs:
+              - to: icon-info-filled
+                rel: relates-to
+                role: InfoFilledIcon
+                note: It conveys a status or runs an action on its own, so give it an accessible name.
+          - refs:
+              - to: icon-info-outline
+                rel: relates-to
+                role: InfoOutlineIcon
+                note: It conveys a status or runs an action on its own, so give it an accessible name.
+          - refs:
+              - to: icon-inline
+                rel: relates-to
+                role: InlineIcon
+          - refs:
+              - to: icon-inline-element
+                rel: relates-to
+                role: InlineElementIcon
+          - refs:
+              - to: icon-insert-above
+                rel: relates-to
+                role: InsertAboveIcon
+          - refs:
+              - to: icon-insert-below
+                rel: relates-to
+                role: InsertBelowIcon
+          - refs:
+              - to: icon-italic
+                rel: relates-to
+                role: ItalicIcon
+          - refs:
+              - to: icon-joystick
+                rel: relates-to
+                role: JoystickIcon
+          - refs:
+              - to: icon-json
+                rel: relates-to
+                role: JsonIcon
+          - refs:
+              - to: icon-launch
+                rel: relates-to
+                role: LaunchIcon
+                note: It conveys a status or runs an action on its own, so give it an accessible name.
+          - refs:
+              - to: icon-leave
+                rel: relates-to
+                role: LeaveIcon
+                note: It conveys a status or runs an action on its own, so give it an accessible name.
+          - refs:
+              - to: icon-lemon
+                rel: relates-to
+                role: LemonIcon
+          - refs:
+              - to: icon-link
+                rel: relates-to
+                role: LinkIcon
+          - refs:
+              - to: icon-linkedin
+                rel: relates-to
+                role: LinkedinIcon
+          - refs:
+              - to: icon-link-removed
+                rel: relates-to
+                role: LinkRemovedIcon
+                note: It conveys a status or runs an action on its own, so give it an accessible name.
+          - refs:
+              - to: icon-list
+                rel: relates-to
+                role: ListIcon
+          - refs:
+              - to: icon-lock
+                rel: relates-to
+                role: LockIcon
+                note: It conveys a status or runs an action on its own, so give it an accessible name.
+          - refs:
+              - to: icon-logo-js
+                rel: relates-to
+                role: LogoJsIcon
+          - refs:
+              - to: icon-logo-ts
+                rel: relates-to
+                role: LogoTsIcon
+          - refs:
+              - to: icon-marker
+                rel: relates-to
+                role: MarkerIcon
+          - refs:
+              - to: icon-marker-removed
+                rel: relates-to
+                role: MarkerRemovedIcon
+                note: It conveys a status or runs an action on its own, so give it an accessible name.
+          - refs:
+              - to: icon-master-detail
+                rel: relates-to
+                role: MasterDetailIcon
+          - refs:
+              - to: icon-menu
+                rel: relates-to
+                role: MenuIcon
+                note: It conveys a status or runs an action on its own, so give it an accessible name.
+          - refs:
+              - to: icon-microphone
+                rel: relates-to
+                role: MicrophoneIcon
+                note: It conveys a status or runs an action on its own, so give it an accessible name.
+          - refs:
+              - to: icon-microphone-slash
+                rel: relates-to
+                role: MicrophoneSlashIcon
+                note: It conveys a status or runs an action on its own, so give it an accessible name.
+          - refs:
+              - to: icon-mobile-device
+                rel: relates-to
+                role: MobileDeviceIcon
+          - refs:
+              - to: icon-moon
+                rel: relates-to
+                role: MoonIcon
+          - refs:
+              - to: icon-number
+                rel: relates-to
+                role: NumberIcon
+          - refs:
+              - to: icon-ok-hand
+                rel: relates-to
+                role: OkHandIcon
+          - refs:
+              - to: icon-olist
+                rel: relates-to
+                role: OlistIcon
+          - refs:
+              - to: icon-overage
+                rel: relates-to
+                role: OverageIcon
+                note: It conveys a status or runs an action on its own, so give it an accessible name.
+          - refs:
+              - to: icon-package
+                rel: relates-to
+                role: PackageIcon
+          - refs:
+              - to: icon-panel-left
+                rel: relates-to
+                role: PanelLeftIcon
+          - refs:
+              - to: icon-panel-right
+                rel: relates-to
+                role: PanelRightIcon
+          - refs:
+              - to: icon-pause
+                rel: relates-to
+                role: PauseIcon
+                note: It conveys a status or runs an action on its own, so give it an accessible name.
+          - refs:
+              - to: icon-pin
+                rel: relates-to
+                role: PinIcon
+                note: It conveys a status or runs an action on its own, so give it an accessible name.
+          - refs:
+              - to: icon-pin-filled
+                rel: relates-to
+                role: PinFilledIcon
+                note: It conveys a status or runs an action on its own, so give it an accessible name.
+          - refs:
+              - to: icon-pin-removed
+                rel: relates-to
+                role: PinRemovedIcon
+                note: It conveys a status or runs an action on its own, so give it an accessible name.
+          - refs:
+              - to: icon-play
+                rel: relates-to
+                role: PlayIcon
+                note: It conveys a status or runs an action on its own, so give it an accessible name.
+          - refs:
+              - to: icon-plug
+                rel: relates-to
+                role: PlugIcon
+          - refs:
+              - to: icon-presentation
+                rel: relates-to
+                role: PresentationIcon
+          - refs:
+              - to: icon-progress50
+                rel: relates-to
+                role: Progress50Icon
+                note: It conveys a status or runs an action on its own, so give it an accessible name.
+          - refs:
+              - to: icon-progress75
+                rel: relates-to
+                role: Progress75Icon
+                note: It conveys a status or runs an action on its own, so give it an accessible name.
+          - refs:
+              - to: icon-projects
+                rel: relates-to
+                role: ProjectsIcon
+          - refs:
+              - to: icon-publish
+                rel: relates-to
+                role: PublishIcon
+                note: It conveys a status or runs an action on its own, so give it an accessible name.
+          - refs:
+              - to: icon-read-only
+                rel: relates-to
+                role: ReadOnlyIcon
+                note: It conveys a status or runs an action on its own, so give it an accessible name.
+          - refs:
+              - to: icon-redo
+                rel: relates-to
+                role: RedoIcon
+                note: It conveys a status or runs an action on its own, so give it an accessible name.
+          - refs:
+              - to: icon-refresh
+                rel: relates-to
+                role: RefreshIcon
+                note: It conveys a status or runs an action on its own, so give it an accessible name.
+          - refs:
+              - to: icon-remove
+                rel: relates-to
+                role: RemoveIcon
+                note: It conveys a status or runs an action on its own, so give it an accessible name.
+          - refs:
+              - to: icon-remove-circle
+                rel: relates-to
+                role: RemoveCircleIcon
+                note: It conveys a status or runs an action on its own, so give it an accessible name.
+          - refs:
+              - to: icon-reset
+                rel: relates-to
+                role: ResetIcon
+                note: It conveys a status or runs an action on its own, so give it an accessible name.
+          - refs:
+              - to: icon-restore
+                rel: relates-to
+                role: RestoreIcon
+                note: It conveys a status or runs an action on its own, so give it an accessible name.
+          - refs:
+              - to: icon-retrieve
+                rel: relates-to
+                role: RetrieveIcon
+                note: It conveys a status or runs an action on its own, so give it an accessible name.
+          - refs:
+              - to: icon-retry
+                rel: relates-to
+                role: RetryIcon
+                note: It conveys a status or runs an action on its own, so give it an accessible name.
+          - refs:
+              - to: icon-revert
+                rel: relates-to
+                role: RevertIcon
+                note: It conveys a status or runs an action on its own, so give it an accessible name.
+          - refs:
+              - to: icon-robot
+                rel: relates-to
+                role: RobotIcon
+          - refs:
+              - to: icon-rocket
+                rel: relates-to
+                role: RocketIcon
+          - refs:
+              - to: icon-schema
+                rel: relates-to
+                role: SchemaIcon
+          - refs:
+              - to: icon-search
+                rel: relates-to
+                role: SearchIcon
+                note: It conveys a status or runs an action on its own, so give it an accessible name.
+          - refs:
+              - to: icon-select
+                rel: relates-to
+                role: SelectIcon
+          - refs:
+              - to: icon-share
+                rel: relates-to
+                role: ShareIcon
+                note: It conveys a status or runs an action on its own, so give it an accessible name.
+          - refs:
+              - to: icon-sort
+                rel: relates-to
+                role: SortIcon
+                note: It conveys a status or runs an action on its own, so give it an accessible name.
+          - refs:
+              - to: icon-sparkle
+                rel: relates-to
+                role: SparkleIcon
+          - refs:
+              - to: icon-sparkles
+                rel: relates-to
+                role: SparklesIcon
+          - refs:
+              - to: icon-spinner
+                rel: relates-to
+                role: SpinnerIcon
+                note: It conveys a status or runs an action on its own, so give it an accessible name.
+          - refs:
+              - to: icon-split-horizontal
+                rel: relates-to
+                role: SplitHorizontalIcon
+          - refs:
+              - to: icon-split-vertical
+                rel: relates-to
+                role: SplitVerticalIcon
+          - refs:
+              - to: icon-square
+                rel: relates-to
+                role: SquareIcon
+          - refs:
+              - to: icon-stack
+                rel: relates-to
+                role: StackIcon
+          - refs:
+              - to: icon-stack-compact
+                rel: relates-to
+                role: StackCompactIcon
+          - refs:
+              - to: icon-star
+                rel: relates-to
+                role: StarIcon
+                note: It conveys a status or runs an action on its own, so give it an accessible name.
+          - refs:
+              - to: icon-star-filled
+                rel: relates-to
+                role: StarFilledIcon
+                note: It conveys a status or runs an action on its own, so give it an accessible name.
+          - refs:
+              - to: icon-stop
+                rel: relates-to
+                role: StopIcon
+                note: It conveys a status or runs an action on its own, so give it an accessible name.
+          - refs:
+              - to: icon-strikethrough
+                rel: relates-to
+                role: StrikethroughIcon
+          - refs:
+              - to: icon-string
+                rel: relates-to
+                role: StringIcon
+          - refs:
+              - to: icon-sun
+                rel: relates-to
+                role: SunIcon
+          - refs:
+              - to: icon-sync
+                rel: relates-to
+                role: SyncIcon
+                note: It conveys a status or runs an action on its own, so give it an accessible name.
+          - refs:
+              - to: icon-tablet-device
+                rel: relates-to
+                role: TabletDeviceIcon
+          - refs:
+              - to: icon-tag
+                rel: relates-to
+                role: TagIcon
+          - refs:
+              - to: icon-tags
+                rel: relates-to
+                role: TagsIcon
+          - refs:
+              - to: icon-target
+                rel: relates-to
+                role: TargetIcon
+          - refs:
+              - to: icon-task
+                rel: relates-to
+                role: TaskIcon
+          - refs:
+              - to: icon-terminal
+                rel: relates-to
+                role: TerminalIcon
+          - refs:
+              - to: icon-text
+                rel: relates-to
+                role: TextIcon
+          - refs:
+              - to: icon-th-large
+                rel: relates-to
+                role: ThLargeIcon
+          - refs:
+              - to: icon-th-list
+                rel: relates-to
+                role: ThListIcon
+          - refs:
+              - to: icon-thumbs-down
+                rel: relates-to
+                role: ThumbsDownIcon
+          - refs:
+              - to: icon-thumbs-up
+                rel: relates-to
+                role: ThumbsUpIcon
+          - refs:
+              - to: icon-tiers
+                rel: relates-to
+                role: TiersIcon
+          - refs:
+              - to: icon-timeline
+                rel: relates-to
+                role: TimelineIcon
+          - refs:
+              - to: icon-toggle-arrow-right
+                rel: relates-to
+                role: ToggleArrowRightIcon
+          - refs:
+              - to: icon-token
+                rel: relates-to
+                role: TokenIcon
+          - refs:
+              - to: icon-transfer
+                rel: relates-to
+                role: TransferIcon
+          - refs:
+              - to: icon-translate
+                rel: relates-to
+                role: TranslateIcon
+          - refs:
+              - to: icon-trash
+                rel: relates-to
+                role: TrashIcon
+                note: It conveys a status or runs an action on its own, so give it an accessible name.
+          - refs:
+              - to: icon-trend-upward
+                rel: relates-to
+                role: TrendUpwardIcon
+          - refs:
+              - to: icon-triangle-outline
+                rel: relates-to
+                role: TriangleOutlineIcon
+          - refs:
+              - to: icon-trolley
+                rel: relates-to
+                role: TrolleyIcon
+          - refs:
+              - to: icon-truncate
+                rel: relates-to
+                role: TruncateIcon
+          - refs:
+              - to: icon-twitter
+                rel: relates-to
+                role: TwitterIcon
+          - refs:
+              - to: icon-ulist
+                rel: relates-to
+                role: UlistIcon
+          - refs:
+              - to: icon-unarchive
+                rel: relates-to
+                role: UnarchiveIcon
+                note: It conveys a status or runs an action on its own, so give it an accessible name.
+          - refs:
+              - to: icon-underline
+                rel: relates-to
+                role: UnderlineIcon
+          - refs:
+              - to: icon-undo
+                rel: relates-to
+                role: UndoIcon
+                note: It conveys a status or runs an action on its own, so give it an accessible name.
+          - refs:
+              - to: icon-unknown
+                rel: relates-to
+                role: UnknownIcon
+                note: It conveys a status or runs an action on its own, so give it an accessible name.
+          - refs:
+              - to: icon-unlink
+                rel: relates-to
+                role: UnlinkIcon
+                note: It conveys a status or runs an action on its own, so give it an accessible name.
+          - refs:
+              - to: icon-unlock
+                rel: relates-to
+                role: UnlockIcon
+                note: It conveys a status or runs an action on its own, so give it an accessible name.
+          - refs:
+              - to: icon-unpublish
+                rel: relates-to
+                role: UnpublishIcon
+                note: It conveys a status or runs an action on its own, so give it an accessible name.
+          - refs:
+              - to: icon-upload
+                rel: relates-to
+                role: UploadIcon
+                note: It conveys a status or runs an action on its own, so give it an accessible name.
+          - refs:
+              - to: icon-user
+                rel: relates-to
+                role: UserIcon
+          - refs:
+              - to: icon-users
+                rel: relates-to
+                role: UsersIcon
+          - refs:
+              - to: icon-versions
+                rel: relates-to
+                role: VersionsIcon
+          - refs:
+              - to: icon-video
+                rel: relates-to
+                role: VideoIcon
+          - refs:
+              - to: icon-warning-filled
+                rel: relates-to
+                role: WarningFilledIcon
+                note: It conveys a status or runs an action on its own, so give it an accessible name.
+          - refs:
+              - to: icon-warning-outline
+                rel: relates-to
+                role: WarningOutlineIcon
+                note: It conveys a status or runs an action on its own, so give it an accessible name.
+          - refs:
+              - to: icon-wrench
+                rel: relates-to
+                role: WrenchIcon
     refs:
       - href: https://www.npmjs.com/package/@sanity/icons
         rel: source
@@ -60,712 +1089,3 @@ entries:
           - react
           - svg
         license: MIT
-refs:
-  - href: ./icons/icon-access-denied.dsds.yaml
-    rel: file
-    role: AccessDeniedIcon
-  - href: ./icons/icon-activity.dsds.yaml
-    rel: file
-    role: ActivityIcon
-  - href: ./icons/icon-add.dsds.yaml
-    rel: file
-    role: AddIcon
-  - href: ./icons/icon-add-circle.dsds.yaml
-    rel: file
-    role: AddCircleIcon
-  - href: ./icons/icon-add-comment.dsds.yaml
-    rel: file
-    role: AddCommentIcon
-  - href: ./icons/icon-add-document.dsds.yaml
-    rel: file
-    role: AddDocumentIcon
-  - href: ./icons/icon-add-user.dsds.yaml
-    rel: file
-    role: AddUserIcon
-  - href: ./icons/icon-api.dsds.yaml
-    rel: file
-    role: ApiIcon
-  - href: ./icons/icon-archive.dsds.yaml
-    rel: file
-    role: ArchiveIcon
-  - href: ./icons/icon-arrow-down.dsds.yaml
-    rel: file
-    role: ArrowDownIcon
-  - href: ./icons/icon-arrow-left.dsds.yaml
-    rel: file
-    role: ArrowLeftIcon
-  - href: ./icons/icon-arrow-right.dsds.yaml
-    rel: file
-    role: ArrowRightIcon
-  - href: ./icons/icon-arrow-top-right.dsds.yaml
-    rel: file
-    role: ArrowTopRightIcon
-  - href: ./icons/icon-arrow-up.dsds.yaml
-    rel: file
-    role: ArrowUpIcon
-  - href: ./icons/icon-asterisk.dsds.yaml
-    rel: file
-    role: AsteriskIcon
-  - href: ./icons/icon-bar-chart.dsds.yaml
-    rel: file
-    role: BarChartIcon
-  - href: ./icons/icon-basket.dsds.yaml
-    rel: file
-    role: BasketIcon
-  - href: ./icons/icon-bell.dsds.yaml
-    rel: file
-    role: BellIcon
-  - href: ./icons/icon-bill.dsds.yaml
-    rel: file
-    role: BillIcon
-  - href: ./icons/icon-binary-document.dsds.yaml
-    rel: file
-    role: BinaryDocumentIcon
-  - href: ./icons/icon-block-content.dsds.yaml
-    rel: file
-    role: BlockContentIcon
-  - href: ./icons/icon-block-element.dsds.yaml
-    rel: file
-    role: BlockElementIcon
-  - href: ./icons/icon-blockquote.dsds.yaml
-    rel: file
-    role: BlockquoteIcon
-  - href: ./icons/icon-bold.dsds.yaml
-    rel: file
-    role: BoldIcon
-  - href: ./icons/icon-bolt.dsds.yaml
-    rel: file
-    role: BoltIcon
-  - href: ./icons/icon-book.dsds.yaml
-    rel: file
-    role: BookIcon
-  - href: ./icons/icon-bookmark.dsds.yaml
-    rel: file
-    role: BookmarkIcon
-  - href: ./icons/icon-bookmark-filled.dsds.yaml
-    rel: file
-    role: BookmarkFilledIcon
-  - href: ./icons/icon-bottle.dsds.yaml
-    rel: file
-    role: BottleIcon
-  - href: ./icons/icon-bug.dsds.yaml
-    rel: file
-    role: BugIcon
-  - href: ./icons/icon-bulb-filled.dsds.yaml
-    rel: file
-    role: BulbFilledIcon
-  - href: ./icons/icon-bulb-outline.dsds.yaml
-    rel: file
-    role: BulbOutlineIcon
-  - href: ./icons/icon-calendar.dsds.yaml
-    rel: file
-    role: CalendarIcon
-  - href: ./icons/icon-case.dsds.yaml
-    rel: file
-    role: CaseIcon
-  - href: ./icons/icon-chart-upward.dsds.yaml
-    rel: file
-    role: ChartUpwardIcon
-  - href: ./icons/icon-checkmark.dsds.yaml
-    rel: file
-    role: CheckmarkIcon
-  - href: ./icons/icon-checkmark-circle.dsds.yaml
-    rel: file
-    role: CheckmarkCircleIcon
-  - href: ./icons/icon-chevron-down.dsds.yaml
-    rel: file
-    role: ChevronDownIcon
-  - href: ./icons/icon-chevron-left.dsds.yaml
-    rel: file
-    role: ChevronLeftIcon
-  - href: ./icons/icon-chevron-right.dsds.yaml
-    rel: file
-    role: ChevronRightIcon
-  - href: ./icons/icon-chevron-up.dsds.yaml
-    rel: file
-    role: ChevronUpIcon
-  - href: ./icons/icon-circle.dsds.yaml
-    rel: file
-    role: CircleIcon
-  - href: ./icons/icon-clipboard.dsds.yaml
-    rel: file
-    role: ClipboardIcon
-  - href: ./icons/icon-clipboard-image.dsds.yaml
-    rel: file
-    role: ClipboardImageIcon
-  - href: ./icons/icon-clock.dsds.yaml
-    rel: file
-    role: ClockIcon
-  - href: ./icons/icon-close.dsds.yaml
-    rel: file
-    role: CloseIcon
-  - href: ./icons/icon-close-circle.dsds.yaml
-    rel: file
-    role: CloseCircleIcon
-  - href: ./icons/icon-code.dsds.yaml
-    rel: file
-    role: CodeIcon
-  - href: ./icons/icon-code-block.dsds.yaml
-    rel: file
-    role: CodeBlockIcon
-  - href: ./icons/icon-cog.dsds.yaml
-    rel: file
-    role: CogIcon
-  - href: ./icons/icon-collapse.dsds.yaml
-    rel: file
-    role: CollapseIcon
-  - href: ./icons/icon-color-wheel.dsds.yaml
-    rel: file
-    role: ColorWheelIcon
-  - href: ./icons/icon-comment.dsds.yaml
-    rel: file
-    role: CommentIcon
-  - href: ./icons/icon-component.dsds.yaml
-    rel: file
-    role: ComponentIcon
-  - href: ./icons/icon-compose.dsds.yaml
-    rel: file
-    role: ComposeIcon
-  - href: ./icons/icon-compose-sparkles.dsds.yaml
-    rel: file
-    role: ComposeSparklesIcon
-  - href: ./icons/icon-confetti.dsds.yaml
-    rel: file
-    role: ConfettiIcon
-  - href: ./icons/icon-controls.dsds.yaml
-    rel: file
-    role: ControlsIcon
-  - href: ./icons/icon-copy.dsds.yaml
-    rel: file
-    role: CopyIcon
-  - href: ./icons/icon-credit-card.dsds.yaml
-    rel: file
-    role: CreditCardIcon
-  - href: ./icons/icon-crop.dsds.yaml
-    rel: file
-    role: CropIcon
-  - href: ./icons/icon-cube.dsds.yaml
-    rel: file
-    role: CubeIcon
-  - href: ./icons/icon-dashboard.dsds.yaml
-    rel: file
-    role: DashboardIcon
-  - href: ./icons/icon-database.dsds.yaml
-    rel: file
-    role: DatabaseIcon
-  - href: ./icons/icon-desktop.dsds.yaml
-    rel: file
-    role: DesktopIcon
-  - href: ./icons/icon-diamond.dsds.yaml
-    rel: file
-    role: DiamondIcon
-  - href: ./icons/icon-document.dsds.yaml
-    rel: file
-    role: DocumentIcon
-  - href: ./icons/icon-document-pdf.dsds.yaml
-    rel: file
-    role: DocumentPdfIcon
-  - href: ./icons/icon-document-remove.dsds.yaml
-    rel: file
-    role: DocumentRemoveIcon
-  - href: ./icons/icon-documents.dsds.yaml
-    rel: file
-    role: DocumentsIcon
-  - href: ./icons/icon-document-sheet.dsds.yaml
-    rel: file
-    role: DocumentSheetIcon
-  - href: ./icons/icon-document-text.dsds.yaml
-    rel: file
-    role: DocumentTextIcon
-  - href: ./icons/icon-document-video.dsds.yaml
-    rel: file
-    role: DocumentVideoIcon
-  - href: ./icons/icon-document-word.dsds.yaml
-    rel: file
-    role: DocumentWordIcon
-  - href: ./icons/icon-document-zip.dsds.yaml
-    rel: file
-    role: DocumentZipIcon
-  - href: ./icons/icon-dot.dsds.yaml
-    rel: file
-    role: DotIcon
-  - href: ./icons/icon-double-chevron-down.dsds.yaml
-    rel: file
-    role: DoubleChevronDownIcon
-  - href: ./icons/icon-double-chevron-left.dsds.yaml
-    rel: file
-    role: DoubleChevronLeftIcon
-  - href: ./icons/icon-double-chevron-right.dsds.yaml
-    rel: file
-    role: DoubleChevronRightIcon
-  - href: ./icons/icon-double-chevron-up.dsds.yaml
-    rel: file
-    role: DoubleChevronUpIcon
-  - href: ./icons/icon-double-quote.dsds.yaml
-    rel: file
-    role: DoubleQuoteIcon
-  - href: ./icons/icon-download.dsds.yaml
-    rel: file
-    role: DownloadIcon
-  - href: ./icons/icon-drag-handle.dsds.yaml
-    rel: file
-    role: DragHandleIcon
-  - href: ./icons/icon-drop.dsds.yaml
-    rel: file
-    role: DropIcon
-  - href: ./icons/icon-earth-americas.dsds.yaml
-    rel: file
-    role: EarthAmericasIcon
-  - href: ./icons/icon-earth-globe.dsds.yaml
-    rel: file
-    role: EarthGlobeIcon
-  - href: ./icons/icon-edit.dsds.yaml
-    rel: file
-    role: EditIcon
-  - href: ./icons/icon-ellipsis-horizontal.dsds.yaml
-    rel: file
-    role: EllipsisHorizontalIcon
-  - href: ./icons/icon-ellipsis-vertical.dsds.yaml
-    rel: file
-    role: EllipsisVerticalIcon
-  - href: ./icons/icon-empty.dsds.yaml
-    rel: file
-    role: EmptyIcon
-  - href: ./icons/icon-enter.dsds.yaml
-    rel: file
-    role: EnterIcon
-  - href: ./icons/icon-enter-right.dsds.yaml
-    rel: file
-    role: EnterRightIcon
-  - href: ./icons/icon-envelope.dsds.yaml
-    rel: file
-    role: EnvelopeIcon
-  - href: ./icons/icon-equal.dsds.yaml
-    rel: file
-    role: EqualIcon
-  - href: ./icons/icon-error-filled.dsds.yaml
-    rel: file
-    role: ErrorFilledIcon
-  - href: ./icons/icon-error-outline.dsds.yaml
-    rel: file
-    role: ErrorOutlineIcon
-  - href: ./icons/icon-error-screen.dsds.yaml
-    rel: file
-    role: ErrorScreenIcon
-  - href: ./icons/icon-expand.dsds.yaml
-    rel: file
-    role: ExpandIcon
-  - href: ./icons/icon-eye-closed.dsds.yaml
-    rel: file
-    role: EyeClosedIcon
-  - href: ./icons/icon-eye-open.dsds.yaml
-    rel: file
-    role: EyeOpenIcon
-  - href: ./icons/icon-face-happy.dsds.yaml
-    rel: file
-    role: FaceHappyIcon
-  - href: ./icons/icon-face-indifferent.dsds.yaml
-    rel: file
-    role: FaceIndifferentIcon
-  - href: ./icons/icon-face-sad.dsds.yaml
-    rel: file
-    role: FaceSadIcon
-  - href: ./icons/icon-feedback.dsds.yaml
-    rel: file
-    role: FeedbackIcon
-  - href: ./icons/icon-filter.dsds.yaml
-    rel: file
-    role: FilterIcon
-  - href: ./icons/icon-folder.dsds.yaml
-    rel: file
-    role: FolderIcon
-  - href: ./icons/icon-generate.dsds.yaml
-    rel: file
-    role: GenerateIcon
-  - href: ./icons/icon-github.dsds.yaml
-    rel: file
-    role: GithubIcon
-  - href: ./icons/icon-groq.dsds.yaml
-    rel: file
-    role: GroqIcon
-  - href: ./icons/icon-hash.dsds.yaml
-    rel: file
-    role: HashIcon
-  - href: ./icons/icon-heart.dsds.yaml
-    rel: file
-    role: HeartIcon
-  - href: ./icons/icon-heart-filled.dsds.yaml
-    rel: file
-    role: HeartFilledIcon
-  - href: ./icons/icon-help-circle.dsds.yaml
-    rel: file
-    role: HelpCircleIcon
-  - href: ./icons/icon-highlight.dsds.yaml
-    rel: file
-    role: HighlightIcon
-  - href: ./icons/icon-home.dsds.yaml
-    rel: file
-    role: HomeIcon
-  - href: ./icons/icon-ice-cream.dsds.yaml
-    rel: file
-    role: IceCreamIcon
-  - href: ./icons/icon-image.dsds.yaml
-    rel: file
-    role: ImageIcon
-  - href: ./icons/icon-image-remove.dsds.yaml
-    rel: file
-    role: ImageRemoveIcon
-  - href: ./icons/icon-images.dsds.yaml
-    rel: file
-    role: ImagesIcon
-  - href: ./icons/icon-inbox.dsds.yaml
-    rel: file
-    role: InboxIcon
-  - href: ./icons/icon-info-filled.dsds.yaml
-    rel: file
-    role: InfoFilledIcon
-  - href: ./icons/icon-info-outline.dsds.yaml
-    rel: file
-    role: InfoOutlineIcon
-  - href: ./icons/icon-inline.dsds.yaml
-    rel: file
-    role: InlineIcon
-  - href: ./icons/icon-inline-element.dsds.yaml
-    rel: file
-    role: InlineElementIcon
-  - href: ./icons/icon-insert-above.dsds.yaml
-    rel: file
-    role: InsertAboveIcon
-  - href: ./icons/icon-insert-below.dsds.yaml
-    rel: file
-    role: InsertBelowIcon
-  - href: ./icons/icon-italic.dsds.yaml
-    rel: file
-    role: ItalicIcon
-  - href: ./icons/icon-joystick.dsds.yaml
-    rel: file
-    role: JoystickIcon
-  - href: ./icons/icon-json.dsds.yaml
-    rel: file
-    role: JsonIcon
-  - href: ./icons/icon-launch.dsds.yaml
-    rel: file
-    role: LaunchIcon
-  - href: ./icons/icon-leave.dsds.yaml
-    rel: file
-    role: LeaveIcon
-  - href: ./icons/icon-lemon.dsds.yaml
-    rel: file
-    role: LemonIcon
-  - href: ./icons/icon-link.dsds.yaml
-    rel: file
-    role: LinkIcon
-  - href: ./icons/icon-linkedin.dsds.yaml
-    rel: file
-    role: LinkedinIcon
-  - href: ./icons/icon-link-removed.dsds.yaml
-    rel: file
-    role: LinkRemovedIcon
-  - href: ./icons/icon-list.dsds.yaml
-    rel: file
-    role: ListIcon
-  - href: ./icons/icon-lock.dsds.yaml
-    rel: file
-    role: LockIcon
-  - href: ./icons/icon-logo-js.dsds.yaml
-    rel: file
-    role: LogoJsIcon
-  - href: ./icons/icon-logo-ts.dsds.yaml
-    rel: file
-    role: LogoTsIcon
-  - href: ./icons/icon-marker.dsds.yaml
-    rel: file
-    role: MarkerIcon
-  - href: ./icons/icon-marker-removed.dsds.yaml
-    rel: file
-    role: MarkerRemovedIcon
-  - href: ./icons/icon-master-detail.dsds.yaml
-    rel: file
-    role: MasterDetailIcon
-  - href: ./icons/icon-menu.dsds.yaml
-    rel: file
-    role: MenuIcon
-  - href: ./icons/icon-microphone.dsds.yaml
-    rel: file
-    role: MicrophoneIcon
-  - href: ./icons/icon-microphone-slash.dsds.yaml
-    rel: file
-    role: MicrophoneSlashIcon
-  - href: ./icons/icon-mobile-device.dsds.yaml
-    rel: file
-    role: MobileDeviceIcon
-  - href: ./icons/icon-moon.dsds.yaml
-    rel: file
-    role: MoonIcon
-  - href: ./icons/icon-number.dsds.yaml
-    rel: file
-    role: NumberIcon
-  - href: ./icons/icon-ok-hand.dsds.yaml
-    rel: file
-    role: OkHandIcon
-  - href: ./icons/icon-olist.dsds.yaml
-    rel: file
-    role: OlistIcon
-  - href: ./icons/icon-overage.dsds.yaml
-    rel: file
-    role: OverageIcon
-  - href: ./icons/icon-package.dsds.yaml
-    rel: file
-    role: PackageIcon
-  - href: ./icons/icon-panel-left.dsds.yaml
-    rel: file
-    role: PanelLeftIcon
-  - href: ./icons/icon-panel-right.dsds.yaml
-    rel: file
-    role: PanelRightIcon
-  - href: ./icons/icon-pause.dsds.yaml
-    rel: file
-    role: PauseIcon
-  - href: ./icons/icon-pin.dsds.yaml
-    rel: file
-    role: PinIcon
-  - href: ./icons/icon-pin-filled.dsds.yaml
-    rel: file
-    role: PinFilledIcon
-  - href: ./icons/icon-pin-removed.dsds.yaml
-    rel: file
-    role: PinRemovedIcon
-  - href: ./icons/icon-play.dsds.yaml
-    rel: file
-    role: PlayIcon
-  - href: ./icons/icon-plug.dsds.yaml
-    rel: file
-    role: PlugIcon
-  - href: ./icons/icon-presentation.dsds.yaml
-    rel: file
-    role: PresentationIcon
-  - href: ./icons/icon-progress50.dsds.yaml
-    rel: file
-    role: Progress50Icon
-  - href: ./icons/icon-progress75.dsds.yaml
-    rel: file
-    role: Progress75Icon
-  - href: ./icons/icon-projects.dsds.yaml
-    rel: file
-    role: ProjectsIcon
-  - href: ./icons/icon-publish.dsds.yaml
-    rel: file
-    role: PublishIcon
-  - href: ./icons/icon-read-only.dsds.yaml
-    rel: file
-    role: ReadOnlyIcon
-  - href: ./icons/icon-redo.dsds.yaml
-    rel: file
-    role: RedoIcon
-  - href: ./icons/icon-refresh.dsds.yaml
-    rel: file
-    role: RefreshIcon
-  - href: ./icons/icon-remove.dsds.yaml
-    rel: file
-    role: RemoveIcon
-  - href: ./icons/icon-remove-circle.dsds.yaml
-    rel: file
-    role: RemoveCircleIcon
-  - href: ./icons/icon-reset.dsds.yaml
-    rel: file
-    role: ResetIcon
-  - href: ./icons/icon-restore.dsds.yaml
-    rel: file
-    role: RestoreIcon
-  - href: ./icons/icon-retrieve.dsds.yaml
-    rel: file
-    role: RetrieveIcon
-  - href: ./icons/icon-retry.dsds.yaml
-    rel: file
-    role: RetryIcon
-  - href: ./icons/icon-revert.dsds.yaml
-    rel: file
-    role: RevertIcon
-  - href: ./icons/icon-robot.dsds.yaml
-    rel: file
-    role: RobotIcon
-  - href: ./icons/icon-rocket.dsds.yaml
-    rel: file
-    role: RocketIcon
-  - href: ./icons/icon-schema.dsds.yaml
-    rel: file
-    role: SchemaIcon
-  - href: ./icons/icon-search.dsds.yaml
-    rel: file
-    role: SearchIcon
-  - href: ./icons/icon-select.dsds.yaml
-    rel: file
-    role: SelectIcon
-  - href: ./icons/icon-share.dsds.yaml
-    rel: file
-    role: ShareIcon
-  - href: ./icons/icon-sort.dsds.yaml
-    rel: file
-    role: SortIcon
-  - href: ./icons/icon-sparkle.dsds.yaml
-    rel: file
-    role: SparkleIcon
-  - href: ./icons/icon-sparkles.dsds.yaml
-    rel: file
-    role: SparklesIcon
-  - href: ./icons/icon-spinner.dsds.yaml
-    rel: file
-    role: SpinnerIcon
-  - href: ./icons/icon-split-horizontal.dsds.yaml
-    rel: file
-    role: SplitHorizontalIcon
-  - href: ./icons/icon-split-vertical.dsds.yaml
-    rel: file
-    role: SplitVerticalIcon
-  - href: ./icons/icon-square.dsds.yaml
-    rel: file
-    role: SquareIcon
-  - href: ./icons/icon-stack.dsds.yaml
-    rel: file
-    role: StackIcon
-  - href: ./icons/icon-stack-compact.dsds.yaml
-    rel: file
-    role: StackCompactIcon
-  - href: ./icons/icon-star.dsds.yaml
-    rel: file
-    role: StarIcon
-  - href: ./icons/icon-star-filled.dsds.yaml
-    rel: file
-    role: StarFilledIcon
-  - href: ./icons/icon-stop.dsds.yaml
-    rel: file
-    role: StopIcon
-  - href: ./icons/icon-strikethrough.dsds.yaml
-    rel: file
-    role: StrikethroughIcon
-  - href: ./icons/icon-string.dsds.yaml
-    rel: file
-    role: StringIcon
-  - href: ./icons/icon-sun.dsds.yaml
-    rel: file
-    role: SunIcon
-  - href: ./icons/icon-sync.dsds.yaml
-    rel: file
-    role: SyncIcon
-  - href: ./icons/icon-tablet-device.dsds.yaml
-    rel: file
-    role: TabletDeviceIcon
-  - href: ./icons/icon-tag.dsds.yaml
-    rel: file
-    role: TagIcon
-  - href: ./icons/icon-tags.dsds.yaml
-    rel: file
-    role: TagsIcon
-  - href: ./icons/icon-target.dsds.yaml
-    rel: file
-    role: TargetIcon
-  - href: ./icons/icon-task.dsds.yaml
-    rel: file
-    role: TaskIcon
-  - href: ./icons/icon-terminal.dsds.yaml
-    rel: file
-    role: TerminalIcon
-  - href: ./icons/icon-text.dsds.yaml
-    rel: file
-    role: TextIcon
-  - href: ./icons/icon-th-large.dsds.yaml
-    rel: file
-    role: ThLargeIcon
-  - href: ./icons/icon-th-list.dsds.yaml
-    rel: file
-    role: ThListIcon
-  - href: ./icons/icon-thumbs-down.dsds.yaml
-    rel: file
-    role: ThumbsDownIcon
-  - href: ./icons/icon-thumbs-up.dsds.yaml
-    rel: file
-    role: ThumbsUpIcon
-  - href: ./icons/icon-tiers.dsds.yaml
-    rel: file
-    role: TiersIcon
-  - href: ./icons/icon-timeline.dsds.yaml
-    rel: file
-    role: TimelineIcon
-  - href: ./icons/icon-toggle-arrow-right.dsds.yaml
-    rel: file
-    role: ToggleArrowRightIcon
-  - href: ./icons/icon-token.dsds.yaml
-    rel: file
-    role: TokenIcon
-  - href: ./icons/icon-transfer.dsds.yaml
-    rel: file
-    role: TransferIcon
-  - href: ./icons/icon-translate.dsds.yaml
-    rel: file
-    role: TranslateIcon
-  - href: ./icons/icon-trash.dsds.yaml
-    rel: file
-    role: TrashIcon
-  - href: ./icons/icon-trend-upward.dsds.yaml
-    rel: file
-    role: TrendUpwardIcon
-  - href: ./icons/icon-triangle-outline.dsds.yaml
-    rel: file
-    role: TriangleOutlineIcon
-  - href: ./icons/icon-trolley.dsds.yaml
-    rel: file
-    role: TrolleyIcon
-  - href: ./icons/icon-truncate.dsds.yaml
-    rel: file
-    role: TruncateIcon
-  - href: ./icons/icon-twitter.dsds.yaml
-    rel: file
-    role: TwitterIcon
-  - href: ./icons/icon-ulist.dsds.yaml
-    rel: file
-    role: UlistIcon
-  - href: ./icons/icon-unarchive.dsds.yaml
-    rel: file
-    role: UnarchiveIcon
-  - href: ./icons/icon-underline.dsds.yaml
-    rel: file
-    role: UnderlineIcon
-  - href: ./icons/icon-undo.dsds.yaml
-    rel: file
-    role: UndoIcon
-  - href: ./icons/icon-unknown.dsds.yaml
-    rel: file
-    role: UnknownIcon
-  - href: ./icons/icon-unlink.dsds.yaml
-    rel: file
-    role: UnlinkIcon
-  - href: ./icons/icon-unlock.dsds.yaml
-    rel: file
-    role: UnlockIcon
-  - href: ./icons/icon-unpublish.dsds.yaml
-    rel: file
-    role: UnpublishIcon
-  - href: ./icons/icon-upload.dsds.yaml
-    rel: file
-    role: UploadIcon
-  - href: ./icons/icon-user.dsds.yaml
-    rel: file
-    role: UserIcon
-  - href: ./icons/icon-users.dsds.yaml
-    rel: file
-    role: UsersIcon
-  - href: ./icons/icon-versions.dsds.yaml
-    rel: file
-    role: VersionsIcon
-  - href: ./icons/icon-video.dsds.yaml
-    rel: file
-    role: VideoIcon
-  - href: ./icons/icon-warning-filled.dsds.yaml
-    rel: file
-    role: WarningFilledIcon
-  - href: ./icons/icon-warning-outline.dsds.yaml
-    rel: file
-    role: WarningOutlineIcon
-  - href: ./icons/icon-wrench.dsds.yaml
-    rel: file
-    role: WrenchIcon
