@@ -424,3 +424,95 @@ export const UseToastOutsideToaster: Story = {
     await expect(await canvas.findByText(/must be called inside <Toaster>/)).toBeInTheDocument()
   },
 }
+
+// Pushes toasts for the progress bar tests. "Push timed" and "Update timed" use a long
+// duration, so that no toast closes during a check.
+function ProgressPusher() {
+  const {push} = useToast()
+  const version = useRef(0)
+
+  return (
+    <HStack gap={3}>
+      <Button
+        text="Push timed"
+        onClick={() => push({title: 'Timed', closable: true, duration: 10000})}
+      />
+      <Button
+        text="Push forever"
+        onClick={() => push({title: 'Forever', closable: true, duration: Infinity})}
+      />
+      <Button
+        text="Update timed"
+        onClick={() => {
+          version.current += 1
+          push({id: 'timed', title: `Timed ${version.current}`, closable: true, duration: 10000})
+        }}
+      />
+    </HStack>
+  )
+}
+
+const findProgress = (toastTitle: HTMLElement) =>
+  toastTitle
+    .closest('[data-ui="Toast"]')
+    ?.querySelector<HTMLElement>('[data-ui="ToastProgress"]') ?? null
+
+// Tests the progress bar that shows the time left before a toast closes
+// Runs only with Vitest, not surfaced in Storybook
+export const ProgressBar: Story = {
+  tags: ['!dev', '!autodocs'],
+  render: () => (
+    <Toaster>
+      <ProgressPusher />
+    </Toaster>
+  ),
+  play: async ({canvas, step}) => {
+    await step('A toast with a duration has a progress bar', async () => {
+      await userEvent.click(canvas.getByRole('button', {name: 'Push timed'}))
+      const title = await canvas.findByText('Timed', TOAST_TEXT)
+
+      await expect(findProgress(title)).not.toBeNull()
+      await expect(findProgress(title)).toHaveAttribute('aria-hidden', 'true')
+    })
+
+    await step('A toast with no time limit has no progress bar', async () => {
+      await userEvent.click(canvas.getByRole('button', {name: 'Push forever'}))
+      const title = await canvas.findByText('Forever', TOAST_TEXT)
+
+      await expect(findProgress(title)).toBeNull()
+    })
+
+    await step('The progress bar pauses while the pointer is over the toasts', async () => {
+      const title = canvas.getByText('Timed', TOAST_TEXT)
+      const progress = findProgress(title)!
+
+      await userEvent.hover(title)
+      await waitFor(() => expect(getComputedStyle(progress).animationPlayState).toBe('paused'))
+
+      await userEvent.unhover(title)
+      await waitFor(() => expect(getComputedStyle(progress).animationPlayState).toBe('running'))
+    })
+
+    await step('An update by id restarts the progress bar with a new element', async () => {
+      const updateButton = canvas.getByRole('button', {name: 'Update timed'})
+
+      await userEvent.click(updateButton)
+      const firstProgress = findProgress(await canvas.findByText('Timed 1', TOAST_TEXT))
+      await expect(firstProgress).not.toBeNull()
+
+      await userEvent.click(updateButton)
+      const secondProgress = findProgress(await canvas.findByText('Timed 2', TOAST_TEXT))
+      await expect(secondProgress).not.toBeNull()
+      await expect(secondProgress).not.toBe(firstProgress)
+    })
+
+    // Close each toast once, and wait for its exit, so that the story ends with no toasts
+    for (const name of ['Dismiss: Timed', 'Dismiss: Forever', 'Dismiss: Timed 2']) {
+      // oxlint-disable-next-line no-await-in-loop -- each close starts an exit animation
+      await userEvent.click(canvas.getByRole('button', {name}))
+    }
+    await waitFor(() =>
+      expect(canvas.queryAllByText(/^(Timed|Forever)/, TOAST_TEXT)).toHaveLength(0),
+    )
+  },
+}

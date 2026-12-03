@@ -115,6 +115,7 @@ export function Toaster({children}: ToasterProps) {
         onBlur={handleBlur}
         className={toasterClasses}
         data-ui="Toaster"
+        data-paused={paused ? '' : undefined}
       >
         <ol className="sui-display-flex sui-flex-direction-column">
           {toasts.map((entry) => (
@@ -183,7 +184,7 @@ function ToasterItem({entry, onDismiss, onRemove, paused}: ToasterItemProps) {
         if (closing && event.animationName === 'sui-toast-collapse') onRemove(id)
       }}
     >
-      <Toast {...toastProps} onClose={close} />
+      <Toast {...toastProps} onClose={close} duration={duration} updatedAt={updatedAt} />
     </li>
   )
 }

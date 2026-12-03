@@ -30,6 +30,11 @@
   overflow: hidden;
 }
 
+.sui-Toaster[data-paused] .sui-ToastProgress,
+.sui-Toaster li[data-closing] .sui-ToastProgress {
+  animation-play-state: paused;
+}
+
 /* Exit animations also run in two staggered phases:
  *   1. sui-toast-fade-out animates the Toast out with opacity and scale
  *   2. sui-toast-collapse animates the row height back to 0

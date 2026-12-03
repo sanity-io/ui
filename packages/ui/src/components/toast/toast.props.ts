@@ -21,7 +21,12 @@ export interface ToastOwnProps {
 
 /** @internal */
 export interface ToastProps
-  extends Omit<ComponentProps<'div'>, keyof ToastOwnProps>, ToastOwnProps {}
+  extends Omit<ComponentProps<'div'>, keyof ToastOwnProps | 'children'>, ToastOwnProps {
+  /** Time in ms before the Toast closes. Shows a progress bar when finite. */
+  duration?: number
+  /** When the Toast was last pushed or updated. A change restarts the timer and progress bar. */
+  updatedAt?: number
+}
 
 export const toastProps: Record<string, PropDef> = {
   title: {

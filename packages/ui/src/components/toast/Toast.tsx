@@ -1,6 +1,6 @@
 import CloseIcon from '@sanity/icons/Close'
 import clsx from 'clsx'
-import {isValidElement} from 'react'
+import {isValidElement, type CSSProperties} from 'react'
 
 import {getProps} from '../../utils/getProps'
 import {suffixClassName} from '../../utils/suffixClassName'
@@ -12,6 +12,7 @@ import {Text} from '../text/Text'
 import {type ToastProps, toastProps, type ToastOwnProps} from './toast.props'
 
 const toastClassName = suffixClassName('sui-Toast')
+const progressClassName = suffixClassName('sui-ToastProgress')
 
 /** @internal */
 export function Toast({
@@ -20,6 +21,8 @@ export function Toast({
   description,
   closable,
   onClose,
+  duration,
+  updatedAt,
   ...props
 }: ToastProps) {
   const {className, style, icon: IconProp, ...rest} = getProps({tone, ...props}, toastProps)
@@ -30,6 +33,7 @@ export function Toast({
     'sui-gap3',
     'sui-radius3',
     'sui-shadow2',
+    'sui-position-relative',
     toastClassName,
     className,
   )
@@ -69,6 +73,15 @@ export function Toast({
           </Flex>
         )}
       </Flex>
+      {duration !== undefined && Number.isFinite(duration) && (
+        <div
+          key={updatedAt}
+          className={clsx(progressClassName, 'sui-position-absolute')}
+          style={{'--toast-duration': `${duration}ms`} as CSSProperties}
+          data-ui="ToastProgress"
+          aria-hidden
+        />
+      )}
     </div>
   )
 }
