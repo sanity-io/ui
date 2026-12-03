@@ -13,7 +13,7 @@ const toastClassName = suffixClassName('sui-Toast')
 
 /** @internal */
 export function Toast({
-  tone = 'neutral',
+  tone = 'default',
   title,
   description,
   closable,

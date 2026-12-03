@@ -3,9 +3,9 @@ import {VisuallyHidden} from '../visually-hidden/VisuallyHidden'
 import type {ToastEntry} from './toaster.props'
 
 function isPoliteTone(tone: ToastTone): boolean {
-  // Neutral and positive tones are interpreted as role='status' (or 'polite');
+  // Default, neutral, and positive tones are interpreted as role='status' (or 'polite');
   // caution and critical tones are intereted as role='alert' and are announce immediately.
-  return tone === 'neutral' || tone === 'positive'
+  return tone === 'default' || tone === 'neutral' || tone === 'positive'
 }
 
 function getAnnouncementText({title, description}: ToastEntry): string {
