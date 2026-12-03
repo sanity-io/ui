@@ -109,7 +109,7 @@ export const MaxHeight: Story = {
     })) as HTMLTextAreaElement
     await expect(textarea.className).toContain('sui-field-sizing-content')
     await expect(textarea.className).toContain('sui-max-height')
-    await expect(textarea.style.getPropertyValue('--max-height')).toBe('10rem')
+    await expect(textarea.style.getPropertyValue('--sui-max-height')).toBe('10rem')
   },
 }
 
