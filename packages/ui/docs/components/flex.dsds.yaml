@@ -83,8 +83,8 @@ sections:
           description: Review the JSX source and confirm the Flex element has no style={…} attribute. Where layout or visual adjustments are needed, use Flex props (gap, alignItems, etc.) or replace Flex with the appropriate component (Box, Card, etc.).
         checks:
           - href: ../evals/cases.yaml
-            role: agent-test
-        checkedBy: assisted
+            role: classifier
+        checkedBy: discriminative
         $extensions:
           io.jev:
             type: boolean
@@ -103,8 +103,8 @@ sections:
           description: Inspect the JSX source and confirm no onClick prop is present on any Flex element. If a clickable surface is needed, wrap the content in a Button component instead.
         checks:
           - href: ../evals/cases.yaml
-            role: agent-test
-        checkedBy: assisted
+            role: classifier
+        checkedBy: discriminative
         $extensions:
           io.jev:
             type: boolean
@@ -143,21 +143,14 @@ sections:
             rel: same-as
       - level: must-not
         statement: 'Do not use `flex-direction: row-reverse` or `flex-direction: column-reverse` when children contain content users interact with or read. Do not use CSS `order` on Flex children. Screen readers and keyboard follow DOM order, not visual order (WCAG 1.3.2 A, WCAG 2.4.3 A). If visual reordering cannot be avoided, confirm the DOM order produces a logical reading sequence.'
-  - kind: section
+  - kind: examples
     for: agent
-    freeform:
+    items:
       - title: Responsive array breakpoints
-        body: |-
-          Every Flex prop that accepts `Responsive<T>` takes a breakpoint array. The Responsive pattern (`responsive`) has the breakpoint table and the rules for undefined slots.
-
-          ```tsx
-          // Column on mobile → row at 600px
-          <Flex
-            flexDirection={['column', undefined, 'row']}
-            gap={[2, undefined, 3]}
-            alignItems={['flex-start', undefined, 'center']}
-          >
-          ```
+        description: Every Flex prop that accepts `Responsive<T>` takes a breakpoint array. The Responsive pattern (`responsive`) has the breakpoint table and the rules for undefined slots.
+        ref:
+          href: ../examples/flex-1.tsx
+          rel: source
 
 alternatives:
   - to: v-stack

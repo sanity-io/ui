@@ -70,18 +70,6 @@ sections:
     for: all
     framing: how-to-use
     items:
-      - id: button-icon-only-accessible-name
-        level: must
-        statement: "An icon-only Button (icon with no `text` prop) needs an `aria-label`. Describe the action, not the icon: 'Add item', not 'Plus'."
-        checks:
-          - href: ../evals/cases.yaml
-            role: agent-test
-        checkedBy: assisted
-        refines:
-          - to: shared-foundations#icon-only-control-needs-name
-        $extensions:
-          io.jev:
-            type: boolean
       - level: must
         statement: '**`as` prop and keyboard behavior.** When `as="a"`, the element activates with Enter only — Space does not trigger links. Don''t use `as` for elements whose behavioral contract Button does not fulfill.'
         tags: [accessibility]
@@ -146,8 +134,8 @@ sections:
         statement: Interactive controls use the Button component rather than a hand-written native `<button>`; standard DOM attributes and handlers pass through Button.
         checks:
           - href: ../evals/cases.yaml
-            role: agent-test
-        checkedBy: assisted
+            role: classifier
+        checkedBy: discriminative
         $extensions:
           io.jev:
             type: boolean

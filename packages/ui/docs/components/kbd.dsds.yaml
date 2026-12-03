@@ -45,18 +45,17 @@ sections:
     items:
       - level: must-not
         statement: "Putting a full shortcut string like 'Ctrl+Shift+S' in a single KBD. Instead: Use Hotkeys to render multi-key shortcuts."
-  - kind: section
+  - kind: examples
     for: agent
-    freeform:
+    items:
       - title: Props
-        body: |-
+        description: |-
           Pass the key label in `text`:
 
-          ```tsx
-          <KBD text="⌘" />
-          ```
-
           The type marks `text` as optional, but a KBD without `text` renders an empty key, so always pass it. Don't pass children. The type rejects them.
+        ref:
+          href: ../examples/kbd-1.tsx
+          rel: source
 
 sourceFiles:
   - platform: react

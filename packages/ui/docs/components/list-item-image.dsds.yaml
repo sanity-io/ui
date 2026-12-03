@@ -34,25 +34,17 @@ sections:
       - id: only-image-decorative-row-title
         level: must
         statement: Use `alt=""` only when the image is decorative and the row title already describes the item.
-  - kind: section
+  - kind: examples
     for: agent
-    freeform:
+    items:
       - title: Examples
-        body: |-
+        description: |-
           List.ItemImage renders a thumbnail up to 42px wide. It is square unless you set `--aspect-ratio`.
 
-          ```tsx
-          // ✓ — meaningful image: item has no adjacent text describing it
-          <List.ItemImage src="/user.jpg" alt="Jane Doe" />
-
-          // ✓ — decorative: adjacent title already describes the item
-          <List.ItemImage src="/thumb.jpg" alt="" />
-
-          // ✗ — do not override dimensions
-          <List.ItemImage src="/thumb.jpg" alt="" style={{ width: 80, height: 80 }} />
-          ```
-
           On a pressable row, pass List.ItemImage as the `start` of List.ItemButton. On a non-interactive row, put it first among the children of List.Item.
+        ref:
+          href: ../examples/list-item-image-1.tsx
+          rel: source
 
 refs:
   - href: https://www.figma.com/design/5mhVqXlldJEEB2VWZeKQ4i/Sanity-UI?node-id=32249-481

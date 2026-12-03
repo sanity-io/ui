@@ -97,21 +97,14 @@ sections:
       - refs:
           - to: forms#error-prop-needs-visible-message
             rel: same-as
-  - kind: section
+  - kind: examples
     for: agent
-    freeform:
+    items:
       - title: Form-field pairing (canonical example)
-        body: |-
-          The canonical form-field pairing. A `Text` with `as="label"` links to the input via `htmlFor` ↔ `id`; the label text is passed as children.
-
-          ```tsx
-          import { Text, TextInput, VStack } from '@sanity/ui'
-
-          <VStack gap={2}>
-            <Text as="label" htmlFor="email">Email address</Text>
-            <TextInput id="email" type="email" value={email} onChange={(e) => setEmail(e.currentTarget.value)} />
-          </VStack>
-          ```
+        description: The canonical form-field pairing. A `Text` with `as="label"` links to the input via `htmlFor` ↔ `id`; the label text is passed as children.
+        ref:
+          href: ../examples/text-input-1.tsx
+          rel: source
 alternatives:
   - to: text-area
   - to: select

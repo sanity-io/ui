@@ -59,8 +59,8 @@ sections:
         statement: A Heading carries no icon — not a leading glyph, not a trailing one, and not an Icon composed beside the heading text. A heading is found by its level and its position in the outline, not by decoration. When a section genuinely needs a symbol, place it on an adjacent element that has its own accessible name rather than inside the Heading.
         checks:
           - href: ../evals/cases.yaml
-            role: agent-test
-        checkedBy: assisted
+            role: classifier
+        checkedBy: discriminative
         refines:
           - to: shared-foundations#no-emojis
         $extensions:
@@ -80,8 +80,8 @@ sections:
         statement: Never use an emoji as a start-aligned icon on a Heading, and never place an emoji anywhere in heading text. In the leading position an emoji reads as an icon but carries none of Icon's sizing, alignment, or accessible-name behaviour, and assistive technology announces its CLDR name as part of the heading — corrupting the outline that heading levels exist to provide.
         checks:
           - href: ../evals/cases.yaml
-            role: agent-test
-        checkedBy: assisted
+            role: classifier
+        checkedBy: discriminative
         refines:
           - to: shared-foundations#no-emojis
         $extensions:

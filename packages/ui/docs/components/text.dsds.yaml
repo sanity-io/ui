@@ -81,8 +81,8 @@ sections:
         statement: Never intersperse emojis with text, under any circumstances — not inline mid-sentence, not as a bullet substitute, not as a leading or trailing accent. An emoji inside a Text run is announced by its CLDR name in the middle of the sentence, disrupts line-height and vertical rhythm, and renders differently on every platform. When a visual symbol is required, use Icon beside the Text.
         checks:
           - href: ../evals/cases.yaml
-            role: agent-test
-        checkedBy: assisted
+            role: classifier
+        checkedBy: discriminative
         refines:
           - to: shared-foundations#no-emojis
         $extensions:

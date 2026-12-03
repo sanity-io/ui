@@ -57,8 +57,8 @@ sections:
         statement: Don't truncate paragraph text. Clipping changes meaning. Reserve `truncate` for metadata and support labels.
         checks:
           - href: ../evals/cases.yaml
-            role: agent-test
-        checkedBy: assisted
+            role: classifier
+        checkedBy: discriminative
         $extensions:
           io.jev:
             type: boolean

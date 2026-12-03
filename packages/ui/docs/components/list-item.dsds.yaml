@@ -52,59 +52,31 @@ sections:
         statement: A decorative preview image (`List.ItemImage`) whose `alt` repeats the row's own name announces that name twice. Mark it decorative instead.
       - level: must-not
         statement: '`List.Item` renders as `<li>`. Do not use it outside a `<ul>` or `<ol>`.'
-  - kind: section
+  - kind: examples
     for: agent
-    freeform:
+    items:
       - title: Composition pattern
-        body: |-
+        description: |-
           List.Item is always a direct child of List. Its children render as the row's content. It has no start or end slots, because those belong to List.ItemButton.
 
-          ```tsx
-          import { Flex, List, Text } from '@sanity/ui'
-
-          <List>
-            <List.Item>
-              <Flex align="center" gap={3}>
-                <List.ItemImage src="/thumb.jpg" alt="" />
-                <Text size={1}>My document</Text>
-              </Flex>
-            </List.Item>
-          </List>
-          ```
-
           For a row the user can press, put a List.ItemButton inside the List.Item instead. See **List.ItemButton** for the density values and slots.
+        ref:
+          href: ../examples/list-item-3.tsx
+          rel: source
 
-  - kind: section
+  - kind: examples
     for: all
-    freeform:
-      - title: Examples
-        body: |-
-          A non-interactive row, with a thumbnail and text:
-
-          ```tsx
-          import { Flex, List, Text } from '@sanity/ui'
-
-          <List>
-            <List.Item>
-              <Flex align="center" gap={3}>
-                <List.ItemImage src="/thumb.jpg" alt="Document thumbnail" />
-                <Text size={1}>My document</Text>
-              </Flex>
-            </List.Item>
-          </List>
-          ```
-
-          A pressable row. The List.ItemButton is the only child, so the row has one press target:
-
-          ```tsx
-          import { List } from '@sanity/ui'
-
-          <List>
-            <List.Item>
-              <List.ItemButton text="My document" subtext="Last edited 2 hours ago" />
-            </List.Item>
-          </List>
-          ```
+    items:
+      - title: Examples (1 of 2)
+        description: 'A non-interactive row, with a thumbnail and text:'
+        ref:
+          href: ../examples/list-item-1.tsx
+          rel: source
+      - title: Examples (2 of 2)
+        description: 'A pressable row. The List.ItemButton is the only child, so the row has one press target:'
+        ref:
+          href: ../examples/list-item-2.tsx
+          rel: source
 refs:
   - href: https://www.figma.com/design/5mhVqXlldJEEB2VWZeKQ4i/Sanity-UI?node-id=32243-2
     rel: design

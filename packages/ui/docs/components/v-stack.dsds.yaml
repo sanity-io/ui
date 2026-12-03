@@ -62,34 +62,19 @@ sections:
       - id: v-stack-dom-order-not-css-order
         level: must-not
         statement: Don’t use CSS to change the visual order of VStack's children. Children render in DOM order–meaning screen readers will not detect CSS order changes.
-  - kind: section
+  - kind: examples
     for: agent
-    freeform:
-      - title: VStack vs Flex column
-        body: |-
-          VStack only accepts `as` and `gap`. Passing any other prop directly is a TypeScript error.
-
-          ```tsx
-          // correct — gap is the only spacing control
-          <VStack gap={4}>
-            <Heading as="h2">Title</Heading>
-            <Text>Body text</Text>
-          </VStack>
-
-          // wrong — TS2322: padding and alignItems do not exist on VStack
-          <VStack gap={4} padding={4} alignItems="center">
-            ...
-          </VStack>
-          ```
-
-          When you need padding, alignment, or distribution, use `Flex`:
-
-          ```tsx
-          <Flex flexDirection="column" gap={4} padding={4} alignItems="center">
-            <Heading as="h2">Title</Heading>
-            <Text>Body text</Text>
-          </Flex>
-          ```
+    items:
+      - title: VStack vs Flex column (1 of 2)
+        description: VStack only accepts `as` and `gap`. Passing any other prop directly is a TypeScript error.
+        ref:
+          href: ../examples/v-stack-1.tsx
+          rel: source
+      - title: VStack vs Flex column (2 of 2)
+        description: 'When you need padding, alignment, or distribution, use `Flex`:'
+        ref:
+          href: ../examples/v-stack-2.tsx
+          rel: source
 
 alternatives:
   - to: flex

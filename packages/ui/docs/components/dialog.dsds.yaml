@@ -66,8 +66,8 @@ sections:
         statement: 'Destructive-action Dialogs must name the action and its target in the title — for example, "Delete [PAGE NAME]?", not a vague title like "Delete?". The consequence goes in the body, not the title: what will be lost and whether it can be recovered.'
         checks:
           - href: ../evals/cases.yaml
-            role: agent-test
-        checkedBy: assisted
+            role: classifier
+        checkedBy: discriminative
         tags: [content]
         $extensions:
           io.jev:
@@ -141,9 +141,9 @@ sections:
         statement: Dialog buttons should reinforce the action. The confirmation button for a dialog to delete 2 items should be labeled, "Delete 2 items". The cancel button should be labeled, "Do not delete". Do not use vague button labels, such as "Yes"/"No".
         checks:
           - href: ../evals/cases.yaml
-            role: agent-test
+            role: classifier
 
-        checkedBy: assisted
+        checkedBy: discriminative
         refines:
           - to: content-guidelines#name-the-action
         $extensions:
@@ -161,48 +161,14 @@ sections:
         definition: The scrollable body. Grows to fill the space between header and footer and scrolls on overflow. It has no props of its own; it takes the attributes of a `<div>`.
       - term: Dialog.Footer
         definition: The action row. Does not shrink, so it stays visible while the content scrolls. It has no props of its own; it takes the attributes of a `<div>`.
-  - kind: section
+  - kind: examples
     for: all
     title: Basic example
-    freeform:
+    items:
       - title: Basic example
-        body: |
-          ```tsx
-          import { Button, Dialog, Flex, Text } from '@sanity/ui'
-          import { useState } from 'react'
-
-          function PublishPageDialog({ page, onPublish }) {
-            const [open, setOpen] = useState(false)
-
-            function handlePublish() {
-              onPublish(page)
-              setOpen(false)
-            }
-
-            return (
-              <>
-                <Button text="Publish page…" onClick={() => setOpen(true)} />
-                <Dialog
-                  open={open}
-                  onClose={() => setOpen(false)}
-                  header={`Publish '${page.title}'?`}
-                >
-                  <Dialog.Content>
-                    <Text>
-                      The page goes live on your site straight away. You can unpublish it later.
-                    </Text>
-                  </Dialog.Content>
-                  <Dialog.Footer>
-                    <Flex gap={3} justifyContent="flex-end">
-                      <Button text="Keep editing" level="secondary" onClick={() => setOpen(false)} />
-                      <Button text="Publish page" onClick={handlePublish} />
-                    </Flex>
-                  </Dialog.Footer>
-                </Dialog>
-              </>
-            )
-          }
-          ```
+        ref:
+          href: ../examples/dialog-1.tsx
+          rel: source
   - kind: section
     for: agent
     freeform:

@@ -119,27 +119,14 @@ sections:
       - refs:
           - to: forms#border-contrast
             rel: same-as
-  - kind: section
+  - kind: examples
     for: all
-    freeform:
+    items:
       - title: Example - Controlled value
-        body: |-
-          ```
-          import { Select } from '@sanity/ui'
-
-          <Select
-            aria-label="Choose a region"
-            value={region}
-            onChange={(e) => setRegion(e.currentTarget.value)}
-          >
-            <optgroup label="Europe">
-              <option value="eu-west">Ireland</option>
-              <option value="eu-central">Frankfurt</option>
-            </optgroup>
-            <option value="us-east">Virginia</option>
-          </Select>
-          ```
-
+        ref:
+          href: ../examples/select-1.tsx
+          rel: source
+        description: |-
           Select forwards the native `select` events. Use `value` and
           `onChange` to drive the field from React state. Read the new
           value from `event.currentTarget.value`. Use `defaultValue` to pre-select

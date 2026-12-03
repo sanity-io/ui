@@ -113,31 +113,14 @@ sections:
       - refs:
           - to: forms#border-contrast
             rel: same-as
-  - kind: section
+  - kind: examples
     for: all
-    freeform:
+    items:
       - title: Example — single handler for a Radio group
-        body: |-
-          ```
-          import { Flex, Radio, Text, VStack } from '@sanity/ui'
-
-          <VStack gap={2}>
-            {plans.map((plan) => (
-              <Flex key={plan.id} alignItems="center" gap={2}>
-                <Radio
-                  id={`plan-${plan.id}`}
-                  name="plan"
-                  value={plan.id}
-                  checked={selectedPlan === plan.id}
-                  onChange={(e) => setSelectedPlan(e.currentTarget.value)}
-                />
-                <Text as="label" htmlFor={`plan-${plan.id}`}>{plan.label}</Text>
-              </Flex>
-            ))}
-          </VStack>
-          ```
-
-          Use `checked` and `onChange` to control each radio from React state. Only the newly-selected Radio fires `onChange`. The previously-checked Radio does not fire a "deselect" event, so derive deselection from the next selection in state. Each `id` and `htmlFor` pair gives its option its name.
+        ref:
+          href: ../examples/radio-1.tsx
+          rel: source
+        description: Use `checked` and `onChange` to control each radio from React state. Only the newly-selected Radio fires `onChange`. The previously-checked Radio does not fire a "deselect" event, so derive deselection from the next selection in state. Each `id` and `htmlFor` pair gives its option its name.
 alternatives:
   - to: checkbox
     note: multi-select or boolean toggle

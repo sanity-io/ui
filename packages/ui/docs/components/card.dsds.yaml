@@ -80,8 +80,8 @@ sections:
           description: Inspect the component tree and confirm that Card has no onClick, onKeyDown, onPointerDown, or similar event handler props. Use Button for actions where keyboard accessibility and focus management are required.
         checks:
           - href: ../evals/cases.yaml
-            role: agent-test
-        checkedBy: assisted
+            role: classifier
+        checkedBy: discriminative
         $extensions:
           io.jev:
             type: boolean
@@ -93,8 +93,8 @@ sections:
           description: Inspect the Card element's props in the component tree and confirm no style prop is present with padding or border-radius values. Use the density prop to control padding and border-radius through the design token scale.
         checks:
           - href: ../evals/cases.yaml
-            role: agent-test
-        checkedBy: assisted
+            role: classifier
+        checkedBy: discriminative
         $extensions:
           io.jev:
             type: boolean
@@ -141,38 +141,25 @@ sections:
         alternatives:
           - to: press-area
             note: The supported way to make a whole Card pressable.
+  - kind: examples
+    for: agent
+    items:
+      - title: Adding internal padding (1 of 2)
+        description: Use Card's `density` prop to set padding, gap, and border-radius together. Density is the primary approach — it keeps spacing on the design token scale.
+        ref:
+          href: ../examples/card-1.tsx
+          rel: source
+      - title: Adding internal padding (2 of 2)
+        description: |-
+          Do not add an inner `Box` to change Card's padding, even when no density option is an exact fit. Use the closest one.
+
+          The same applies to every other layout prop. See the no-layout-props rule in the guidelines above.
+        ref:
+          href: ../examples/card-2.tsx
+          rel: source
   - kind: section
     for: agent
     freeform:
-      - title: Adding internal padding
-        body: |-
-          Use Card's `density` prop to set padding, gap, and border-radius together. Density is the primary approach — it keeps spacing on the design token scale.
-
-          ```tsx
-          // correct — density sets padding, gap, and border-radius
-          <Card density="loose">
-            <Heading as="h2">Title</Heading>
-            <Text>Body</Text>
-          </Card>
-          ```
-
-          Do not add an inner `Box` to change Card's padding, even when no density option is an exact fit. Use the closest one.
-
-          ```tsx
-          // wrong — an inner Box re-spaces the Card
-          <Card>
-            <Box paddingTop={2}>
-              <Text>Body</Text>
-            </Box>
-          </Card>
-
-          // wrong — padding is not a Card prop, so this is a TypeScript error
-          <Card padding={4}>
-            <Heading as="h2">Title</Heading>
-          </Card>
-          ```
-
-          The same applies to every other layout prop. See the no-layout-props rule in the guidelines above.
       - title: density values
         body: |-
           Card's `density` prop sets padding, gap, and border-radius together via the design token scale. It is the primary way to control spacing inside a Card.

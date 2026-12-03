@@ -198,60 +198,45 @@ sections:
         body: Build hierarchy with type, spacing, and contrast before adding hue. An interface that relies on color to work does not work. Color adds to hierarchy; it does not create it.
       - title: Default to `neutral`
         body: If you have no specific reason to choose another tone, `neutral` is the right answer. One emphasized button is an emphasized button. Three are noise.
-  - kind: section
+  - kind: examples
     for: all
-    freeform:
-      - title: Light and dark
-        body: |-
+    items:
+      - title: Light and dark (1 of 3)
+        description: |-
           Sanity UI 5 has no theme provider, and no `scheme` prop. Colour scheme is
           plain CSS.
 
           The stylesheet sets `color-scheme: light dark` on `:root`, and every
           semantic colour is declared with the CSS `light-dark()` function:
-
-          ```css
-          --background-high: light-dark(var(--gray-100), var(--gray-900));
-          ```
-
+        ref:
+          href: ../examples/color-guidelines-2.css
+          rel: source
+      - title: Light and dark (2 of 3)
+        description: |-
           `light-dark()` reads whichever scheme is in effect. With no further work,
           an app follows the reader's system setting.
 
           To force one scheme, set the standard `color-scheme` property:
-
-          ```css
-          :root { color-scheme: dark }   /* always dark  */
-          :root { color-scheme: light }  /* always light */
-          ```
-
+        ref:
+          href: ../examples/color-guidelines-3.css
+          rel: source
+      - title: Light and dark (3 of 3)
+        description: |-
           For a user-facing toggle, write that property from React. Nothing else is
           needed — every component re-resolves its colours from the same variables:
-
-          ```tsx
-          function SchemeToggle() {
-            const [scheme, setScheme] = useState<'light' | 'dark'>('light')
-
-            useEffect(() => {
-              document.documentElement.style.colorScheme = scheme
-            }, [scheme])
-
-            return (
-              <Button
-                text={scheme === 'light' ? 'Dark mode' : 'Light mode'}
-                onClick={() => setScheme(scheme === 'light' ? 'dark' : 'light')}
-              />
-            )
-          }
-          ```
 
           `color-scheme` also applies to a subtree. A single panel can be inverted
           without touching the rest of the page.
 
           `Card` has no `scheme` prop.
-  - kind: section
+        ref:
+          href: ../examples/color-guidelines-2.tsx
+          rel: source
+  - kind: examples
     for: all
-    freeform:
-      - title: Semantic CSS custom properties
-        body: |-
+    items:
+      - title: Semantic CSS custom properties (1 of 2)
+        description: |-
           Component props cover most colour work. When they cannot reach — a native
           `<td>` border, a custom scrollbar, a `<select>` you cannot replace — read the
           semantic custom properties directly. Each one already resolves for both
@@ -273,15 +258,11 @@ sections:
           Inside anything carrying a `tone`, these same names remap to that tone's
           ramp. A border written once is neutral in a neutral card and critical in a
           critical one:
-
-          ```tsx
-          <Card tone="critical">
-            <table>
-              <td style={{ borderBottom: '1px solid var(--separator-low)' }}>…</td>
-            </table>
-          </Card>
-          ```
-
+        ref:
+          href: ../examples/color-guidelines-1.tsx
+          rel: source
+      - title: Semantic CSS custom properties (2 of 2)
+        description: |-
           Prefer a prop where one exists. `tone` changes the whole surface together.
           A single custom property changes one declaration. That one declaration can
           drift from the text beside it.
@@ -290,17 +271,12 @@ sections:
           `--card-border-color` and `--card-fg-color` resolve to nothing, and the
           usual fallback form is worse than no colour at all:
 
-          ```css
-          /* ✗ pins the colour to the light value in both schemes */
-          background: var(--card-bg-color, #fff);
-
-          /* ✓ resolves per scheme */
-          background: var(--background-high);
-          ```
-
           Base tokens such as `--gray-100` are also the wrong layer for this. Each holds
           one fixed colour and does not respond to the scheme; the semantic names above
           are the ones built to.
+        ref:
+          href: ../examples/color-guidelines-1.css
+          rel: source
   - kind: section
     for: agent
     freeform:

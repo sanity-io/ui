@@ -70,40 +70,19 @@ sections:
 
           `regular` is the default. Density is a single prop. Set it, rather than padding or height, on the row.
 
-      - title: Examples
-        body: |-
-          A list of documents, where one is the current row:
-
-          ```tsx
-          import { Badge, List } from '@sanity/ui'
-
-          <List>
-            {documents.map((doc) => (
-              <List.Item key={doc.id}>
-                <List.ItemButton
-                  onClick={() => setActiveId(doc.id)}
-                  current={activeId === doc.id}
-                  text={doc.title}
-                  subtext={doc.updatedAt}
-                  start={<List.ItemImage src={doc.thumbnailUrl} alt="" />}
-                  end={<Badge>{doc.status}</Badge>}
-                />
-              </List.Item>
-            ))}
-          </List>
-          ```
-
-          A navigation row that renders as a link:
-
-          ```tsx
-          import { List } from '@sanity/ui'
-
-          <List>
-            <List.Item>
-              <List.ItemButton as="a" href="/guides" current text="Guides" />
-            </List.Item>
-          </List>
-          ```
+  - kind: examples
+    for: all
+    items:
+      - title: Examples (1 of 2)
+        description: 'A list of documents, where one is the current row:'
+        ref:
+          href: ../examples/list-item-button-1.tsx
+          rel: source
+      - title: Examples (2 of 2)
+        description: 'A navigation row that renders as a link:'
+        ref:
+          href: ../examples/list-item-button-2.tsx
+          rel: source
 alternatives:
   - to: list-item
     note: The non-interactive row. See **List.Item**

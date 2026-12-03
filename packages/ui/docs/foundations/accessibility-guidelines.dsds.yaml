@@ -42,7 +42,7 @@ sections:
           - href: axe-core:color-contrast
             role: test
             note: axe-core rule implementing SC 1.4.3
-        checkedBy: automated
+        checkedBy: programmatic
         refs:
           - href: https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html
             rel: relates-to
@@ -291,26 +291,18 @@ sections:
           Most accessibility rules sit with the content type they govern; the cross-cutting ones live here. The developer owns the ARIA wiring; the writer owns the words that wiring carries.
 
           Known limitation: right-to-left text has edge cases this doc can't resolve. When a content rule can't be met accessibly, the accessible path wins.
-      - title: Motion
-        body: |-
-          Reduced motion resolves in v5's global reset, not per component. Under `prefers-reduced-motion: reduce`, the reset shortens every CSS animation and transition to `0.01ms` and limits every animation to one iteration, so component authors get correct behavior for free. That also stops looping animations such as Spinner's rotation. Respect the preference in JS-driven animation as well, since the CSS query does not cover `requestAnimationFrame` or WAAPI work.
-
-          ```css
-          .panel {
-            transition: transform 200ms ease-out;
-          }
-
-          @media (prefers-reduced-motion: reduce) {
-            .panel {
-              /* 0.01ms, not 0ms, so transitionend still fires and JS awaiting it doesn't hang */
-              transition-duration: 0.01ms; /* instant; movement removed, state still changes */
-            }
-          }
-          ```
-
-          ```js
-          const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-          ```
+  - kind: examples
+    for: all
+    items:
+      - title: Motion (1 of 2)
+        description: "Reduced motion resolves in v5's global reset, not per component. Under `prefers-reduced-motion: reduce`, the reset shortens every CSS animation and transition to `0.01ms` and limits every animation to one iteration, so component authors get correct behavior for free. That also stops looping animations such as Spinner's rotation. Respect the preference in JS-driven animation as well, since the CSS query does not cover `requestAnimationFrame` or WAAPI work."
+        ref:
+          href: ../examples/accessibility-guidelines-1.css
+          rel: source
+      - title: Motion (2 of 2)
+        ref:
+          href: ../examples/accessibility-guidelines-1.js
+          rel: source
   - kind: section
     for: agent
     freeform:

@@ -38,39 +38,23 @@ sections:
         statement: The group wrapper has no ARIA role. Individual Tooltip components still wire aria-describedby on their triggers.
       - level: should
         statement: Use TooltipGroup when multiple adjacent triggers each have a Tooltip — a toolbar, action bar, or icon row.
-  - kind: section
+  - kind: examples
     for: agent
-    freeform:
+    items:
       - title: How it works
-        body: |-
+        description: |-
           Without a group, each tooltip in a toolbar opens on its own, so the user sees a pause at every button they scan across.
 
           Once one tooltip in the group is visible, the rest show at once.
 
           When the mouse leaves the group or focus moves outside it, the group resets.
 
-          ```tsx
-          import { TooltipGroup, Tooltip, IconButton } from '@sanity/ui'
-          import { TrashIcon } from '@sanity/icons/Trash'
-          import { EditIcon } from '@sanity/icons/Edit'
-          import { CopyIcon } from '@sanity/icons/Copy'
-
-          <TooltipGroup>
-            <Tooltip content="Delete">
-              <IconButton icon={TrashIcon} aria-label="Delete" level="tertiary" />
-            </Tooltip>
-            <Tooltip content="Edit">
-              <IconButton icon={EditIcon} aria-label="Edit" level="tertiary" />
-            </Tooltip>
-            <Tooltip content="Duplicate">
-              <IconButton icon={CopyIcon} aria-label="Duplicate" level="tertiary" />
-            </Tooltip>
-          </TooltipGroup>
-          ```
-
           Once one tooltip in the group is visible, the rest show at once.
 
           When the mouse leaves the group or focus moves outside it, the group resets.
+        ref:
+          href: ../examples/tooltip-group-1.tsx
+          rel: source
 
 refs:
   - to: tooltip

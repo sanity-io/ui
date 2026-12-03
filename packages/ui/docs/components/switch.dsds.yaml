@@ -123,23 +123,14 @@ sections:
       - refs:
           - to: forms#border-contrast
             rel: same-as
-  - kind: section
+  - kind: examples
     for: all
-    freeform:
+    items:
       - title: Example — commit on toggle
-        body: |-
-          ```
-          import { Switch } from '@sanity/ui'
-
-          <Switch
-            id="notifications"
-            checked={settings.notifications}
-            onChange={(e) => save({ notifications: e.currentTarget.checked })}
-          />
-          <label htmlFor="notifications">Enable notifications</label>
-          ```
-
-          Use `checked` and `onChange` to control the switch from React state. A Switch commits on `onChange`. The `id` and `htmlFor` pair gives the switch its name. Use `aria-label` instead when the text can't be rendered visibly.
+        ref:
+          href: ../examples/switch-1.tsx
+          rel: source
+        description: Use `checked` and `onChange` to control the switch from React state. A Switch commits on `onChange`. The `id` and `htmlFor` pair gives the switch its name. Use `aria-label` instead when the text can't be rendered visibly.
 alternatives:
   - to: checkbox
     note: multi-select or boolean within a form that's submitted later

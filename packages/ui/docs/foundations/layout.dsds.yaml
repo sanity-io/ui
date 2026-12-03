@@ -28,13 +28,17 @@ sections:
           | `Container` | Max-width constraint and horizontal centering for content areas | No |
 
           Do not use `Card` for toolbars, sidebars or scroll wrappers. Use `Box` or `Flex`. Do not use `Container` for app chrome. Use `Box` or `Flex` directly.
+  - kind: examples
+    for: all
+    items:
       - title: Icon-only buttons
-        body: |-
-          A tooltip does not set an accessible name. Add `aria-label`:
-
-          ```tsx
-          <IconButton icon={SearchIcon} level="tertiary" aria-label="Search" />
-          ```
+        description: 'A tooltip does not set an accessible name. Add `aria-label`:'
+        ref:
+          href: ../examples/layout-1.tsx
+          rel: source
+  - kind: section
+    for: all
+    freeform:
       - title: Next steps
         body: |-
           - Add a right-side inspector panel with `Box as="aside" aria-label="Inspector"`.

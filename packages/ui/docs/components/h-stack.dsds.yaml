@@ -71,34 +71,19 @@ sections:
       - id: h-stack-dom-order-not-css-order
         level: must-not
         statement: Don’t use CSS to change the visual order of HStack's children. Children render in DOM order — screen readers do not detect CSS order changes.
-  - kind: section
+  - kind: examples
     for: agent
-    freeform:
-      - title: HStack vs Flex
-        body: |-
-          HStack only accepts `as` and `gap`. Passing any other prop directly is a TypeScript error.
-
-          ```tsx
-          // correct — gap is the only spacing control
-          <HStack gap={3}>
-            <Button text="Save" />
-            <Button level="tertiary" text="Cancel" />
-          </HStack>
-
-          // wrong — TS2322: alignItems and padding do not exist on HStack
-          <HStack gap={3} padding={4}>
-            ...
-          </HStack>
-          ```
-
-          When you need alignment, distribution, or wrapping, use `Flex`:
-
-          ```tsx
-          <Flex gap={3} alignItems="center" justifyContent="space-between">
-            <Text>Label</Text>
-            <Button>Action</Button>
-          </Flex>
-          ```
+    items:
+      - title: HStack vs Flex (1 of 2)
+        description: HStack only accepts `as` and `gap`. Passing any other prop directly is a TypeScript error.
+        ref:
+          href: ../examples/h-stack-1.tsx
+          rel: source
+      - title: HStack vs Flex (2 of 2)
+        description: 'When you need alignment, distribution, or wrapping, use `Flex`:'
+        ref:
+          href: ../examples/h-stack-2.tsx
+          rel: source
 alternatives:
   - to: flex
     note: Row or column layout with full flex control

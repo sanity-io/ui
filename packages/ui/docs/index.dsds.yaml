@@ -1,5 +1,5 @@
-$schema: https://designsystemdocspec.org/v0.23.2/dsds.bundled.yaml
-schemaVersion: '0.23.2'
+$schema: https://designsystemdocspec.org/v0.24.0/dsds.bundled.yaml
+schemaVersion: '0.24.0'
 name: Sanity UI
 entries:
   - kind: system
@@ -62,10 +62,8 @@ shared:
             statement: 'Every icon-only control has an `aria-label` on the control itself. That means an IconButton, or a Button with an icon and no `text`. The icon needs nothing: Icon hides itself when it has no `aria-label`, and IconButton hides its own icon. A tooltip does not supply an accessible name.'
             checks:
               - href: ./evals/cases.yaml
-                role: agent-test
-            checkedBy: assisted
-            refines:
-              - to: button#button-icon-only-accessible-name
+                role: classifier
+            checkedBy: discriminative
             $extensions:
               io.jev:
                 type: boolean
@@ -87,8 +85,8 @@ shared:
             statement: A destructive action should use `tone="critical"`. Destructive means the action removes data — delete, archive, revoke, terminate. All destructive actions should display an icon that reads as destructive and use a verb in the label naming what is lost.
             checks:
               - href: ./evals/cases.yaml
-                role: agent-test
-            checkedBy: assisted
+                role: classifier
+            checkedBy: discriminative
             refines:
               - to: button#most-buttons-tertiary
               - to: layouts#destructive-critical-icon
@@ -100,8 +98,8 @@ shared:
             statement: 'Use `tone` only to signal a real state: `positive` for success, `caution` for a warning, `critical` for an error or a destructive action, and `suggest` for guidance or a soft nudge. Everything else stays `neutral`. Never apply a tone for decoration or emphasis.'
             checks:
               - href: ./evals/cases.yaml
-                role: agent-test
-            checkedBy: assisted
+                role: classifier
+            checkedBy: discriminative
             refs:
               - to: shared-foundations#tone-paired-with-second-channel
                 rel: relates-to
@@ -115,8 +113,8 @@ shared:
             statement: Tone is only the colour channel, so it never carries a state alone. A toned message must either lead with the state in words or carry an icon that reinforces it. Leading with the state looks like "**Error:** Process timed out. Restart the process to try again." Text that only describes what happened, as in `<Text tone="critical">Timed out</Text>`, does neither and needs the icon. A status dot, a coloured word or a tinted card with nothing else beside it fails this rule.
             checks:
               - href: ./evals/cases.yaml
-                role: agent-test
-            checkedBy: assisted
+                role: classifier
+            checkedBy: discriminative
             refines:
               - to: color-guidelines#second-channel-required
             refs:
@@ -155,8 +153,8 @@ shared:
             statement: 'Reach for the design-system component before a native element that has a direct equivalent: `Box` (or `VStack`/`HStack`/`Flex`/`Grid`) instead of `div`, `Text` instead of `p` or `span`, `Heading` instead of `h1`–`h6`, `Button` instead of `button`, `Link` instead of `a`, `List` instead of `ul`/`ol`, `Divider` instead of `hr`. A native element used where a component exists opts out of the theme, the spacing scale, and the accessibility behaviour the component already carries. Elements with no component equivalent stay native — `table` and its parts, `form`, `section`, `main`, `label`.'
             checks:
               - href: ./evals/cases.yaml
-                role: agent-test
-            checkedBy: assisted
+                role: classifier
+            checkedBy: discriminative
             $extensions:
               io.jev:
                 type: boolean
@@ -165,8 +163,8 @@ shared:
             statement: Never use emojis in any way outside of user reactions. Emojis must never be used for decorative purposes. If a visual symbol is necessary, use Icon instead.
             checks:
               - href: ./evals/cases.yaml
-                role: agent-test
-            checkedBy: assisted
+                role: classifier
+            checkedBy: discriminative
             $extensions:
               io.jev:
                 type: boolean
@@ -190,8 +188,8 @@ shared:
             statement: Don't use Icon inside an interactive element. Use Button, with `iconStart` if it needs an icon, or IconButton when the icon is the only content.
             checks:
               - href: ./evals/cases.yaml
-                role: agent-test
-            checkedBy: assisted
+                role: classifier
+            checkedBy: discriminative
             refines:
               - to: button#text-label-required
             $extensions:
@@ -261,8 +259,8 @@ shared:
             statement: 'Do not pass layout or padding props to Card: `padding`, `flexGrow`, `minWidth`, `overflow` and the like are TypeScript errors. Card sets its padding with `density`. Put layout on a Box around the Card.'
             checks:
               - href: ./evals/cases.yaml
-                role: agent-test
-            checkedBy: assisted
+                role: classifier
+            checkedBy: discriminative
             $extensions:
               io.jev:
                 type: boolean

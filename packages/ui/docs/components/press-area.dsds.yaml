@@ -66,8 +66,8 @@ sections:
         statement: 'PressArea renders a native `<button>` or `<a>`, never a `<div role="button">`.'
         checks:
           - href: ../evals/cases.yaml
-            role: agent-test
-        checkedBy: assisted
+            role: classifier
+        checkedBy: discriminative
         $extensions:
           io.jev:
             type: boolean
@@ -125,11 +125,11 @@ sections:
         statement: 'On the `<a>` form, use `aria-disabled` to show a disabled state, because `<a>` has no native `disabled`. When it is set, also stop navigation in `onClick`.'
         refines:
           - to: shared-foundations#aria-disabled-keeps-focus
-  - kind: section
+  - kind: examples
     for: all
-    freeform:
-      - title: For agents
-        body: |-
+    items:
+      - title: For agents (1 of 3)
+        description: |-
           ### Element selection — `as` prop
 
           PressArea's rendered element is set by `as`. It defaults to `'button'`.
@@ -145,21 +145,11 @@ sections:
           ### Width override pattern
 
           PressArea fills its parent's width by default (`width: 100%` via `sui-width-full`). To shrink it to its content — for example, an icon-only press inside a toolbar — wrap it in a sized parent:
-
-          ```tsx
-          {/* Default — full width, good for list rows and Cards */}
-          <PressArea onClick={handleSelect}>
-            <Card>...</Card>
-          </PressArea>
-
-          {/* Shrink to content — wrap in a sized parent */}
-          <Box width="fit-content">
-            <PressArea onClick={handleToggle}>
-              <Icon icon={MenuIcon} />
-            </PressArea>
-          </Box>
-          ```
-
+        ref:
+          href: ../examples/press-area-1.tsx
+          rel: source
+      - title: For agents (2 of 3)
+        description: |-
           ### Inline style overrides
 
           Most inline styles aren't needed. PressArea is intentionally minimal — apply visual state to the child component.
@@ -173,52 +163,14 @@ sections:
           ### Building a clickable Card
 
           The most common use of PressArea is a clickable Card list row:
-
-          ```tsx
-          import { PressArea, Card, Flex, VStack, Heading, Text, Badge } from '@sanity/ui'
-
-          function RecipeRow({ recipe, onSelect }: { recipe: Recipe; onSelect: () => void }) {
-            return (
-              <PressArea onClick={onSelect} aria-label={`Open recipe: ${recipe.title}`}>
-                <Card>
-                  <Flex alignItems="center" justifyContent="space-between" gap={3}>
-                    <VStack gap={1}>
-                      <Heading as="h3" size={1}>{recipe.title}</Heading>
-                      <Text size={1} muted>{recipe.cuisine} · {recipe.prepTime}</Text>
-                    </VStack>
-                    <Badge tone={recipe.status === 'Published' ? 'positive' : 'caution'}>
-                      {recipe.status}
-                    </Badge>
-                  </Flex>
-                </Card>
-              </PressArea>
-            )
-          }
-          ```
-
+        ref:
+          href: ../examples/press-area-2.tsx
+          rel: source
+      - title: For agents (3 of 3)
+        description: |-
           The `aria-label` describes the action ("Open recipe: …"), not the layout. Screen reader users get a clear "what does this press do?" announcement.
 
           ### Don't nest interactives
-
-          ```tsx
-          {/* ✗ — Button inside a clickable PressArea — screen readers can't reach the inner Button reliably */}
-          <PressArea onClick={openRow}>
-            <Card>
-              <Heading as="h3">{title}</Heading>
-              <Button text="Quick edit" onClick={openEditor} />
-            </Card>
-          </PressArea>
-
-          {/* ✓ — move the secondary action outside the press surface */}
-          <Flex alignItems="center" gap={2}>
-            <PressArea onClick={openRow} aria-label={`Open ${title}`}>
-              <Card>
-                <Heading as="h3">{title}</Heading>
-              </Card>
-            </PressArea>
-            <Button text="Quick edit" onClick={openEditor} />
-          </Flex>
-          ```
 
           ### PressArea vs Button
 
@@ -230,6 +182,9 @@ sections:
           | Icon-only toolbar actions | Avatar / media-tile presses that open a profile |
           | Form submit / reset | Navigation rows that should render as `<a>` |
           | Anything that needs `tone`, `loading`, or `iconEnd` | Content surfaces with arbitrary children |
+        ref:
+          href: ../examples/press-area-3.tsx
+          rel: source
 alternatives:
   - to: button
     note: Standard action trigger with label, icon, tone, and loading state. Use Button for chrome actions ("Save", "Publish"); use PressArea for content surfaces (a whole Card)

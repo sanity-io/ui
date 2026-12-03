@@ -110,45 +110,22 @@ sections:
         statement: '**Decorative by default.** Icon renders `aria-hidden="true"` on its own unless it has an `aria-label`, either on Icon or on an icon element passed to `icon`. A decorative icon that repeats adjacent text needs nothing extra — it is already hidden from screen readers. Passing `aria-label` removes the automatic `aria-hidden` and exposes the icon as informational (WCAG 1.1.1 A). Do this for icons that convey meaning on their own (for example, an icon-only status indicator). Set `aria-hidden="true"` explicitly only when you want to document the decorative intent in the markup.'
       - level: should
         statement: '**Not focusable.** Icon sets no `tabindex`, and an SVG is not focusable. Focus belongs on the control: use Button or IconButton.'
-  - kind: section
+  - kind: examples
     for: agent
-    freeform:
-      - title: 'Accessibility: decorative vs meaningful'
-        body: |-
-          Icon renders `aria-hidden="true"` on its own unless you pass `aria-label`. A decorative icon needs no extra prop; only a meaningful icon with no adjacent text needs `aria-label`.
-
-          ```tsx
-          // decorative icon — next to visible text label; hidden automatically
-          <Icon icon={SearchIcon} />
-
-          // meaningful icon — only icon, no adjacent text
-          <Icon icon={CloseIcon} aria-label="Close dialog" />
-
-          // from 5.0.0-alpha.12 an element works too; its aria-label counts
-          <Icon icon={<CloseIcon aria-label="Close dialog" />} />
-          ```
-
+    items:
+      - title: 'Accessibility: decorative vs meaningful (1 of 2)'
+        description: Icon renders `aria-hidden="true"` on its own unless you pass `aria-label`. A decorative icon needs no extra prop; only a meaningful icon with no adjacent text needs `aria-label`.
+        ref:
+          href: ../examples/icon-1.tsx
+          rel: source
+      - title: 'Accessibility: decorative vs meaningful (2 of 2)'
+        description: |-
           An icon-only control is IconButton's job, not Button's — Button always carries a
           visible `text` label. The `aria-label` goes on the control, never on the Icon, and
           the Icon stays hidden on its own.
-
-          ```tsx
-          // icon-only control — IconButton, label on the control
-          <IconButton
-            icon={TrashIcon}
-            aria-label="Delete item"
-            level="tertiary"
-            tone="critical"
-          />
-
-          // icon plus label — Button, icon decorates the text
-          <Button
-            iconStart={TrashIcon}
-            text="Delete item"
-            level="tertiary"
-            tone="critical"
-          />
-          ```
+        ref:
+          href: ../examples/icon-2.tsx
+          rel: source
 
 uses:
   - to: icons

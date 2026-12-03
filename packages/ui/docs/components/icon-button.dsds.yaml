@@ -42,7 +42,7 @@ sections:
           - href: eslint:sanity-ui/require-icon-button-aria-label
             role: lint-rule
             note: eslint rule
-        checkedBy: automated
+        checkedBy: programmatic
         refines:
           - to: content-guidelines#name-the-action
           - to: shared-foundations#icon-only-control-needs-name
@@ -107,29 +107,25 @@ sections:
       - refs:
           - to: shared-foundations#aria-pressed-toggle
             rel: same-as
-  - kind: section
+  - kind: examples
     for: agent
-    freeform:
+    items:
       - title: Required props
-        body: |-
+        description: |-
           Both `icon` and `aria-label` are required — omitting either causes a TypeScript error.
 
-          ```tsx
-          <IconButton icon={AddIcon} aria-label="Add item" />
-          ```
-
           `aria-label` is the only accessible name. Screen readers read it aloud. Describe the action, not the icon: `aria-label="Delete document"`, not `aria-label="Trash"`.
+        ref:
+          href: ../examples/icon-button-1.tsx
+          rel: source
       - title: Tooltip pairing
-        body: |-
+        description: |-
           Always wrap IconButton in a Tooltip so the label is visible on hover and keyboard focus.
 
-          ```tsx
-          <Tooltip content="Delete document">
-            <IconButton icon={TrashIcon} aria-label="Delete document" tone="critical" />
-          </Tooltip>
-          ```
-
           Don't place a Tooltip on a disabled or loading IconButton. See Tooltip for the rule.
+        ref:
+          href: ../examples/icon-button-2.tsx
+          rel: source
 
 uses:
   - to: icons

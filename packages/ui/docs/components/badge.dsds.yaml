@@ -63,8 +63,8 @@ sections:
         statement: Never put an emoji in a Badge's `text` or `children`. If the badge needs a symbol, use `iconStart` instead..
         checks:
           - href: ../evals/cases.yaml
-            role: agent-test
-        checkedBy: assisted
+            role: classifier
+        checkedBy: discriminative
         refines:
           - to: shared-foundations#no-emojis
         $extensions:

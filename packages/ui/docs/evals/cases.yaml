@@ -98,7 +98,7 @@ cases:
         return <Box padding={2}><Text>Body</Text></Box>
       }
   - kind: violates
-    guidelines: ['button-icon-only-accessible-name', 'icon-only-control-needs-name']
+    guidelines: ['icon-only-control-needs-name']
     code: |
       import { IconButton } from '@sanity/ui-v5'
       import { TrashIcon } from '@sanity/icons/Trash'
@@ -106,7 +106,7 @@ cases:
         return <IconButton icon={TrashIcon} onClick={onDelete} />
       }
   - kind: conforms
-    guidelines: ['button-icon-only-accessible-name', 'icon-only-control-needs-name']
+    guidelines: ['icon-only-control-needs-name']
     code: |
       import { IconButton } from '@sanity/ui-v5'
       import { TrashIcon } from '@sanity/icons/Trash'
@@ -114,12 +114,7 @@ cases:
         return <IconButton icon={TrashIcon} onClick={onDelete} aria-label="Delete item" />
       }
   - kind: violates
-    guidelines:
-      [
-        'button-icon-only-accessible-name',
-        'icon-not-sole-content-of-control',
-        'icon-only-control-needs-name',
-      ]
+    guidelines: ['icon-not-sole-content-of-control', 'icon-only-control-needs-name']
     code: |
       import { Button, Icon } from '@sanity/ui-v5'
       import { EditIcon } from '@sanity/icons/Edit'
@@ -127,12 +122,7 @@ cases:
         return <Button onClick={onEdit}><Icon icon={EditIcon} /></Button>
       }
   - kind: conforms
-    guidelines:
-      [
-        'button-icon-only-accessible-name',
-        'icon-not-sole-content-of-control',
-        'icon-only-control-needs-name',
-      ]
+    guidelines: ['icon-not-sole-content-of-control', 'icon-only-control-needs-name']
     code:
       - |
         import { Button } from '@sanity/ui-v5'

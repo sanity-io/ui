@@ -49,8 +49,8 @@ sections:
           and fails in the browser. To find an icon by purpose, search `docs/icons.dsds.yaml`.
         checks:
           - href: ../evals/cases.yaml
-            role: agent-test
-        checkedBy: assisted
+            role: classifier
+        checkedBy: discriminative
         $extensions:
           io.jev:
             type: boolean
@@ -510,8 +510,8 @@ sections:
           props.
         checks:
           - href: ../evals/cases.yaml
-            role: agent-test
-        checkedBy: assisted
+            role: classifier
+        checkedBy: discriminative
         $extensions:
           io.jev:
             type: boolean
@@ -525,8 +525,8 @@ sections:
           `<td>` or `<fieldset>`, has no props at all. `style` on it is correct.
         checks:
           - href: ../evals/cases.yaml
-            role: agent-test
-        checkedBy: assisted
+            role: classifier
+        checkedBy: discriminative
         $extensions:
           io.jev:
             type: boolean

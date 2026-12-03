@@ -56,26 +56,17 @@ sections:
       - refs:
           - to: forms#programmatic-name-required
             rel: same-as
-  - kind: section
+  - kind: examples
     for: agent
-    freeform:
+    items:
       - title: Examples
-        body: |-
+        description: |-
           A labelled search field that follows a query:
 
-          ```tsx
-          import {SearchInput} from '@sanity/ui'
-
-          <SearchInput
-            aria-label="Search documents"
-            placeholder="Search documents"
-            value={query}
-            onChange={(event) => setQuery(event.currentTarget.value)}
-            loading={isSearching}
-          />
-          ```
-
           The clear button does not need its own handler. Clearing the field runs `onChange` with an empty value.
+        ref:
+          href: ../examples/search-input-1.tsx
+          rel: source
 refs:
   - to: text-input
     rel: relates-to

@@ -20,8 +20,8 @@ sections:
         statement: "Don't use jargon, internal vocabulary or design-speak in user-facing copy, and spell out an acronym the first time it appears. Use short, common words and short sentences. Plain language is an accessibility rule: it serves screen reader users, non-native readers and anyone reading under stress. When a technical term is the only accurate word, explain it in plain words beside it."
         checks:
           - href: ../evals/cases.yaml
-            role: agent-test
-        checkedBy: assisted
+            role: classifier
+        checkedBy: discriminative
         $extensions:
           io.jev:
             type: boolean
@@ -51,8 +51,8 @@ sections:
         statement: 'Name the specific action or destination in every label: buttons, links, menu items and accessible names. Generic labels such as "OK", "Submit", "Confirm", "Done", "Yes", "Go", "Click here", "Read more" and "Get started" don''t say what will happen. Out of context they also sound the same, and screen reader users often move through a page by its list of links and buttons (WCAG 2.4.4). Write "Export as CSV", not "Submit"; "Delete 3 items", not "Confirm"; "Read the upload limits", not "Read more".'
         checks:
           - href: ../evals/cases.yaml
-            role: agent-test
-        checkedBy: assisted
+            role: classifier
+        checkedBy: discriminative
         $extensions:
           io.jev:
             type: boolean

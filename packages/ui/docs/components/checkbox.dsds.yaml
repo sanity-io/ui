@@ -116,23 +116,14 @@ sections:
       - refs:
           - to: forms#border-contrast
             rel: same-as
-  - kind: section
+  - kind: examples
     for: all
-    freeform:
+    items:
       - title: Example — controlled value with a linked label
-        body: |-
-          ```
-          import { Checkbox } from '@sanity/ui'
-
-          <Checkbox
-            id="newsletter"
-            checked={subscribed}
-            onChange={(e) => setSubscribed(e.currentTarget.checked)}
-          />
-          <label htmlFor="newsletter">Subscribe to the newsletter</label>
-          ```
-
-          Use `checked` and `onChange` to control the checkbox from React state. `indeterminate` does not fire `onChange`. Set it imperatively to reflect a mixed group state, and toggle `checked` alongside it from the same handler. The `id` and `htmlFor` pair gives the checkbox its name. Use `aria-label` instead when the text can't be rendered visibly.
+        ref:
+          href: ../examples/checkbox-1.tsx
+          rel: source
+        description: Use `checked` and `onChange` to control the checkbox from React state. `indeterminate` does not fire `onChange`. Set it imperatively to reflect a mixed group state, and toggle `checked` alongside it from the same handler. The `id` and `htmlFor` pair gives the checkbox its name. Use `aria-label` instead when the text can't be rendered visibly.
 alternatives:
   - to: switch
     note: boolean toggle that takes effect immediately

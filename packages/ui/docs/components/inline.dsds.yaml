@@ -18,52 +18,29 @@ sections:
         alternatives:
           - to: h-stack
           - to: flex
-  - kind: section
+  - kind: examples
     for: all
-    freeform:
-      - title: 'Deprecation guide: Inline to HStack'
-        body: |-
+    items:
+      - title: 'Deprecation guide: Inline to HStack (1 of 2)'
+        description: |-
           Inline itself is deprecated in favor of HStack (see the notice at the top of this doc). This is a separate, manual migration — there is no codemod for it.
 
           ### From Inline to HStack
 
           For most cases, replace `Inline` with `HStack`:
-
-          ```
-          {/* Before */}
-          <Inline gap={2}>
-            <Tag>One</Tag>
-            <Tag>Two</Tag>
-          </Inline>
-
-          {/* After */}
-          <HStack gap={2}>
-            <Tag>One</Tag>
-            <Tag>Two</Tag>
-          </HStack>
-          ```
-
+        ref:
+          href: ../examples/inline-1.tsx
+          rel: source
+      - title: 'Deprecation guide: Inline to HStack (2 of 2)'
+        description: |-
           If you used padding props on Inline, add a Box wrapper:
-
-          ```
-          {/* Before */}
-          <Inline gap={2} padding={3}>
-            <Tag>One</Tag>
-            <Tag>Two</Tag>
-          </Inline>
-
-          {/* After */}
-          <Box padding={3}>
-            <HStack gap={2}>
-              <Tag>One</Tag>
-              <Tag>Two</Tag>
-            </HStack>
-          </Box>
-          ```
 
           ### Behavioral difference
 
           Inline wraps each child in a `<div>` with `display: inline-block`. HStack is a flex box with no extra wrappers. Items still flow to a new row: HStack wraps by default, and centers its children on the cross axis.
+        ref:
+          href: ../examples/inline-2.tsx
+          rel: source
 alternatives:
   - to: h-stack
     note: Replaces Inline

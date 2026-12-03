@@ -83,11 +83,11 @@ sections:
           | `[5]` | `1800px` | Large desktop and ultra-wide |
 
           An array has at most six slots; anything past `[5]` is ignored. `undefined` in a slot inherits the previous breakpoint's value only for props that take a keyword or a step: spacing and position steps, `flexDirection`, `flexWrap`, `alignItems`, `justifyContent`, `display`, `overflow`, `radius` and `size`. For props that take a CSS string or a number — `flexBasis`, `width`, `height`, the min and max sizes, the `grid*` template and placement props, `flexGrow`, `flexShrink`, `zIndex` and Text's `truncate` — and for the border, `muted`, `trim` and `fullWidth` toggles, an `undefined` slot resets the prop to its default. Write every slot for those.
-  - kind: section
+  - kind: examples
     for: all
-    freeform:
+    items:
       - title: 1. Spacing scale
-        body: |-
+        description: |-
           Every `padding`, `margin`, `gap`, `rowGap`, and `columnGap` prop maps to a CSS token. Use them — never guess with inline styles.
 
           The steps and their common uses are in the Space scale entry's table (`space`).
@@ -97,115 +97,61 @@ sections:
           - `gap={3}`, {space-3} — standard flex row gaps
           - `padding={3}`, {space-3} — default card / nav item padding
           - `padding={4}`, {space-4} — content area padding
-
-          ```tsx
-          {/* ✗ Undiscoverable pixel values via inline style */}
-          <Box style={{ padding: '12px', gap: '8px' }} />
-
-          {/* ✓ Token-based — scales with user font-size settings */}
-          <Box padding={3} />
-          <Flex gap={2} />
-          ```
-  - kind: section
+        ref:
+          href: ../examples/responsive-20.tsx
+          rel: source
+  - kind: examples
     for: all
-    freeform:
-      - title: 2. Breakpoints and responsive arrays
-        body: |-
+    items:
+      - title: 2. Breakpoints and responsive arrays (1 of 6)
+        description: |-
           See the **Quick reference: breakpoints** table for the pixel values. This section covers syntax and patterns.
 
           ### Syntax
-
-          ```tsx
-          {/* Single value — applies at all breakpoints */}
-          <Box padding={3} />
-
-          {/* Array — different value per breakpoint */}
-          <Box padding={[2, undefined, 3, 4]} />
-          {/*         ^    ^          ^  ^
-                      base 360px      600px 900px   */}
-          ```
-
-          **`undefined` inherits only for keyword and step props.** On `padding`, `gap`, `flexDirection` and the other props that take a keyword or a step, `undefined` skips a breakpoint and keeps the previous value. On a prop that takes a CSS string or a number, such as `flexBasis`, `width` or `gridTemplateColumns`, an `undefined` slot resets the prop to its default at that breakpoint. Write every slot for those props.
-
-          ```tsx
-          {/* ✓ Correct — undefined skips 360px, uses 'row' from 600px up */}
-          <Flex flexDirection={['column', undefined, 'row']} />
-
-          {/* ✗ Wrong — flexBasis falls back to auto from 360px to 599px */}
-          <Box flexBasis={['100%', undefined, '260px']} />
-
-          {/* ✓ Correct — every slot written */}
-          <Box flexBasis={['100%', '100%', '260px']} />
-          ```
-
+        ref:
+          href: ../examples/responsive-14.tsx
+          rel: source
+      - title: 2. Breakpoints and responsive arrays (2 of 6)
+        description: '**`undefined` inherits only for keyword and step props.** On `padding`, `gap`, `flexDirection` and the other props that take a keyword or a step, `undefined` skips a breakpoint and keeps the previous value. On a prop that takes a CSS string or a number, such as `flexBasis`, `width` or `gridTemplateColumns`, an `undefined` slot resets the prop to its default at that breakpoint. Write every slot for those props.'
+        ref:
+          href: ../examples/responsive-15.tsx
+          rel: source
+      - title: 2. Breakpoints and responsive arrays (3 of 6)
+        description: |-
           ### Common responsive patterns
 
           **Layout direction — column on mobile, row on desktop:**
-          ```tsx
-          <Flex flexDirection={['column', undefined, 'row']} gap={[2, undefined, 4]}>
-            <Box flexBasis={['100%', '100%', '260px']} flexShrink={0}>Sidebar</Box>
-            <Box flexGrow={1} minWidth="0">Content</Box>
-          </Flex>
-          ```
-
-          **Padding — tighter on mobile:**
-          ```tsx
-          <Box padding={[2, undefined, 4]}>
-            {/* 8px on mobile, 20px on 600px+ */}
-          </Box>
-          ```
-
-          **Text size — larger at wider viewports:**
-          ```tsx
-          <Heading as="h1" size={[1, undefined, undefined, 3]} />
-          {/* size 1 on mobile, size 3 on 900px+ */}
-          ```
-
-          **Alignment — centered on mobile, start on desktop:**
-          ```tsx
-          <Text align={['center', undefined, 'start']} />
-          ```
-  - kind: section
+        ref:
+          href: ../examples/responsive-16.tsx
+          rel: source
+      - title: 2. Breakpoints and responsive arrays (4 of 6)
+        description: '**Padding — tighter on mobile:**'
+        ref:
+          href: ../examples/responsive-17.tsx
+          rel: source
+      - title: 2. Breakpoints and responsive arrays (5 of 6)
+        description: '**Text size — larger at wider viewports:**'
+        ref:
+          href: ../examples/responsive-18.tsx
+          rel: source
+      - title: 2. Breakpoints and responsive arrays (6 of 6)
+        description: '**Alignment — centered on mobile, start on desktop:**'
+        ref:
+          href: ../examples/responsive-19.tsx
+          rel: source
+  - kind: examples
     for: all
-    freeform:
-      - title: 3. 320px reflow (WCAG 1.4.10)
-        body: |-
+    items:
+      - title: 3. 320px reflow (WCAG 1.4.10) (1 of 4)
+        description: |-
           Layouts must work at 320px with no horizontal scrolling. This section covers two responsive-specific cases: the wrap that never triggers, and the overlay-sidebar alternative.
 
           ### Fixed sidebar widths — the wrap that never triggers
-
-          ```tsx
-          {/* ✗ FAILS — sidebar won't collapse below 260px (no flexWrap, no flexShrink) */}
-          <Flex>
-            <Box width="260px" flexShrink={0}>Sidebar</Box>
-            <Box flexGrow={1}>Content</Box>
-          </Flex>
-
-          {/* ✗ ALSO FAILS — flexWrap is set, but the wrap never triggers at 375px */}
-          <Flex flexWrap="wrap" minHeight="100vh">
-            <Box width="260px">Sidebar</Box>
-            <Box flexGrow={1} minWidth="0">Content</Box>
-          </Flex>
-
-          {/* ✓ PASSES — both children claim a full row at narrow widths; sidebar takes 260px from 900px up */}
-          <Flex flexWrap="wrap" minHeight="100vh">
-            <Box
-              flexBasis={['100%', '100%', '100%', '260px']}
-              flexShrink={0}
-            >
-              Sidebar
-            </Box>
-            <Box
-              flexBasis={['100%', '100%', '100%', '0']}
-              flexGrow={1}
-              minWidth="0"
-              overflow="hidden"
-            >
-              Content
-            </Box>
-          </Flex>
-          ```
-
+        ref:
+          href: ../examples/responsive-10.tsx
+          rel: source
+      - title: 3. 320px reflow (WCAG 1.4.10) (2 of 4)
+        description: |-
           **Why "ALSO FAILS" fails.** At 375px, the 260px sidebar and main column fit on one row. The main column gets only 115px. `flexWrap` moves a child to a new row only when it can't fit. Here the sizes sum to less than the viewport, so no wrap occurs.
 
           **The fix needs responsive `flexBasis` on both children.** At narrow widths both children want a full row (basis `"100%"`), summing to 200% and forcing the wrap. At a desktop breakpoint the sidebar wants `"260px"` and main wants `"0"` plus `flexGrow`, and they sit side-by-side.
@@ -222,62 +168,11 @@ sections:
           ### Mobile navigation: popover instead of stack
 
           For app shells with sidebars hidden by default on mobile, put the nav in a Popover opened from a menu button. This is the standard for mobile navigation. The browser handles Escape and outside clicks. Requires React state for `isDesktop` plus `window.matchMedia`, not pure CSS. The example below shows only the nav logic.
-
-          ```tsx
-          import { useEffect, useState } from 'react'
-          import type { ReactNode } from 'react'
-          import { Box, Flex, IconButton, Popover } from '@sanity/ui'
-          import { MenuIcon } from '@sanity/icons/Menu'
-
-          const DESKTOP_QUERY = '(min-width: 900px)'
-          const NAV_ID = 'app-nav'
-
-          function matchesDesktop() {
-            return typeof window !== 'undefined' && window.matchMedia(DESKTOP_QUERY).matches
-          }
-
-          const closeNav = () => document.getElementById(NAV_ID)?.hidePopover()
-
-          function AppShell({ nav, children }: { nav: (closeNav: () => void) => ReactNode; children: ReactNode }) {
-            const [isDesktop, setIsDesktop] = useState(matchesDesktop)
-
-            useEffect(() => {
-              const mq = window.matchMedia(DESKTOP_QUERY)
-              const onChange = (e: MediaQueryListEvent) => {
-                setIsDesktop(e.matches)
-                if (e.matches) closeNav() // the inline nav replaces the Popover on desktop
-              }
-              mq.addEventListener('change', onChange)
-              return () => mq.removeEventListener('change', onChange)
-            }, [])
-
-            const navContent = (
-              <Box as="nav" aria-label="Main navigation" padding={2}>
-                {nav(closeNav)}
-              </Box>
-            )
-
-            return (
-              <Flex minHeight="100vh">
-                {isDesktop && (
-                  <Flex flexDirection="column" flexBasis="260px" flexShrink={0} tone="neutral" borderRight overflowY="auto">
-                    {navContent}
-                  </Flex>
-                )}
-
-                <Flex as="main" id="main" flexGrow={1} flexBasis="0" minWidth="0" overflow="hidden">
-                  {!isDesktop && (
-                    <Popover id={NAV_ID} placement="bottom-start" content={navContent}>
-                      <IconButton icon={MenuIcon} level="tertiary" aria-label="Show navigation" />
-                    </Popover>
-                  )}
-                  {children}
-                </Flex>
-              </Flex>
-            )
-          }
-          ```
-
+        ref:
+          href: ../examples/responsive-11.tsx
+          rel: source
+      - title: 3. 320px reflow (WCAG 1.4.10) (3 of 4)
+        description: |-
           **Why each piece matters:**
 
           - `DESKTOP_QUERY = '(min-width: 900px)'` matches the §2 breakpoint table at index `[3]` ("tablet / small laptop"). Below 900px is "tablet and mobile."
@@ -298,56 +193,32 @@ sections:
           ### Secondary panels: the same rule applies
 
           The popover pattern governs the primary sidebar. The same rule applies to every secondary panel — inspector panels, detail drawers, filter columns. Any panel that should be hidden on mobile must initialize with `matchesDesktop()`, not `true`.
-
-          ```tsx
-          {/* ✗ Inspector stays open on mobile — never hides */}
-          const [inspectorOpen, setInspectorOpen] = useState(true)
-
-          {/* ✓ Inspector defaults to closed on mobile, open on desktop */}
-          const [inspectorOpen, setInspectorOpen] = useState(matchesDesktop)
-          ```
-
+        ref:
+          href: ../examples/responsive-12.tsx
+          rel: source
+      - title: 3. 320px reflow (WCAG 1.4.10) (4 of 4)
+        description: |-
           The `onChange` handler should close all such panels when the viewport narrows:
 
-          ```tsx
-          const onChange = (e: MediaQueryListEvent) => {
-            setIsDesktop(e.matches)
-            if (!e.matches) {
-              setSidebarOpen(false)
-              setInspectorOpen(false) // close every secondary panel on resize to mobile
-            }
-          }
-          ```
-
           Toggle buttons for secondary panels follow the same rule as the menu button: gate them on `!isDesktop` if the panel should only be togglable on mobile and tablet.
-  - kind: section
+        ref:
+          href: ../examples/responsive-13.tsx
+          rel: source
+  - kind: examples
     for: all
-    freeform:
-      - title: 4. Responsive Grid columns
-        body: |-
-          Grid's `gridTemplateColumns` prop accepts a responsive array. Use `fr` units and `repeat()` — never hardcode pixel widths.
-
-          ```tsx
-          {/* ✓ 1 column on mobile, 2 on tablet, 3 on desktop */}
-          <Grid
-            gridTemplateColumns={['1fr', '1fr', '1fr 1fr', 'repeat(3, 1fr)']}
-            gap={3}
-          >
-            {items.map(item => (
-              <Card key={item.id}>{item.title}</Card>
-            ))}
-          </Grid>
-          ```
-
-          **Use `minmax()` for fluid grids that don't require exact breakpoints:**
-          ```tsx
-          {/* Auto-fills columns, minimum 240px each, maximum 1fr */}
-          <Grid
-            gridTemplateColumns="repeat(auto-fill, minmax(240px, 1fr))"
-            gap={3}
-          >
-          ```
-
+    items:
+      - title: 4. Responsive Grid columns (1 of 3)
+        description: Grid's `gridTemplateColumns` prop accepts a responsive array. Use `fr` units and `repeat()` — never hardcode pixel widths.
+        ref:
+          href: ../examples/responsive-7.tsx
+          rel: source
+      - title: 4. Responsive Grid columns (2 of 3)
+        description: "**Use `minmax()` for fluid grids that don't require exact breakpoints:**"
+        ref:
+          href: ../examples/responsive-8.tsx
+          rel: source
+      - title: 4. Responsive Grid columns (3 of 3)
+        description: |-
           **Common column patterns:**
 
           | Layout | `gridTemplateColumns` |
@@ -359,19 +230,14 @@ sections:
           | Auto-fill fluid | `'repeat(auto-fill, minmax(240px, 1fr))'` |
 
           **`gridColumn` on children for spanning:**
-          ```tsx
-          {/* Featured item spans all 3 columns */}
-          <Grid gridTemplateColumns="repeat(3, 1fr)" gap={3}>
-            <Box gridColumn="1 / -1"><Card>Featured</Card></Box>
-            <Card>Item A</Card>
-            <Card>Item B</Card>
-          </Grid>
-          ```
-  - kind: section
+        ref:
+          href: ../examples/responsive-9.tsx
+          rel: source
+  - kind: examples
     for: all
-    freeform:
-      - title: '5. Sizing: width, minWidth, maxWidth'
-        body: |-
+    items:
+      - title: '5. Sizing: width, minWidth, maxWidth (1 of 3)'
+        description: |-
           Prefer `min-width` and `max-width` over fixed `width` whenever content may overflow or the container needs to collapse responsively.
 
           ### Width vs minWidth vs maxWidth
@@ -386,49 +252,19 @@ sections:
           ### `minWidth="0"` on flex children
 
           This is the most commonly missed prop. By default, a flex child's minimum size is its content size — it won't shrink below the longest word in a heading. Setting `minWidth="0"` allows the child to shrink past its content size, enabling text truncation and preventing overflow.
-
-          ```tsx
-          {/* ✗ Long heading in flex row pushes layout past viewport */}
-          <Flex gap={3}>
-            <Heading as="h2">A very long document title that overflows</Heading>
-            <IconButton icon={CloseIcon} aria-label="Close" />
-          </Flex>
-
-          {/* ✓ Heading container can shrink; text truncates instead of overflowing */}
-          <Flex gap={3}>
-            <Box flexGrow={1} minWidth="0">
-              <Heading as="h2" truncate={1}>A very long document title that overflows</Heading>
-            </Box>
-            <Box flexShrink={0}>
-              <IconButton icon={CloseIcon} aria-label="Close" />
-            </Box>
-          </Flex>
-          ```
-
+        ref:
+          href: ../examples/responsive-4.tsx
+          rel: source
+      - title: '5. Sizing: width, minWidth, maxWidth (2 of 3)'
+        description: |-
           ### When a positive `minWidth` is the right choice
 
           `minWidth="0"` lets a flex child shrink to nothing. For "let this row wrap when content can't fit on one line," use a positive `minWidth`:
-
-          ```tsx
-          {/* ✗ minWidth="0" lets the title squash to nothing and overlap the actions */}
-          <Flex gap={2}>
-            <Box flexGrow={1} minWidth="0">
-              <Heading as="h2">Document title</Heading>
-            </Box>
-            <Button text="Edit" />
-            <Button text="Delete" />
-          </Flex>
-
-          {/* ✓ minWidth="200px" forces the row to wrap when content can't fit */}
-          <Flex gap={2} flexWrap="wrap">
-            <Box flexGrow={1} minWidth="200px">
-              <Heading as="h2">Document title</Heading>
-            </Box>
-            <Button text="Edit" />
-            <Button text="Delete" />
-          </Flex>
-          ```
-
+        ref:
+          href: ../examples/responsive-5.tsx
+          rel: source
+      - title: '5. Sizing: width, minWidth, maxWidth (3 of 3)'
+        description: |-
           **Decision rule:**
 
           - Truncate text to one line: `minWidth="0"` plus `truncate={1}` on the heading or text.
@@ -442,65 +278,30 @@ sections:
           | `minHeight="100vh"` | Container is at least 100vh but grows when stacked content is taller |
 
           Always use `minHeight="100vh"` on the outermost layout container. `height="100vh"` is appropriate only when the container must scroll internally (for example, a sidebar with `overflowY="auto"`).
-
-          ```tsx
-          {/* ✗ Sidebar stacks above content but container clips at 100vh */}
-          <Flex flexWrap="wrap" height="100vh">
-
-          {/* ✓ Container grows to fit stacked content at narrow widths */}
-          <Flex flexWrap="wrap" minHeight="100vh">
-          ```
-  - kind: section
+        ref:
+          href: ../examples/responsive-6.tsx
+          rel: source
+  - kind: examples
     for: all
-    freeform:
-      - title: 6. Text overflow
-        body: |-
+    items:
+      - title: 6. Text overflow (1 of 2)
+        description: |-
           Use the `truncate` prop on `Text`, `Heading`, and `Eyebrow` to limit text to a set number of lines. `truncate={1}` clips to one line with an ellipsis using `text-overflow`. Values above `1` clamp with CSS `-webkit-line-clamp`. Both work inside flex and grid containers.
 
           Truncate metadata and support labels only: titles, file names, authors, dates. Never truncate body text, including a preview of it in a list row. Clipping changes meaning. In a list row, show the title and metadata, and leave the body for the detail view.
-
-          ```tsx
-          {/* ✗ Inline overflow styles bypass the spacing scale and break in flex containers */}
-          <Heading
-            as="h2"
-            style={{ overflow: 'hidden', whiteSpace: 'nowrap', textOverflow: 'ellipsis' }}
-          >
-            Long title
-          </Heading>
-
-          {/* ✓ Single-line truncation */}
-          <Heading as="h2" truncate={1}>Long title</Heading>
-
-          {/* ✓ Multi-line clamp on a long title in a list row */}
-          <Text size={1} weight="semibold" truncate={2}>
-            {document.title}
-          </Text>
-
-          {/* ✗ Clamped body text. The preview cuts the sentence mid-thought. */}
-          <Text size={1} truncate={2} as="p">
-            {document.bodyPreview}
-          </Text>
-
-          {/* ✓ The row shows the title and metadata. The body stays in the detail view. */}
-          <VStack gap={2}>
-            <Text size={1} weight="semibold" truncate={1}>{document.title}</Text>
-            <Text size={1} muted truncate={1}>{document.author} · {document.updatedAt}</Text>
-          </VStack>
-          ```
-
-          **`truncate` accepts a responsive array** — you can show more lines on wider viewports:
-
-          ```tsx
-          {/* A title: 1 line on mobile, 2 on tablet, unclamped on desktop */}
-          <Text size={1} weight="semibold" truncate={[1, 1, 2]}>
-            {document.title}
-          </Text>
-          ```
-  - kind: section
+        ref:
+          href: ../examples/responsive-2.tsx
+          rel: source
+      - title: 6. Text overflow (2 of 2)
+        description: '**`truncate` accepts a responsive array** — you can show more lines on wider viewports:'
+        ref:
+          href: ../examples/responsive-3.tsx
+          rel: source
+  - kind: examples
     for: all
-    freeform:
+    items:
       - title: 7. Inline styles — when they are and are not appropriate
-        body: |-
+        description: |-
           In nearly every case where an inline style appears in generated code, a prop or component already handles it.
 
           ### Never use inline styles for these — use the prop instead
@@ -527,17 +328,9 @@ sections:
           ### When inline styles are acceptable
 
           Inline styles are appropriate only for values that have no prop equivalent and cannot be expressed with a spacing token:
-
-          ```tsx
-          {/* Acceptable — no prop for arbitrary string-based grid template */}
-          <Grid style={{ gridTemplateColumns: 'auto 1fr auto' }} />
-
-          {/* Acceptable — position offsets for custom absolute positioned elements */}
-          <Box position="absolute" style={{ top: '50%', transform: 'translateY(-50%)' }} />
-
-          {/* Acceptable — CSS custom property override for a specific instance */}
-          <Box style={{ '--border-color': 'var(--blue-500)' }} />
-          ```
+        ref:
+          href: ../examples/responsive-1.tsx
+          rel: source
   - kind: section
     for: all
     freeform:
