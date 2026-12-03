@@ -5,7 +5,7 @@
   docCoverage: false
   context:
     docs:
-      - path: ui/guides/installation
+      - path: ui/guides/getting-started
         reason: 'Import order (polyfills, then the v5 stylesheet, then your own global CSS) and the cascade model: only the global reset sits in the sui.global layer, component styles are unlayered so the later import wins at equal specificity'
       - path: ui/guides/migrating-v3-to-v5
         reason: 'v5 styling notes restating that only the global reset is layered in sui.global and component styles are not'

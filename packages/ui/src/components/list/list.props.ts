@@ -1,21 +1,25 @@
-import type React from 'react'
+import type {ComponentProps, ReactNode, ElementType} from 'react'
 
 import {type GapProps, gapProps} from '../../props/gap'
 import {heightProps} from '../../props/height'
 import {paddingProps} from '../../props/padding'
-import {DENSITY, type Density} from '../../types/Density'
+import {BUTTON_DENSITY, type ButtonDensity} from '../../types/Button'
 import type {InteractiveAs} from '../../types/Interactive'
 import type {ListTag} from '../../types/List'
-import {type PropDef} from '../../types/PropDef'
+import type {Polymorphic} from '../../types/Polymorphic'
+import type {PropDef} from '../../types/PropDef'
 import type {Responsive} from '../../types/Responsive'
 
 /** @beta */
-export interface ListProps<T extends ListTag = 'ul'> extends Pick<GapProps, 'gap'> {
-  /**
-   * HTML element to render.
-   */
-  as?: T
-}
+export type ListProps<T extends ListTag = 'ul'> = Polymorphic<
+  T,
+  Pick<GapProps, 'gap'> & {
+    /**
+     * HTML element to render.
+     */
+    as?: T
+  }
+>
 
 export const listProps: Record<string, PropDef> = {
   as: {
@@ -25,30 +29,57 @@ export const listProps: Record<string, PropDef> = {
 }
 
 /** @beta */
-export interface ListItemProps extends React.ComponentProps<'li'> {
-  /**
-   * Sets horizontal padding, gap, and minimum row height together.
-   */
-  density?: Responsive<Density>
-  /**
-   * Slot at the left edge of the row.
-   */
-  start?: React.ReactNode
-  /**
-   * Slot at the right edge of the row.
-   */
-  end?: React.ReactNode
-}
+export interface ListItemProps extends ComponentProps<'li'> {}
 
-export const listItemProps: Record<string, PropDef> = {
+/** @beta */
+export type ListItemButtonProps<T extends ElementType = 'button'> = Polymorphic<
+  T,
+  {
+    /**
+     * Element or component to render for the press target.
+     */
+    as?: InteractiveAs<T>
+    /**
+     * Marks the row as the current selection.
+     */
+    current?: boolean
+    /**
+     * Sets horizontal padding, gap, and minimum row height together.
+     */
+    density?: Responsive<ButtonDensity>
+    /**
+     * Slot at the left edge of the row.
+     */
+    start?: ReactNode
+    /**
+     * Slot at the right edge of the row.
+     */
+    end?: ReactNode
+    /**
+     * Main label.
+     */
+    text?: ReactNode
+    /**
+     * Text below the title.
+     */
+    subtext?: ReactNode
+  }
+>
+
+export const listButtonProps: Record<string, PropDef> = {
+  as: {
+    type: 'string',
+  },
+  current: {
+    type: 'boolean',
+  },
   density: {
     type: 'composite',
-    values: DENSITY,
+    values: BUTTON_DENSITY,
     composition: {
       gap: {
         propDef: gapProps['gap'] as PropDef,
         mapping: {
-          compact: 2,
           regular: 2,
           loose: 3,
         },
@@ -56,15 +87,13 @@ export const listItemProps: Record<string, PropDef> = {
       minHeight: {
         propDef: heightProps['minHeight'] as PropDef,
         mapping: {
-          compact: '33px',
-          regular: '37px',
-          loose: '45px',
+          regular: '25px',
+          loose: '33px',
         },
       },
-      paddingX: {
+      padding: {
         propDef: paddingProps['padding'] as PropDef,
         mapping: {
-          compact: 1,
           regular: 2,
           loose: 3,
         },
@@ -77,54 +106,13 @@ export const listItemProps: Record<string, PropDef> = {
   start: {
     type: 'string',
   },
+  text: {
+    type: 'string',
+  },
+  subtext: {
+    type: 'string',
+  },
 }
 
 /** @beta */
-export interface ListButtonItemProps<T extends React.ElementType = 'button'> extends ListItemProps {
-  /**
-   * Element or component to render for the press target.
-   */
-  as?: InteractiveAs<T>
-  /**
-   * Marks the row as the current selection.
-   */
-  selected?: boolean
-}
-
-export const listButtonItemProps: Record<string, PropDef> = {
-  as: {
-    type: 'string',
-  },
-  selected: {
-    type: 'boolean',
-  },
-  ...listItemProps,
-}
-
-/** @beta */
-export interface ListItemTextProps<T extends React.ElementType = 'div'> {
-  /**
-   * HTML element to render.
-   */
-  as?: T
-  /**
-   * Main label.
-   */
-  title?: React.ReactNode
-  /**
-   * Text below the title.
-   */
-  subtitle?: React.ReactNode
-}
-
-export const listItemTextProps: Record<string, PropDef> = {
-  as: {
-    type: 'string',
-  },
-  title: {
-    type: 'string',
-  },
-  subtitle: {
-    type: 'string',
-  },
-}
+export interface ListImageProps extends ComponentProps<'img'> {}

@@ -1,5 +1,56 @@
 # @sanity/ui
 
+## 5.0.0-alpha.29
+
+### Patch Changes
+
+- 80871cd: feat: add density prop to Badge
+- 888f92f: fix: apply tone to Badge icon and text
+- 0d5b46e: add trim prop and flex shrink 0 styling to icon component
+- b2e27e8: delete indicator and indicator stack, add --link-color variable, add text trim to avatar and avatar stack, make form element density responsive, move tooltip from beta to public
+- e7b967c: add menu component and menu.content, menu.button, menu.submenu, and menu.divider subcomponents
+
+## 5.0.0-alpha.28
+
+### Patch Changes
+
+- 967d824: Updates to docs to align with recent component changes
+
+## 5.0.0-alpha.27
+
+### Patch Changes
+
+- f6623c2: fixes black token value and updates tab contrast
+- fae486b: Stop forwarding undefined and null layout props to the DOM.
+
+## 5.0.0-alpha.26
+
+### Patch Changes
+
+- 978a60c: adds new SearchInput component
+- f0d8652: fixes for visually hidden visibleOnFocus prop styling, tone with default types, and generating classnames for responsive arrays that include null or undefined
+
+## 5.0.0-alpha.25
+
+### Patch Changes
+
+- 3e152aa: ensure polymorphic component prop type exports include default props
+
+## 5.0.0-alpha.24
+
+### Patch Changes
+
+- b01f42b: update tokens and remove weight on eyebrow component
+- 4e28b3f: various design updates and fixes for Button
+- d7964f3: add fullBleed prop and update styling in popover
+- 0f32566: updates to various colour tokens deriving from design reviews
+
+## 5.0.0-alpha.23
+
+### Patch Changes
+
+- ba3e618: initial commits for docs
+
 ## 5.0.0-alpha.22
 
 ### Patch Changes

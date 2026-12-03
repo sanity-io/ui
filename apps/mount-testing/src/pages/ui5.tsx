@@ -20,13 +20,12 @@ import {
   HStack,
   Icon,
   IconButton,
-  Indicator,
-  IndicatorStack,
   KBD,
   Link,
   List,
   PressArea,
   Radio,
+  SearchInput,
   Select,
   SkipToContent,
   Spinner,
@@ -39,6 +38,8 @@ import {
   TooltipGroup,
   VisuallyHidden,
   VStack,
+  Popover,
+  Menu,
 } from '@sanity/ui'
 import {Profiler} from 'react'
 
@@ -239,6 +240,13 @@ export default function Ui5() {
         ))}
       </Profiler>
 
+      <h2>{count} SearchInputs</h2>
+      <Profiler id="SearchInput" onRender={handleOnRender}>
+        {iterator.map((i) => (
+          <SearchInput key={i} aria-label="Search" />
+        ))}
+      </Profiler>
+
       <h2>{count} Links</h2>
       <Profiler id="Link" onRender={handleOnRender}>
         {iterator.map((i) => (
@@ -261,23 +269,6 @@ export default function Ui5() {
       <Profiler id="Spinner" onRender={handleOnRender}>
         {iterator.map((i) => (
           <Spinner key={i} />
-        ))}
-      </Profiler>
-
-      <h2>{count} Indicators</h2>
-      <Profiler id="Indicator" onRender={handleOnRender}>
-        {iterator.map((i) => (
-          <Indicator key={i} tone="critical" label="Indicator" />
-        ))}
-      </Profiler>
-
-      <h2>{count} IndicatorStacks</h2>
-      <Profiler id="IndicatorStack" onRender={handleOnRender}>
-        {iterator.map((i) => (
-          <IndicatorStack key={i}>
-            <Indicator tone="critical" label="Critical" />
-            <Indicator tone="positive" label="Positive" />
-          </IndicatorStack>
         ))}
       </Profiler>
 
@@ -315,8 +306,12 @@ export default function Ui5() {
       <Profiler id="List" onRender={handleOnRender}>
         {iterator.map((i) => (
           <List key={i}>
-            <List.Item end={<Icon size={1} icon={EditIcon} />}>
-              <List.ItemText title="Item title" subtitle="Item subtitle" />
+            <List.Item>
+              <List.ItemButton
+                end={<Icon size={1} icon={EditIcon} />}
+                text="Item title"
+                subtext="Item subtitle"
+              />
             </List.Item>
           </List>
         ))}
@@ -396,6 +391,41 @@ export default function Ui5() {
               </Box>
             </Flex>
           </Card>
+        ))}
+      </Profiler>
+
+      <h2>{count} Popover</h2>
+      <Profiler id="Popover" onRender={handleOnRender}>
+        {iterator.map((i) => (
+          <Popover key={i} content="Popover Content">
+            <Button level="tertiary" text="Open Popover" />
+          </Popover>
+        ))}
+      </Profiler>
+
+      <h2>{count} Menu</h2>
+      <Profiler id="Menu" onRender={handleOnRender}>
+        {iterator.map((i) => (
+          <Menu
+            key={i}
+            menu={
+              <Menu.Content aria-label="Menu">
+                <Menu.Button text="Item 1" />
+                <Menu.Divider />
+                <Menu.Submenu
+                  menu={
+                    <Menu.Content aria-label="Submenu">
+                      <Menu.Button text="Submenu Item 1" />
+                    </Menu.Content>
+                  }
+                >
+                  <Menu.Button text="Open Submenu" />
+                </Menu.Submenu>
+              </Menu.Content>
+            }
+          >
+            <Button level="tertiary" text="Open Menu" />
+          </Menu>
         ))}
       </Profiler>
     </div>

@@ -1,4 +1,0 @@
-.sui-Indicator[class*='sui-tone'] {
-  --indicator-background: var(--separator-high);
-  background-color: var(--indicator-background);
-}

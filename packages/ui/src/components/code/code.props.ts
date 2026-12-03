@@ -1,10 +1,13 @@
-import {marginProps} from '../../props/margin'
+import type {ComponentPropsWithRef} from 'react'
+
+import {marginProps, type MarginProps} from '../../props/margin'
 import {type TypographyProps, typographyProps} from '../../props/typography'
 import {CODE_SIZE, type CodeSize} from '../../types/Code'
-import {type PropDef} from '../../types/PropDef'
+import type {PropDef} from '../../types/PropDef'
 import type {Responsive} from '../../types/Responsive'
 
-interface CodeBaseProps extends Omit<TypographyProps, 'align' | 'truncate' | 'tone' | 'weight'> {
+interface CodeBaseProps
+  extends MarginProps, Omit<TypographyProps, 'align' | 'truncate' | 'weight'> {
   /**
    * Refractor language for syntax highlighting.
    */
@@ -23,10 +26,10 @@ export type CodeProps =
        * @remarks Block code is wrapped in a `<pre>` tag.
        */
       inline?: false
-    } & Omit<React.ComponentPropsWithRef<'pre'>, keyof CodeBaseProps>)
+    } & Omit<ComponentPropsWithRef<'pre'>, keyof CodeBaseProps>)
   | (CodeBaseProps & {
       inline: true
-    } & Omit<React.ComponentPropsWithRef<'span'>, keyof CodeBaseProps>)
+    } & Omit<ComponentPropsWithRef<'span'>, keyof CodeBaseProps>)
 
 export const codeProps: Record<string, PropDef> = {
   inline: {

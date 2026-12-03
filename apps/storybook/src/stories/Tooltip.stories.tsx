@@ -1,5 +1,5 @@
 import type {Meta, StoryObj} from '@storybook/react-vite'
-import {expect, userEvent, waitFor} from 'storybook/test'
+import {expect, screen, userEvent, waitFor} from 'storybook/test'
 import {Tooltip as TooltipV3} from 'ui3'
 
 import {Button} from '../../../../packages/ui/src/components/button/Button'
@@ -109,6 +109,29 @@ export const Placements: Story = {
   },
 }
 
+export const WithPortal: Story = {
+  render: (props) => (
+    <Tooltip {...props} content="Tooltip Content" portal>
+      <Button text="Open Tooltip" />
+    </Tooltip>
+  ),
+  play: async ({canvas}) => {
+    const trigger = await canvas.findByRole('button', {name: 'Open Tooltip'})
+
+    await userEvent.tab()
+
+    await waitFor(
+      async () => {
+        await expect(await screen.findByText('Tooltip Content')).toBeVisible()
+      },
+      {timeout: 750},
+    )
+
+    await userEvent.click(trigger)
+    trigger.blur()
+  },
+}
+
 export const WithPopover: Story = {
   render: (props) => (
     <Tooltip {...props} anchorName="tooltip-popover" content="Tooltip Content">
@@ -119,34 +142,13 @@ export const WithPopover: Story = {
   ),
   play: async ({canvas}) => {
     const trigger = await canvas.findByRole('button', {name: 'Open Tooltip or Popover'})
-    const tooltip = await canvas.findByText('Tooltip Content')
-    const popover = await canvas.findByText('Popover Content')
-
     await userEvent.tab()
-
-    await waitFor(
-      async () => {
-        await expect(tooltip).toBeVisible()
-      },
-      {timeout: 750},
-    )
-
+    const tooltip = await canvas.findByText('Tooltip Content')
+    await waitFor(async () => await expect(tooltip).toBeVisible(), {timeout: 750})
     await userEvent.click(trigger)
-
-    await waitFor(
-      async () => {
-        await expect(tooltip).not.toBeVisible()
-      },
-      {timeout: 250},
-    )
-
-    await waitFor(
-      async () => {
-        await expect(popover).toBeVisible()
-      },
-      {timeout: 500},
-    )
-
+    const popover = await canvas.findByText('Popover Content')
+    await waitFor(async () => await expect(tooltip).not.toBeVisible(), {timeout: 250})
+    await waitFor(async () => await expect(popover).toBeVisible(), {timeout: 500})
     await userEvent.click(trigger)
     trigger.blur()
   },

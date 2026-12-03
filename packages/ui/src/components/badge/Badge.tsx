@@ -1,5 +1,5 @@
 import clsx from 'clsx'
-import {isValidElement, type ComponentPropsWithRef, type ElementType} from 'react'
+import {isValidElement, type ElementType} from 'react'
 
 import {getProps} from '../../utils/getProps'
 import {suffixClassName} from '../../utils/suffixClassName'
@@ -11,9 +11,10 @@ const badgeClassName = suffixClassName('sui-Badge')
 
 /** @public */
 export function Badge<T extends ElementType = 'span'>({
+  density = 'regular',
   tone = 'neutral',
   ...props
-}: BadgeProps<T> & Omit<ComponentPropsWithRef<T>, keyof BadgeProps<T>>) {
+}: BadgeProps<T>) {
   const {
     as,
     children,
@@ -25,7 +26,8 @@ export function Badge<T extends ElementType = 'span'>({
   } = getProps({tone, ...props}, badgeProps)
   const Component = as || 'span'
 
-  const paddingClasses = IconStart ? 'sui-p1' : 'sui-px2 sui-py1'
+  const isCompact = density === 'compact'
+  const paddingClasses = IconStart || isCompact ? 'sui-p1' : 'sui-px2 sui-py1'
 
   const badgeClasses = clsx(
     badgeClassName,
@@ -38,10 +40,10 @@ export function Badge<T extends ElementType = 'span'>({
         (isValidElement(IconStart) ? (
           IconStart
         ) : (
-          <Icon icon={IconStart} marginX={-1} marginY={-2} size={0} />
+          <Icon icon={IconStart} marginX={-1} marginY={-2} size={0} tone={tone} />
         ))}
       {text && (
-        <Text size={1} trim>
+        <Text size={isCompact ? 0 : 1} tone={tone} trim>
           {text}
         </Text>
       )}

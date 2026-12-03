@@ -89,7 +89,7 @@ function TooltipRoot({
   )
 }
 
-/** @beta */
+/** @public */
 export const Tooltip = Object.assign(TooltipRoot, {
   forwardsTriggerProps: true,
 }) as typeof TooltipRoot

@@ -1,5 +1,6 @@
 import 'ui4/styles.css'
 import {AddIcon} from '@sanity/icons/Add'
+import {SearchIcon} from '@sanity/icons/Search'
 import {Profiler} from 'react'
 import {
   Avatar,
@@ -31,6 +32,8 @@ import {
   ThemeProvider,
 } from 'ui4'
 import {Code} from 'ui4/code'
+import {Menu, MenuButton, MenuDivider, MenuGroup, MenuItem} from 'ui4/menu'
+import {Popover} from 'ui4/popover'
 import {buildTheme} from 'ui4/theme'
 import {Tooltip} from 'ui4/tooltip'
 
@@ -225,6 +228,13 @@ export default function Ui4() {
         ))}
       </Profiler>
 
+      <h2>{count} SearchInputs</h2>
+      <Profiler id="SearchInput" onRender={handleOnRender}>
+        {iterator.map((i) => (
+          <TextInput key={i} aria-label="Search" icon={SearchIcon} clearButton />
+        ))}
+      </Profiler>
+
       <h2>{count} Spinners</h2>
       <Profiler id="Spinner" onRender={handleOnRender}>
         {iterator.map((i) => (
@@ -311,6 +321,35 @@ export default function Ui4() {
               </Box>
             </Flex>
           </Card>
+        ))}
+      </Profiler>
+
+      <h2>{count} Popover</h2>
+      <Profiler id="Popover" onRender={handleOnRender}>
+        {iterator.map((i) => (
+          <Popover key={i} content="Popover Content">
+            <Button mode="bleed" text="Open Popover" />
+          </Popover>
+        ))}
+      </Profiler>
+
+      <h2>{count} Menu</h2>
+      <Profiler id="Menu" onRender={handleOnRender}>
+        {iterator.map((i) => (
+          <MenuButton
+            key={i}
+            id="menu"
+            button={<Button mode="bleed" text="Open Menu" />}
+            menu={
+              <Menu>
+                <MenuItem text="Item 1" />
+                <MenuDivider />
+                <MenuGroup text="Open Submenu">
+                  <MenuItem text="Submenu Item 1" />
+                </MenuGroup>
+              </Menu>
+            }
+          />
         ))}
       </Profiler>
     </ThemeProvider>

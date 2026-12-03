@@ -2,6 +2,16 @@
 
 The next version of Sanity's component library. Faster, simpler, and built on CSS instead of styled-components.
 
+## Documentation
+
+The documentation ships in this package:
+
+- `llms.txt` lists every document. Start there.
+- `docs/` holds the documents. Each one is a DSDS file, written as YAML.
+- `skills/` holds the agent skills for building with Sanity UI 5.
+
+Read them from `node_modules/@sanity/ui/`.
+
 ## What's different from v3
 
 - **CSS classes instead of styled-components.** No runtime style generation. Smaller bundles, faster renders.
@@ -206,10 +216,4 @@ Menu, Dialog, TextInput, Select, Stack, Badge, ThemeProvider, ToastProvider, and
 
 ## Contributing
 
-We welcome feedback and contributions. Start here:
-
-1. **Try the components** and report what breaks, what confuses, or what's missing.
-2. **Read the contribution model** — build a recipe with existing building block components, then propose graduating it.
-3. **Open a PR** following the branch naming and checklist in the developer contribution docs.
-
-During preview, the most useful contribution is using the components and telling us what happens.
+We welcome feedback. Try the components and report what breaks, what confuses, or what's missing. During preview, the most useful contribution is using the components and telling us what happens.

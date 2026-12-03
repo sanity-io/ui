@@ -10,7 +10,7 @@
     "preview": "vite preview"
   },
   "dependencies": {
-    "@sanity/icons": "^5.2.1",
+    "@sanity/icons": "catalog:",
     "@sanity/ui": "workspace:*",
     "react": "^19.2.4",
     "react-dom": "^19.2.4"
@@ -21,7 +21,7 @@
     "@types/react-dom": "catalog:",
     "@vitejs/plugin-react": "catalog:",
     "oxc-transform-react": "catalog:",
-    "playwright": "1.58.2",
+    "playwright": "catalog:",
     "react-is": "^19.2.5",
     "styled-components": "^6.4.0",
     "typescript": "~6.0.2",

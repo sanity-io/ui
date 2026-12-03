@@ -146,7 +146,7 @@
     docs:
       - path: ui/guides/migrating-v3-to-v5
         reason: "v5 styling and theming — static stylesheet, no provider, theming through CSS custom properties, light and dark through light-dark(), sui- class prefix, styled() wrappers replaced by props or your own CSS; v3's ThemeProvider is replaced by one stylesheet import"
-      - path: ui/guides/api-essentials
+      - path: ui/guides/getting-started
         reason: 'v5 ships no theming API — no ThemeProvider, no studioTheme, no runtime scheme toggle; importing one from v5 is a TypeScript error'
   prompt:
     text: |
