@@ -6,7 +6,7 @@ export const SPINNER_MODS: AttributeMods = {
     type: 'style-mapped',
     style: 'color',
     mapping: {
-      true: 'var(--foreground-low)',
+      true: 'var(--sui-foreground-low)',
     },
   },
 }

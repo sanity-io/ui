@@ -42,8 +42,8 @@ defineInlineTest(
     as="h1"
     style={{
       flex: "1 1 auto",
-      color: "var(--foreground-low)",
-      fontWeight: "var(--bold)"
+      color: "var(--sui-foreground-low)",
+      fontWeight: "var(--sui-bold)"
     }}
     trim={true} />
   `,
