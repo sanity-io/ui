@@ -25,21 +25,21 @@ export const gridParentProps: Record<string, PropDef> = {
   gridAutoColumns: {
     type: 'string',
     className: 'grid-auto-columns',
-    variable: '--grid-auto-columns',
+    variable: '--sui-grid-auto-columns',
   },
   gridAutoRows: {
     type: 'string',
     className: 'grid-auto-rows',
-    variable: '--grid-auto-rows',
+    variable: '--sui-grid-auto-rows',
   },
   gridTemplateColumns: {
     type: 'string',
     className: 'grid-template-columns',
-    variable: '--grid-template-columns',
+    variable: '--sui-grid-template-columns',
   },
   gridTemplateRows: {
     type: 'string',
     className: 'grid-template-rows',
-    variable: '--grid-template-rows',
+    variable: '--sui-grid-template-rows',
   },
 }

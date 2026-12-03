@@ -45,7 +45,7 @@ export const typographyProps: Record<string, PropDef> = {
         return {
           type: 'number',
           className: 'line-clamp',
-          variable: '--line-clamp',
+          variable: '--sui-line-clamp',
         }
       }
     },

@@ -14,16 +14,16 @@ export const flexChildProps: Record<string, PropDef> = {
   flexBasis: {
     type: 'string',
     className: 'flex-basis',
-    variable: '--flex-basis',
+    variable: '--sui-flex-basis',
   },
   flexGrow: {
     type: 'number',
     className: 'flex-grow',
-    variable: '--flex-grow',
+    variable: '--sui-flex-grow',
   },
   flexShrink: {
     type: 'number',
     className: 'flex-shrink',
-    variable: '--flex-shrink',
+    variable: '--sui-flex-shrink',
   },
 }

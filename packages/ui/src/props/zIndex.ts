@@ -10,6 +10,6 @@ export const zIndexProps: Record<string, PropDef> = {
   zIndex: {
     type: 'number',
     className: 'z-index',
-    variable: '--z-index',
+    variable: '--sui-z-index',
   },
 }
