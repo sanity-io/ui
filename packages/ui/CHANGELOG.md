@@ -1,5 +1,15 @@
 # @sanity/ui
 
+## 5.0.0-alpha.29
+
+### Patch Changes
+
+- 80871cd: feat: add density prop to Badge
+- 888f92f: fix: apply tone to Badge icon and text
+- 0d5b46e: add trim prop and flex shrink 0 styling to icon component
+- b2e27e8: delete indicator and indicator stack, add --link-color variable, add text trim to avatar and avatar stack, make form element density responsive, move tooltip from beta to public
+- e7b967c: add menu component and menu.content, menu.button, menu.submenu, and menu.divider subcomponents
+
 ## 5.0.0-alpha.28
 
 ### Patch Changes
