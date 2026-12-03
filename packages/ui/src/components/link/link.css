@@ -1,11 +1,11 @@
 .sui-Link {
-  --link-color: inherit;
-  color: var(--link-color);
+  --sui-link-color: inherit;
+  color: var(--sui-link-color);
   text-decoration: none;
 }
 
 .sui-Link:focus-visible {
-  outline-color: var(--blue-500);
+  outline-color: var(--sui-blue-500);
 }
 
 .sui-Link.sui-underlined {

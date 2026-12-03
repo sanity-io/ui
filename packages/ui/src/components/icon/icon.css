@@ -1,6 +1,6 @@
 .sui-Icon {
-  --icon-color: var(--foreground-high);
-  color: var(--icon-color);
+  --sui-icon-color: var(--sui-foreground-high);
+  color: var(--sui-icon-color);
   flex-shrink: 0;
 }
 
@@ -10,8 +10,8 @@
 }
 
 .sui-Icon:where(.sui-text-muted) {
-  --icon-color-muted: var(--foreground-low);
-  color: var(--icon-color-muted);
+  --sui-icon-color-muted: var(--sui-foreground-low);
+  color: var(--sui-icon-color-muted);
 }
 
 .sui-Icon:where(.sui-icon-trim),

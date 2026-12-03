@@ -1,6 +1,6 @@
 .sui-Spinner {
-  --spinner-color: var(--foreground-high);
-  color: var(--spinner-color);
+  --sui-spinner-color: var(--sui-foreground-high);
+  color: var(--sui-spinner-color);
   animation: 500ms linear 0s infinite normal none running spin;
 }
 

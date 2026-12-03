@@ -1,16 +1,16 @@
 .sui-Radio {
-  --background-color: var(--backdrop);
-  --border-color: var(--separator-high);
-  background-color: var(--background-color);
-  border: 1px solid var(--border-color);
-  transition: var(--hover-transition);
+  --sui-background-color: var(--sui-backdrop);
+  --sui-border-color: var(--sui-separator-high);
+  background-color: var(--sui-background-color);
+  border: 1px solid var(--sui-border-color);
+  transition: var(--sui-hover-transition);
 }
 
 .sui-RadioInput {
   opacity: 0;
   position: absolute;
   /* Use negative inset for 24x24 pixel hit area */
-  inset: var(--form-element-inset);
+  inset: var(--sui-form-element-inset);
 }
 
 /**
@@ -18,8 +18,8 @@
   */
 .sui-Radio:before {
   content: '';
-  background: var(--active-foreground-emphasized);
-  border-radius: var(--radius-round);
+  background: var(--sui-active-foreground-emphasized);
+  border-radius: var(--sui-radius-round);
   display: block;
   inset: 0;
   position: absolute;
@@ -32,15 +32,15 @@
   */
 .sui-Radio:has(.sui-RadioInput:hover) {
   border-color: light-dark(
-    oklch(from var(--border-color) calc(l - var(--hover-lightness-delta)) c h),
-    oklch(from var(--border-color) calc(l + var(--hover-lightness-delta)) c h)
+    oklch(from var(--sui-border-color) calc(l - var(--sui-hover-lightness-delta)) c h),
+    oklch(from var(--sui-border-color) calc(l + var(--sui-hover-lightness-delta)) c h)
   );
 }
 
 .sui-Radio:has(.sui-RadioInput:is(:checked):hover) {
   background-color: light-dark(
-    oklch(from var(--background-color) calc(l - var(--hover-lightness-delta)) c h),
-    oklch(from var(--background-color) calc(l + var(--hover-lightness-delta)) c h)
+    oklch(from var(--sui-background-color) calc(l - var(--sui-hover-lightness-delta)) c h),
+    oklch(from var(--sui-background-color) calc(l + var(--sui-hover-lightness-delta)) c h)
   );
 }
 
@@ -48,16 +48,16 @@
   * Focus
   */
 .sui-Radio:has(.sui-RadioInput:focus-visible) {
-  outline: var(--focus-outline);
-  outline-offset: var(--focus-offset);
+  outline: var(--sui-focus-outline);
+  outline-offset: var(--sui-focus-offset);
 }
 
 /**
   * Checked
   */
 .sui-Radio:has(.sui-RadioInput:checked) {
-  --background-color: var(--active-background-emphasized);
-  --border-color: transparent;
+  --sui-background-color: var(--sui-active-background-emphasized);
+  --sui-border-color: transparent;
 }
 
 .sui-Radio:has(.sui-RadioInput:checked):before {
@@ -69,12 +69,12 @@
   * Disabled
   */
 .sui-Radio:has(.sui-RadioInput:disabled) {
-  --background-color: var(--inert-background);
-  --border-color: var(--separator-low);
+  --sui-background-color: var(--sui-inert-background);
+  --sui-border-color: var(--sui-separator-low);
 }
 
 .sui-Radio:has(.sui-RadioInput:disabled):before {
-  background: light-dark(var(--gray-300), var(--gray-500));
+  background: light-dark(var(--sui-gray-300), var(--sui-gray-500));
 }
 
 .sui-RadioInput:disabled {

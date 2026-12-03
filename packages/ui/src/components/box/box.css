@@ -4,6 +4,6 @@
 }
 
 .sui-Box[class*='sui-tone'] {
-  --box-background: var(--background-low);
-  background-color: var(--box-background);
+  --sui-box-background: var(--sui-background-low);
+  background-color: var(--sui-box-background);
 }
