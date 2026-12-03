@@ -22,8 +22,8 @@
 }
 
 :where(body) {
-  background: light-dark(var(--white), var(--black));
-  font-family: var(--sans);
+  background: light-dark(var(--sui-white), var(--sui-black));
+  font-family: var(--sui-sans);
   -webkit-font-smoothing: antialiased;
 }
 
@@ -75,7 +75,7 @@
 }
 
 :where(code) {
-  font-family: var(--mono);
+  font-family: var(--sui-mono);
 }
 
 /* Enforce no animations for users that prefer reduced motion*/
