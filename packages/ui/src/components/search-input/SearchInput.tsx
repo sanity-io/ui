@@ -30,7 +30,7 @@ export function SearchInput({
   const iconClasses = `sui-position-absolute sui-display-flex sui-align-items-center sui-px1`
 
   const anchorId = useId()
-  const anchorName = `--anchor-${anchorId}`
+  const anchorName = `--sui-anchor-${anchorId}`
 
   const inputRef = useRef<HTMLInputElement>(null)
 

@@ -68,7 +68,7 @@
 
 .sui-Switch:has(.sui-SwitchInput:checked):before {
   background-color: var(--sui-active-foreground-emphasized);
-  translate: calc(var(--sui-switch-width) - 175%);
+  translate: calc(var(--sui-width) - 175%);
 }
 
 /**

@@ -35,7 +35,7 @@ function TooltipRoot({
   const triggerProps = {
     'aria-describedby': id,
     'interestfor': id,
-    'style': {anchorName: `--anchor-${anchorName || id}`},
+    'style': {anchorName: `--sui-anchor-${anchorName || id}`},
     'onMouseLeave': () => {
       setDismissed(false)
     },
@@ -71,7 +71,7 @@ function TooltipRoot({
           )}
           style={{
             ...style,
-            positionAnchor: `--anchor-${anchorName || id}`,
+            positionAnchor: `--sui-anchor-${anchorName || id}`,
           }}
           data-ui="Tooltip"
           role="tooltip"
