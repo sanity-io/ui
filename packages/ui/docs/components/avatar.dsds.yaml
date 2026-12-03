@@ -63,9 +63,6 @@ sections:
 alternatives:
   - to: avatar-stack
 refs:
-  - href: https://www.figma.com/design/NWmchNlsNdG66VBaCsTdSL/pjo-ui4-component-buildout?node-id=25-320
-    rel: design
-    role: Figma component
   - to: avatar-counter
     rel: relates-to
     note: The overflow count AvatarStack shows next to its avatars

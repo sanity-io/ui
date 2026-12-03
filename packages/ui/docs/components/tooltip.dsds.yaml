@@ -106,9 +106,6 @@ alternatives:
   - to: popover
     note: Use when the floating content is interactive or contains more than a short label. Share a trigger with a Tooltip via `anchorName`
 refs:
-  - href: https://www.figma.com/design/5mhVqXlldJEEB2VWZeKQ4i/Sanity-UI?node-id=33882-565
-    rel: design
-    role: Figma component (v5)
   - to: tooltip-group
     rel: relates-to
     note: Wrap a toolbar of tooltips so they behave as one group.

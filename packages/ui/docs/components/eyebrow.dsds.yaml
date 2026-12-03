@@ -149,7 +149,7 @@ $extensions:
 
         `accent` is remapped to `tone="suggest"`. `textOverflow` is replaced by `truncate` — both `"ellipsis"` and `"clip"` map to `truncate={1}`. `flex`, `width`, and `maxWidth` are removed; the codemod converts them to an inline `style` object. The codemod also adds `as="div"` and `trim` so migrated markup keeps v3's block-level behavior and vertical spacing.
 
-        Run the codemod: `pnpx @sanity/ui-codemod latest:label --paths <paths> --toPackage @sanity/ui`.
+        Commit your work first, then run the codemod: `pnpx @sanity/ui-codemod@1.0.0-alpha.18 latest:label --paths <paths> --toPackage @sanity/ui`.
       guidance: |-
         Eyebrow replaces v3's small, uppercase, all-caps text component used above headings and section titles. Form field labels are a different role: use a label element linked with htmlFor, not Eyebrow.
 
@@ -192,7 +192,7 @@ $extensions:
         A codemod is available to ease the changes above. Run the command below with the path to the file or folder you want to migrate. Use spaces to pass more than one path.
 
         ```
-        pnpx @sanity/ui-codemod latest:label --paths <paths> --toPackage @sanity/ui
+        pnpx @sanity/ui-codemod@1.0.0-alpha.18 latest:label --paths <paths> --toPackage @sanity/ui
         ```
 
         The codemod renames the element to `Eyebrow`, remaps `accent` and `textOverflow`, and converts `flex`/`width`/`maxWidth` to an inline `style` object. It also adds `as="div"` and `trim={true}` to every migrated instance. This keeps existing layouts at their original spacing and block-level behavior. If a component instance cannot be migrated automatically or needs manual review, the codemod inserts a comment prefixed with "UI-POC-CODEMOD TODO."

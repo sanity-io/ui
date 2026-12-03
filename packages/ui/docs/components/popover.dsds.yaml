@@ -100,9 +100,6 @@ alternatives:
     note: Use when the floating content is a short, non-interactive label. Share a trigger with a Popover via `anchorName`
   - to: list-item-button
 refs:
-  - href: https://www.figma.com/design/5mhVqXlldJEEB2VWZeKQ4i/Sanity-UI?node-id=33949-674
-    rel: design
-    role: Figma component (v5)
   - to: button
     rel: relates-to
     note: The required trigger for a Popover

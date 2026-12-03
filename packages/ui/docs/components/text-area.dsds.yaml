@@ -91,10 +91,6 @@ sections:
             rel: same-as
 alternatives:
   - to: text-input
-refs:
-  - href: https://www.figma.com/design/NWmchNlsNdG66VBaCsTdSL/pjo-ui4-component-buildout?node-id=38-85
-    rel: design
-    role: Figma component
 source:
   - platform: react
     href: packages/ui/src/components/text-area/TextArea.tsx

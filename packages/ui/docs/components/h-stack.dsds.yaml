@@ -93,9 +93,6 @@ alternatives:
   - to: inline
     note: Deprecated. Replaced by HStack.
 refs:
-  - href: https://www.figma.com/design/5mhVqXlldJEEB2VWZeKQ4i/Sanity-UI?node-id=32600-2633
-    rel: design
-    role: Figma component (v5)
   - to: space
     rel: relates-to
 source:

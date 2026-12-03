@@ -50,10 +50,6 @@ sections:
         statement: 'Using Hotkeys as the sole mechanism to discover a feature. Instead: Shortcuts should supplement visible UI — never gate functionality.'
 alternatives:
   - to: kbd
-refs:
-  - href: https://www.figma.com/design/NWmchNlsNdG66VBaCsTdSL/pjo-ui4-component-buildout?node-id=144-7
-    rel: design
-    role: Figma component
 source:
   - platform: react
     href: packages/ui/src/components/hotkeys/Hotkeys.tsx

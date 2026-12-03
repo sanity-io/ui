@@ -115,10 +115,6 @@ alternatives:
   - to: dialog
   - to: popover
   - to: card
-refs:
-  - href: https://www.figma.com/design/NWmchNlsNdG66VBaCsTdSL/pjo-ui4-component-buildout?node-id=19563-3838
-    rel: design
-    role: Figma component
 source:
   - platform: react
     href: packages/ui/src/components/toast/Toast.tsx

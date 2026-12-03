@@ -142,7 +142,7 @@ $extensions:
       codemod: |-
         `columns`/`rows` are removed — use `gridTemplateColumns`/`gridTemplateRows` with CSS grid syntax (`columns={3}` → `gridTemplateColumns="repeat(3, 1fr)"`). `autoRows`/`autoCols`/`autoFlow`/`gapX`/`gapY` and child props (`column`, `row`, etc.) all gain a `grid` prefix.
 
-        Run the codemod: `pnpx @sanity/ui-codemod latest:grid --paths <paths> --toPackage @sanity/ui`.
+        Commit your work first, then run the codemod: `pnpx @sanity/ui-codemod@1.0.0-alpha.18 latest:grid --paths <paths> --toPackage @sanity/ui`.
       guidance: |-
         Grid in the new system replaces the `@sanity/ui` Grid. The core grid layout behavior is the same.
 
@@ -186,7 +186,7 @@ $extensions:
         A codemod is ready to make the changes above less painful. To get started, run the following command with the path to the file or directory you want to migrate.
 
         ```
-        pnpx @sanity/ui-codemod latest:grid --paths <paths> --toPackage @sanity/ui
+        pnpx @sanity/ui-codemod@1.0.0-alpha.18 latest:grid --paths <paths> --toPackage @sanity/ui
         ```
 
         If a component instance cannot be migrated, includes unclear changes, or needs manual review, the codemod inserts a comment prefixed with “UI-POC-CODEMOD TODO”.

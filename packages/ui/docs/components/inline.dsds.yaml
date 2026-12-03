@@ -46,9 +46,6 @@ alternatives:
   - to: h-stack
     note: Replaces Inline
 refs:
-  - href: https://www.figma.com/design/NWmchNlsNdG66VBaCsTdSL/pjo-ui4-component-buildout?node-id=29358-194
-    rel: design
-    role: Figma component
   - to: space
     rel: relates-to
   - to: flex
@@ -68,7 +65,7 @@ $extensions:
       codemod: |-
         Inline keeps its name but renames `space`→`gap` and removes `flex` as a direct prop (the codemod converts it to inline `style`). Margin props are unsupported on Inline in either version. This codemod migrates v3 usage to v5's Inline — it does NOT migrate to HStack. Inline itself is deprecated in favor of HStack, but that move has no codemod and must be done by hand.
 
-        Run the codemod: `pnpx @sanity/ui-codemod latest:inline --paths <paths> --toPackage @sanity/ui`.
+        Commit your work first, then run the codemod: `pnpx @sanity/ui-codemod@1.0.0-alpha.18 latest:inline --paths <paths> --toPackage @sanity/ui`.
       guidance: |-
         Inline in the new system keeps the same name and purpose as `@sanity/ui`'s Inline — a wrapping inline row. The API changes are small:
 
@@ -96,7 +93,7 @@ $extensions:
         A codemod is available to ease the changes above. Run the command below with the path to the file or folder you want to migrate. Use spaces to pass more than one path.
 
         ```
-        pnpx @sanity/ui-codemod latest:inline --paths <paths> --toPackage @sanity/ui
+        pnpx @sanity/ui-codemod@1.0.0-alpha.18 latest:inline --paths <paths> --toPackage @sanity/ui
         ```
 
         This codemod migrates a v3 `@sanity/ui` Inline to v5's Inline component — it does not migrate to HStack. If you're also moving off the deprecated Inline component itself, run this codemod first, then follow the deprecation guide below. If a component instance cannot be migrated or needs manual review, the codemod inserts a comment prefixed with "UI-POC-CODEMOD TODO".

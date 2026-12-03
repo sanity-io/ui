@@ -188,7 +188,7 @@ $extensions:
       codemod: |-
         Heading now defaults to `<h2>` (v3 defaulted to `<div>`) — always set `as` explicitly. `textOverflow` is replaced by `truncate` — both `"ellipsis"` and `"clip"` map to `truncate={1}`. `accent` is removed — use `tone` instead. `trim` and margin props are new.
 
-        Run the codemod: `pnpx @sanity/ui-codemod latest:heading --paths <paths> --toPackage @sanity/ui`.
+        Commit your work first, then run the codemod: `pnpx @sanity/ui-codemod@1.0.0-alpha.18 latest:heading --paths <paths> --toPackage @sanity/ui`.
       guidance: |-
         Heading in the new system has a different approach to semantic levels and new typography props.
 
@@ -226,7 +226,7 @@ $extensions:
         A codemod is available to make the changes above less painful. Run the command below with the path to the file or directory you want to migrate. Pass a space-delimited list for multiple paths.
 
         ```
-        pnpx @sanity/ui-codemod latest:heading --paths <paths> --toPackage @sanity/ui
+        pnpx @sanity/ui-codemod@1.0.0-alpha.18 latest:heading --paths <paths> --toPackage @sanity/ui
         ```
 
         Some components may need manual review. When a component cannot be migrated or has unclear changes, the codemod adds a “UI-POC-CODEMOD TODO” comment.

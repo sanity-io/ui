@@ -147,10 +147,6 @@ alternatives:
     note: Multi-select from a small option set
   - to: popover
     note: A list whose items need icons, descriptions, or navigation
-refs:
-  - href: https://www.figma.com/design/NWmchNlsNdG66VBaCsTdSL/pjo-ui4-component-buildout?node-id=29-1944
-    rel: design
-    role: Figma component
 source:
   - platform: react
     href: packages/ui/src/components/select/Select.tsx

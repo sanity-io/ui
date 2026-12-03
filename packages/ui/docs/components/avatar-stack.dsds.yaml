@@ -65,9 +65,6 @@ sections:
 alternatives:
   - to: avatar
 refs:
-  - href: https://www.figma.com/design/NWmchNlsNdG66VBaCsTdSL/pjo-ui4-component-buildout?node-id=19505-3527
-    rel: design
-    role: Figma component
   - to: avatar-counter
     rel: relates-to
     note: The count AvatarStack shows when it truncates its children

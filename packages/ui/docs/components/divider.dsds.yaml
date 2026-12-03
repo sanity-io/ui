@@ -75,10 +75,6 @@ sections:
 
 alternatives:
   - to: box
-refs:
-  - href: https://www.figma.com/design/5mhVqXlldJEEB2VWZeKQ4i/Sanity-UI?node-id=31003-2
-    rel: design
-    role: Figma component (v5)
 source:
   - platform: react
     href: packages/ui/src/components/divider/Divider.tsx

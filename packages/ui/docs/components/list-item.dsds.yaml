@@ -79,9 +79,6 @@ sections:
           href: ../examples/list-item-2.tsx
           rel: source
 refs:
-  - href: https://www.figma.com/design/5mhVqXlldJEEB2VWZeKQ4i/Sanity-UI?node-id=32243-2
-    rel: design
-    role: Figma component (v5)
   - to: list
     rel: relates-to
     note: The parent component. See **List** for full compound component docs

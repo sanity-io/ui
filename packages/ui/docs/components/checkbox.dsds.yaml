@@ -133,10 +133,6 @@ alternatives:
     note: single-select within a group
   - to: select
     note: single or multi-select dropdown when there are many options
-refs:
-  - href: https://www.figma.com/design/5mhVqXlldJEEB2VWZeKQ4i/Sanity-UI?node-id=31897-66
-    rel: design
-    role: Figma component (v5)
 source:
   - platform: react
     href: packages/ui/src/components/checkbox/Checkbox.tsx
@@ -191,4 +187,4 @@ $extensions:
 
         ### Codemod
 
-        Run `pnpx @sanity/ui-codemod latest:checkbox --paths <paths> --toPackage @sanity/ui`. It updates the import and warns about `customValidity`. It does not rewrite `label` props or wrapping label elements. Fix those by hand.
+        Commit your work first, then run `pnpx @sanity/ui-codemod@1.0.0-alpha.18 latest:checkbox --paths <paths> --toPackage @sanity/ui`. It updates the import and warns about `customValidity`. It does not rewrite `label` props or wrapping label elements. Fix those by hand.

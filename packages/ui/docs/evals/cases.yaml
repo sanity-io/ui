@@ -1,8 +1,7 @@
 # Labelled cases for the guidelines that carry `rel: agent-test`.
 #
-# Shape follows ESLint's RuleTester, which eslint-plugin-sanity-ui already
-# uses for the same rules: a case is explicitly valid or invalid for a named
-# rule. Nothing is inferred from absence.
+# A case is explicitly valid or invalid for a named guideline. Nothing is
+# inferred from absence.
 #
 #   kind        `conforms` or `violates` — what this code does to the
 #               guidelines named below. A `must` guideline's natural
@@ -18,9 +17,7 @@
 #               saves repeating the labels. Small on purpose: a case needing
 #               a screenful of context tests retrieval, not judgment.
 #
-# `guidelines` rather than `rules` because DSDS retires that word —
-# terms.yaml: `use: item / not: entry, rule, criterion` — and because
-# Tools/dsds-jev-eval already uses 'rules' for ESLint rule ids.
+# `guidelines` rather than `rules`, because DSDS retires the word `rule`.
 #
 # To add a case: append one entry. To make another guideline assessable: add
 # `checks`/`$extensions` to it in the corpus, then add at least one
@@ -755,12 +752,6 @@ cases:
   - kind: violates
     guidelines: ['plain-language']
     code:
-      # An internal codename.
-      - |
-        import { Switch } from '@sanity/ui-v5'
-        export function ImportToggle({ on, onToggle }) {
-          return <Switch label="Enable Mercury ingest" checked={on} onChange={onToggle} />
-        }
       # Design-speak.
       - |
         import { Text } from '@sanity/ui-v5'
@@ -1187,14 +1178,14 @@ cases:
         export function DocSlug({ doc }) {
           return <Text size={1} muted truncate={1}>{doc.slug}</Text>
         }
-  # Added 2026-09-25 from the corpus's own chunks, which Jev flagged. Each is
+  # Added from the corpus's own chunks, which the classifier flagged. Each is
   # correct under the current docs: Icon and IconButton hide their icon by
   # themselves, `style` is the only path on a native element, and layout
   # props belong on the Box around a Text or Button.
   - kind: conforms
     guidelines: ['icon-only-control-needs-name']
     code:
-      # From toolbar-action-bar. The IconButton names itself; the Tooltip only adds a hint.
+      # The IconButton names itself; the Tooltip only adds a hint.
       - |
         import { Flex, IconButton, Tooltip } from '@sanity/ui-v5'
         import { CopyIcon } from '@sanity/icons/Copy'
@@ -1238,7 +1229,7 @@ cases:
   - kind: conforms
     guidelines: ['prop-before-inline-style']
     code:
-      # From data-table. A native table has no Sanity UI equivalent, so style is its only path.
+      # A native table has no Sanity UI equivalent, so style is its only path.
       - |
         import { Box, Text } from '@sanity/ui-v5'
         export function Table({ rows }) {
@@ -1258,7 +1249,7 @@ cases:
             </Box>
           )
         }
-      # From form-layout. The reset removes the browser's default fieldset border and spacing.
+      # The reset removes the browser's default fieldset border and spacing.
       - |
         import { Box, Checkbox, Text, VStack } from '@sanity/ui-v5'
         export function Notifications() {
@@ -1278,7 +1269,7 @@ cases:
   - kind: conforms
     guidelines: ['no-layout-props-on-typography-or-actions']
     code:
-      # From inspector-panel. Layout props sit on the Box; fullWidth is Button's own prop.
+      # Layout props sit on the Box; fullWidth is Button's own prop.
       - |
         import { Box, Button, VStack } from '@sanity/ui-v5'
         export function PanelActions({ actions }) {
@@ -1292,7 +1283,7 @@ cases:
             </Box>
           )
         }
-      # From inspector-panel. The Box sizes the column; the Text inside has only its own props.
+      # The Box sizes the column; the Text inside has only its own props.
       - |
         import { Box, Flex, Text } from '@sanity/ui-v5'
         export function DetailRow({ label, value }) {

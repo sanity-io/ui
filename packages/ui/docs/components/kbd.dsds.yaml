@@ -61,10 +61,6 @@ sections:
 alternatives:
   - to: hotkeys
   - to: badge
-refs:
-  - href: https://www.figma.com/design/5mhVqXlldJEEB2VWZeKQ4i/Sanity-UI?node-id=33099-3768
-    rel: design
-    role: Figma component (v5)
 source:
   - platform: react
     href: packages/ui/src/components/kbd/KBD.tsx

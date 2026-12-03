@@ -58,9 +58,6 @@ alternatives:
   - to: indicator
     note: The individual status dot — always use inside `IndicatorStack` when placing two or more side by side
 refs:
-  - href: https://www.figma.com/design/5mhVqXlldJEEB2VWZeKQ4i/Sanity-UI?node-id=32595-45
-    rel: design
-    role: Figma component (v5)
   - to: badge
     rel: relates-to
     note: Shows a short text label or count — use when the status needs to be read as text

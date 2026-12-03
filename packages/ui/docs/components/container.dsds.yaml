@@ -129,7 +129,7 @@ $extensions:
       codemod: |-
         `width` (a numeric scale prop) is renamed to `size`. The implicit `width: 100%` and hardcoded `margin: 0 auto` from v3 are gone — `marginX="auto"` is now an explicit, overridable default. The numeric scale also shifts: v3 `width={1}` maps to v5 `size={0}`.
 
-        Run the codemod: `pnpx @sanity/ui-codemod latest:container --paths <paths> --toPackage @sanity/ui`.
+        Commit your work first, then run the codemod: `pnpx @sanity/ui-codemod@1.0.0-alpha.18 latest:container --paths <paths> --toPackage @sanity/ui`.
       guidance: |-
         v3 of `@sanity/ui` shipped a `Container` component that extended `BoxProps`. It added a single responsive `width` prop drawn from a numeric scale. It centered its children using `width: 100%` and `margin: 0 auto` baked into the base style.
 
@@ -184,7 +184,7 @@ $extensions:
         A codemod is available to ease the changes above. Run the command below with the path to the file or folder you want to migrate. Use spaces to pass more than one path.
 
         ```
-        pnpx @sanity/ui-codemod latest:container --paths <paths> --toPackage @sanity/ui
+        pnpx @sanity/ui-codemod@1.0.0-alpha.18 latest:container --paths <paths> --toPackage @sanity/ui
         ```
 
         The codemod renames `width` to `size` and converts flex/grid layout props (`alignItems`, `flexDirection`, `flexWrap`, `gridTemplateColumns`, `gridTemplateRows`, `gridAutoColumns`, `gridAutoFlow`, `gridAutoRows`, `justifyContent`) to an inline `style` object. If a component instance cannot be migrated or needs manual review, the codemod inserts a comment prefixed with "UI-POC-CODEMOD TODO".

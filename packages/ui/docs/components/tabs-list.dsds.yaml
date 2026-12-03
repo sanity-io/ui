@@ -39,9 +39,6 @@ refs:
   - to: tabs-panel
     rel: relates-to
     note: The content each tab selects.
-  - href: https://www.figma.com/design/NWmchNlsNdG66VBaCsTdSL/pjo-ui4-component-buildout?node-id=23902-5282
-    rel: design
-    role: Figma component
 
 source:
   - platform: react

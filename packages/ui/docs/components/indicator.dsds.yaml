@@ -76,9 +76,6 @@ alternatives:
     note: Shows a short text label or count for status — use when the status needs to be read as text
   - to: indicator-stack
 refs:
-  - href: https://www.figma.com/design/5mhVqXlldJEEB2VWZeKQ4i/Sanity-UI?node-id=32595-44
-    rel: design
-    role: Figma component (v5)
   - to: avatar
     rel: relates-to
     note: Commonly paired with `IndicatorStack` to show online or notification state on a user

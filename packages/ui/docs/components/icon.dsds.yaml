@@ -136,9 +136,6 @@ uses:
 alternatives:
   - to: button
 refs:
-  - href: https://www.figma.com/design/5mhVqXlldJEEB2VWZeKQ4i/Sanity-UI?node-id=31907-17
-    rel: design
-    role: Figma component (v5)
   - to: text
     rel: relates-to
     note: To match surrounding text size on its own, render the raw `@sanity/icons` component inside Text instead of using Icon

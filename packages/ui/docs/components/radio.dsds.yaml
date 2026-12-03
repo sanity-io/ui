@@ -130,10 +130,6 @@ alternatives:
     note: boolean toggle that takes effect immediately
   - to: select
     note: single-select dropdown for 5–20 options
-refs:
-  - href: https://www.figma.com/design/5mhVqXlldJEEB2VWZeKQ4i/Sanity-UI?node-id=31902-99
-    rel: design
-    role: Figma component (v5)
 source:
   - platform: react
     href: packages/ui/src/components/radio/Radio.tsx
@@ -177,4 +173,4 @@ $extensions:
 
         ### Codemod
 
-        Run `pnpx @sanity/ui-codemod latest:radio --paths <paths> --toPackage @sanity/ui`. It updates the import and warns about `customValidity`. It does not rewrite `label` props or wrapping label elements. Fix those by hand.
+        Commit your work first, then run `pnpx @sanity/ui-codemod@1.0.0-alpha.18 latest:radio --paths <paths> --toPackage @sanity/ui`. It updates the import and warns about `customValidity`. It does not rewrite `label` props or wrapping label elements. Fix those by hand.

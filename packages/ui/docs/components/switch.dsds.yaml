@@ -138,10 +138,6 @@ alternatives:
     note: multi-select or boolean within a form that's submitted later
   - to: radio
     note: single-select within a small group
-refs:
-  - href: https://www.figma.com/design/5mhVqXlldJEEB2VWZeKQ4i/Sanity-UI?node-id=31902-62
-    rel: design
-    role: Figma component (v5)
 source:
   - platform: react
     href: packages/ui/src/components/switch/Switch.tsx
@@ -189,4 +185,4 @@ $extensions:
 
         ### Codemod
 
-        Run `pnpx @sanity/ui-codemod latest:switch --paths <paths> --toPackage @sanity/ui`. It updates the import and warns about `indeterminate`. It does not rewrite `label` props or wrapping label elements. Fix those by hand.
+        Commit your work first, then run `pnpx @sanity/ui-codemod@1.0.0-alpha.18 latest:switch --paths <paths> --toPackage @sanity/ui`. It updates the import and warns about `indeterminate`. It does not rewrite `label` props or wrapping label elements. Fix those by hand.

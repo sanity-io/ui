@@ -111,7 +111,7 @@ $extensions:
       codemod: |-
         Code drops flex layout props and `maxWidth` entirely (removed, not renamed). Use `inline` for inline code in place of `as`. `muted` and `trim` are new additions.
 
-        Run the codemod: `pnpx @sanity/ui-codemod latest:code --paths <paths> --toPackage @sanity/ui`. It converts `flex`/`maxWidth`/`width` to an inline `style` object.
+        Commit your work first, then run the codemod: `pnpx @sanity/ui-codemod@1.0.0-alpha.18 latest:code --paths <paths> --toPackage @sanity/ui`. It converts `flex`/`maxWidth`/`width` to an inline `style` object.
       guidance: |-
         Code in v3 had flex layout props, and a `maxWidth` prop. These are removed in v5\.
 
@@ -161,7 +161,7 @@ $extensions:
         A codemod is available to ease the changes above. Run the command below with the path to the file or folder you want to migrate. Use spaces to pass more than one path.
 
         ```
-        pnpx @sanity/ui-codemod latest:code --paths <paths> --toPackage @sanity/ui
+        pnpx @sanity/ui-codemod@1.0.0-alpha.18 latest:code --paths <paths> --toPackage @sanity/ui
         ```
 
         The codemod converts `flex`, `maxWidth`, and `width` to an inline `style` object, since Code no longer accepts them as props. If a component instance cannot be migrated or needs manual review, the codemod inserts a comment prefixed with "UI-POC-CODEMOD TODO".

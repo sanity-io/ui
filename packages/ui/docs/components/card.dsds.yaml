@@ -180,9 +180,6 @@ alternatives:
   - to: box
     note: Structural container without a visual surface
 refs:
-  - href: https://www.figma.com/design/5mhVqXlldJEEB2VWZeKQ4i/Sanity-UI?node-id=30993-2035
-    rel: design
-    role: Figma component (v5)
   - to: space
     rel: relates-to
   - to: flex
@@ -231,7 +228,7 @@ $extensions:
       codemod: |-
         Card no longer inherits Box's full prop set — it accepts only `density`, `tone`, `margin*`, and `as`. `density` replaces `padding`+`radius`; other layout props (`flexGrow`, `width`, `overflow`, `position`, etc.) are TypeScript errors when passed directly. `tone=`"muted"`/`"transparent"` no longer exist — use `"neutral"`.
 
-        Run the codemod: `pnpx @sanity/ui-codemod latest:card --paths <paths> --toPackage @sanity/ui`. Run the Box codemod first — this codemod converts non-conforming Cards to Box.
+        Commit your work first, then run the codemod: `pnpx @sanity/ui-codemod@1.0.0-alpha.18 latest:card --paths <paths> --toPackage @sanity/ui`. Run the Box codemod first — this codemod converts non-conforming Cards to Box.
       guidance: |-
         Card in the new system is a focused visual surface. It no longer extends Box.
 
@@ -297,7 +294,7 @@ $extensions:
         A codemod is available to make the changes above less painful. Run the command below with the path to the file or directory you want to migrate. Pass a space-delimited list for multiple paths.
 
         ```
-        pnpx @sanity/ui-codemod latest:card --paths <paths> --toPackage @sanity/ui
+        pnpx @sanity/ui-codemod@1.0.0-alpha.18 latest:card --paths <paths> --toPackage @sanity/ui
         ```
 
         Some components may need manual review. When a component cannot be migrated or has unclear changes, the codemod adds a “UI-POC-CODEMOD TODO” comment.

@@ -135,10 +135,6 @@ uses:
     note: IconButton requires an icon from @sanity/icons as its icon prop.
 alternatives:
   - to: button
-refs:
-  - href: https://www.figma.com/design/5mhVqXlldJEEB2VWZeKQ4i/Sanity-UI?node-id=32594-1782
-    rel: design
-    role: Figma component (v5)
 source:
   - platform: react
     href: packages/ui/src/components/icon-button/IconButton.tsx

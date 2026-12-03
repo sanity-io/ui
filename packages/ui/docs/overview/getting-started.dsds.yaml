@@ -389,6 +389,8 @@ sections:
           npm install @sanity/ui@alpha @sanity/icons
           ```
 
+          Commit the lockfile, and use `npm ci` to install from it. The lockfile keeps the exact version `alpha` resolved to, so every machine gets the same one.
+
           Afterwards, run `npx @sanity/ui@alpha doctor` to check packages, stylesheet import, `tsconfig.json`, and React/Node versions. In a monorepo, check the package manager and entry file it reports before you act on them. v5 has no `styled-components` dependency and no theme provider, so skip both.
       - title: 'Step 2: Set up the entry point'
         description: |-

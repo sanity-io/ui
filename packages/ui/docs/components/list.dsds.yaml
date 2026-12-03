@@ -98,9 +98,6 @@ alternatives:
   - to: list-item-button
     note: Action rows inside a Popover
 refs:
-  - href: https://www.figma.com/design/5mhVqXlldJEEB2VWZeKQ4i/Sanity-UI?node-id=32244-2
-    rel: design
-    role: Figma component (v5)
   - to: space
     rel: relates-to
   - to: list-item

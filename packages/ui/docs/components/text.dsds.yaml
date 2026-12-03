@@ -231,7 +231,7 @@ $extensions:
       codemod: |-
         `textOverflow` is replaced by `truncate` — both `"ellipsis"` and `"clip"` map to `truncate={1}`. `accent` is removed — use `tone` instead. `trim` and margin props are new. The codemod also adds `as="div"` and `trim` so migrated markup keeps its v3 rendering.
 
-        Run the codemod: `pnpx @sanity/ui-codemod latest:text --paths <paths> --toPackage @sanity/ui`.
+        Commit your work first, then run the codemod: `pnpx @sanity/ui-codemod@1.0.0-alpha.18 latest:text --paths <paths> --toPackage @sanity/ui`.
       guidance: |-
         Text in the new system has new typography props. **Text no longer removes top/bottom text spacing by default. Use `trim` to match Sanity UI 3's vertical trimming style.**
 
@@ -265,7 +265,7 @@ $extensions:
         A codemod is available to ease the changes above. Run the command below with the path to the file or folder you want to migrate. Use spaces to pass more than one path.
 
         ```
-        pnpx @sanity/ui-codemod latest:text --paths <paths> --toPackage @sanity/ui
+        pnpx @sanity/ui-codemod@1.0.0-alpha.18 latest:text --paths <paths> --toPackage @sanity/ui
         ```
 
         If a component instance cannot be migrated or needs manual review, the codemod inserts a comment prefixed with “UI-POC-CODEMOD TODO”.

@@ -193,9 +193,6 @@ alternatives:
   - to: tooltip
     note: Use for brief hover and focus labels
 refs:
-  - href: https://www.figma.com/design/5mhVqXlldJEEB2VWZeKQ4i/Sanity-UI?node-id=32972-1053
-    rel: design
-    role: Figma component (v5)
   - to: container
     rel: relates-to
     note: Compose inside `Dialog.Content` when you need a narrower measure than `size` gives you

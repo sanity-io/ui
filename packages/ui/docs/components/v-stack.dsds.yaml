@@ -85,9 +85,6 @@ alternatives:
   - to: grid
     note: Two-axis layout
 refs:
-  - href: https://www.figma.com/design/5mhVqXlldJEEB2VWZeKQ4i/Sanity-UI?node-id=32600-2620
-    rel: design
-    role: Figma component (v5)
   - to: space
     rel: relates-to
 source:
@@ -104,7 +101,7 @@ $extensions:
       codemod: |-
         VStack replaces `@sanity/ui`'s Stack used in its default vertical direction. `space`→`gap`; `sizing` is removed with no replacement. A Stack that used padding, margin, overflow, or flex props migrates to `Flex flexDirection="column"` instead, since VStack accepts only `gap` and `as`.
 
-        Run the codemod: `pnpx @sanity/ui-codemod latest:stack --paths <paths> --toPackage @sanity/ui`. It chooses VStack or Flex per instance depending on which props are present.
+        Commit your work first, then run the codemod: `pnpx @sanity/ui-codemod@1.0.0-alpha.18 latest:stack --paths <paths> --toPackage @sanity/ui`. It chooses VStack or Flex per instance depending on which props are present.
       guidance: |-
         VStack replaces `@sanity/ui`'s Stack component, used with its default vertical direction. The API changes are:
 
@@ -133,7 +130,7 @@ $extensions:
         A codemod is available to ease the changes above. Run the command below with the path to the file or folder you want to migrate. Use spaces to pass more than one path.
 
         ```
-        pnpx @sanity/ui-codemod latest:stack --paths <paths> --toPackage @sanity/ui
+        pnpx @sanity/ui-codemod@1.0.0-alpha.18 latest:stack --paths <paths> --toPackage @sanity/ui
         ```
 
         The codemod inspects each Stack instance. One with only `space`/`gap`-style props becomes `VStack`, with `space` renamed to `gap`. One that also uses padding, margin, overflow, or flex props becomes `Flex flexDirection="column"` instead, with those props converted the same way as the Flex codemod. If a component instance cannot be migrated or needs manual review, the codemod inserts a comment prefixed with "UI-POC-CODEMOD TODO".

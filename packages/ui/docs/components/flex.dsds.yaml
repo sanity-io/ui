@@ -184,7 +184,7 @@ $extensions:
       codemod: |-
         Props are renamed to match CSS: `direction`→`flexDirection`, `align`→`alignItems`, `justify`→`justifyContent`, `wrap`→`flexWrap`, `gapX`/`gapY`→`columnGap`/`rowGap`. The old names are silent no-ops, not TypeScript errors — do not assume they still work.
 
-        Run the codemod: `pnpx @sanity/ui-codemod latest:flex --paths <paths> --toPackage @sanity/ui`.
+        Commit your work first, then run the codemod: `pnpx @sanity/ui-codemod@1.0.0-alpha.18 latest:flex --paths <paths> --toPackage @sanity/ui`.
       guidance: |-
         Flex in the new system replaces the `@sanity/ui` Flex. Core layout behavior is the same.
 
@@ -225,7 +225,7 @@ $extensions:
         A codemod is available to make the changes above less painful. Run the following command with the path (or a space-separated list of paths) to the file or directory you want to migrate.
 
         ```
-        pnpx @sanity/ui-codemod latest:flex --paths <paths> --toPackage @sanity/ui
+        pnpx @sanity/ui-codemod@1.0.0-alpha.18 latest:flex --paths <paths> --toPackage @sanity/ui
         ```
 
         If an instance cannot be migrated or needs manual review, the codemod inserts a comment prefixed with “UI-POC-CODEMOD TODO”.

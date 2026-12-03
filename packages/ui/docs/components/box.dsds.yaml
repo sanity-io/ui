@@ -173,7 +173,7 @@ $extensions:
       codemod: |-
         Box replaces `@sanity/ui`'s Box. Breaking changes: `display` no longer accepts `'flex'`/`'grid'` (use Flex/Grid instead), the `flex` shorthand splits into `flexGrow`/`flexShrink`/`flexBasis`, `sizing` is removed, grid child props are renamed with a `grid` prefix (`column` → `gridColumn`, etc.), and `margin` no longer defaults to `0`.
 
-        Run the codemod: `pnpx @sanity/ui-codemod latest:box --paths <paths> --toPackage @sanity/ui`. If an instance can't be migrated automatically, the codemod inserts a "UI-POC-CODEMOD TODO" comment.
+        Commit your work first, then run the codemod: `pnpx @sanity/ui-codemod@1.0.0-alpha.18 latest:box --paths <paths> --toPackage @sanity/ui`. If an instance can't be migrated automatically, the codemod inserts a "UI-POC-CODEMOD TODO" comment.
       guidance: |-
         Box in the new system replaces the `@sanity/ui` Box. The core purpose is the same — a general-purpose layout container. The API changes are:
 
@@ -221,7 +221,7 @@ $extensions:
         A codemod is available to make the changes above less painful. To get started, run the following command with the path (or space delimited list of paths) to the file or directory you want to migrate.
 
         ```
-        pnpx @sanity/ui-codemod latest:box --paths <paths> --toPackage @sanity/ui
+        pnpx @sanity/ui-codemod@1.0.0-alpha.18 latest:box --paths <paths> --toPackage @sanity/ui
         ```
 
         If a component instance cannot be migrated, includes unclear changes, or needs manual review, the codemod inserts a comment prefixed with “UI-POC-CODEMOD TODO”.

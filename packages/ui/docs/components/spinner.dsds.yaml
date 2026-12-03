@@ -79,10 +79,6 @@ sections:
 
 alternatives:
   - to: button
-refs:
-  - href: https://www.figma.com/design/5mhVqXlldJEEB2VWZeKQ4i/Sanity-UI?node-id=32600-2650
-    rel: design
-    role: Figma component (v5)
 source:
   - platform: react
     href: packages/ui/src/components/spinner/Spinner.tsx
