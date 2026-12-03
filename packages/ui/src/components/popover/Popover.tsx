@@ -65,6 +65,7 @@ function PopoverContent({
 
   return renderPortal(
     <div
+      data-ui="Popover"
       {...rest}
       className={clsx(
         popoverClassName,
@@ -75,7 +76,6 @@ function PopoverContent({
         ...style,
         positionAnchor: `--anchor-${id}`,
       }}
-      data-ui="Popover"
       popover="auto"
       id={id}
       onToggle={(e) => {

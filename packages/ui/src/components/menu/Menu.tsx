@@ -42,8 +42,6 @@ function getTrigger(menu: HTMLElement) {
 const handleTriggerClick = (e: MouseEvent<HTMLButtonElement>, shouldFocus?: boolean) => {
   const menu = e.currentTarget.popoverTargetElement
 
-  console.log('menu', menu)
-
   if (!(menu instanceof HTMLElement)) {
     return
   }
