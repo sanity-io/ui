@@ -30,5 +30,3 @@ sections:
           - to: icon-filter
       - level: should-not
         statement: To indicate a transfer of information. Use TransferIcon instead.
-        alternatives:
-          - to: icon-transfer

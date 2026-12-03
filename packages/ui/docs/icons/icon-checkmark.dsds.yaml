@@ -24,7 +24,5 @@ sections:
         statement: To indicate success of a flow or operation
       - level: should-not
         statement: To represent tasks. Use TaskIcon instead.
-        alternatives:
-          - to: icon-task
       - level: should-not
         statement: As a interactive element for toggling an item. Use the Checkbox component instead.

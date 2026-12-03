@@ -24,7 +24,3 @@ sections:
           - to: icon-download
       - level: should-not
         statement: For sharing on a specific social media platform. Use GithubIcon, LinkedinIcon, or TwitterIcon instead.
-        alternatives:
-          - to: icon-github
-          - to: icon-linkedin
-          - to: icon-twitter

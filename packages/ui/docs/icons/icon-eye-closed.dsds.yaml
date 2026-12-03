@@ -23,8 +23,6 @@ sections:
           - to: icon-close
       - level: should-not
         statement: For collapsing UI elements. Use ChevronUpIcon instead.
-        alternatives:
-          - to: icon-chevron-up
       - level: should-not
         statement: To represent private content or making something private. Use LockIcon instead.
         alternatives:

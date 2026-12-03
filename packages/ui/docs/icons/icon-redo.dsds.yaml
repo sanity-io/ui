@@ -24,8 +24,6 @@ sections:
           - to: icon-retry
       - level: should-not
         statement: For going forward in history. Use ArrowRightIcon instead.
-        alternatives:
-          - to: icon-arrow-right
       - level: should-not
         statement: For refreshing content. Use RefreshIcon instead.
         alternatives:

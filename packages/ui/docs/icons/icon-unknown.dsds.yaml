@@ -26,5 +26,3 @@ sections:
           - to: icon-help-circle
       - level: should-not
         statement: To represent something that is empty or unused. Use EmptyIcon instead.
-        alternatives:
-          - to: icon-empty

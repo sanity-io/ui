@@ -22,5 +22,3 @@ sections:
         statement: For initiating processes or actions
       - level: should-not
         statement: For toggling visibility of items within a tree view. Use ToggleArrowRightIcon instead.
-        alternatives:
-          - to: icon-toggle-arrow-right

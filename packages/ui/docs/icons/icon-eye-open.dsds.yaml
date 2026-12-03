@@ -24,9 +24,5 @@ sections:
           - to: icon-launch
       - level: should-not
         statement: For exposing UI elements. Use ChevronDownIcon instead.
-        alternatives:
-          - to: icon-chevron-down
       - level: should-not
         statement: To represent public content or making something public. Use EarthGlobeIcon instead.
-        alternatives:
-          - to: icon-earth-globe

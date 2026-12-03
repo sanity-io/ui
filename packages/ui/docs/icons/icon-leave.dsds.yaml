@@ -24,6 +24,3 @@ sections:
           - to: icon-close
       - level: should-not
         statement: For toggling sidebars or panels. Use PanelLeftIcon or PanelRightIcon instead.
-        alternatives:
-          - to: icon-panel-left
-          - to: icon-panel-right

@@ -21,5 +21,3 @@ sections:
         statement: For duplicating items or cloning operations
       - level: should-not
         statement: For copying a link/URL to the clipboard. Use LinkIcon instead.
-        alternatives:
-          - to: icon-link

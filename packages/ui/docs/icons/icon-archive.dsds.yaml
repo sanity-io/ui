@@ -30,8 +30,6 @@ sections:
           - to: icon-trash
       - level: should-not
         statement: To represent adding to a collection. Use PackageIcon instead.
-        alternatives:
-          - to: icon-package
       - level: should-not
         statement: To represent download or export actions. Use DownloadIcon instead.
         alternatives:

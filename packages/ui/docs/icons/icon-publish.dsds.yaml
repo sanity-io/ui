@@ -28,5 +28,3 @@ sections:
           - to: icon-upload
       - level: should-not
         statement: For collapsing content vertically. Use ChevronUpIcon instead.
-        alternatives:
-          - to: icon-chevron-up

@@ -20,8 +20,6 @@ sections:
         statement: Used to represent any form of search or text-input filtering
       - level: should-not
         statement: For code inspection. Use JsonIcon instead.
-        alternatives:
-          - to: icon-json
       - level: should-not
         statement: For non-text-input filtering of list items or table rows. Use FilterIcon instead.
         alternatives:

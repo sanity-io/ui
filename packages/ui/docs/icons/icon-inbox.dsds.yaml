@@ -1,8 +1,0 @@
-kind: component
-id: icon-inbox
-name: InboxIcon
-description: The inbox icon from the Sanity icon set.
-metadata:
-  status:
-    status: stable
-  group: icon

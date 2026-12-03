@@ -22,8 +22,6 @@ sections:
         statement: For entering focus mode in the interface
       - level: should-not
         statement: For expanding UI elements. Use ChevronDownIcon instead.
-        alternatives:
-          - to: icon-chevron-down
       - level: should-not
         statement: For making UI elements visible. Use EyeOpenIcon instead.
         alternatives:

@@ -24,5 +24,3 @@ sections:
           - to: icon-revert
       - level: should-not
         statement: For going backward in history. Use ArrowLeftIcon instead.
-        alternatives:
-          - to: icon-arrow-left

@@ -28,5 +28,3 @@ sections:
           - to: icon-help-circle
       - level: should-not
         statement: To represent documentation. Use BookIcon instead.
-        alternatives:
-          - to: icon-book

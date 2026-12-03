@@ -28,6 +28,3 @@ sections:
         statement: As a general toggle for locking/unlocking. Use UnlockIcon and LockIcon in conjunction.
       - level: should-not
         statement: To represent locking/docking of interface elements. For sidebar locking/docking use PanelLeftIcon or PanelRightIcon instead.
-        alternatives:
-          - to: icon-panel-left
-          - to: icon-panel-right

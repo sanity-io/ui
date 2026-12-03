@@ -28,5 +28,3 @@ sections:
           - to: icon-download
       - level: should-not
         statement: For expanding content vertically. Use ChevronDownIcon instead.
-        alternatives:
-          - to: icon-chevron-down

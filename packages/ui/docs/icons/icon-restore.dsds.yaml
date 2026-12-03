@@ -23,16 +23,12 @@ sections:
         statement: To see previous/recent actions
       - level: should-not
         statement: To represent time or duration. Use ClockIcon instead.
-        alternatives:
-          - to: icon-clock
       - level: should-not
         statement: For undo a single action. Use UndoIcon instead.
         alternatives:
           - to: icon-undo
       - level: should-not
         statement: To indicate explicit versions. Use VersionsIcon instead.
-        alternatives:
-          - to: icon-versions
       - level: should-not
         statement: To reset to the original state. Use ResetIcon instead.
         alternatives:

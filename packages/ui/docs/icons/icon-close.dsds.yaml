@@ -40,6 +40,3 @@ sections:
           - to: icon-close-circle
       - level: should-not
         statement: Concealing a panel. Use PanelLeftIcon/PanelRightIcon instead.
-        alternatives:
-          - to: icon-panel-left
-          - to: icon-panel-right

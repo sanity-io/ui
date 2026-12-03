@@ -1,8 +1,0 @@
-kind: component
-id: icon-projects
-name: ProjectsIcon
-description: The projects icon from the Sanity icon set.
-metadata:
-  status:
-    status: stable
-  group: icon

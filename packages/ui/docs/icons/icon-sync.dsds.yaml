@@ -22,8 +22,6 @@ sections:
           - to: icon-refresh
       - level: should-not
         statement: For transferring information from one location to another. Use TransferIcon instead.
-        alternatives:
-          - to: icon-transfer
       - level: should-not
         statement: To represent loading content. Use SpinnerIcon instead.
         alternatives:

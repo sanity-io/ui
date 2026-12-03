@@ -26,8 +26,6 @@ sections:
           - to: icon-close
       - level: should-not
         statement: For collapsing UI elements. Use ChevronUpIcon instead.
-        alternatives:
-          - to: icon-chevron-up
       - level: should-not
         statement: For hiding UI elements. Use EyeClosedIcon instead.
         alternatives:

@@ -24,5 +24,3 @@ sections:
           - to: icon-add
       - level: should-not
         statement: For creating new written content. Use ComposeIcon instead.
-        alternatives:
-          - to: icon-compose
