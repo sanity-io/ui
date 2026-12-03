@@ -1,0 +1,28 @@
+kind: component
+id: icon-package
+name: PackageIcon
+description: Packages, or bundles, or collections.
+metadata:
+  status:
+    status: stable
+  group: icon
+  aliases:
+    - Bundle
+    - Module
+    - Dependency
+sections:
+  - kind: guidelines
+    for: all
+    framing: when-to-use
+    title: When to use
+    items:
+      - level: should
+        statement: To represent package management, bundles, or collections of data.
+      - level: should-not
+        statement: For shipping general groups of documents. Use DocumentsIcon instead.
+        alternatives:
+          - to: icon-documents
+      - level: should-not
+        statement: For directories/folders of files. Use FolderIcon instead.
+        alternatives:
+          - to: icon-folder

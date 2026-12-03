@@ -1,0 +1,30 @@
+kind: component
+id: icon-image
+name: ImageIcon
+description: To represent a single image.
+metadata:
+  status:
+    status: stable
+  group: icon
+  aliases:
+    - Picture
+    - Photo
+    - Media
+sections:
+  - kind: guidelines
+    for: all
+    framing: when-to-use
+    title: When to use
+    items:
+      - level: should
+        statement: To represent an image or image file.
+      - level: should
+        statement: As a placeholder for an image before it's fully loaded
+      - level: should-not
+        statement: To represent multiple images. Use ImagesIcon instead.
+        alternatives:
+          - to: icon-images
+      - level: should-not
+        statement: To represent a video. Use VideoIcon instead.
+        alternatives:
+          - to: icon-video

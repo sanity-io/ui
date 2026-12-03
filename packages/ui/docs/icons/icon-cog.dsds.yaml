@@ -1,0 +1,30 @@
+kind: component
+id: icon-cog
+name: CogIcon
+description: View or manage settings.
+metadata:
+  status:
+    status: stable
+  group: icon
+  aliases:
+    - Settings
+    - Configuration
+    - Preferences
+sections:
+  - kind: guidelines
+    for: all
+    framing: when-to-use
+    title: When to use
+    items:
+      - level: should
+        statement: Use to indicate settings for an item or application
+      - level: should-not
+        statement: For general tools or maintenance. Use WrenchIcon instead.
+      - level: should-not
+        statement: To represent local computer settings. Use DesktopIcon instead.
+        alternatives:
+          - to: icon-desktop
+      - level: should-not
+        statement: To indicate configurations. Use ControlsIcon instead.
+        alternatives:
+          - to: icon-controls

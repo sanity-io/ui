@@ -1,0 +1,21 @@
+kind: component
+id: icon-thumbs-down
+name: ThumbsDownIcon
+description: Providing a negative vote on yes/no questions.
+metadata:
+  status:
+    status: stable
+  group: icon
+  aliases:
+    - Unlike
+    - Dislike
+sections:
+  - kind: guidelines
+    for: all
+    framing: when-to-use
+    title: When to use
+    items:
+      - level: should
+        statement: To represent a negative vote on a yes/no question.
+      - level: should-not
+        statement: For any purpose other than a negative vote on a yes/no question.

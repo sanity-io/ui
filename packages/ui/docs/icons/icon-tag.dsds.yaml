@@ -1,0 +1,26 @@
+kind: component
+id: icon-tag
+name: TagIcon
+description: Single tag, label or keyword.
+metadata:
+  status:
+    status: stable
+  group: icon
+  aliases:
+    - Label
+    - Category
+    - Keyword
+sections:
+  - kind: guidelines
+    for: all
+    framing: when-to-use
+    title: When to use
+    items:
+      - level: should
+        statement: To represent the action of adding a tag.
+      - level: should
+        statement: To indicate text as a tag or keyword
+      - level: should-not
+        statement: To represent multiple tags. Use TagsIcon instead.
+        alternatives:
+          - to: icon-tags

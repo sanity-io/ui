@@ -1,0 +1,24 @@
+kind: component
+id: icon-bell
+name: BellIcon
+description: Viewing, receiving, or managing notifications/alerts.
+metadata:
+  status:
+    status: stable
+  group: icon
+  aliases:
+    - Notification
+    - Alert
+    - Ring
+sections:
+  - kind: guidelines
+    for: all
+    framing: when-to-use
+    title: When to use
+    items:
+      - level: should
+        statement: For notifications, alerts, or reminders.
+      - level: should-not
+        statement: For reminders related to a task. Use TaskIcon instead.
+        alternatives:
+          - to: icon-task

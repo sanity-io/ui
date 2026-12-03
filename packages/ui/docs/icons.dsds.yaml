@@ -63,30 +63,12 @@ entries:
               - to: icon-add
                 rel: relates-to
                 role: AddIcon
-          - term: AddCircleIcon
-            definition: 'The add circle icon from the Sanity icon set.'
-          - refs:
-              - to: icon-add-circle
-                rel: relates-to
-                role: AddCircleIcon
           - term: ArchiveIcon
             definition: 'Archiving or storing items for later reference.'
           - refs:
               - to: icon-archive
                 rel: relates-to
                 role: ArchiveIcon
-          - term: BookmarkIcon
-            definition: 'DECORATIVE. USE WITH DISCRETION. ONLY USE IF ANOTHER ICON DOES NOT FIT THE NEED.'
-          - refs:
-              - to: icon-bookmark
-                rel: relates-to
-                role: BookmarkIcon
-          - term: BookmarkFilledIcon
-            definition: 'DECORATIVE. USE WITH DISCRETION. ONLY USE IF ANOTHER ICON DOES NOT FIT THE NEED.'
-          - refs:
-              - to: icon-bookmark-filled
-                rel: relates-to
-                role: BookmarkFilledIcon
           - term: CheckmarkIcon
             definition: 'Success or selection.'
           - refs:
@@ -105,12 +87,6 @@ entries:
               - to: icon-close
                 rel: relates-to
                 role: CloseIcon
-          - term: CloseCircleIcon
-            definition: 'The close circle icon from the Sanity icon set.'
-          - refs:
-              - to: icon-close-circle
-                rel: relates-to
-                role: CloseCircleIcon
           - term: CollapseIcon
             definition: 'To exit the interface out of a maximized state or mode.'
           - refs:
@@ -147,42 +123,12 @@ entries:
               - to: icon-ellipsis-horizontal
                 rel: relates-to
                 role: EllipsisHorizontalIcon
-          - term: EllipsisVerticalIcon
-            definition: 'The ellipsis vertical icon from the Sanity icon set.'
-          - refs:
-              - to: icon-ellipsis-vertical
-                rel: relates-to
-                role: EllipsisVerticalIcon
-          - term: EnterIcon
-            definition: 'DECORATIVE. USE WITH DISCRETION. ONLY USE IF ANOTHER ICON DOES NOT FIT THE NEED.'
-          - refs:
-              - to: icon-enter
-                rel: relates-to
-                role: EnterIcon
-          - term: EnterRightIcon
-            definition: 'DECORATIVE. USE WITH DISCRETION. ONLY USE IF ANOTHER ICON DOES NOT FIT THE NEED.'
-          - refs:
-              - to: icon-enter-right
-                rel: relates-to
-                role: EnterRightIcon
-          - term: ErrorFilledIcon
-            definition: 'The error filled icon from the Sanity icon set.'
-          - refs:
-              - to: icon-error-filled
-                rel: relates-to
-                role: ErrorFilledIcon
           - term: ErrorOutlineIcon
             definition: 'To represent a general error within the application.'
           - refs:
               - to: icon-error-outline
                 rel: relates-to
                 role: ErrorOutlineIcon
-          - term: ErrorScreenIcon
-            definition: 'DECORATIVE. USE WITH DISCRETION. ONLY USE IF ANOTHER ICON DOES NOT FIT THE NEED.'
-          - refs:
-              - to: icon-error-screen
-                rel: relates-to
-                role: ErrorScreenIcon
           - term: ExpandIcon
             definition: 'To enter the interface into a maximized state or mode.'
           - refs:
@@ -201,42 +147,12 @@ entries:
               - to: icon-eye-open
                 rel: relates-to
                 role: EyeOpenIcon
-          - term: FaceHappyIcon
-            definition: 'DECORATIVE. USE WITH DISCRETION. ONLY USE IF ANOTHER ICON DOES NOT FIT THE NEED.'
-          - refs:
-              - to: icon-face-happy
-                rel: relates-to
-                role: FaceHappyIcon
-          - term: FaceIndifferentIcon
-            definition: 'DECORATIVE. USE WITH DISCRETION. ONLY USE IF ANOTHER ICON DOES NOT FIT THE NEED.'
-          - refs:
-              - to: icon-face-indifferent
-                rel: relates-to
-                role: FaceIndifferentIcon
-          - term: FaceSadIcon
-            definition: 'DECORATIVE. USE WITH DISCRETION. ONLY USE IF ANOTHER ICON DOES NOT FIT THE NEED.'
-          - refs:
-              - to: icon-face-sad
-                rel: relates-to
-                role: FaceSadIcon
           - term: FilterIcon
             definition: 'Filtering or refine a group of items.'
           - refs:
               - to: icon-filter
                 rel: relates-to
                 role: FilterIcon
-          - term: HeartIcon
-            definition: 'DECORATIVE. USE WITH DISCRETION. ONLY USE IF ANOTHER ICON DOES NOT FIT THE NEED.'
-          - refs:
-              - to: icon-heart
-                rel: relates-to
-                role: HeartIcon
-          - term: HeartFilledIcon
-            definition: 'DECORATIVE. USE WITH DISCRETION. ONLY USE IF ANOTHER ICON DOES NOT FIT THE NEED.'
-          - refs:
-              - to: icon-heart-filled
-                rel: relates-to
-                role: HeartFilledIcon
           - term: HelpCircleIcon
             definition: 'Help or support.'
           - refs:
@@ -249,12 +165,6 @@ entries:
               - to: icon-image-remove
                 rel: relates-to
                 role: ImageRemoveIcon
-          - term: InfoFilledIcon
-            definition: 'The info filled icon from the Sanity icon set.'
-          - refs:
-              - to: icon-info-filled
-                rel: relates-to
-                role: InfoFilledIcon
           - term: InfoOutlineIcon
             definition: 'To represent additional information or details.'
           - refs:
@@ -285,30 +195,12 @@ entries:
               - to: icon-lock
                 rel: relates-to
                 role: LockIcon
-          - term: MarkerRemovedIcon
-            definition: 'DECORATIVE. USE WITH DISCRETION. ONLY USE IF ANOTHER ICON DOES NOT FIT THE NEED.'
-          - refs:
-              - to: icon-marker-removed
-                rel: relates-to
-                role: MarkerRemovedIcon
           - term: MenuIcon
             definition: 'Reveal main navigation in a menu or panel.'
           - refs:
               - to: icon-menu
                 rel: relates-to
                 role: MenuIcon
-          - term: MicrophoneIcon
-            definition: 'DECORATIVE. USE WITH DISCRETION. ONLY USE IF ANOTHER ICON DOES NOT FIT THE NEED.'
-          - refs:
-              - to: icon-microphone
-                rel: relates-to
-                role: MicrophoneIcon
-          - term: MicrophoneSlashIcon
-            definition: 'DECORATIVE. USE WITH DISCRETION. ONLY USE IF ANOTHER ICON DOES NOT FIT THE NEED.'
-          - refs:
-              - to: icon-microphone-slash
-                rel: relates-to
-                role: MicrophoneSlashIcon
           - term: OverageIcon
             definition: 'Overage or exceeding limits.'
           - refs:
@@ -333,30 +225,12 @@ entries:
               - to: icon-pin-filled
                 rel: relates-to
                 role: PinFilledIcon
-          - term: PinRemovedIcon
-            definition: 'The pin removed icon from the Sanity icon set.'
-          - refs:
-              - to: icon-pin-removed
-                rel: relates-to
-                role: PinRemovedIcon
           - term: PlayIcon
             definition: 'Starting media playback or initiating actions.'
           - refs:
               - to: icon-play
                 rel: relates-to
                 role: PlayIcon
-          - term: Progress50Icon
-            definition: 'DECORATIVE. USE WITH DISCRETION. ONLY USE IF ANOTHER ICON DOES NOT FIT THE NEED.'
-          - refs:
-              - to: icon-progress50
-                rel: relates-to
-                role: Progress50Icon
-          - term: Progress75Icon
-            definition: 'DECORATIVE. USE WITH DISCRETION. ONLY USE IF ANOTHER ICON DOES NOT FIT THE NEED.'
-          - refs:
-              - to: icon-progress75
-                rel: relates-to
-                role: Progress75Icon
           - term: PublishIcon
             definition: 'Publishing or releasing.'
           - refs:
@@ -387,12 +261,6 @@ entries:
               - to: icon-remove
                 rel: relates-to
                 role: RemoveIcon
-          - term: RemoveCircleIcon
-            definition: 'The remove circle icon from the Sanity icon set.'
-          - refs:
-              - to: icon-remove-circle
-                rel: relates-to
-                role: RemoveCircleIcon
           - term: ResetIcon
             definition: 'To reset an item to its original state or defaults.'
           - refs:
@@ -405,24 +273,6 @@ entries:
               - to: icon-restore
                 rel: relates-to
                 role: RestoreIcon
-          - term: RetrieveIcon
-            definition: 'The retrieve icon from the Sanity icon set.'
-          - refs:
-              - to: icon-retrieve
-                rel: relates-to
-                role: RetrieveIcon
-          - term: RetryIcon
-            definition: 'The retry icon from the Sanity icon set.'
-          - refs:
-              - to: icon-retry
-                rel: relates-to
-                role: RetryIcon
-          - term: RevertIcon
-            definition: 'The revert icon from the Sanity icon set.'
-          - refs:
-              - to: icon-revert
-                rel: relates-to
-                role: RevertIcon
           - term: SearchIcon
             definition: 'Search/find content/information.'
           - refs:
@@ -519,215 +369,811 @@ entries:
               - to: icon-upload
                 rel: relates-to
                 role: UploadIcon
-          - term: WarningFilledIcon
-            definition: 'The warning filled icon from the Sanity icon set.'
-          - refs:
-              - to: icon-warning-filled
-                rel: relates-to
-                role: WarningFilledIcon
           - term: WarningOutlineIcon
             definition: 'To represent a general warning within the application.'
           - refs:
               - to: icon-warning-outline
                 rel: relates-to
                 role: WarningOutlineIcon
+          - term: ActivityIcon
+            definition: 'Represents activity feeds, monitoring, or diagnostics.'
+          - refs:
+              - to: icon-activity
+                rel: relates-to
+                role: ActivityIcon
+          - term: AddCommentIcon
+            definition: 'To provide an affordance for adding a comment or reply.'
+          - refs:
+              - to: icon-add-comment
+                rel: relates-to
+                role: AddCommentIcon
+          - term: AddDocumentIcon
+            definition: 'Adding or creating a document.'
+          - refs:
+              - to: icon-add-document
+                rel: relates-to
+                role: AddDocumentIcon
+          - term: AddUserIcon
+            definition: 'To add a role or add/invite users to a group.'
+          - refs:
+              - to: icon-add-user
+                rel: relates-to
+                role: AddUserIcon
+          - term: ArrowDownIcon
+            definition: 'Downward screen-level movement/scrolling.'
+          - refs:
+              - to: icon-arrow-down
+                rel: relates-to
+                role: ArrowDownIcon
+          - term: ArrowLeftIcon
+            definition: 'Backward navigation across surfaces.'
+          - refs:
+              - to: icon-arrow-left
+                rel: relates-to
+                role: ArrowLeftIcon
+          - term: ArrowRightIcon
+            definition: 'Forward navigation across surfaces.'
+          - refs:
+              - to: icon-arrow-right
+                rel: relates-to
+                role: ArrowRightIcon
+          - term: ArrowTopRightIcon
+            definition: 'To outside a link outside of the current application context.'
+          - refs:
+              - to: icon-arrow-top-right
+                rel: relates-to
+                role: ArrowTopRightIcon
+          - term: ArrowUpIcon
+            definition: 'Upward screen-level movement/scrolling.'
+          - refs:
+              - to: icon-arrow-up
+                rel: relates-to
+                role: ArrowUpIcon
+          - term: BarChartIcon
+            definition: 'Analytics or general data visualization.'
+          - refs:
+              - to: icon-bar-chart
+                rel: relates-to
+                role: BarChartIcon
+          - term: BellIcon
+            definition: 'Viewing, receiving, or managing notifications/alerts.'
+          - refs:
+              - to: icon-bell
+                rel: relates-to
+                role: BellIcon
+          - term: BillIcon
+            definition: 'Financial information or invoices.'
+          - refs:
+              - to: icon-bill
+                rel: relates-to
+                role: BillIcon
+          - term: BinaryDocumentIcon
+            definition: 'To represent binary or executable files.'
+          - refs:
+              - to: icon-binary-document
+                rel: relates-to
+                role: BinaryDocumentIcon
+          - term: BlockContentIcon
+            definition: 'Block-based content or structured text.'
+          - refs:
+              - to: icon-block-content
+                rel: relates-to
+                role: BlockContentIcon
+          - term: BlockElementIcon
+            definition: 'Block layout elements.'
+          - refs:
+              - to: icon-block-element
+                rel: relates-to
+                role: BlockElementIcon
+          - term: BlockquoteIcon
+            definition: 'Blockquote text formatting.'
+          - refs:
+              - to: icon-blockquote
+                rel: relates-to
+                role: BlockquoteIcon
+          - term: BoldIcon
+            definition: 'Bold text formatting.'
+          - refs:
+              - to: icon-bold
+                rel: relates-to
+                role: BoldIcon
+          - term: BookIcon
+            definition: 'Represent documentation or reading material.'
+          - refs:
+              - to: icon-book
+                rel: relates-to
+                role: BookIcon
+          - term: BugIcon
+            definition: 'Code debugging.'
+          - refs:
+              - to: icon-bug
+                rel: relates-to
+                role: BugIcon
+          - term: BulbOutlineIcon
+            definition: 'Product tips and suggestions.'
+          - refs:
+              - to: icon-bulb-outline
+                rel: relates-to
+                role: BulbOutlineIcon
+          - term: CalendarIcon
+            definition: 'Calendar or date selection.'
+          - refs:
+              - to: icon-calendar
+                rel: relates-to
+                role: CalendarIcon
+          - term: ChartUpwardIcon
+            definition: 'Product/feature usage or specific line chart data visualization.'
+          - refs:
+              - to: icon-chart-upward
+                rel: relates-to
+                role: ChartUpwardIcon
+          - term: ChevronDownIcon
+            definition: 'Moving, resizing, transitioning, or revealing/concealing an element in a downward direction.'
+          - refs:
+              - to: icon-chevron-down
+                rel: relates-to
+                role: ChevronDownIcon
+          - term: ChevronLeftIcon
+            definition: 'Moving, resizing, transitioning, or revealing/concealing an element in a leftward direction.'
+          - refs:
+              - to: icon-chevron-left
+                rel: relates-to
+                role: ChevronLeftIcon
+          - term: ChevronRightIcon
+            definition: 'Moving, resizing, transitioning, or revealing/concealing an element in a rightward direction.'
+          - refs:
+              - to: icon-chevron-right
+                rel: relates-to
+                role: ChevronRightIcon
+          - term: ChevronUpIcon
+            definition: 'Moving, resizing, transitioning, or revealing/concealing an element in an upward direction.'
+          - refs:
+              - to: icon-chevron-up
+                rel: relates-to
+                role: ChevronUpIcon
+          - term: CircleIcon
+            definition: 'Incompleted general tasks.'
+          - refs:
+              - to: icon-circle
+                rel: relates-to
+                role: CircleIcon
+          - term: ClipboardIcon
+            definition: 'To represent pasting text from clipboard.'
+          - refs:
+              - to: icon-clipboard
+                rel: relates-to
+                role: ClipboardIcon
+          - term: ClipboardImageIcon
+            definition: 'To represent pasting an image from clipboard.'
+          - refs:
+              - to: icon-clipboard-image
+                rel: relates-to
+                role: ClipboardImageIcon
+          - term: ClockIcon
+            definition: 'To represent time or duration.'
+          - refs:
+              - to: icon-clock
+                rel: relates-to
+                role: ClockIcon
+          - term: CodeIcon
+            definition: 'General indicator of code or Inline code snippets.'
+          - refs:
+              - to: icon-code
+                rel: relates-to
+                role: CodeIcon
+          - term: CodeBlockIcon
+            definition: 'Multiline code blocks.'
+          - refs:
+              - to: icon-code-block
+                rel: relates-to
+                role: CodeBlockIcon
+          - term: CogIcon
+            definition: 'View or manage settings.'
+          - refs:
+              - to: icon-cog
+                rel: relates-to
+                role: CogIcon
+          - term: ColorWheelIcon
+            definition: 'Color collections, palettes, or themes.'
+          - refs:
+              - to: icon-color-wheel
+                rel: relates-to
+                role: ColorWheelIcon
+          - term: CommentIcon
+            definition: 'To represent comments, discussions, or threads.'
+          - refs:
+              - to: icon-comment
+                rel: relates-to
+                role: CommentIcon
+          - term: ComposeIcon
+            definition: 'Creating new written content.'
+          - refs:
+              - to: icon-compose
+                rel: relates-to
+                role: ComposeIcon
+          - term: ComposeSparklesIcon
+            definition: 'AI-powered creation of new written content.'
+          - refs:
+              - to: icon-compose-sparkles
+                rel: relates-to
+                role: ComposeSparklesIcon
+          - term: ControlsIcon
+            definition: 'Configuration or advanced controls.'
+          - refs:
+              - to: icon-controls
+                rel: relates-to
+                role: ControlsIcon
+          - term: CropIcon
+            definition: 'Image cropping or trimming.'
+          - refs:
+              - to: icon-crop
+                rel: relates-to
+                role: CropIcon
+          - term: CubeIcon
+            definition: 'Generic data/metadata.'
+          - refs:
+              - to: icon-cube
+                rel: relates-to
+                role: CubeIcon
+          - term: DashboardIcon
+            definition: 'Dashboard pages/screens.'
+          - refs:
+              - to: icon-dashboard
+                rel: relates-to
+                role: DashboardIcon
+          - term: DatabaseIcon
+            definition: 'Database or data storage.'
+          - refs:
+              - to: icon-database
+                rel: relates-to
+                role: DatabaseIcon
+          - term: DesktopIcon
+            definition: "To represent desktop devices or a person's local computer settings."
+          - refs:
+              - to: icon-desktop
+                rel: relates-to
+                role: DesktopIcon
+          - term: DocumentIcon
+            definition: 'To represent files or general documents.'
+          - refs:
+              - to: icon-document
+                rel: relates-to
+                role: DocumentIcon
+          - term: DocumentPdfIcon
+            definition: 'To specifically represent PDF documents.'
+          - refs:
+              - to: icon-document-pdf
+                rel: relates-to
+                role: DocumentPdfIcon
+          - term: DocumentRemoveIcon
+            definition: 'Removing or deleting a document.'
+          - refs:
+              - to: icon-document-remove
+                rel: relates-to
+                role: DocumentRemoveIcon
+          - term: DocumentSheetIcon
+            definition: 'Spreadsheet or tabular documents.'
+          - refs:
+              - to: icon-document-sheet
+                rel: relates-to
+                role: DocumentSheetIcon
+          - term: DocumentTextIcon
+            definition: 'Text-based documents.'
+          - refs:
+              - to: icon-document-text
+                rel: relates-to
+                role: DocumentTextIcon
+          - term: DocumentVideoIcon
+            definition: 'Video files.'
+          - refs:
+              - to: icon-document-video
+                rel: relates-to
+                role: DocumentVideoIcon
+          - term: DocumentWordIcon
+            definition: 'Word processor documents.'
+          - refs:
+              - to: icon-document-word
+                rel: relates-to
+                role: DocumentWordIcon
+          - term: DocumentZipIcon
+            definition: 'Compressed or archived files.'
+          - refs:
+              - to: icon-document-zip
+                rel: relates-to
+                role: DocumentZipIcon
+          - term: DocumentsIcon
+            definition: 'To represent multiple documents or a group of documents.'
+          - refs:
+              - to: icon-documents
+                rel: relates-to
+                role: DocumentsIcon
+          - term: DotIcon
+            definition: 'Minimal status indicator.'
+          - refs:
+              - to: icon-dot
+                rel: relates-to
+                role: DotIcon
+          - term: DoubleChevronDownIcon
+            definition: 'Moving, resizing, transitioning, or revealing/concealing a group of elements in a downward direction.'
+          - refs:
+              - to: icon-double-chevron-down
+                rel: relates-to
+                role: DoubleChevronDownIcon
+          - term: DoubleChevronLeftIcon
+            definition: 'Moving, resizing, transitioning, or revealing/concealing a group of elements in a leftward direction.'
+          - refs:
+              - to: icon-double-chevron-left
+                rel: relates-to
+                role: DoubleChevronLeftIcon
+          - term: DoubleChevronRightIcon
+            definition: 'Moving, resizing, transitioning, or revealing/concealing a group of elements in a rightward direction.'
+          - refs:
+              - to: icon-double-chevron-right
+                rel: relates-to
+                role: DoubleChevronRightIcon
+          - term: DoubleChevronUpIcon
+            definition: 'Moving, resizing, transitioning, or revealing/concealing a group of elements in an upward direction.'
+          - refs:
+              - to: icon-double-chevron-up
+                rel: relates-to
+                role: DoubleChevronUpIcon
+          - term: DropIcon
+            definition: 'Individual coloring of an element.'
+          - refs:
+              - to: icon-drop
+                rel: relates-to
+                role: DropIcon
+          - term: EarthAmericasIcon
+            definition: 'Representation of geo-region or time zones.'
+          - refs:
+              - to: icon-earth-americas
+                rel: relates-to
+                role: EarthAmericasIcon
+          - term: EarthGlobeIcon
+            definition: 'To represent global concepts or public features.'
+          - refs:
+              - to: icon-earth-globe
+                rel: relates-to
+                role: EarthGlobeIcon
+          - term: EmptyIcon
+            definition: 'To indicate that no results exist or that something is in a blank state.'
+          - refs:
+              - to: icon-empty
+                rel: relates-to
+                role: EmptyIcon
+          - term: EnvelopeIcon
+            definition: 'Email or email communication.'
+          - refs:
+              - to: icon-envelope
+                rel: relates-to
+                role: EnvelopeIcon
+          - term: FeedbackIcon
+            definition: 'To represent a feature or action to collect feedback from users.'
+          - refs:
+              - to: icon-feedback
+                rel: relates-to
+                role: FeedbackIcon
+          - term: FolderIcon
+            definition: 'To represent folders or directories.'
+          - refs:
+              - to: icon-folder
+                rel: relates-to
+                role: FolderIcon
+          - term: GroqIcon
+            definition: "Sanity's GROQ query language."
+          - refs:
+              - to: icon-groq
+                rel: relates-to
+                role: GroqIcon
+          - term: HomeIcon
+            definition: 'Home or main page.'
+          - refs:
+              - to: icon-home
+                rel: relates-to
+                role: HomeIcon
+          - term: ImageIcon
+            definition: 'To represent a single image.'
+          - refs:
+              - to: icon-image
+                rel: relates-to
+                role: ImageIcon
+          - term: ImagesIcon
+            definition: 'To represent a collection of images or a collection of mixed media formats.'
+          - refs:
+              - to: icon-images
+                rel: relates-to
+                role: ImagesIcon
+          - term: InlineElementIcon
+            definition: 'Inline layout elements.'
+          - refs:
+              - to: icon-inline-element
+                rel: relates-to
+                role: InlineElementIcon
+          - term: InsertAboveIcon
+            definition: 'Inserting content above an element in a vertical list.'
+          - refs:
+              - to: icon-insert-above
+                rel: relates-to
+                role: InsertAboveIcon
+          - term: InsertBelowIcon
+            definition: 'Inserting content below an element in a vertical list.'
+          - refs:
+              - to: icon-insert-below
+                rel: relates-to
+                role: InsertBelowIcon
+          - term: ItalicIcon
+            definition: 'Italic text formatting.'
+          - refs:
+              - to: icon-italic
+                rel: relates-to
+                role: ItalicIcon
+          - term: JsonIcon
+            definition: 'To represent JSON data.'
+          - refs:
+              - to: icon-json
+                rel: relates-to
+                role: JsonIcon
+          - term: LinkIcon
+            definition: 'Links or connections.'
+          - refs:
+              - to: icon-link
+                rel: relates-to
+                role: LinkIcon
+          - term: MasterDetailIcon
+            definition: 'To represent the Sanity Studio.'
+          - refs:
+              - to: icon-master-detail
+                rel: relates-to
+                role: MasterDetailIcon
+          - term: MobileDeviceIcon
+            definition: 'Mobile device or phone.'
+          - refs:
+              - to: icon-mobile-device
+                rel: relates-to
+                role: MobileDeviceIcon
+          - term: MoonIcon
+            definition: 'Dark mode setting.'
+          - refs:
+              - to: icon-moon
+                rel: relates-to
+                role: MoonIcon
+          - term: NumberIcon
+            definition: 'Numeric data or Number type.'
+          - refs:
+              - to: icon-number
+                rel: relates-to
+                role: NumberIcon
+          - term: OlistIcon
+            definition: 'Ordered/numbered lists.'
+          - refs:
+              - to: icon-olist
+                rel: relates-to
+                role: OlistIcon
+          - term: PackageIcon
+            definition: 'Packages, or bundles, or collections.'
+          - refs:
+              - to: icon-package
+                rel: relates-to
+                role: PackageIcon
+          - term: PanelLeftIcon
+            definition: 'Toggle the visibility of a left panel or sidebar.'
+          - refs:
+              - to: icon-panel-left
+                rel: relates-to
+                role: PanelLeftIcon
+          - term: PanelRightIcon
+            definition: 'Toggle the visibility of a left panel or sidebar.'
+          - refs:
+              - to: icon-panel-right
+                rel: relates-to
+                role: PanelRightIcon
+          - term: PlugIcon
+            definition: 'Represents API endpoints or integrations.'
+          - refs:
+              - to: icon-plug
+                rel: relates-to
+                role: PlugIcon
+          - term: RocketIcon
+            definition: 'Launch or high performance.'
+          - refs:
+              - to: icon-rocket
+                rel: relates-to
+                role: RocketIcon
+          - term: SchemaIcon
+            definition: 'Schema, data structure or hierarchical content.'
+          - refs:
+              - to: icon-schema
+                rel: relates-to
+                role: SchemaIcon
+          - term: SelectIcon
+            definition: 'A visual affordance for select components.'
+          - refs:
+              - to: icon-select
+                rel: relates-to
+                role: SelectIcon
+          - term: SparkleIcon
+            definition: "Used exclusively to represent Sanity's branded Content Agent feature."
+          - refs:
+              - to: icon-sparkle
+                rel: relates-to
+                role: SparkleIcon
+          - term: SparklesIcon
+            definition: 'To represent AI or agentic features.'
+          - refs:
+              - to: icon-sparkles
+                rel: relates-to
+                role: SparklesIcon
+          - term: SplitHorizontalIcon
+            definition: 'Horizontal split layout.'
+          - refs:
+              - to: icon-split-horizontal
+                rel: relates-to
+                role: SplitHorizontalIcon
+          - term: SplitVerticalIcon
+            definition: 'Vertical split layout.'
+          - refs:
+              - to: icon-split-vertical
+                rel: relates-to
+                role: SplitVerticalIcon
+          - term: StackIcon
+            definition: 'To represent general vertically stacked content at normal density.'
+          - refs:
+              - to: icon-stack
+                rel: relates-to
+                role: StackIcon
+          - term: StackCompactIcon
+            definition: 'To represent general vertically stacked content at higher density.'
+          - refs:
+              - to: icon-stack-compact
+                rel: relates-to
+                role: StackCompactIcon
+          - term: StrikethroughIcon
+            definition: 'Strikethrough text formatting.'
+          - refs:
+              - to: icon-strikethrough
+                rel: relates-to
+                role: StrikethroughIcon
+          - term: StringIcon
+            definition: 'Text data or String type.'
+          - refs:
+              - to: icon-string
+                rel: relates-to
+                role: StringIcon
+          - term: SunIcon
+            definition: 'Light mode setting.'
+          - refs:
+              - to: icon-sun
+                rel: relates-to
+                role: SunIcon
+          - term: TabletDeviceIcon
+            definition: 'Tablet device.'
+          - refs:
+              - to: icon-tablet-device
+                rel: relates-to
+                role: TabletDeviceIcon
+          - term: TagIcon
+            definition: 'Single tag, label or keyword.'
+          - refs:
+              - to: icon-tag
+                rel: relates-to
+                role: TagIcon
+          - term: TagsIcon
+            definition: 'Multiple tags, labels or keywords.'
+          - refs:
+              - to: icon-tags
+                rel: relates-to
+                role: TagsIcon
+          - term: TaskIcon
+            definition: 'For indicating one or more tasks with a deadline.'
+          - refs:
+              - to: icon-task
+                rel: relates-to
+                role: TaskIcon
+          - term: TerminalIcon
+            definition: 'Command line tools and output.'
+          - refs:
+              - to: icon-terminal
+                rel: relates-to
+                role: TerminalIcon
+          - term: TextIcon
+            definition: 'Representation of general text content.'
+          - refs:
+              - to: icon-text
+                rel: relates-to
+                role: TextIcon
+          - term: ThLargeIcon
+            definition: 'To present a grid or tile view.'
+          - refs:
+              - to: icon-th-large
+                rel: relates-to
+                role: ThLargeIcon
+          - term: ThListIcon
+            definition: 'To represent a table view.'
+          - refs:
+              - to: icon-th-list
+                rel: relates-to
+                role: ThListIcon
+          - term: ThumbsDownIcon
+            definition: 'Providing a negative vote on yes/no questions.'
+          - refs:
+              - to: icon-thumbs-down
+                rel: relates-to
+                role: ThumbsDownIcon
+          - term: ThumbsUpIcon
+            definition: 'Providing a positive vote on yes/no questions.'
+          - refs:
+              - to: icon-thumbs-up
+                rel: relates-to
+                role: ThumbsUpIcon
+          - term: TimelineIcon
+            definition: 'A sequence or timeline of events.'
+          - refs:
+              - to: icon-timeline
+                rel: relates-to
+                role: TimelineIcon
+          - term: ToggleArrowRightIcon
+            definition: 'A visual affordance for expanding/collapsing items within a hierarchical tree view.'
+          - refs:
+              - to: icon-toggle-arrow-right
+                rel: relates-to
+                role: ToggleArrowRightIcon
+          - term: TokenIcon
+            definition: 'To represent AI tokens.'
+          - refs:
+              - to: icon-token
+                rel: relates-to
+                role: TokenIcon
+          - term: TransferIcon
+            definition: 'Transfer or swapping of items or data.'
+          - refs:
+              - to: icon-transfer
+                rel: relates-to
+                role: TransferIcon
+          - term: TranslateIcon
+            definition: 'Translation or language features.'
+          - refs:
+              - to: icon-translate
+                rel: relates-to
+                role: TranslateIcon
+          - term: TrendUpwardIcon
+            definition: 'Trends in data.'
+          - refs:
+              - to: icon-trend-upward
+                rel: relates-to
+                role: TrendUpwardIcon
+          - term: UlistIcon
+            definition: 'Unordered/bulleted lists.'
+          - refs:
+              - to: icon-ulist
+                rel: relates-to
+                role: UlistIcon
+          - term: UnderlineIcon
+            definition: 'Underline text formatting.'
+          - refs:
+              - to: icon-underline
+                rel: relates-to
+                role: UnderlineIcon
+          - term: UserIcon
+            definition: 'To represent an individual person.'
+          - refs:
+              - to: icon-user
+                rel: relates-to
+                role: UserIcon
+          - term: UsersIcon
+            definition: 'To represent multiple people, or group, or a team.'
+          - refs:
+              - to: icon-users
+                rel: relates-to
+                role: UsersIcon
+          - term: VideoIcon
+            definition: 'To represent a single video.'
+          - refs:
+              - to: icon-video
+                rel: relates-to
+                role: VideoIcon
       - kind: definitions
         for: all
         title: Decorative icons
         description: Decorative icons have no doc. Use one only where no other icon applies. Import it by name from its subpath, which is the name without the Icon suffix.
         items:
-          - term: ActivityIcon
-            definition: "`import {ActivityIcon} from '@sanity/icons/Activity'`"
-          - term: AddCommentIcon
-            definition: "`import {AddCommentIcon} from '@sanity/icons/AddComment'`"
-          - term: AddDocumentIcon
-            definition: "`import {AddDocumentIcon} from '@sanity/icons/AddDocument'`"
-          - term: AddUserIcon
-            definition: "`import {AddUserIcon} from '@sanity/icons/AddUser'`"
-          - term: ApiIcon
-            definition: "`import {ApiIcon} from '@sanity/icons/Api'`"
-          - term: ArrowDownIcon
-            definition: "`import {ArrowDownIcon} from '@sanity/icons/ArrowDown'`"
-          - term: ArrowLeftIcon
-            definition: "`import {ArrowLeftIcon} from '@sanity/icons/ArrowLeft'`"
-          - term: ArrowRightIcon
-            definition: "`import {ArrowRightIcon} from '@sanity/icons/ArrowRight'`"
-          - term: ArrowTopRightIcon
-            definition: "`import {ArrowTopRightIcon} from '@sanity/icons/ArrowTopRight'`"
-          - term: ArrowUpIcon
-            definition: "`import {ArrowUpIcon} from '@sanity/icons/ArrowUp'`"
-          - term: AsteriskIcon
-            definition: "`import {AsteriskIcon} from '@sanity/icons/Asterisk'`"
-          - term: BarChartIcon
-            definition: "`import {BarChartIcon} from '@sanity/icons/BarChart'`"
-          - term: BasketIcon
-            definition: "`import {BasketIcon} from '@sanity/icons/Basket'`"
-          - term: BellIcon
-            definition: "`import {BellIcon} from '@sanity/icons/Bell'`"
-          - term: BillIcon
-            definition: "`import {BillIcon} from '@sanity/icons/Bill'`"
-          - term: BinaryDocumentIcon
-            definition: "`import {BinaryDocumentIcon} from '@sanity/icons/BinaryDocument'`"
-          - term: BlockContentIcon
-            definition: "`import {BlockContentIcon} from '@sanity/icons/BlockContent'`"
-          - term: BlockElementIcon
-            definition: "`import {BlockElementIcon} from '@sanity/icons/BlockElement'`"
-          - term: BlockquoteIcon
-            definition: "`import {BlockquoteIcon} from '@sanity/icons/Blockquote'`"
-          - term: BoldIcon
-            definition: "`import {BoldIcon} from '@sanity/icons/Bold'`"
-          - term: BoltIcon
-            definition: "`import {BoltIcon} from '@sanity/icons/Bolt'`"
-          - term: BookIcon
-            definition: "`import {BookIcon} from '@sanity/icons/Book'`"
-          - term: BottleIcon
-            definition: "`import {BottleIcon} from '@sanity/icons/Bottle'`"
-          - term: BugIcon
-            definition: "`import {BugIcon} from '@sanity/icons/Bug'`"
+          - term: AddCircleIcon
+            definition: "`import {AddCircleIcon} from '@sanity/icons/AddCircle'`"
           - term: BulbFilledIcon
             definition: "`import {BulbFilledIcon} from '@sanity/icons/BulbFilled'`"
-          - term: BulbOutlineIcon
-            definition: "`import {BulbOutlineIcon} from '@sanity/icons/BulbOutline'`"
-          - term: CalendarIcon
-            definition: "`import {CalendarIcon} from '@sanity/icons/Calendar'`"
-          - term: CaseIcon
-            definition: "`import {CaseIcon} from '@sanity/icons/Case'`"
-          - term: ChartUpwardIcon
-            definition: "`import {ChartUpwardIcon} from '@sanity/icons/ChartUpward'`"
-          - term: ChevronDownIcon
-            definition: "`import {ChevronDownIcon} from '@sanity/icons/ChevronDown'`"
-          - term: ChevronLeftIcon
-            definition: "`import {ChevronLeftIcon} from '@sanity/icons/ChevronLeft'`"
-          - term: ChevronRightIcon
-            definition: "`import {ChevronRightIcon} from '@sanity/icons/ChevronRight'`"
-          - term: ChevronUpIcon
-            definition: "`import {ChevronUpIcon} from '@sanity/icons/ChevronUp'`"
-          - term: CircleIcon
-            definition: "`import {CircleIcon} from '@sanity/icons/Circle'`"
-          - term: ClipboardIcon
-            definition: "`import {ClipboardIcon} from '@sanity/icons/Clipboard'`"
-          - term: ClipboardImageIcon
-            definition: "`import {ClipboardImageIcon} from '@sanity/icons/ClipboardImage'`"
-          - term: ClockIcon
-            definition: "`import {ClockIcon} from '@sanity/icons/Clock'`"
-          - term: CodeIcon
-            definition: "`import {CodeIcon} from '@sanity/icons/Code'`"
-          - term: CodeBlockIcon
-            definition: "`import {CodeBlockIcon} from '@sanity/icons/CodeBlock'`"
-          - term: CogIcon
-            definition: "`import {CogIcon} from '@sanity/icons/Cog'`"
-          - term: ColorWheelIcon
-            definition: "`import {ColorWheelIcon} from '@sanity/icons/ColorWheel'`"
-          - term: CommentIcon
-            definition: "`import {CommentIcon} from '@sanity/icons/Comment'`"
-          - term: ComponentIcon
-            definition: "`import {ComponentIcon} from '@sanity/icons/Component'`"
-          - term: ComposeIcon
-            definition: "`import {ComposeIcon} from '@sanity/icons/Compose'`"
-          - term: ComposeSparklesIcon
-            definition: "`import {ComposeSparklesIcon} from '@sanity/icons/ComposeSparkles'`"
-          - term: ConfettiIcon
-            definition: "`import {ConfettiIcon} from '@sanity/icons/Confetti'`"
-          - term: ControlsIcon
-            definition: "`import {ControlsIcon} from '@sanity/icons/Controls'`"
-          - term: CreditCardIcon
-            definition: "`import {CreditCardIcon} from '@sanity/icons/CreditCard'`"
-          - term: CropIcon
-            definition: "`import {CropIcon} from '@sanity/icons/Crop'`"
-          - term: CubeIcon
-            definition: "`import {CubeIcon} from '@sanity/icons/Cube'`"
-          - term: DashboardIcon
-            definition: "`import {DashboardIcon} from '@sanity/icons/Dashboard'`"
-          - term: DatabaseIcon
-            definition: "`import {DatabaseIcon} from '@sanity/icons/Database'`"
-          - term: DesktopIcon
-            definition: "`import {DesktopIcon} from '@sanity/icons/Desktop'`"
-          - term: DiamondIcon
-            definition: "`import {DiamondIcon} from '@sanity/icons/Diamond'`"
-          - term: DocumentIcon
-            definition: "`import {DocumentIcon} from '@sanity/icons/Document'`"
-          - term: DocumentPdfIcon
-            definition: "`import {DocumentPdfIcon} from '@sanity/icons/DocumentPdf'`"
-          - term: DocumentRemoveIcon
-            definition: "`import {DocumentRemoveIcon} from '@sanity/icons/DocumentRemove'`"
-          - term: DocumentsIcon
-            definition: "`import {DocumentsIcon} from '@sanity/icons/Documents'`"
-          - term: DocumentSheetIcon
-            definition: "`import {DocumentSheetIcon} from '@sanity/icons/DocumentSheet'`"
-          - term: DocumentTextIcon
-            definition: "`import {DocumentTextIcon} from '@sanity/icons/DocumentText'`"
-          - term: DocumentVideoIcon
-            definition: "`import {DocumentVideoIcon} from '@sanity/icons/DocumentVideo'`"
-          - term: DocumentWordIcon
-            definition: "`import {DocumentWordIcon} from '@sanity/icons/DocumentWord'`"
-          - term: DocumentZipIcon
-            definition: "`import {DocumentZipIcon} from '@sanity/icons/DocumentZip'`"
-          - term: DotIcon
-            definition: "`import {DotIcon} from '@sanity/icons/Dot'`"
-          - term: DoubleChevronDownIcon
-            definition: "`import {DoubleChevronDownIcon} from '@sanity/icons/DoubleChevronDown'`"
-          - term: DoubleChevronLeftIcon
-            definition: "`import {DoubleChevronLeftIcon} from '@sanity/icons/DoubleChevronLeft'`"
-          - term: DoubleChevronRightIcon
-            definition: "`import {DoubleChevronRightIcon} from '@sanity/icons/DoubleChevronRight'`"
-          - term: DoubleChevronUpIcon
-            definition: "`import {DoubleChevronUpIcon} from '@sanity/icons/DoubleChevronUp'`"
+          - term: CloseCircleIcon
+            definition: "`import {CloseCircleIcon} from '@sanity/icons/CloseCircle'`"
           - term: DoubleQuoteIcon
             definition: "`import {DoubleQuoteIcon} from '@sanity/icons/DoubleQuote'`"
-          - term: DropIcon
-            definition: "`import {DropIcon} from '@sanity/icons/Drop'`"
-          - term: EarthAmericasIcon
-            definition: "`import {EarthAmericasIcon} from '@sanity/icons/EarthAmericas'`"
-          - term: EarthGlobeIcon
-            definition: "`import {EarthGlobeIcon} from '@sanity/icons/EarthGlobe'`"
-          - term: EmptyIcon
-            definition: "`import {EmptyIcon} from '@sanity/icons/Empty'`"
-          - term: EnvelopeIcon
-            definition: "`import {EnvelopeIcon} from '@sanity/icons/Envelope'`"
+          - term: EllipsisVerticalIcon
+            definition: "`import {EllipsisVerticalIcon} from '@sanity/icons/EllipsisVertical'`"
           - term: EqualIcon
             definition: "`import {EqualIcon} from '@sanity/icons/Equal'`"
-          - term: FeedbackIcon
-            definition: "`import {FeedbackIcon} from '@sanity/icons/Feedback'`"
-          - term: FolderIcon
-            definition: "`import {FolderIcon} from '@sanity/icons/Folder'`"
+          - term: ErrorFilledIcon
+            definition: "`import {ErrorFilledIcon} from '@sanity/icons/ErrorFilled'`"
+          - term: InboxIcon
+            definition: "`import {InboxIcon} from '@sanity/icons/Inbox'`"
+          - term: InfoFilledIcon
+            definition: "`import {InfoFilledIcon} from '@sanity/icons/InfoFilled'`"
+          - term: PinRemovedIcon
+            definition: "`import {PinRemovedIcon} from '@sanity/icons/PinRemoved'`"
+          - term: ProjectsIcon
+            definition: "`import {ProjectsIcon} from '@sanity/icons/Projects'`"
+          - term: RemoveCircleIcon
+            definition: "`import {RemoveCircleIcon} from '@sanity/icons/RemoveCircle'`"
+          - term: RetrieveIcon
+            definition: "`import {RetrieveIcon} from '@sanity/icons/Retrieve'`"
+          - term: RetryIcon
+            definition: "`import {RetryIcon} from '@sanity/icons/Retry'`"
+          - term: RevertIcon
+            definition: "`import {RevertIcon} from '@sanity/icons/Revert'`"
+          - term: WarningFilledIcon
+            definition: "`import {WarningFilledIcon} from '@sanity/icons/WarningFilled'`"
+          - term: BookmarkIcon
+            definition: "`import {BookmarkIcon} from '@sanity/icons/Bookmark'`"
+          - term: BookmarkFilledIcon
+            definition: "`import {BookmarkFilledIcon} from '@sanity/icons/BookmarkFilled'`"
+          - term: EnterIcon
+            definition: "`import {EnterIcon} from '@sanity/icons/Enter'`"
+          - term: EnterRightIcon
+            definition: "`import {EnterRightIcon} from '@sanity/icons/EnterRight'`"
+          - term: ErrorScreenIcon
+            definition: "`import {ErrorScreenIcon} from '@sanity/icons/ErrorScreen'`"
+          - term: FaceHappyIcon
+            definition: "`import {FaceHappyIcon} from '@sanity/icons/FaceHappy'`"
+          - term: FaceIndifferentIcon
+            definition: "`import {FaceIndifferentIcon} from '@sanity/icons/FaceIndifferent'`"
+          - term: FaceSadIcon
+            definition: "`import {FaceSadIcon} from '@sanity/icons/FaceSad'`"
+          - term: HeartIcon
+            definition: "`import {HeartIcon} from '@sanity/icons/Heart'`"
+          - term: HeartFilledIcon
+            definition: "`import {HeartFilledIcon} from '@sanity/icons/HeartFilled'`"
+          - term: MarkerRemovedIcon
+            definition: "`import {MarkerRemovedIcon} from '@sanity/icons/MarkerRemoved'`"
+          - term: MicrophoneIcon
+            definition: "`import {MicrophoneIcon} from '@sanity/icons/Microphone'`"
+          - term: MicrophoneSlashIcon
+            definition: "`import {MicrophoneSlashIcon} from '@sanity/icons/MicrophoneSlash'`"
+          - term: Progress50Icon
+            definition: "`import {Progress50Icon} from '@sanity/icons/Progress50'`"
+          - term: Progress75Icon
+            definition: "`import {Progress75Icon} from '@sanity/icons/Progress75'`"
+          - term: ApiIcon
+            definition: "`import {ApiIcon} from '@sanity/icons/Api'`"
+          - term: AsteriskIcon
+            definition: "`import {AsteriskIcon} from '@sanity/icons/Asterisk'`"
+          - term: BasketIcon
+            definition: "`import {BasketIcon} from '@sanity/icons/Basket'`"
+          - term: BoltIcon
+            definition: "`import {BoltIcon} from '@sanity/icons/Bolt'`"
+          - term: BottleIcon
+            definition: "`import {BottleIcon} from '@sanity/icons/Bottle'`"
+          - term: CaseIcon
+            definition: "`import {CaseIcon} from '@sanity/icons/Case'`"
+          - term: ComponentIcon
+            definition: "`import {ComponentIcon} from '@sanity/icons/Component'`"
+          - term: ConfettiIcon
+            definition: "`import {ConfettiIcon} from '@sanity/icons/Confetti'`"
+          - term: CreditCardIcon
+            definition: "`import {CreditCardIcon} from '@sanity/icons/CreditCard'`"
+          - term: DiamondIcon
+            definition: "`import {DiamondIcon} from '@sanity/icons/Diamond'`"
           - term: GenerateIcon
             definition: "`import {GenerateIcon} from '@sanity/icons/Generate'`"
           - term: GithubIcon
             definition: "`import {GithubIcon} from '@sanity/icons/Github'`"
-          - term: GroqIcon
-            definition: "`import {GroqIcon} from '@sanity/icons/Groq'`"
           - term: HashIcon
             definition: "`import {HashIcon} from '@sanity/icons/Hash'`"
           - term: HighlightIcon
             definition: "`import {HighlightIcon} from '@sanity/icons/Highlight'`"
-          - term: HomeIcon
-            definition: "`import {HomeIcon} from '@sanity/icons/Home'`"
           - term: IceCreamIcon
             definition: "`import {IceCreamIcon} from '@sanity/icons/IceCream'`"
-          - term: ImageIcon
-            definition: "`import {ImageIcon} from '@sanity/icons/Image'`"
-          - term: ImagesIcon
-            definition: "`import {ImagesIcon} from '@sanity/icons/Images'`"
-          - term: InboxIcon
-            definition: "`import {InboxIcon} from '@sanity/icons/Inbox'`"
           - term: InlineIcon
             definition: "`import {InlineIcon} from '@sanity/icons/Inline'`"
-          - term: InlineElementIcon
-            definition: "`import {InlineElementIcon} from '@sanity/icons/InlineElement'`"
-          - term: InsertAboveIcon
-            definition: "`import {InsertAboveIcon} from '@sanity/icons/InsertAbove'`"
-          - term: InsertBelowIcon
-            definition: "`import {InsertBelowIcon} from '@sanity/icons/InsertBelow'`"
-          - term: ItalicIcon
-            definition: "`import {ItalicIcon} from '@sanity/icons/Italic'`"
           - term: JoystickIcon
             definition: "`import {JoystickIcon} from '@sanity/icons/Joystick'`"
-          - term: JsonIcon
-            definition: "`import {JsonIcon} from '@sanity/icons/Json'`"
           - term: LemonIcon
             definition: "`import {LemonIcon} from '@sanity/icons/Lemon'`"
-          - term: LinkIcon
-            definition: "`import {LinkIcon} from '@sanity/icons/Link'`"
           - term: LinkedinIcon
             definition: "`import {LinkedinIcon} from '@sanity/icons/Linkedin'`"
           - term: ListIcon
@@ -738,94 +1184,18 @@ entries:
             definition: "`import {LogoTsIcon} from '@sanity/icons/LogoTs'`"
           - term: MarkerIcon
             definition: "`import {MarkerIcon} from '@sanity/icons/Marker'`"
-          - term: MasterDetailIcon
-            definition: "`import {MasterDetailIcon} from '@sanity/icons/MasterDetail'`"
-          - term: MobileDeviceIcon
-            definition: "`import {MobileDeviceIcon} from '@sanity/icons/MobileDevice'`"
-          - term: MoonIcon
-            definition: "`import {MoonIcon} from '@sanity/icons/Moon'`"
-          - term: NumberIcon
-            definition: "`import {NumberIcon} from '@sanity/icons/Number'`"
           - term: OkHandIcon
             definition: "`import {OkHandIcon} from '@sanity/icons/OkHand'`"
-          - term: OlistIcon
-            definition: "`import {OlistIcon} from '@sanity/icons/Olist'`"
-          - term: PackageIcon
-            definition: "`import {PackageIcon} from '@sanity/icons/Package'`"
-          - term: PanelLeftIcon
-            definition: "`import {PanelLeftIcon} from '@sanity/icons/PanelLeft'`"
-          - term: PanelRightIcon
-            definition: "`import {PanelRightIcon} from '@sanity/icons/PanelRight'`"
-          - term: PlugIcon
-            definition: "`import {PlugIcon} from '@sanity/icons/Plug'`"
           - term: PresentationIcon
             definition: "`import {PresentationIcon} from '@sanity/icons/Presentation'`"
-          - term: ProjectsIcon
-            definition: "`import {ProjectsIcon} from '@sanity/icons/Projects'`"
           - term: RobotIcon
             definition: "`import {RobotIcon} from '@sanity/icons/Robot'`"
-          - term: RocketIcon
-            definition: "`import {RocketIcon} from '@sanity/icons/Rocket'`"
-          - term: SchemaIcon
-            definition: "`import {SchemaIcon} from '@sanity/icons/Schema'`"
-          - term: SelectIcon
-            definition: "`import {SelectIcon} from '@sanity/icons/Select'`"
-          - term: SparkleIcon
-            definition: "`import {SparkleIcon} from '@sanity/icons/Sparkle'`"
-          - term: SparklesIcon
-            definition: "`import {SparklesIcon} from '@sanity/icons/Sparkles'`"
-          - term: SplitHorizontalIcon
-            definition: "`import {SplitHorizontalIcon} from '@sanity/icons/SplitHorizontal'`"
-          - term: SplitVerticalIcon
-            definition: "`import {SplitVerticalIcon} from '@sanity/icons/SplitVertical'`"
           - term: SquareIcon
             definition: "`import {SquareIcon} from '@sanity/icons/Square'`"
-          - term: StackIcon
-            definition: "`import {StackIcon} from '@sanity/icons/Stack'`"
-          - term: StackCompactIcon
-            definition: "`import {StackCompactIcon} from '@sanity/icons/StackCompact'`"
-          - term: StrikethroughIcon
-            definition: "`import {StrikethroughIcon} from '@sanity/icons/Strikethrough'`"
-          - term: StringIcon
-            definition: "`import {StringIcon} from '@sanity/icons/String'`"
-          - term: SunIcon
-            definition: "`import {SunIcon} from '@sanity/icons/Sun'`"
-          - term: TabletDeviceIcon
-            definition: "`import {TabletDeviceIcon} from '@sanity/icons/TabletDevice'`"
-          - term: TagIcon
-            definition: "`import {TagIcon} from '@sanity/icons/Tag'`"
-          - term: TagsIcon
-            definition: "`import {TagsIcon} from '@sanity/icons/Tags'`"
           - term: TargetIcon
             definition: "`import {TargetIcon} from '@sanity/icons/Target'`"
-          - term: TaskIcon
-            definition: "`import {TaskIcon} from '@sanity/icons/Task'`"
-          - term: TerminalIcon
-            definition: "`import {TerminalIcon} from '@sanity/icons/Terminal'`"
-          - term: TextIcon
-            definition: "`import {TextIcon} from '@sanity/icons/Text'`"
-          - term: ThLargeIcon
-            definition: "`import {ThLargeIcon} from '@sanity/icons/ThLarge'`"
-          - term: ThListIcon
-            definition: "`import {ThListIcon} from '@sanity/icons/ThList'`"
-          - term: ThumbsDownIcon
-            definition: "`import {ThumbsDownIcon} from '@sanity/icons/ThumbsDown'`"
-          - term: ThumbsUpIcon
-            definition: "`import {ThumbsUpIcon} from '@sanity/icons/ThumbsUp'`"
           - term: TiersIcon
             definition: "`import {TiersIcon} from '@sanity/icons/Tiers'`"
-          - term: TimelineIcon
-            definition: "`import {TimelineIcon} from '@sanity/icons/Timeline'`"
-          - term: ToggleArrowRightIcon
-            definition: "`import {ToggleArrowRightIcon} from '@sanity/icons/ToggleArrowRight'`"
-          - term: TokenIcon
-            definition: "`import {TokenIcon} from '@sanity/icons/Token'`"
-          - term: TransferIcon
-            definition: "`import {TransferIcon} from '@sanity/icons/Transfer'`"
-          - term: TranslateIcon
-            definition: "`import {TranslateIcon} from '@sanity/icons/Translate'`"
-          - term: TrendUpwardIcon
-            definition: "`import {TrendUpwardIcon} from '@sanity/icons/TrendUpward'`"
           - term: TriangleOutlineIcon
             definition: "`import {TriangleOutlineIcon} from '@sanity/icons/TriangleOutline'`"
           - term: TrolleyIcon
@@ -834,18 +1204,8 @@ entries:
             definition: "`import {TruncateIcon} from '@sanity/icons/Truncate'`"
           - term: TwitterIcon
             definition: "`import {TwitterIcon} from '@sanity/icons/Twitter'`"
-          - term: UlistIcon
-            definition: "`import {UlistIcon} from '@sanity/icons/Ulist'`"
-          - term: UnderlineIcon
-            definition: "`import {UnderlineIcon} from '@sanity/icons/Underline'`"
-          - term: UserIcon
-            definition: "`import {UserIcon} from '@sanity/icons/User'`"
-          - term: UsersIcon
-            definition: "`import {UsersIcon} from '@sanity/icons/Users'`"
           - term: VersionsIcon
             definition: "`import {VersionsIcon} from '@sanity/icons/Versions'`"
-          - term: VideoIcon
-            definition: "`import {VideoIcon} from '@sanity/icons/Video'`"
           - term: WrenchIcon
             definition: "`import {WrenchIcon} from '@sanity/icons/Wrench'`"
     refs:

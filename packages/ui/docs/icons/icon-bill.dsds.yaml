@@ -1,0 +1,32 @@
+kind: component
+id: icon-bill
+name: BillIcon
+description: Financial information or invoices.
+metadata:
+  status:
+    status: stable
+  group: icon
+  aliases:
+    - Invoice
+    - Receipt
+    - Payment
+sections:
+  - kind: guidelines
+    for: all
+    framing: when-to-use
+    title: When to use
+    items:
+      - level: should
+        statement: For billing information or invoice management.
+      - level: should
+        statement: To view payment history
+      - level: should-not
+        statement: For general documents. Use DocumentIcon instead.
+        alternatives:
+          - to: icon-document
+      - level: should-not
+        statement: For documentation. Use BookIcon instead.
+        alternatives:
+          - to: icon-book
+      - level: should-not
+        statement: For payment actions. Use CreditCardIcon instead.

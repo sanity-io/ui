@@ -1,0 +1,24 @@
+kind: component
+id: icon-token
+name: TokenIcon
+description: To represent AI tokens.
+metadata:
+  status:
+    status: stable
+  group: icon
+  aliases:
+    - Key
+    - Authentication
+    - API Key
+sections:
+  - kind: guidelines
+    for: all
+    framing: when-to-use
+    title: When to use
+    items:
+      - level: should
+        statement: Exclusively to represent AI token counts
+      - level: should-not
+        statement: To represent API or access tokens. Use PlugIcon instead.
+        alternatives:
+          - to: icon-plug

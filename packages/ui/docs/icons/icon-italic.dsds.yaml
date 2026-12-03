@@ -1,0 +1,22 @@
+kind: component
+id: icon-italic
+name: ItalicIcon
+description: Italic text formatting.
+metadata:
+  status:
+    status: stable
+  group: icon
+  aliases:
+    - Emphasis
+    - Slant
+    - Italic Text
+sections:
+  - kind: guidelines
+    for: all
+    framing: when-to-use
+    title: When to use
+    items:
+      - level: should
+        statement: For toggling text as italic within a text editing feature.
+      - level: should-not
+        statement: Outside text editing. This icon is intended for formatting toolsets.

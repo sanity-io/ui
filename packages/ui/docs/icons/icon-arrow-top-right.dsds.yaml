@@ -1,0 +1,26 @@
+kind: component
+id: icon-arrow-top-right
+name: ArrowTopRightIcon
+description: To outside a link outside of the current application context.
+metadata:
+  status:
+    status: stable
+  group: icon
+  aliases:
+    - External
+    - Open New
+    - Diagonal Up Right
+sections:
+  - kind: guidelines
+    for: all
+    framing: when-to-use
+    title: When to use
+    items:
+      - level: should
+        statement: To open a link to another Studio or application
+      - level: should
+        statement: To open content from the existing Studio/application in a new tab/window or preview
+      - level: should-not
+        statement: To represent opening an external link in a new window or tab. Use LaunchIcon instead.
+        alternatives:
+          - to: icon-launch

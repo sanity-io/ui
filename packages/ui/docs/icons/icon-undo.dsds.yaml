@@ -20,7 +20,5 @@ sections:
         statement: For undo operations
       - level: should-not
         statement: For reverting changes. Use RevertIcon instead.
-        alternatives:
-          - to: icon-revert
       - level: should-not
         statement: For going backward in history. Use ArrowLeftIcon instead.

@@ -1,0 +1,26 @@
+kind: component
+id: icon-arrow-right
+name: ArrowRightIcon
+description: Forward navigation across surfaces.
+metadata:
+  status:
+    status: stable
+  group: icon
+  aliases:
+    - Right
+    - Forward
+    - Next
+sections:
+  - kind: guidelines
+    for: all
+    framing: when-to-use
+    title: When to use
+    items:
+      - level: should
+        statement: Navigating forward to a new page
+      - level: should
+        statement: Paginating forward/next
+      - level: should-not
+        statement: To move, resize or reveal elements within a page. Use ChevronRightIcon instead.
+        alternatives:
+          - to: icon-chevron-right

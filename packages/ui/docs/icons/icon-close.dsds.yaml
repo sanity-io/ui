@@ -36,7 +36,5 @@ sections:
           - to: icon-access-denied
       - level: should-not
         statement: For clearing content from an input. Use CloseCircleIcon instead.
-        alternatives:
-          - to: icon-close-circle
       - level: should-not
         statement: Concealing a panel. Use PanelLeftIcon/PanelRightIcon instead.

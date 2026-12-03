@@ -1,0 +1,26 @@
+kind: component
+id: icon-blockquote
+name: BlockquoteIcon
+description: Blockquote text formatting.
+metadata:
+  status:
+    status: stable
+  group: icon
+  aliases:
+    - Quote
+    - Citation
+    - Excerpt
+sections:
+  - kind: guidelines
+    for: all
+    framing: when-to-use
+    title: When to use
+    items:
+      - level: should
+        statement: For toggling text as a blockquote within a text editing feature.
+      - level: should-not
+        statement: Outside text editing. This icon is intended for formatting toolsets.
+      - level: should-not
+        statement: To represent a general text block. Use BlockContentIcon instead.
+        alternatives:
+          - to: icon-block-content

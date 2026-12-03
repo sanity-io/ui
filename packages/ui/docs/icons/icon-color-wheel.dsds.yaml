@@ -1,0 +1,24 @@
+kind: component
+id: icon-color-wheel
+name: ColorWheelIcon
+description: Color collections, palettes, or themes.
+metadata:
+  status:
+    status: stable
+  group: icon
+  aliases:
+    - Color Picker
+    - Palette
+    - Hue
+sections:
+  - kind: guidelines
+    for: all
+    framing: when-to-use
+    title: When to use
+    items:
+      - level: should
+        statement: To reference or represent a color theme or collection of colors.
+      - level: should-not
+        statement: For targeting an individual color or coloring an individual element. Use DropIcon instead.
+        alternatives:
+          - to: icon-drop

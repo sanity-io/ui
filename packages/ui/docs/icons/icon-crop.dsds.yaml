@@ -1,0 +1,26 @@
+kind: component
+id: icon-crop
+name: CropIcon
+description: Image cropping or trimming.
+metadata:
+  status:
+    status: stable
+  group: icon
+  aliases:
+    - Trim
+    - Cut Image
+    - Adjust
+sections:
+  - kind: guidelines
+    for: all
+    framing: when-to-use
+    title: When to use
+    items:
+      - level: should
+        statement: To represent image cropping or cropping tools
+      - level: should-not
+        statement: For image resizing
+      - level: should-not
+        statement: For broader image or video editing features. Use ControlsIcon instead.
+        alternatives:
+          - to: icon-controls

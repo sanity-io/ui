@@ -1,0 +1,24 @@
+kind: component
+id: icon-number
+name: NumberIcon
+description: Numeric data or Number type.
+metadata:
+  status:
+    status: stable
+  group: icon
+  aliases:
+    - Hash
+    - Numeric
+    - Count
+sections:
+  - kind: guidelines
+    for: all
+    framing: when-to-use
+    title: When to use
+    items:
+      - level: should
+        statement: To indicate that a numeric data or a Number type value
+      - level: should-not
+        statement: To represent underlined text style. Use UnderlineIcon instead.
+        alternatives:
+          - to: icon-underline

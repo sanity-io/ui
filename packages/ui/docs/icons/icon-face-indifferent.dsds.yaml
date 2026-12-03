@@ -1,8 +1,0 @@
-kind: component
-id: icon-face-indifferent
-name: FaceIndifferentIcon
-description: DECORATIVE. USE WITH DISCRETION. ONLY USE IF ANOTHER ICON DOES NOT FIT THE NEED.
-metadata:
-  status:
-    status: stable
-  group: icon

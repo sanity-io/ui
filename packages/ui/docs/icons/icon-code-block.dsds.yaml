@@ -1,0 +1,32 @@
+kind: component
+id: icon-code-block
+name: CodeBlockIcon
+description: Multiline code blocks.
+metadata:
+  status:
+    status: stable
+  group: icon
+  aliases:
+    - Code Snippet
+    - Pre
+    - Programming Block
+sections:
+  - kind: guidelines
+    for: all
+    framing: when-to-use
+    title: When to use
+    items:
+      - level: should
+        statement: Code block formatting in rich text
+      - level: should-not
+        statement: To represent inline code. Use CodeIcon instead.
+        alternatives:
+          - to: icon-code
+      - level: should-not
+        statement: For general API references. Use PlugIcon instead.
+        alternatives:
+          - to: icon-plug
+      - level: should-not
+        statement: To represent JSON. Use JsonIcon instead.
+        alternatives:
+          - to: icon-json

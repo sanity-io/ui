@@ -1,0 +1,24 @@
+kind: component
+id: icon-sun
+name: SunIcon
+description: Light mode setting.
+metadata:
+  status:
+    status: stable
+  group: icon
+  aliases:
+    - Light Mode
+    - Day
+    - Bright
+sections:
+  - kind: guidelines
+    for: all
+    framing: when-to-use
+    title: When to use
+    items:
+      - level: should
+        statement: For setting a color scheme to light mode
+      - level: should-not
+        statement: For dark mode. Use MoonIcon instead.
+        alternatives:
+          - to: icon-moon

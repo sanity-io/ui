@@ -1,0 +1,25 @@
+kind: component
+id: icon-groq
+name: GroqIcon
+description: Sanity's GROQ query language.
+metadata:
+  status:
+    status: stable
+  group: icon
+  aliases:
+    - Query
+    - Sanity Query
+sections:
+  - kind: guidelines
+    for: all
+    framing: when-to-use
+    title: When to use
+    items:
+      - level: should
+        statement: For GROQ queries or query builders
+      - level: should
+        statement: To represent Sanity-specific query features
+      - level: should-not
+        statement: Don't use outside Sanity context. For general representation of data queries, use DatabaseIcon instead.
+        alternatives:
+          - to: icon-database

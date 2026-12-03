@@ -1,0 +1,22 @@
+kind: component
+id: icon-strikethrough
+name: StrikethroughIcon
+description: Strikethrough text formatting.
+metadata:
+  status:
+    status: stable
+  group: icon
+  aliases:
+    - Crossed
+    - Deleted Text
+    - Strike
+sections:
+  - kind: guidelines
+    for: all
+    framing: when-to-use
+    title: When to use
+    items:
+      - level: should
+        statement: For toggling text as striked within a text editing feature.
+      - level: should-not
+        statement: Outside text editing. This icon is intended for formatting toolsets.

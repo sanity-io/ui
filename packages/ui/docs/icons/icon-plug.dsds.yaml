@@ -1,0 +1,29 @@
+kind: component
+id: icon-plug
+name: PlugIcon
+description: Represents API endpoints or integrations.
+metadata:
+  status:
+    status: stable
+  group: icon
+  aliases:
+    - Plugin
+    - Extension
+    - Connection
+sections:
+  - kind: guidelines
+    for: all
+    framing: when-to-use
+    title: When to use
+    items:
+      - level: should
+        statement: Referencing API integrations, features, or endpoints
+      - level: should-not
+        statement: For general code references. Use CodeIcon or CodeBlockIcon instead.
+        alternatives:
+          - to: icon-code
+          - to: icon-code-block
+      - level: should-not
+        statement: For code inspection. Use JsonIcon instead.
+        alternatives:
+          - to: icon-json

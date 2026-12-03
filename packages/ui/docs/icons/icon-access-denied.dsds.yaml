@@ -22,12 +22,10 @@ sections:
         statement: For errors that aren't related to user permissions. Use ErrorOutlineIcon or ErrorFilledIcon instead.
         alternatives:
           - to: icon-error-outline
-          - to: icon-error-filled
       - level: should-not
         statement: For warnings that aren't related to user permissions. Use WarningOutlineIcon or WarningFilledIcon instead.
         alternatives:
           - to: icon-warning-outline
-          - to: icon-warning-filled
       - level: should-not
         statement: To represent an action to gain access. Use LockIcon instead.
         alternatives:

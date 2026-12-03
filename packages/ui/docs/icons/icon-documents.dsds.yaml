@@ -1,0 +1,24 @@
+kind: component
+id: icon-documents
+name: DocumentsIcon
+description: To represent multiple documents or a group of documents.
+metadata:
+  status:
+    status: stable
+  group: icon
+  aliases:
+    - Multiple Files
+    - Collection
+    - Archive
+sections:
+  - kind: guidelines
+    for: all
+    framing: when-to-use
+    title: When to use
+    items:
+      - level: should
+        statement: To represent multiple documents or general files
+      - level: should-not
+        statement: For single documents. Use DocumentIcon instead.
+        alternatives:
+          - to: icon-document

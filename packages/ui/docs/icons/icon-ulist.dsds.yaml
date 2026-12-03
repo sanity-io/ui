@@ -1,0 +1,28 @@
+kind: component
+id: icon-ulist
+name: UlistIcon
+description: Unordered/bulleted lists.
+metadata:
+  status:
+    status: stable
+  group: icon
+  aliases:
+    - Unordered List
+    - Bullets
+    - Items
+sections:
+  - kind: guidelines
+    for: all
+    framing: when-to-use
+    title: When to use
+    items:
+      - level: should
+        statement: To represent bulleted lists
+      - level: should
+        statement: List formatting for unordered lists
+      - level: should-not
+        statement: To represent a general list. Use ListIcon instead.
+      - level: should-not
+        statement: For numbered lists. Use OlistIcon instead.
+        alternatives:
+          - to: icon-olist

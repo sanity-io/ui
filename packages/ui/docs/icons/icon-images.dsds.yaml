@@ -1,0 +1,28 @@
+kind: component
+id: icon-images
+name: ImagesIcon
+description: To represent a collection of images or a collection of mixed media formats.
+metadata:
+  status:
+    status: stable
+  group: icon
+  aliases:
+    - Gallery
+    - Multiple Photos
+    - Collection
+sections:
+  - kind: guidelines
+    for: all
+    framing: when-to-use
+    title: When to use
+    items:
+      - level: should
+        statement: To represent multiple images or media files
+      - level: should-not
+        statement: To represent a single image. Use ImageIcon instead.
+        alternatives:
+          - to: icon-image
+      - level: should-not
+        statement: To represent a general collection. Use PackageIcon instead.
+        alternatives:
+          - to: icon-package

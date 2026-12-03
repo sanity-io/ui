@@ -1,0 +1,22 @@
+kind: component
+id: icon-circle
+name: CircleIcon
+description: Incompleted general tasks.
+metadata:
+  status:
+    status: stable
+  group: icon
+  aliases:
+    - Dot Large
+    - Point
+    - Marker
+sections:
+  - kind: guidelines
+    for: all
+    framing: when-to-use
+    title: When to use
+    items:
+      - level: should
+        statement: To represent general tasks in an incompleted state.
+      - level: should-not
+        statement: Explicitly as a radio button or checkbox. Use actual components instead.

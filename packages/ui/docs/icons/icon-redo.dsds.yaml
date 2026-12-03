@@ -20,8 +20,6 @@ sections:
         statement: For redo operations
       - level: should-not
         statement: For retrying an operation. Use RetryIcon instead.
-        alternatives:
-          - to: icon-retry
       - level: should-not
         statement: For going forward in history. Use ArrowRightIcon instead.
       - level: should-not

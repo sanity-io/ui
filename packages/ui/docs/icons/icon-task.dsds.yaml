@@ -1,0 +1,24 @@
+kind: component
+id: icon-task
+name: TaskIcon
+description: For indicating one or more tasks with a deadline.
+metadata:
+  status:
+    status: stable
+  group: icon
+  aliases:
+    - Todo
+    - Checklist
+    - Assignment
+sections:
+  - kind: guidelines
+    for: all
+    framing: when-to-use
+    title: When to use
+    items:
+      - level: should
+        statement: To represent tasks with a explicitly defined deadline.
+      - level: should-not
+        statement: As a general representation for tasks. Use CheckmarkCircleIcon instead.
+        alternatives:
+          - to: icon-checkmark-circle
