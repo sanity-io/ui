@@ -22,10 +22,12 @@ export function DeleteRowConfirm({onConfirm, message}: {onConfirm: () => void; m
   const contentRef = useRef<HTMLDivElement>(null)
 
   return (
-    <Popover
-      placement="top"
-      content={
-        <Box ref={contentRef} padding={3}>
+    <Popover>
+      <Popover.Trigger>
+        <Button text="Delete" tone="critical" level="tertiary" />
+      </Popover.Trigger>
+      <Popover.Content ref={contentRef} placement="top">
+        <Box padding={3}>
           <FocusOnOpen>
             <VStack gap={3}>
               <Text size={1}>{message}</Text>
@@ -47,9 +49,7 @@ export function DeleteRowConfirm({onConfirm, message}: {onConfirm: () => void; m
             </VStack>
           </FocusOnOpen>
         </Box>
-      }
-    >
-      <Button text="Delete" tone="critical" level="tertiary" />
+      </Popover.Content>
     </Popover>
   )
 }

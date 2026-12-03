@@ -14,16 +14,18 @@ function FocusOnOpen({children}: {children: ReactNode}) {
 }
 
 // Close the popover from code once the form inside it is submitted.
-// The ref on Popover reaches the native popover element, so the browser's own
+// The ref on Popover.Content reaches the native popover element, so the browser's own
 // showPopover(), hidePopover() and togglePopover() are available on it.
 export function RenamePopover({name, onRename}: {name: string; onRename: (next: string) => void}) {
   const popoverRef = useRef<HTMLDivElement>(null)
   const [value, setValue] = useState(name)
 
   return (
-    <Popover
-      ref={popoverRef}
-      content={
+    <Popover>
+      <Popover.Trigger>
+        <Button level="secondary" text="Rename" />
+      </Popover.Trigger>
+      <Popover.Content ref={popoverRef}>
         <FocusOnOpen>
           <form
             onSubmit={(event) => {
@@ -45,9 +47,7 @@ export function RenamePopover({name, onRename}: {name: string; onRename: (next: 
             </VStack>
           </form>
         </FocusOnOpen>
-      }
-    >
-      <Button level="secondary" text="Rename" />
+      </Popover.Content>
     </Popover>
   )
 }
