@@ -10,6 +10,3 @@ metadata:
     - Favorite
     - Like
     - Love
-refs:
-  - href: https://github.com/sanity-io/icons/blob/main/packages/icons/src/heart.svg
-    rel: source

@@ -30,6 +30,3 @@ sections:
         statement: To indicate general text. Use TextIcon instead.
         alternatives:
           - to: icon-text
-refs:
-  - href: https://github.com/sanity-io/icons/blob/main/packages/icons/src/string.svg
-    rel: source

@@ -26,6 +26,3 @@ sections:
         statement: To represent pasting an image from clipboard. Use ClipboardImageIcon instead.
         alternatives:
           - to: icon-clipboard-image
-refs:
-  - href: https://github.com/sanity-io/icons/blob/main/packages/icons/src/clipboard.svg
-    rel: source

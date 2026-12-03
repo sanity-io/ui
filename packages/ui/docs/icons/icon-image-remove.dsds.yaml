@@ -24,6 +24,3 @@ sections:
           - to: icon-remove
       - level: should-not
         statement: For any actions associated with image editing.
-refs:
-  - href: https://github.com/sanity-io/icons/blob/main/packages/icons/src/image-remove.svg
-    rel: source

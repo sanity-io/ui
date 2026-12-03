@@ -27,6 +27,3 @@ sections:
         statement: For code inspection. Use JsonIcon instead.
         alternatives:
           - to: icon-json
-refs:
-  - href: https://github.com/sanity-io/icons/blob/main/packages/icons/src/plug.svg
-    rel: source

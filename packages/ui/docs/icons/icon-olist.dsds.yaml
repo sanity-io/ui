@@ -28,6 +28,3 @@ sections:
         statement: For unordered lists. Use UlistIcon instead.
         alternatives:
           - to: icon-ulist
-refs:
-  - href: https://github.com/sanity-io/icons/blob/main/packages/icons/src/olist.svg
-    rel: source

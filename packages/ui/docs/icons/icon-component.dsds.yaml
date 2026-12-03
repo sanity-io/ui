@@ -10,6 +10,3 @@ metadata:
     - Module
     - Part
     - Building Block
-refs:
-  - href: https://github.com/sanity-io/icons/blob/main/packages/icons/src/component.svg
-    rel: source

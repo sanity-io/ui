@@ -31,6 +31,3 @@ sections:
         statement: To represent time-zones. Use EarthAmericasIcon instead.
         alternatives:
           - to: icon-earth-americas
-refs:
-  - href: https://github.com/sanity-io/icons/blob/main/packages/icons/src/clock.svg
-    rel: source

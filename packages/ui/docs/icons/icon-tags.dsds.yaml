@@ -28,6 +28,3 @@ sections:
         statement: To represent adding a tag. Use TagIcon instead.
         alternatives:
           - to: icon-tag
-refs:
-  - href: https://github.com/sanity-io/icons/blob/main/packages/icons/src/tags.svg
-    rel: source

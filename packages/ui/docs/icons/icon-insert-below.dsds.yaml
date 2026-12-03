@@ -24,6 +24,3 @@ sections:
         statement: For adding of content where position does not matter. Use AddIcon instead.
         alternatives:
           - to: icon-add
-refs:
-  - href: https://github.com/sanity-io/icons/blob/main/packages/icons/src/insert-below.svg
-    rel: source

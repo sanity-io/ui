@@ -24,6 +24,3 @@ sections:
           - to: icon-menu
       - level: should-not
         statement: To indicate truncated text. Use typographic ellipses instead.
-refs:
-  - href: https://github.com/sanity-io/icons/blob/main/packages/icons/src/ellipsis-horizontal.svg
-    rel: source

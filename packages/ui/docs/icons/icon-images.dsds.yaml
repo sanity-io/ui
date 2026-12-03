@@ -26,6 +26,3 @@ sections:
         statement: To represent a general collection. Use PackageIcon instead.
         alternatives:
           - to: icon-package
-refs:
-  - href: https://github.com/sanity-io/icons/blob/main/packages/icons/src/images.svg
-    rel: source

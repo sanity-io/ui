@@ -28,6 +28,3 @@ sections:
         statement: To represent unknown or unidentified data. Use UnknownIcon instead.
         alternatives:
           - to: icon-unknown
-refs:
-  - href: https://github.com/sanity-io/icons/blob/main/packages/icons/src/cube.svg
-    rel: source

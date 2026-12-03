@@ -24,6 +24,3 @@ sections:
         statement: To move, resize or reveal elements within a page. Use ChevronLeftIcon instead.
         alternatives:
           - to: icon-chevron-left
-refs:
-  - href: https://github.com/sanity-io/icons/blob/main/packages/icons/src/arrow-left.svg
-    rel: source

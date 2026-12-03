@@ -26,6 +26,3 @@ sections:
         statement: To navigate back to a previous page. Use ArrowLeftIcon instead.
         alternatives:
           - to: icon-arrow-left
-refs:
-  - href: https://github.com/sanity-io/icons/blob/main/packages/icons/src/double-chevron-left.svg
-    rel: source

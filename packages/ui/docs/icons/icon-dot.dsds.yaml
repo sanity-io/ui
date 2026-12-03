@@ -24,6 +24,3 @@ sections:
         statement: As a bullet for unordered lists. Use unicode characters instead.
       - level: should-not
         statement: To mark items with a warning or error status. Use WarningOutlineIcon or ErrorOutlineIcon respectively.
-refs:
-  - href: https://github.com/sanity-io/icons/blob/main/packages/icons/src/dot.svg
-    rel: source

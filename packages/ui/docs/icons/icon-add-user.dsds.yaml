@@ -22,6 +22,3 @@ sections:
         statement: As a general action for sharing. Use ShareIcon instead.
         alternatives:
           - to: icon-share
-refs:
-  - href: https://github.com/sanity-io/icons/blob/main/packages/icons/src/add-user.svg
-    rel: source

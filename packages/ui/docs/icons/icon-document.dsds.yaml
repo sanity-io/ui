@@ -44,6 +44,3 @@ sections:
         statement: For compressed files like Zip or .tar, use DocumentZipIcon instead.
         alternatives:
           - to: icon-document-zip
-refs:
-  - href: https://github.com/sanity-io/icons/blob/main/packages/icons/src/document.svg
-    rel: source

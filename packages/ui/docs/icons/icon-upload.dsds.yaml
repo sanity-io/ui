@@ -32,6 +32,3 @@ sections:
         statement: For actions associated with publishing. Use PublishIcon instead.
         alternatives:
           - to: icon-publish
-refs:
-  - href: https://github.com/sanity-io/icons/blob/main/packages/icons/src/upload.svg
-    rel: source

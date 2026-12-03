@@ -30,6 +30,3 @@ sections:
         statement: To reveal a free-form text input filter. Use SearchIcon instead.
         alternatives:
           - to: icon-search
-refs:
-  - href: https://github.com/sanity-io/icons/blob/main/packages/icons/src/filter.svg
-    rel: source

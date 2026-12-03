@@ -23,6 +23,3 @@ sections:
         statement: As an indicator for responsiveness. Use MobileDeviceIcon instead.
         alternatives:
           - to: icon-mobile-device
-refs:
-  - href: https://github.com/sanity-io/icons/blob/main/packages/icons/src/desktop.svg
-    rel: source

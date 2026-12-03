@@ -24,6 +24,3 @@ sections:
         statement: To represent upload or import actions. Use UploadIcon instead.
         alternatives:
           - to: icon-upload
-refs:
-  - href: https://github.com/sanity-io/icons/blob/main/packages/icons/src/unarchive.svg
-    rel: source

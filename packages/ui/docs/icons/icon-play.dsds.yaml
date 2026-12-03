@@ -24,6 +24,3 @@ sections:
         statement: For toggling visibility of items within a tree view. Use ToggleArrowRightIcon instead.
         alternatives:
           - to: icon-toggle-arrow-right
-refs:
-  - href: https://github.com/sanity-io/icons/blob/main/packages/icons/src/play.svg
-    rel: source

@@ -32,6 +32,3 @@ sections:
         statement: To represent an action to gain access. Use LockIcon instead.
         alternatives:
           - to: icon-lock
-refs:
-  - href: https://github.com/sanity-io/icons/blob/main/packages/icons/src/access-denied.svg
-    rel: source

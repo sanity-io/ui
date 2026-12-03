@@ -30,6 +30,3 @@ sections:
         statement: Consider RTL languages when using panel left/right.
       - level: should-not
         statement: 'Make sure to reinforce which toggle action will occur in the label (ex: "Open the navigation panel")'
-refs:
-  - href: https://github.com/sanity-io/icons/blob/main/packages/icons/src/panel-left.svg
-    rel: source

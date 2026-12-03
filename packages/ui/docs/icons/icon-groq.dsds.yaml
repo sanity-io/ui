@@ -23,6 +23,3 @@ sections:
         statement: Don't use outside Sanity context. For general representation of data queries, use DatabaseIcon instead.
         alternatives:
           - to: icon-database
-refs:
-  - href: https://github.com/sanity-io/icons/blob/main/packages/icons/src/groq.svg
-    rel: source

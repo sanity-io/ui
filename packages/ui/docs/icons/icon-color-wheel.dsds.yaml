@@ -22,6 +22,3 @@ sections:
         statement: For targeting an individual color or coloring an individual element. Use DropIcon instead.
         alternatives:
           - to: icon-drop
-refs:
-  - href: https://github.com/sanity-io/icons/blob/main/packages/icons/src/color-wheel.svg
-    rel: source

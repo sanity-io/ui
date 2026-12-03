@@ -26,6 +26,3 @@ sections:
         statement: For in-product celebrations or announcements. Use ConfettiIcon instead.
         alternatives:
           - to: icon-confetti
-refs:
-  - href: https://github.com/sanity-io/icons/blob/main/packages/icons/src/sparkles.svg
-    rel: source

@@ -18,6 +18,3 @@ sections:
         statement: To represent Sanity's Content Agent feature
       - level: should-not
         statement: For any purpose other than representing Sanity's Content Agent feature
-refs:
-  - href: https://github.com/sanity-io/icons/blob/main/packages/icons/src/sparkle.svg
-    rel: source

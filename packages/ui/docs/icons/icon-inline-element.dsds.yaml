@@ -24,6 +24,3 @@ sections:
         statement: For spliting a layout horizontally. Use SplitHorizontalIcon instead.
         alternatives:
           - to: icon-split-horizontal
-refs:
-  - href: https://github.com/sanity-io/icons/blob/main/packages/icons/src/inline-element.svg
-    rel: source

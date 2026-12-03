@@ -24,6 +24,3 @@ sections:
         statement: To represent opening an external link in a new window or tab. Use LaunchIcon instead.
         alternatives:
           - to: icon-launch
-refs:
-  - href: https://github.com/sanity-io/icons/blob/main/packages/icons/src/arrow-top-right.svg
-    rel: source

@@ -20,6 +20,3 @@ sections:
         statement: Used exclusively for sortable lists or draggable items
       - level: should-not
         statement: For non- draggable items.
-refs:
-  - href: https://github.com/sanity-io/icons/blob/main/packages/icons/src/drag-handle.svg
-    rel: source

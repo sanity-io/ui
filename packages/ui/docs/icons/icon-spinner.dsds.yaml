@@ -30,6 +30,3 @@ sections:
         statement: To represent a reload/refresh process. Use RefreshIcon instead.
         alternatives:
           - to: icon-refresh
-refs:
-  - href: https://github.com/sanity-io/icons/blob/main/packages/icons/src/spinner.svg
-    rel: source

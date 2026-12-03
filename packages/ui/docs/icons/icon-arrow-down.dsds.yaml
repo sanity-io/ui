@@ -30,6 +30,3 @@ sections:
         statement: To move, transition or resize elements within a page. Use ChevronDownIcon instead.
         alternatives:
           - to: icon-chevron-down
-refs:
-  - href: https://github.com/sanity-io/icons/blob/main/packages/icons/src/arrow-down.svg
-    rel: source

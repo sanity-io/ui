@@ -22,6 +22,3 @@ sections:
         statement: As a general representation for tasks. Use CheckmarkCircleIcon instead.
         alternatives:
           - to: icon-checkmark-circle
-refs:
-  - href: https://github.com/sanity-io/icons/blob/main/packages/icons/src/task.svg
-    rel: source

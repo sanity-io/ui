@@ -20,6 +20,3 @@ sections:
         statement: To represent user-facing errors. Use ErrorOutlineIcon instead.
         alternatives:
           - to: icon-error-outline
-refs:
-  - href: https://github.com/sanity-io/icons/blob/main/packages/icons/src/bug.svg
-    rel: source

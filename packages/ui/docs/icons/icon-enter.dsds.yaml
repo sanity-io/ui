@@ -10,6 +10,3 @@ metadata:
     - Return
     - Submit
     - Go
-refs:
-  - href: https://github.com/sanity-io/icons/blob/main/packages/icons/src/enter.svg
-    rel: source

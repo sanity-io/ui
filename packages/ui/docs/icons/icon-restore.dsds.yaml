@@ -37,6 +37,3 @@ sections:
         statement: To reset to the original state. Use ResetIcon instead.
         alternatives:
           - to: icon-reset
-refs:
-  - href: https://github.com/sanity-io/icons/blob/main/packages/icons/src/restore.svg
-    rel: source

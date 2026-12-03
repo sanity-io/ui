@@ -20,6 +20,3 @@ sections:
         statement: To provide a direct link to the top-most page of Sanity.
       - level: should-not
         statement: To link to the entry page of an individual application or plugin.
-refs:
-  - href: https://github.com/sanity-io/icons/blob/main/packages/icons/src/home.svg
-    rel: source

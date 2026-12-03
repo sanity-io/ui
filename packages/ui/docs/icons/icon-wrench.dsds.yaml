@@ -10,6 +10,3 @@ metadata:
     - Tool
     - Maintenance
     - Fix
-refs:
-  - href: https://github.com/sanity-io/icons/blob/main/packages/icons/src/wrench.svg
-    rel: source

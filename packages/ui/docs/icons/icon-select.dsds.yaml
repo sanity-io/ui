@@ -30,6 +30,3 @@ sections:
         statement: To act as an affordance for reordering items in a list. Use DragHandleIcon instead.
         alternatives:
           - to: icon-drag-handle
-refs:
-  - href: https://github.com/sanity-io/icons/blob/main/packages/icons/src/select.svg
-    rel: source

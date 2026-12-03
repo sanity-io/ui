@@ -22,6 +22,3 @@ sections:
         statement: For light mode. Use SunIcon instead.
         alternatives:
           - to: icon-sun
-refs:
-  - href: https://github.com/sanity-io/icons/blob/main/packages/icons/src/moon.svg
-    rel: source

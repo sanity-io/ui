@@ -10,6 +10,3 @@ metadata:
     - Game
     - Controller
     - Gaming
-refs:
-  - href: https://github.com/sanity-io/icons/blob/main/packages/icons/src/joystick.svg
-    rel: source

@@ -10,6 +10,3 @@ metadata:
     - Levels
     - Hierarchy
     - Pricing
-refs:
-  - href: https://github.com/sanity-io/icons/blob/main/packages/icons/src/tiers.svg
-    rel: source

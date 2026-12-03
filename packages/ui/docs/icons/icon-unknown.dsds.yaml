@@ -28,6 +28,3 @@ sections:
         statement: To represent something that is empty or unused. Use EmptyIcon instead.
         alternatives:
           - to: icon-empty
-refs:
-  - href: https://github.com/sanity-io/icons/blob/main/packages/icons/src/unknown.svg
-    rel: source

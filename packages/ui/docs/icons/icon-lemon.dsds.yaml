@@ -10,6 +10,3 @@ metadata:
     - Citrus
     - Fresh
     - Fruit
-refs:
-  - href: https://github.com/sanity-io/icons/blob/main/packages/icons/src/lemon.svg
-    rel: source

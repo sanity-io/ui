@@ -32,6 +32,3 @@ sections:
         statement: 'For secondary menus, use ChevronDown instead. Best practices:'
       - level: should-not
         statement: MenuIcon should be used once in a screen. Avoid multiple menu affordances to represent different navigational elements.
-refs:
-  - href: https://github.com/sanity-io/icons/blob/main/packages/icons/src/menu.svg
-    rel: source

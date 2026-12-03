@@ -24,6 +24,3 @@ sections:
         statement: To represent playback. Use PlayIcon instead.
         alternatives:
           - to: icon-play
-refs:
-  - href: https://github.com/sanity-io/icons/blob/main/packages/icons/src/video.svg
-    rel: source

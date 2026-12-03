@@ -20,6 +20,3 @@ sections:
         statement: For toggling text as striked within a text editing feature.
       - level: should-not
         statement: Outside text editing. This icon is intended for formatting toolsets.
-refs:
-  - href: https://github.com/sanity-io/icons/blob/main/packages/icons/src/strikethrough.svg
-    rel: source

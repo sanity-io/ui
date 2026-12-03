@@ -32,6 +32,3 @@ sections:
         statement: To represent usage or a general line chart. Use ChartUpwardIcon instead.
         alternatives:
           - to: icon-chart-upward
-refs:
-  - href: https://github.com/sanity-io/icons/blob/main/packages/icons/src/bar-chart.svg
-    rel: source

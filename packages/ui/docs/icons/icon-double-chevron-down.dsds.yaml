@@ -30,6 +30,3 @@ sections:
         statement: To scroll down within a page. Use ArrowDownIcon instead.
         alternatives:
           - to: icon-arrow-down
-refs:
-  - href: https://github.com/sanity-io/icons/blob/main/packages/icons/src/double-chevron-down.svg
-    rel: source

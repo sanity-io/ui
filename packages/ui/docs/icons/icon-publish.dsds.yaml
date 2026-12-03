@@ -30,6 +30,3 @@ sections:
         statement: For collapsing content vertically. Use ChevronUpIcon instead.
         alternatives:
           - to: icon-chevron-up
-refs:
-  - href: https://github.com/sanity-io/icons/blob/main/packages/icons/src/publish.svg
-    rel: source

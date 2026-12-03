@@ -10,6 +10,3 @@ metadata:
     - Box
     - Rectangle
     - Shape
-refs:
-  - href: https://github.com/sanity-io/icons/blob/main/packages/icons/src/square.svg
-    rel: source

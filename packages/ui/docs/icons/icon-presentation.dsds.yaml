@@ -10,6 +10,3 @@ metadata:
     - Slideshow
     - Present
     - Display
-refs:
-  - href: https://github.com/sanity-io/icons/blob/main/packages/icons/src/presentation.svg
-    rel: source

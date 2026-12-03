@@ -19,6 +19,3 @@ sections:
         statement: To represent a negative vote on a yes/no question.
       - level: should-not
         statement: For any purpose other than a negative vote on a yes/no question.
-refs:
-  - href: https://github.com/sanity-io/icons/blob/main/packages/icons/src/thumbs-down.svg
-    rel: source

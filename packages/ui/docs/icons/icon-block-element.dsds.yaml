@@ -24,6 +24,3 @@ sections:
         statement: For spliting a layout vertically. Use SplitVerticalIcon instead.
         alternatives:
           - to: icon-split-vertical
-refs:
-  - href: https://github.com/sanity-io/icons/blob/main/packages/icons/src/block-element.svg
-    rel: source

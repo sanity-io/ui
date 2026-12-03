@@ -30,6 +30,3 @@ sections:
         statement: For referencing or soliciting feedback. Use FeedbackIcon instead.
         alternatives:
           - to: icon-feedback
-refs:
-  - href: https://github.com/sanity-io/icons/blob/main/packages/icons/src/comment.svg
-    rel: source

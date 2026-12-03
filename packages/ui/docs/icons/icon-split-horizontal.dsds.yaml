@@ -24,6 +24,3 @@ sections:
           - to: icon-split-vertical
       - level: should-not
         statement: For displaying a sidebar/panel. Use PanelLeftIcon or PanelRightIcon
-refs:
-  - href: https://github.com/sanity-io/icons/blob/main/packages/icons/src/split-horizontal.svg
-    rel: source

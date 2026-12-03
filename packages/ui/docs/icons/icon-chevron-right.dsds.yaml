@@ -34,6 +34,3 @@ sections:
           - to: icon-arrow-right
       - level: should-not
         statement: Consider RTL languages when using chevrons.
-refs:
-  - href: https://github.com/sanity-io/icons/blob/main/packages/icons/src/chevron-right.svg
-    rel: source

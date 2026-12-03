@@ -20,6 +20,3 @@ sections:
         statement: To show that something isn't used
       - level: should-not
         statement: To indicate null values
-refs:
-  - href: https://github.com/sanity-io/icons/blob/main/packages/icons/src/empty.svg
-    rel: source

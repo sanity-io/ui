@@ -22,6 +22,3 @@ sections:
         statement: For permanent deletion of content/data. Use TrashIcon instead.
         alternatives:
           - to: icon-trash
-refs:
-  - href: https://github.com/sanity-io/icons/blob/main/packages/icons/src/remove.svg
-    rel: source

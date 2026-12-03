@@ -30,6 +30,3 @@ sections:
         statement: For creating new general content. Use AddIcon instead.
         alternatives:
           - to: icon-add
-refs:
-  - href: https://github.com/sanity-io/icons/blob/main/packages/icons/src/compose.svg
-    rel: source

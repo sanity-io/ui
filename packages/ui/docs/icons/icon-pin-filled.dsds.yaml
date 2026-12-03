@@ -20,6 +20,3 @@ sections:
         statement: To represent favorited or saved content. Use StarFilledIcon instead.
         alternatives:
           - to: icon-star-filled
-refs:
-  - href: https://github.com/sanity-io/icons/blob/main/packages/icons/src/pin-filled.svg
-    rel: source

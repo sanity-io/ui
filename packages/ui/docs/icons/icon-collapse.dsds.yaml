@@ -32,6 +32,3 @@ sections:
         statement: For hiding UI elements. Use EyeClosedIcon instead.
         alternatives:
           - to: icon-eye-closed
-refs:
-  - href: https://github.com/sanity-io/icons/blob/main/packages/icons/src/collapse.svg
-    rel: source

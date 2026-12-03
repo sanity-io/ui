@@ -40,6 +40,3 @@ sections:
           - to: icon-heart
       - level: should-not
         statement: For rating. Use [TBD] instead.
-refs:
-  - href: https://github.com/sanity-io/icons/blob/main/packages/icons/src/star-filled.svg
-    rel: source

@@ -22,6 +22,3 @@ sections:
         statement: To favorite/save content. Use StarIcon instead.
         alternatives:
           - to: icon-star
-refs:
-  - href: https://github.com/sanity-io/icons/blob/main/packages/icons/src/thumbs-up.svg
-    rel: source

@@ -36,6 +36,3 @@ sections:
         statement: As an affordance to scroll up to an element or back to top. Use ArrowUpIcon instead.
         alternatives:
           - to: icon-arrow-up
-refs:
-  - href: https://github.com/sanity-io/icons/blob/main/packages/icons/src/chevron-up.svg
-    rel: source

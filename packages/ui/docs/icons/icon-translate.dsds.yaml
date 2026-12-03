@@ -24,6 +24,3 @@ sections:
         statement: For representing global or international concepts. Use EarthGlobeIcon instead.
         alternatives:
           - to: icon-earth-globe
-refs:
-  - href: https://github.com/sanity-io/icons/blob/main/packages/icons/src/translate.svg
-    rel: source

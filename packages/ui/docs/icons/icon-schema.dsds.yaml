@@ -28,6 +28,3 @@ sections:
         statement: For GROQ-specific features or queries. Use GroqIcon instead.
         alternatives:
           - to: icon-groq
-refs:
-  - href: https://github.com/sanity-io/icons/blob/main/packages/icons/src/schema.svg
-    rel: source

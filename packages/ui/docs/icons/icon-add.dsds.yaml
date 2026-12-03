@@ -49,6 +49,3 @@ sections:
         statement: 'When creating a new item, use "Create a new [ITEM TYPE]". Example: "Create a new document"'
       - level: should-not
         statement: 'When adding an existing item, use "Add a [ITEM TYPE ]". Example: "Add a tag".'
-refs:
-  - href: https://github.com/sanity-io/icons/blob/main/packages/icons/src/add.svg
-    rel: source

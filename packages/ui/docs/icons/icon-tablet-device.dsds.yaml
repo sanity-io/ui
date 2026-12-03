@@ -22,6 +22,3 @@ sections:
         statement: To represent general touch-based devices. Use MobileDeviceIcon instead.
         alternatives:
           - to: icon-mobile-device
-refs:
-  - href: https://github.com/sanity-io/icons/blob/main/packages/icons/src/tablet-device.svg
-    rel: source

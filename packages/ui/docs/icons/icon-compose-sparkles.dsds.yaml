@@ -28,6 +28,3 @@ sections:
         statement: For manual creation of new written content. Use ComposeIcon instead.
         alternatives:
           - to: icon-compose
-refs:
-  - href: https://github.com/sanity-io/icons/blob/main/packages/icons/src/compose-sparkles.svg
-    rel: source

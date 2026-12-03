@@ -10,6 +10,3 @@ metadata:
     - Celebration
     - Party
     - Success
-refs:
-  - href: https://github.com/sanity-io/icons/blob/main/packages/icons/src/confetti.svg
-    rel: source

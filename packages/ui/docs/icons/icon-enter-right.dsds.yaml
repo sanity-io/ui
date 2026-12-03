@@ -10,6 +10,3 @@ metadata:
     - Enter Direction
     - Go Right
     - Navigate In
-refs:
-  - href: https://github.com/sanity-io/icons/blob/main/packages/icons/src/enter-right.svg
-    rel: source

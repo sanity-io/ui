@@ -26,6 +26,3 @@ sections:
         statement: To represent a general text-based document. Use DocumentTextIcon instead.
         alternatives:
           - to: icon-document-text
-refs:
-  - href: https://github.com/sanity-io/icons/blob/main/packages/icons/src/document-word.svg
-    rel: source

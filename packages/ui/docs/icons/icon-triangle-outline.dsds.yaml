@@ -10,6 +10,3 @@ metadata:
     - Triangle
     - Shape
     - Pointer
-refs:
-  - href: https://github.com/sanity-io/icons/blob/main/packages/icons/src/triangle-outline.svg
-    rel: source

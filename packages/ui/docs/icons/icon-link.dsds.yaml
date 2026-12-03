@@ -28,6 +28,3 @@ sections:
         statement: For broken links. Use UnlinkIcon instead.
         alternatives:
           - to: icon-unlink
-refs:
-  - href: https://github.com/sanity-io/icons/blob/main/packages/icons/src/link.svg
-    rel: source

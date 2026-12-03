@@ -22,6 +22,3 @@ sections:
         statement: To represent underlined text style. Use UnderlineIcon instead.
         alternatives:
           - to: icon-underline
-refs:
-  - href: https://github.com/sanity-io/icons/blob/main/packages/icons/src/number.svg
-    rel: source

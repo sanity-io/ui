@@ -28,6 +28,3 @@ sections:
         statement: To scroll up within a page. Use ArrowUpIcon instead.
         alternatives:
           - to: icon-arrow-up
-refs:
-  - href: https://github.com/sanity-io/icons/blob/main/packages/icons/src/double-chevron-up.svg
-    rel: source

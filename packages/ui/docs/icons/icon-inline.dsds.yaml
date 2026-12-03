@@ -10,6 +10,3 @@ metadata:
     - Inline Text
     - Continuous
     - Flow
-refs:
-  - href: https://github.com/sanity-io/icons/blob/main/packages/icons/src/inline.svg
-    rel: source

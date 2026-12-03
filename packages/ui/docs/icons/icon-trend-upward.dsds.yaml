@@ -34,6 +34,3 @@ sections:
         statement: To represent activity or health metrics. Use ActivityIcon instead.
         alternatives:
           - to: icon-activity
-refs:
-  - href: https://github.com/sanity-io/icons/blob/main/packages/icons/src/trend-upward.svg
-    rel: source

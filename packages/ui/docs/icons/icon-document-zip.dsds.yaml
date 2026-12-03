@@ -22,6 +22,3 @@ sections:
         statement: For general archives or archiving data. Use ArchiveIcon instead.
         alternatives:
           - to: icon-archive
-refs:
-  - href: https://github.com/sanity-io/icons/blob/main/packages/icons/src/document-zip.svg
-    rel: source

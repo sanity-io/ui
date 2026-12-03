@@ -26,6 +26,3 @@ sections:
         statement: To represent a gallery of media. Use ImagesIcon instead.
         alternatives:
           - to: icon-images
-refs:
-  - href: https://github.com/sanity-io/icons/blob/main/packages/icons/src/dashboard.svg
-    rel: source

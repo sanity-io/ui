@@ -26,6 +26,3 @@ sections:
         statement: To navigate forward to a new page. Use ArrowRightIcon instead.
         alternatives:
           - to: icon-arrow-right
-refs:
-  - href: https://github.com/sanity-io/icons/blob/main/packages/icons/src/double-chevron-right.svg
-    rel: source

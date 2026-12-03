@@ -22,6 +22,3 @@ sections:
         statement: For single documents. Use DocumentIcon instead.
         alternatives:
           - to: icon-document
-refs:
-  - href: https://github.com/sanity-io/icons/blob/main/packages/icons/src/documents.svg
-    rel: source

@@ -26,6 +26,3 @@ sections:
         statement: For going backward in history. Use ArrowLeftIcon instead.
         alternatives:
           - to: icon-arrow-left
-refs:
-  - href: https://github.com/sanity-io/icons/blob/main/packages/icons/src/undo.svg
-    rel: source

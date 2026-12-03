@@ -24,6 +24,3 @@ sections:
         statement: To represent tablets. Use TabletDeviceIcon instead.
         alternatives:
           - to: icon-tablet-device
-refs:
-  - href: https://github.com/sanity-io/icons/blob/main/packages/icons/src/mobile-device.svg
-    rel: source

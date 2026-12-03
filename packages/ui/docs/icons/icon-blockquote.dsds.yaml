@@ -24,6 +24,3 @@ sections:
         statement: To represent a general text block. Use BlockContentIcon instead.
         alternatives:
           - to: icon-block-content
-refs:
-  - href: https://github.com/sanity-io/icons/blob/main/packages/icons/src/blockquote.svg
-    rel: source

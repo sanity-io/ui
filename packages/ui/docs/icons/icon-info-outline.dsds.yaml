@@ -30,6 +30,3 @@ sections:
         statement: To represent documentation. Use BookIcon instead.
         alternatives:
           - to: icon-book
-refs:
-  - href: https://github.com/sanity-io/icons/blob/main/packages/icons/src/info-outline.svg
-    rel: source

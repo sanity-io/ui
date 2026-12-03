@@ -28,6 +28,3 @@ sections:
         statement: To represent a video. Use VideoIcon instead.
         alternatives:
           - to: icon-video
-refs:
-  - href: https://github.com/sanity-io/icons/blob/main/packages/icons/src/image.svg
-    rel: source

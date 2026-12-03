@@ -10,6 +10,3 @@ metadata:
     - Container
     - Liquid
     - Product
-refs:
-  - href: https://github.com/sanity-io/icons/blob/main/packages/icons/src/bottle.svg
-    rel: source

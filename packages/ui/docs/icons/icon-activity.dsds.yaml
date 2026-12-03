@@ -32,6 +32,3 @@ sections:
         statement: To represent a trend in data. Use TrendUpwardIcon instead.
         alternatives:
           - to: icon-trend-upward
-refs:
-  - href: https://github.com/sanity-io/icons/blob/main/packages/icons/src/activity.svg
-    rel: source

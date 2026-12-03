@@ -22,6 +22,3 @@ sections:
         statement: To indicate rich text formatting.
       - level: should-not
         statement: As a prompt for editing or composing content. Use EditIcon or ComposeIcon respectively.
-refs:
-  - href: https://github.com/sanity-io/icons/blob/main/packages/icons/src/block-content.svg
-    rel: source

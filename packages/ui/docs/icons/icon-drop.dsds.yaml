@@ -22,6 +22,3 @@ sections:
         statement: For targeting a color theme or creating a color palette. Use ColorWheelIcon instead.
         alternatives:
           - to: icon-color-wheel
-refs:
-  - href: https://github.com/sanity-io/icons/blob/main/packages/icons/src/drop.svg
-    rel: source

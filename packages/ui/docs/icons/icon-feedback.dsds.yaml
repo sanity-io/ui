@@ -22,6 +22,3 @@ sections:
         statement: To represent discussion threads. Use CommentIcon instead.
         alternatives:
           - to: icon-comment
-refs:
-  - href: https://github.com/sanity-io/icons/blob/main/packages/icons/src/feedback.svg
-    rel: source

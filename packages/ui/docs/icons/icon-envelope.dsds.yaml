@@ -26,6 +26,3 @@ sections:
         statement: For general feedback. Use FeedbackIcon instead.
         alternatives:
           - to: icon-feedback
-refs:
-  - href: https://github.com/sanity-io/icons/blob/main/packages/icons/src/envelope.svg
-    rel: source

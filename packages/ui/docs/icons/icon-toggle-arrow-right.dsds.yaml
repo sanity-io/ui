@@ -31,6 +31,3 @@ sections:
         statement: For navigating forward to a new page or drilling in through nested content in a column view. Use ChevronRightIcon instead.
         alternatives:
           - to: icon-chevron-right
-refs:
-  - href: https://github.com/sanity-io/icons/blob/main/packages/icons/src/toggle-arrow-right.svg
-    rel: source

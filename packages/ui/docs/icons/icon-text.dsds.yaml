@@ -24,6 +24,3 @@ sections:
         statement: To represent text data or a String type value. Use StringIcon instead.
         alternatives:
           - to: icon-string
-refs:
-  - href: https://github.com/sanity-io/icons/blob/main/packages/icons/src/text.svg
-    rel: source

@@ -36,6 +36,3 @@ sections:
         statement: To represent download or export actions. Use DownloadIcon instead.
         alternatives:
           - to: icon-download
-refs:
-  - href: https://github.com/sanity-io/icons/blob/main/packages/icons/src/archive.svg
-    rel: source

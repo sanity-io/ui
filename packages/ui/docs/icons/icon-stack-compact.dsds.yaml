@@ -22,6 +22,3 @@ sections:
         statement: To represent a stack with normal density. Use StackIcon instead.
         alternatives:
           - to: icon-stack
-refs:
-  - href: https://github.com/sanity-io/icons/blob/main/packages/icons/src/stack-compact.svg
-    rel: source

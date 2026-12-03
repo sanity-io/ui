@@ -26,6 +26,3 @@ sections:
         statement: Representing public content. Use EarthGlobeIcon instead.
         alternatives:
           - to: icon-earth-globe
-refs:
-  - href: https://github.com/sanity-io/icons/blob/main/packages/icons/src/earth-americas.svg
-    rel: source

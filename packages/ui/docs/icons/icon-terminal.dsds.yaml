@@ -22,6 +22,3 @@ sections:
         statement: For general code or code editing. Use CodeIcon instead.
         alternatives:
           - to: icon-code
-refs:
-  - href: https://github.com/sanity-io/icons/blob/main/packages/icons/src/terminal.svg
-    rel: source

@@ -32,6 +32,3 @@ sections:
         statement: To represent JSON. Use JsonIcon instead.
         alternatives:
           - to: icon-json
-refs:
-  - href: https://github.com/sanity-io/icons/blob/main/packages/icons/src/code.svg
-    rel: source

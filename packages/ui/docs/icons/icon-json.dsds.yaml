@@ -28,6 +28,3 @@ sections:
         statement: To represent a code blocks. Use CodeBlockIcon instead.
         alternatives:
           - to: icon-code-block
-refs:
-  - href: https://github.com/sanity-io/icons/blob/main/packages/icons/src/json.svg
-    rel: source

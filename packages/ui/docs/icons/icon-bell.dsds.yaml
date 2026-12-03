@@ -22,6 +22,3 @@ sections:
         statement: For reminders related to a task. Use TaskIcon instead.
         alternatives:
           - to: icon-task
-refs:
-  - href: https://github.com/sanity-io/icons/blob/main/packages/icons/src/bell.svg
-    rel: source

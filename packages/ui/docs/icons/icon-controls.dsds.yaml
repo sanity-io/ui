@@ -28,6 +28,3 @@ sections:
         statement: To represent configuring content filters. Use FilterIcon instead.
         alternatives:
           - to: icon-filter
-refs:
-  - href: https://github.com/sanity-io/icons/blob/main/packages/icons/src/controls.svg
-    rel: source

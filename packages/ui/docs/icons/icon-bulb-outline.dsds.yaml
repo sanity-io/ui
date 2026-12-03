@@ -22,6 +22,3 @@ sections:
         statement: For deeper learning or to represent documentation. Use BookIcon instead.
         alternatives:
           - to: icon-book
-refs:
-  - href: https://github.com/sanity-io/icons/blob/main/packages/icons/src/bulb-outline.svg
-    rel: source

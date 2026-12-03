@@ -26,6 +26,3 @@ sections:
         statement: For directories/folders of files. Use FolderIcon instead.
         alternatives:
           - to: icon-folder
-refs:
-  - href: https://github.com/sanity-io/icons/blob/main/packages/icons/src/package.svg
-    rel: source

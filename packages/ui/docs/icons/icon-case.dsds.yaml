@@ -10,6 +10,3 @@ metadata:
     - Briefcase
     - Portfolio
     - Business
-refs:
-  - href: https://github.com/sanity-io/icons/blob/main/packages/icons/src/case.svg
-    rel: source

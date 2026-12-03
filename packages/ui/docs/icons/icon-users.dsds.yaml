@@ -26,6 +26,3 @@ sections:
         statement: To add a user. Use AddUserIcon instead.
         alternatives:
           - to: icon-add-user
-refs:
-  - href: https://github.com/sanity-io/icons/blob/main/packages/icons/src/users.svg
-    rel: source
