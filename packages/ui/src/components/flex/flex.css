@@ -4,6 +4,6 @@
 }
 
 .sui-Flex[class*='sui-tone'] {
-  --flex-background: var(--background-low);
-  background-color: var(--flex-background);
+  --sui-flex-background: var(--sui-background-low);
+  background-color: var(--sui-flex-background);
 }

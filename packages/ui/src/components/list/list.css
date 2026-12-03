@@ -4,41 +4,41 @@
 
 .sui-ListItem,
 .sui-ListItemButton {
-  --list-color: var(--foreground-high);
-  --list-color-muted: var(--foreground-low);
+  --sui-list-color: var(--sui-foreground-high);
+  --sui-list-color-muted: var(--sui-foreground-low);
   /* 
    * ListItemButton uses PressArea under the hood and can hook into
    * its variables to set Text and Icon colors
    */
-  --press-area-color: var(--list-color);
-  --press-area-color-muted: var(--list-color-muted);
-  color: var(--list-color);
+  --sui-press-area-color: var(--sui-list-color);
+  --sui-press-area-color-muted: var(--sui-list-color-muted);
+  color: var(--sui-list-color);
 }
 
 .sui-ListItemButton {
-  --background-color: transparent;
-  background: var(--background-color);
+  --sui-background-color: transparent;
+  background: var(--sui-background-color);
 }
 
 .sui-ListItemButton:hover,
 .sui-ListItemButton:focus-visible {
-  --background-color: var(--background-low);
+  --sui-background-color: var(--sui-background-low);
 }
 
 .sui-ListItemButton:disabled {
-  --list-color: var(--inert-foreground);
-  --list-color-muted: var(--inert-foreground);
+  --sui-list-color: var(--sui-inert-foreground);
+  --sui-list-color-muted: var(--sui-inert-foreground);
 }
 
 .sui-ListItemButton[aria-current="true"] {
-  --background-color: var(--active-background-emphasized);
-  --list-color: var(--active-foreground-emphasized);
-  --list-color-muted: var(--active-background-normal);
+  --sui-background-color: var(--sui-active-background-emphasized);
+  --sui-list-color: var(--sui-active-foreground-emphasized);
+  --sui-list-color-muted: var(--sui-active-background-normal);
 }
 
 .sui-ListItemImage {
   max-width: 42px;
-  aspect-ratio: var(--aspect-ratio, 1 / 1);
+  aspect-ratio: var(--sui-aspect-ratio, 1 / 1);
   object-fit: cover;
   flex-shrink: 0;
 }

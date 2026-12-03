@@ -46,7 +46,7 @@ export const HEADING_MODS: AttributeMods = {
     type: 'style-mapped',
     style: 'color',
     mapping: {
-      true: 'var(--foreground-low)',
+      true: 'var(--sui-foreground-low)',
     },
   },
   textOverflow: {
@@ -61,10 +61,10 @@ export const HEADING_MODS: AttributeMods = {
     type: 'style-mapped',
     style: 'fontWeight',
     mapping: {
-      regular: 'var(--regular)',
-      medium: 'var(--medium)',
-      semibold: 'var(--semibold)',
-      bold: 'var(--bold)',
+      regular: 'var(--sui-regular)',
+      medium: 'var(--sui-medium)',
+      semibold: 'var(--sui-semibold)',
+      bold: 'var(--sui-bold)',
     },
   },
   width: {

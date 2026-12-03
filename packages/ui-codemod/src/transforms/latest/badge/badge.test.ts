@@ -64,7 +64,7 @@ defineInlineTest(
   `
   <Badge
     style={{
-      borderRadius: "var(--radius-3)"
+      borderRadius: "var(--sui-radius-3)"
     }}
     as="div" />
   `,
@@ -80,7 +80,7 @@ defineInlineTest(
   `
   <Badge
     style={{
-      borderRadius: "var(--radius-round)"
+      borderRadius: "var(--sui-radius-round)"
     }}
     as="div" />
   `,
@@ -95,8 +95,8 @@ defineInlineTest(
   `,
   `
   <Badge style={{
-    paddingInline: "var(--space-2)",
-    paddingBlock: "var(--space-1)"
+    paddingInline: "var(--sui-space-2)",
+    paddingBlock: "var(--sui-space-1)"
   }} as="div" />
   `,
   'moves axis padding props to logical style properties',
@@ -111,7 +111,7 @@ defineInlineTest(
   `
   <Badge style={{
     color: 'red',
-    paddingInline: "var(--space-2)"
+    paddingInline: "var(--sui-space-2)"
   }} as="div" />
   `,
   'merges mapped props into an existing style prop',
@@ -141,7 +141,7 @@ defineInlineTest(
     {...rest}
     tone="primary"
     style={{
-      borderRadius: "var(--radius-2)"
+      borderRadius: "var(--sui-radius-2)"
     }}
     as="div" />
   `,
@@ -213,9 +213,9 @@ defineInlineTest(
     tone={badge.color ? BADGE_TONES[badge.color] : undefined}
     style={{
       whiteSpace: 'nowrap',
-      paddingInline: "var(--space-2)",
-      paddingBlock: "var(--space-1)",
-      borderRadius: "var(--radius-4)"
+      paddingInline: "var(--sui-space-2)",
+      paddingBlock: "var(--sui-space-1)",
+      borderRadius: "var(--sui-radius-4)"
     }}
     as="div">{badge.label}</Badge>
   `,
@@ -239,7 +239,7 @@ defineCrossFileTest(
   `,
   (output) => {
     expect(output.replace(/\s+/g, ' ')).toContain(
-      '<RootBadge style={{ borderRadius: "var(--radius-3)" }} as="div" />',
+      '<RootBadge style={{ borderRadius: "var(--sui-radius-3)" }} as="div" />',
     )
   },
   'transforms attributes on imported styled Badge wrappers',
@@ -268,7 +268,7 @@ defineCrossFileTest(
   `,
   (output) => {
     expect(output.replace(/\s+/g, ' ')).toContain(
-      '<RootBadge style={{ borderRadius: "var(--radius-3)" }} as="div" />',
+      '<RootBadge style={{ borderRadius: "var(--sui-radius-3)" }} as="div" />',
     )
     expect(output).toContain('<Badge radius={3} />')
   },

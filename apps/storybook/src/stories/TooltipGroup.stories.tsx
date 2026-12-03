@@ -91,7 +91,7 @@ export const Default: Story = {
     )
 
     await waitFor(() => {
-      expect(group.style.getPropertyValue('--tooltip-delay-group')).toBe('0ms')
+      expect(group.style.getPropertyValue('--sui-tooltip-delay-group')).toBe('0ms')
     })
 
     await userEvent.tab()
@@ -146,7 +146,7 @@ export const WithPortal: Story = {
     )
 
     await waitFor(() => {
-      expect(group.style.getPropertyValue('--tooltip-delay-group')).toBe('0ms')
+      expect(group.style.getPropertyValue('--sui-tooltip-delay-group')).toBe('0ms')
     })
 
     await userEvent.tab()

@@ -113,7 +113,7 @@ export const Trim: Story = {
               key={size}
               gap={2}
               alignItems="center"
-              style={{border: '10px solid var(--gray-100)'}}
+              style={{border: '10px solid var(--sui-gray-100)'}}
             >
               <Icon {...props} size={size} trim aria-label={`Icon Size ${size} Trim`} />
               <Text size={size} trim>
@@ -138,7 +138,7 @@ export const TrimMarginElement: Story = {
     return (
       <>
         <Flex flexDirection="column" alignItems="flex-start" gap={2}>
-          <Flex gap={2} alignItems="center" style={{border: '10px solid var(--gray-100)'}}>
+          <Flex gap={2} alignItems="center" style={{border: '10px solid var(--sui-gray-100)'}}>
             <Icon
               icon={<AddIcon className="sui-tone-positive" />}
               size={2}

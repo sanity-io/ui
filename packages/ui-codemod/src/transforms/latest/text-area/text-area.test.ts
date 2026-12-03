@@ -27,7 +27,7 @@ defineInlineTest(
   `,
   `
   <TextArea style={{
-    padding: "var(--space-3)"
+    padding: "var(--sui-space-3)"
   }} />
   `,
   'moves the padding prop to a style value',
@@ -41,7 +41,7 @@ defineInlineTest(
   `,
   `
   <TextArea style={{
-    font: "var(--body-2)"
+    font: "var(--sui-body-2)"
   }} />
   `,
   'moves the fontSize prop to a font style value',
@@ -55,7 +55,7 @@ defineInlineTest(
   `,
   `
   <TextArea style={{
-    borderRadius: "var(--radius-2)"
+    borderRadius: "var(--sui-radius-2)"
   }} />
   `,
   'moves the radius prop to a borderRadius style value',
@@ -69,7 +69,7 @@ defineInlineTest(
   `,
   `
   <TextArea style={{
-    fontWeight: "var(--semibold)"
+    fontWeight: "var(--sui-semibold)"
   }} />
   `,
   'moves the weight prop to a fontWeight style value',
@@ -136,7 +136,7 @@ defineInlineTest(
   `,
   `
   <TextArea rows={5} disabled data-testid="field" style={{
-    padding: "var(--space-3)"
+    padding: "var(--sui-space-3)"
   }} />
   `,
   'leaves pass-through props such as rows, disabled and data-testid alone',
@@ -159,7 +159,7 @@ defineCrossFileTest(
   `,
   (output) => {
     expect(output.replace(/\s+/g, ' ')).toContain(
-      '<RootTextArea style={{ borderRadius: "var(--radius-2)" }} />',
+      '<RootTextArea style={{ borderRadius: "var(--sui-radius-2)" }} />',
     )
   },
   'transforms attributes on imported styled TextArea wrappers',

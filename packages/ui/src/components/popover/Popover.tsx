@@ -52,7 +52,7 @@ function PopoverRoot({
 
   const triggerProps = {
     'popoverTarget': id,
-    'style': {anchorName: `--anchor-${anchorName || id}`},
+    'style': {anchorName: `--sui-anchor-${anchorName || id}`},
     'aria-expanded': open,
   }
 
@@ -73,7 +73,7 @@ function PopoverRoot({
           )}
           style={{
             ...style,
-            positionAnchor: `--anchor-${anchorName || id}`,
+            positionAnchor: `--sui-anchor-${anchorName || id}`,
           }}
           data-ui="Popover"
           popover="auto"

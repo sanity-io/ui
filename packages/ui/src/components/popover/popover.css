@@ -3,15 +3,15 @@
   opacity: 0;
   scale: 0.9;
   transition: none;
-  --popover-color: var(--foreground-high);
-  color: var(--popover-color);
+  --sui-popover-color: var(--sui-foreground-high);
+  color: var(--sui-popover-color);
 }
 
 .sui-Popover:popover-open {
   visibility: visible;
   opacity: 1;
   scale: 1;
-  transition: var(--fade-in-transition);
+  transition: var(--sui-fade-in-transition);
 }
 
 @starting-style {

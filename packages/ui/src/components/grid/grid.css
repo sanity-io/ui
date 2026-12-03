@@ -4,6 +4,6 @@
 }
 
 .sui-Grid[class*='sui-tone'] {
-  --grid-background: var(--background-low);
-  background-color: var(--grid-background);
+  --sui-grid-background: var(--sui-background-low);
+  background-color: var(--sui-grid-background);
 }

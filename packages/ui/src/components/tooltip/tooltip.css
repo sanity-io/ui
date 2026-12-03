@@ -1,27 +1,27 @@
 [interestfor] {
-  --tooltip-delay: var(--tooltip-delay-group, 500ms);
-  /* The interestfor polyfill looks for intereset delay variables */
-  --interest-delay-start: var(--tooltip-delay);
+  --sui-tooltip-delay: var(--sui-tooltip-delay-group, 500ms);
+  /* The interestfor polyfill looks for intereset delay variables so they cannot be prefixed */
+  --interest-delay-start: var(--sui-tooltip-delay);
   --interest-delay-end: 0ms;
-  interest-delay-start: var(--tooltip-delay);
+  interest-delay-start: var(--sui-tooltip-delay);
   interest-delay-end: 0ms;
 }
 
 .sui-Tooltip {
-  background: var(--backdrop);
+  background: var(--sui-backdrop);
   visibility: hidden;
   opacity: 0;
   scale: 0.9;
   transition: none;
-  --tooltip-color: var(--foreground-high);
-  color: var(--tooltip-color);
+  --sui-tooltip-color: var(--sui-foreground-high);
+  color: var(--sui-tooltip-color);
 }
 
 .sui-Tooltip:popover-open {
   visibility: visible;
   opacity: 1;
   scale: 1;
-  transition: var(--fade-in-transition);
+  transition: var(--sui-fade-in-transition);
 }
 
 @starting-style {

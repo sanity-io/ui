@@ -1,5 +1,5 @@
 .sui-line-clamp {
   display: -webkit-box;
-  -webkit-line-clamp: var(--line-clamp);
+  -webkit-line-clamp: var(--sui-line-clamp);
   -webkit-box-orient: vertical;
 }
