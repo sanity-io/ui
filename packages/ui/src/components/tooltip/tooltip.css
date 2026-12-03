@@ -1,8 +1,8 @@
 [interestfor] {
   --sui-tooltip-delay: var(--sui-tooltip-delay-group, 500ms);
   /* The interestfor polyfill looks for intereset delay variables */
-  --sui-interest-delay-start: var(--sui-tooltip-delay);
-  --sui-interest-delay-end: 0ms;
+  --interest-delay-start: var(--sui-tooltip-delay);
+  --interest-delay-end: 0ms;
   interest-delay-start: var(--sui-tooltip-delay);
   interest-delay-end: 0ms;
 }
