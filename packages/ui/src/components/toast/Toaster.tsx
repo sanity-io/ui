@@ -30,7 +30,7 @@ export function Toaster({children}: ToasterProps) {
   // Function returned by useToast to add/update toasts
   const push = (params: ToastParams) => {
     const id = params.id ?? crypto.randomUUID()
-    const tone = params.tone ?? 'neutral'
+    const tone = params.tone ?? 'default'
     const entry: ToastEntry = {
       ...params,
       id,
