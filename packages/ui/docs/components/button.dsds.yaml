@@ -18,6 +18,7 @@ metadata:
     - destructive
   status:
     status: beta
+  group: component.action
 sections:
   - kind: guidelines
     for: all
@@ -94,8 +95,8 @@ sections:
         tags: [accessibility]
         refines:
           - to: accessibility-guidelines#disabled-control-no-tooltip
-      - level: must-not
-        id: text-label-required
+      - id: text-label-required
+        level: must-not
         statement: Don't use Button without a text label. Button relies on the text label to describe its purpose. Use IconButton in cases where the icon is the only visual indicator.
       - level: must
         statement: Button defaults to `type="button"`. To submit a form, set `type="submit"` explicitly.
@@ -133,9 +134,9 @@ sections:
         level: must-not
         statement: Interactive controls use the Button component rather than a hand-written native `<button>`; standard DOM attributes and handlers pass through Button.
         checks:
-          - href: ../evals/cases.yaml
+          - kind: discriminative
+            href: ../evals/cases.yaml
             role: classifier
-        checkedBy: discriminative
         $extensions:
           io.jev:
             type: boolean
@@ -181,9 +182,9 @@ refs:
   - href: https://www.figma.com/design/5mhVqXlldJEEB2VWZeKQ4i/Sanity-UI?node-id=32075-2332
     rel: design
     role: Figma component (v5)
-sourceFiles:
+source:
   - platform: react
-    file: packages/ui/src/components/button/Button.tsx
+    href: packages/ui/src/components/button/Button.tsx
 imports:
   - platform: react
     code: |-
@@ -212,24 +213,17 @@ traits:
     kind: boolean
     id: disabled
     description: >-
-      Blocks the user from using the button. Removed from the tab order via HTML
-      disabled. Use only when performing the action could be harmful. Let people
-      know why it's disabled and how to fix it with visible text or a status
-      message next to the button.
+      Blocks the user from using the button. Removed from the tab order via HTML disabled. Use only when performing the action could be harmful. Let people know why it's disabled and how to fix it with visible text or a status message next to the button.
   - traitType: state
     kind: boolean
     id: loading
     description: >-
-      Shows the action is in progress. Sets aria-busy and aria-disabled, hides
-      the label and icons behind a spinner, and ignores clicks. The button stays
-      focusable. Use only for processes consistently longer than 200ms. For
-      processes over three seconds, show a confirmation message when the action completes.
+      Shows the action is in progress. Sets aria-busy and aria-disabled, hides the label and icons behind a spinner, and ignores clicks. The button stays focusable. Use only for processes consistently longer than 200ms. For processes over three seconds, show a confirmation message when the action completes.
   - traitType: variant
     kind: boolean
     id: pressed
     description: >-
-      Toggle state for a button that switches a view, filter, or option on and
-      off. Sets aria-pressed to the given value and shows the pressed style.
+      Toggle state for a button that switches a view, filter, or option on and off. Sets aria-pressed to the given value and shows the pressed style.
   - traitType: variant
     kind: enum
     id: level

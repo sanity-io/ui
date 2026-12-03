@@ -6,6 +6,7 @@ metadata:
   tags: [layout, container, max-width, centering, responsive, page, width, constrain]
   status:
     status: stable
+  group: component.layout
 sections:
   - kind: guidelines
     for: all
@@ -42,25 +43,28 @@ sections:
         example:
           title: How to satisfy this
           description: Pass a size value (0–5) to the Container and confirm the rendered element carries no inline max-width style. Inspect the computed styles in browser DevTools and verify max-width resolves to a design-scale token rather than a literal pixel value set by the author.
-        checkedBy: manual
+        checks:
+          - kind: manual
       - id: semantic-element-for-primary-region
         level: should
         statement: Render Container as a semantic element via as when it represents the page's primary content region — typically as='main' or as='article' — so the rendered HTML element is <main> or <article>, not a generic <div>.
         example:
           title: How to satisfy this
           description: Inspect the rendered DOM and confirm the element tag is 'main' or 'article' when the Container holds the page's primary content. Use browser DevTools or the Accessibility tree to verify the element exposes a landmark role (main or article) to assistive technology.
-        checkedBy: manual
-      - refs:
+        checks:
+          - kind: manual
+      - tags: [content]
+        refs:
           - to: shared-foundations#layout-primitive-no-text-styles
             rel: same-as
-        tags: [content]
       - id: no-nested-containers
         level: must-not
         statement: Don't nest Container components — the outer one already constrains the width, so no Container should render as a direct or indirect descendant of another Container in the same page subtree.
         example:
           title: How to satisfy this
           description: Inspect the component tree in React DevTools and confirm no Container node appears inside another Container node. Review the JSX source for the page or layout and confirm Container is not used inside another Container's children.
-        checkedBy: manual
+        checks:
+          - kind: manual
   - kind: guidelines
     for: agent
     framing: how-to-use
@@ -93,9 +97,9 @@ refs:
   - to: flex
     rel: relates-to
     note: Row or column layout with alignment and gap
-sourceFiles:
+source:
   - platform: react
-    file: packages/ui/src/components/container/Container.tsx
+    href: packages/ui/src/components/container/Container.tsx
 imports:
   - platform: react
     code: import { Container } from '@sanity/ui'

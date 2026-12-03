@@ -5,17 +5,11 @@ description: To represent locked or secured content.
 metadata:
   status:
     status: stable
+  group: icon
   aliases:
     - Locked
     - Secure
     - Private
-refs:
-  - href: https://github.com/sanity-io/icons/blob/main/packages/icons/src/lock.svg
-    rel: source
-$extensions:
-  com.sanity.ui:
-    iconOf: icons
-    described: true
 sections:
   - kind: guidelines
     for: all
@@ -37,3 +31,6 @@ sections:
         alternatives:
           - to: icon-panel-left
           - to: icon-panel-right
+refs:
+  - href: https://github.com/sanity-io/icons/blob/main/packages/icons/src/lock.svg
+    rel: source

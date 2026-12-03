@@ -39,10 +39,10 @@ sections:
         level: must
         statement: 'Color contrast must meet WCAG 2.2 Level AA: 4.5:1 for text, and 3:1 for large text (24px, or 18.66px bold) and for UI components and graphics (WCAG 1.4.3, 1.4.11).'
         checks:
-          - href: axe-core:color-contrast
+          - kind: programmatic
+            href: axe-core:color-contrast
             role: test
             note: axe-core rule implementing SC 1.4.3
-        checkedBy: programmatic
         refs:
           - href: https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html
             rel: relates-to
@@ -261,7 +261,7 @@ sections:
         description: 'WCAG 2.3.3 AAA, treated as the baseline'
       - title: 'An auto-dismissing message, such as a toast or transient banner, pauses on hover and focus, or offers a way to extend or turn off the timing.'
         description: 'WCAG 2.2.1 A'
-      - title: "Every interactive target is at least 24\u00d724 CSS px, or small targets are spaced so a 24px circle on each does not overlap."
+      - title: 'Every interactive target is at least 24×24 CSS px, or small targets are spaced so a 24px circle on each does not overlap.'
         description: 'WCAG 2.5.8 AA'
   - kind: steps
     for: all
@@ -270,7 +270,7 @@ sections:
     items:
       - title: 'The component works at 400% zoom, a 320px viewport, without horizontal scrolling.'
         description: 'WCAG 1.4.10 AA'
-      - title: "The component holds when users override text spacing: line height 1.5\u00d7, paragraph spacing 2\u00d7, letter spacing 0.12em, word spacing 0.16em."
+      - title: 'The component holds when users override text spacing: line height 1.5×, paragraph spacing 2×, letter spacing 0.12em, word spacing 0.16em.'
         description: 'WCAG 1.4.12 AA'
   - kind: steps
     for: all

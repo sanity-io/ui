@@ -6,6 +6,7 @@ metadata:
   tags: [popover, floating, overlay, contextual, non-modal, secondary]
   status:
     status: beta
+  group: component.disclosure
 sections:
   - kind: guidelines
     for: all
@@ -111,9 +112,9 @@ refs:
   - to: card
     rel: relates-to
     note: Compose inside `content` when the floating surface needs its own tone, padding, or border
-sourceFiles:
+source:
   - platform: react
-    file: packages/ui/src/components/popover/Popover.tsx
+    href: packages/ui/src/components/popover/Popover.tsx
 imports:
   - platform: react
     code: import { Popover } from '@sanity/ui'
@@ -123,10 +124,7 @@ traits:
     kind: enum
     id: placement
     description: >-
-      Position of the floating layer relative to its trigger. Keeps the content
-      in the viewport and clear of whatever sits next to the trigger. Each value
-      declares a fallback on the opposite side, so the browser flips the layer
-      rather than letting it overflow.
+      Position of the floating layer relative to its trigger. Keeps the content in the viewport and clear of whatever sits next to the trigger. Each value declares a fallback on the opposite side, so the browser flips the layer rather than letting it overflow.
     values:
       - id: top
         description: Above the trigger, centered.
@@ -142,14 +140,12 @@ traits:
         description: Right, aligned to the end edge.
       - id: bottom
         description: >-
-          Below the trigger, centered. The default. The default reading
-          direction for a menu or a disclosure opened from a toolbar.
+          Below the trigger, centered. The default. The default reading direction for a menu or a disclosure opened from a toolbar.
       - id: bottom-start
         description: Below, aligned to the start edge.
       - id: bottom-end
         description: >-
-          Below, aligned to the end edge. The conventional placement for a menu
-          opened from an end-aligned action button.
+          Below, aligned to the end edge. The conventional placement for a menu opened from an end-aligned action button.
       - id: left
         description: Left of the trigger, centered.
       - id: left-start
@@ -160,18 +156,12 @@ traits:
     kind: boolean
     id: portal
     description: >-
-      Renders the floating content into document.body through a React portal
-      instead of inline. Rarely needed. The content already sits in the
-      browser's top layer, so overflow ancestors do not clip it. Use when an
-      ancestor with transform, filter, or contain creates a containing block
-      that breaks anchor positioning. Portalled content does not render during
-      server-side rendering.
+      Renders the floating content into document.body through a React portal instead of inline. Rarely needed. The content already sits in the browser's top layer, so overflow ancestors do not clip it. Use when an ancestor with transform, filter, or contain creates a containing block that breaks anchor positioning. Portalled content does not render during server-side rendering.
   - traitType: variant
     kind: boolean
     id: fullBleed
     description: >-
-      Removes the content box padding, so the content reaches the edges of the
-      floating layer. Use for setting custom spacing within Popover or content that should take up the entire space, such as an image. Padding is on by default.
+      Removes the content box padding, so the content reaches the edges of the floating layer. Use for setting custom spacing within Popover or content that should take up the entire space, such as an image. Padding is on by default.
 $extensions:
   com.sanity.ui:
     implementationStatus:

@@ -6,6 +6,7 @@ metadata:
   tags: [avatar, group, users, collaborators, stack, avatarstack, team, cohort]
   status:
     status: beta
+  group: component.organization
 sections:
   - kind: guidelines
     for: all
@@ -70,9 +71,9 @@ refs:
   - to: avatar-counter
     rel: relates-to
     note: The count AvatarStack shows when it truncates its children
-sourceFiles:
+source:
   - platform: react
-    file: packages/ui/src/components/avatar-stack/AvatarStack.tsx
+    href: packages/ui/src/components/avatar-stack/AvatarStack.tsx
 imports:
   - platform: react
     code: import { AvatarStack } from '@sanity/ui'

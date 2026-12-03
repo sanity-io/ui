@@ -6,6 +6,7 @@ metadata:
   tags: [list, item, row, li]
   status:
     status: beta
+  group: component.organization
 sections:
   - kind: guidelines
     for: all
@@ -90,9 +91,9 @@ refs:
   - to: list-item-image
     rel: relates-to
     note: Thumbnail image for the row
-sourceFiles:
+source:
   - platform: react
-    file: packages/ui/src/components/list/List.tsx
+    href: packages/ui/src/components/list/List.tsx
 imports:
   - platform: react
     code: import { List } from '@sanity/ui'

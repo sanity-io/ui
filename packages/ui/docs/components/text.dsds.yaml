@@ -6,6 +6,7 @@ metadata:
   tags: [typography, text, body, caption, label, copy, paragraph, metadata, font]
   status:
     status: stable
+  group: component.information
 sections:
   - kind: guidelines
     for: all
@@ -45,44 +46,49 @@ sections:
         example:
           title: Start-aligned body copy
           description: "`<Text>Body copy runs start-aligned by default — no `align` needed.</Text>`. To verify, check the element's computed `text-align`; it should resolve to the start edge, not `center`."
-        checkedBy: manual
+        checks:
+          - kind: manual
       - id: text-secondary-uses-muted
         level: should
         statement: Apply muted to secondary or helper text (timestamps, captions, metadata, helper messages) so it renders visually less prominent than the primary text nearby.
         example:
           title: Secondary text carries muted
           description: '`<Text size={1} muted>Edited 2 hours ago</Text>` beside `<Text>Document title</Text>`. To verify, confirm the `muted` prop is present on the secondary Text and that it renders at lower contrast than the primary text next to it.'
-        checkedBy: manual
+        checks:
+          - kind: manual
       - id: text-single-line-uses-truncate
         level: should
         statement: Set truncate={1} when a Text instance is intentionally limited to one visible line — an ellipsis appears once the content overflows.
         example:
           title: Single-line truncation
           description: '`<Text truncate={1}>{title}</Text>`. To verify, narrow the container until the string overflows and confirm one line with a trailing ellipsis, carrying the `sui-text-overflow` class. Values above 1 clamp with `-webkit-line-clamp` instead.'
-        checkedBy: manual
+        checks:
+          - kind: manual
       - id: text-no-center-aligned-paragraphs
         level: must-not
         statement: Don't center-align long blocks of paragraph text — this disrupts reading flow. Multi-line paragraph Text instances (three or more lines at the default viewport) should stay start-aligned.
         example:
           title: The prohibited form — a centred multi-line paragraph
           description: '`<Text align="center">` wrapping three or more lines of body copy. To verify, render at the default viewport width and count the visible lines; three or more must be start-aligned. Centring is acceptable only where the block stays within two lines at every supported width.'
-        checkedBy: manual
+        checks:
+          - kind: manual
       - id: text-tone-paired-with-icon-or-badge
         level: must-not
         statement: 'Don''t give Text a non-neutral tone (suggest, positive, caution, critical) unless it leads with the state, as in "**Error:** Upload failed.", or sits beside a matching icon in the same UI region.'
         example:
           title: The prohibited form — tone with no second channel
           description: '`<Text tone="critical">Upload failed</Text>` with no icon beside it. The words describe what happened but do not name the state, so the colour does the work. To verify, view the region in grayscale and confirm the status still reads without colour. Fix it with a paired icon (InfoOutlineIcon, CheckmarkIcon, WarningOutlineIcon, ErrorOutlineIcon), or lead with the state: "**Error:** Upload failed."'
-        checkedBy: manual
+        checks:
+          - kind: manual
         refines:
           - to: shared-foundations#tone-paired-with-second-channel
       - id: text-no-emojis
         level: must-not
         statement: Never intersperse emojis with text, under any circumstances — not inline mid-sentence, not as a bullet substitute, not as a leading or trailing accent. An emoji inside a Text run is announced by its CLDR name in the middle of the sentence, disrupts line-height and vertical rhythm, and renders differently on every platform. When a visual symbol is required, use Icon beside the Text.
         checks:
-          - href: ../evals/cases.yaml
+          - kind: discriminative
+            href: ../evals/cases.yaml
             role: classifier
-        checkedBy: discriminative
         refines:
           - to: shared-foundations#no-emojis
         $extensions:
@@ -139,9 +145,9 @@ refs:
   - to: badge
     rel: relates-to
     note: Inline status labels with semantic tone
-sourceFiles:
+source:
   - platform: react
-    file: packages/ui/src/components/text/Text.tsx
+    href: packages/ui/src/components/text/Text.tsx
 imports:
   - platform: react
     code: import { Text } from '@sanity/ui'

@@ -5,17 +5,11 @@ description: Reveal additional actions in a menu.
 metadata:
   status:
     status: stable
+  group: icon
   aliases:
     - More Options
     - Menu
     - Additional
-refs:
-  - href: https://github.com/sanity-io/icons/blob/main/packages/icons/src/ellipsis-horizontal.svg
-    rel: source
-$extensions:
-  com.sanity.ui:
-    iconOf: icons
-    described: true
 sections:
   - kind: guidelines
     for: all
@@ -30,3 +24,6 @@ sections:
           - to: icon-menu
       - level: should-not
         statement: To indicate truncated text. Use typographic ellipses instead.
+refs:
+  - href: https://github.com/sanity-io/icons/blob/main/packages/icons/src/ellipsis-horizontal.svg
+    rel: source

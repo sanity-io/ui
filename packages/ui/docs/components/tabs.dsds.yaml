@@ -6,10 +6,7 @@ metadata:
   tags: [tabs, tablist, tabpanel, navigation, views, tab, sections]
   status:
     status: beta
-uses:
-  - to: tabs-list
-  - to: tab
-  - to: tabs-panel
+  group: component.navigation
 sections:
   - kind: guidelines
     for: all
@@ -70,6 +67,26 @@ sections:
         statement: Tabs has three subcomponents, Tabs.List, Tabs.Tab and Tabs.Panel. Each has its own entry, `tabs-list`, `tab` and `tabs-panel`. Read each one's entry in `docs/components/` before you write it. Its props are not listed here.
       - level: must
         statement: Use the required props listed in the Props section of this entry. Read the subcomponent's own entry for its optional props.
+  - kind: definitions
+    for: all
+    context: anatomy
+    title: Anatomy
+    items:
+      - id: tabs-list
+        term: Tabs.List
+        definition: The row that holds the Tabs.Tab buttons. It renders with role="tablist", lays its tabs out in a row, and moves focus between them with the arrow keys.
+        uses:
+          - to: tabs-list
+      - id: tab
+        term: Tabs.Tab
+        definition: A button that selects one Tabs.Panel. Use it inside Tabs.List.
+        uses:
+          - to: tab
+      - id: tabs-panel
+        term: Tabs.Panel
+        definition: The content for one tab. It shows when its value matches the selected Tabs value, and stays hidden otherwise.
+        uses:
+          - to: tabs-panel
   - kind: guidelines
     for: all
     title: Accessibility
@@ -90,6 +107,10 @@ sections:
           - **Tabs.Panel:** `value` (string). It matches the `value` of one Tabs.Tab.
 
           Optional props for each part are in that part's entry: `tabs-list`, `tab` and `tabs-panel`.
+uses:
+  - to: tabs-list
+  - to: tab
+  - to: tabs-panel
 
 alternatives:
   - to: link
@@ -104,9 +125,9 @@ refs:
     rel: relates-to
     note: The content for one tab.
 
-sourceFiles:
+source:
   - platform: react
-    file: packages/ui/src/components/tabs/Tabs.tsx
+    href: packages/ui/src/components/tabs/Tabs.tsx
 imports:
   - platform: react
     code: import { Tabs } from '@sanity/ui'

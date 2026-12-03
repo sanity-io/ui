@@ -6,6 +6,7 @@ metadata:
   tags: [indicator, status, dot, tone, signal, notification]
   status:
     status: beta
+  group: component.feedback
 sections:
   - kind: guidelines
     for: all
@@ -39,8 +40,8 @@ sections:
     for: all
     framing: how-to-use
     items:
-      - level: must
-        id: label-when-only-signal
+      - id: label-when-only-signal
+        level: must
         statement: 'Provide a label when the indicator is the only signal for a status. Without it, the dot is invisible to screen readers. Omit label only when adjacent visible text conveys the same status.'
       - level: should
         statement: 'Pair the indicator with a visible text label. To show the status in a Tooltip instead, wrap Indicator in PressArea. The Tooltip needs it as a target.'
@@ -81,9 +82,9 @@ refs:
   - to: avatar
     rel: relates-to
     note: Commonly paired with `IndicatorStack` to show online or notification state on a user
-sourceFiles:
+source:
   - platform: react
-    file: packages/ui/src/components/indicator/Indicator.tsx
+    href: packages/ui/src/components/indicator/Indicator.tsx
 imports:
   - platform: react
     code: import { Indicator } from '@sanity/ui'

@@ -6,6 +6,7 @@ metadata:
   tags: [checkbox, form, input, selection, boolean, check, multi-select, toggle, indeterminate]
   status:
     status: beta
+  group: component.input
 sections:
   - kind: guidelines
     for: all
@@ -72,7 +73,8 @@ sections:
       - id: checkbox-has-accessible-name
         level: must
         statement: Every Checkbox has an accessible name from a linked label element, aria-label or aria-labelledby. Checkbox has no label prop.
-        checkedBy: manual
+        checks:
+          - kind: manual
       - refs:
           - to: forms#error-prop-needs-visible-message
             rel: same-as
@@ -120,10 +122,10 @@ sections:
     for: all
     items:
       - title: Example — controlled value with a linked label
+        description: Use `checked` and `onChange` to control the checkbox from React state. `indeterminate` does not fire `onChange`. Set it imperatively to reflect a mixed group state, and toggle `checked` alongside it from the same handler. The `id` and `htmlFor` pair gives the checkbox its name. Use `aria-label` instead when the text can't be rendered visibly.
         ref:
           href: ../examples/checkbox-1.tsx
           rel: source
-        description: Use `checked` and `onChange` to control the checkbox from React state. `indeterminate` does not fire `onChange`. Set it imperatively to reflect a mixed group state, and toggle `checked` alongside it from the same handler. The `id` and `htmlFor` pair gives the checkbox its name. Use `aria-label` instead when the text can't be rendered visibly.
 alternatives:
   - to: switch
     note: boolean toggle that takes effect immediately
@@ -135,9 +137,9 @@ refs:
   - href: https://www.figma.com/design/5mhVqXlldJEEB2VWZeKQ4i/Sanity-UI?node-id=31897-66
     rel: design
     role: Figma component (v5)
-sourceFiles:
+source:
   - platform: react
-    file: packages/ui/src/components/checkbox/Checkbox.tsx
+    href: packages/ui/src/components/checkbox/Checkbox.tsx
 imports:
   - platform: react
     code: import { Checkbox } from '@sanity/ui'

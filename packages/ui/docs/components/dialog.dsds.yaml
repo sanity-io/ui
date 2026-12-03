@@ -8,6 +8,7 @@ metadata:
     status: beta
     since: 5.0.0-alpha.7
     note: Shipped as Modal in @sanity/ui@5.0.0-alpha.5 and renamed to Dialog in 5.0.0-alpha.7. There is no Modal alias. Still marked @beta — the API may change before it's stable.
+  group: component.disclosure
   aliases: [Modal]
 sections:
   - kind: guidelines
@@ -65,9 +66,9 @@ sections:
         level: must
         statement: 'Destructive-action Dialogs must name the action and its target in the title — for example, "Delete [PAGE NAME]?", not a vague title like "Delete?". The consequence goes in the body, not the title: what will be lost and whether it can be recovered.'
         checks:
-          - href: ../evals/cases.yaml
+          - kind: discriminative
+            href: ../evals/cases.yaml
             role: classifier
-        checkedBy: discriminative
         tags: [content]
         $extensions:
           io.jev:
@@ -140,10 +141,9 @@ sections:
         level: should
         statement: Dialog buttons should reinforce the action. The confirmation button for a dialog to delete 2 items should be labeled, "Delete 2 items". The cancel button should be labeled, "Do not delete". Do not use vague button labels, such as "Yes"/"No".
         checks:
-          - href: ../evals/cases.yaml
+          - kind: discriminative
+            href: ../evals/cases.yaml
             role: classifier
-
-        checkedBy: discriminative
         refines:
           - to: content-guidelines#name-the-action
         $extensions:
@@ -199,9 +199,9 @@ refs:
   - to: container
     rel: relates-to
     note: Compose inside `Dialog.Content` when you need a narrower measure than `size` gives you
-sourceFiles:
+source:
   - platform: react
-    file: packages/ui/src/components/dialog/Dialog.tsx
+    href: packages/ui/src/components/dialog/Dialog.tsx
 imports:
   - platform: react
     code: import { Dialog } from '@sanity/ui'
@@ -211,24 +211,16 @@ traits:
     kind: boolean
     id: open
     description: >-
-      Controls the dialog. True calls showModal() on the element; false calls
-      close(). Dialog stays mounted and is driven by this prop. Conditional
-      mounting works but skips the open and close transitions, so prefer the
-      prop.
+      Controls the dialog. True calls showModal() on the element; false calls close(). Dialog stays mounted and is driven by this prop. Conditional mounting works but skips the open and close transitions, so prefer the prop.
   - traitType: variant
     kind: enum
     id: size
     description: >-
-      Maximum width of the dialog, drawn from the shared container scale. The
-      dialog's own width is calc(100dvw - 2rem), so it shrinks to fit narrow
-      viewports. Matches the surface to the content. A confirmation needs no
-      more than the default; a form needs room to breathe. Accepts a responsive
-      array.
+      Maximum width of the dialog, drawn from the shared container scale. The dialog's own width is calc(100dvw - 2rem), so it shrinks to fit narrow viewports. Matches the surface to the content. A confirmation needs no more than the default; a form needs room to breathe. Accepts a responsive array.
     values:
       - id: '0'
         description: >-
-          Width {container-0}. The default. Confirmations and short
-          destructive-action prompts.
+          Width {container-0}. The default. Confirmations and short destructive-action prompts.
       - id: '1'
         description: Width {container-1}. Short forms and content that needs a readable measure.
       - id: '2'

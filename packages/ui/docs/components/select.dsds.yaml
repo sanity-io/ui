@@ -6,6 +6,7 @@ metadata:
   tags: [select, dropdown, form, input, single-select, option, picker, optgroup]
   status:
     status: beta
+  group: component.input
 sections:
   - kind: guidelines
     for: all
@@ -48,14 +49,15 @@ sections:
       - id: select-options-as-children
         level: must
         statement: Pass the options as children. Select renders a native `select`. Each option is an `option` element, and `optgroup` groups them.
-        checkedBy: manual
+        checks:
+          - kind: manual
       - refs:
           - to: forms#pair-with-visible-label
             rel: same-as
-      - refs:
+      - tags: [content]
+        refs:
           - to: content-guidelines#sentence-case-all-system-set
             rel: same-as
-        tags: [content]
       - level: should
         statement: Constrain the width from the parent. Select fills its container. Wrap it in a Box or a grid cell to size it.
       - level: should
@@ -73,16 +75,19 @@ sections:
       - refs:
           - to: forms#stack-fields-vertically
             rel: same-as
-      - checkedBy: manual
+      - checks:
+          - kind: manual
         refs:
           - to: shared-foundations#error-state-never-disabled
             rel: same-as
       - level: must-not
         statement: Don't add your own dropdown arrow. Select draws the picker icon itself, and the icon ignores pointer events.
-        checkedBy: manual
+        checks:
+          - kind: manual
       - level: must-not
         statement: Don't mix Select and a Popover option list in a related group of filter UI — the group should exclusively use one pattern.
-        checkedBy: manual
+        checks:
+          - kind: manual
   - kind: guidelines
     for: agent
     framing: how-to-use
@@ -91,7 +96,8 @@ sections:
         statement: Use a visible label in form contexts.
       - level: must-not
         statement: 'Do not pass `fontSize`, `padding`, `radius` or `space`. Select does not accept them. Instead: use `density` for padding; the type size and the radius are fixed.'
-        checkedBy: manual
+        checks:
+          - kind: manual
 
   - kind: guidelines
     for: all
@@ -123,14 +129,14 @@ sections:
     for: all
     items:
       - title: Example - Controlled value
-        ref:
-          href: ../examples/select-1.tsx
-          rel: source
         description: |-
           Select forwards the native `select` events. Use `value` and
           `onChange` to drive the field from React state. Read the new
           value from `event.currentTarget.value`. Use `defaultValue` to pre-select
           an option and leave the field uncontrolled.
+        ref:
+          href: ../examples/select-1.tsx
+          rel: source
 
 alternatives:
   - to: radio
@@ -145,9 +151,9 @@ refs:
   - href: https://www.figma.com/design/NWmchNlsNdG66VBaCsTdSL/pjo-ui4-component-buildout?node-id=29-1944
     rel: design
     role: Figma component
-sourceFiles:
+source:
   - platform: react
-    file: packages/ui/src/components/select/Select.tsx
+    href: packages/ui/src/components/select/Select.tsx
 imports:
   - platform: react
     code: import { Select } from '@sanity/ui'

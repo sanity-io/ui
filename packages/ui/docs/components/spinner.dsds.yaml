@@ -6,6 +6,7 @@ metadata:
   tags: [spinner, loading, progress, async, indicator, busy, fetch]
   status:
     status: beta
+  group: component.feedback
 sections:
   - kind: guidelines
     for: all
@@ -82,9 +83,9 @@ refs:
   - href: https://www.figma.com/design/5mhVqXlldJEEB2VWZeKQ4i/Sanity-UI?node-id=32600-2650
     rel: design
     role: Figma component (v5)
-sourceFiles:
+source:
   - platform: react
-    file: packages/ui/src/components/spinner/Spinner.tsx
+    href: packages/ui/src/components/spinner/Spinner.tsx
 imports:
   - platform: react
     code: import { Spinner } from '@sanity/ui'

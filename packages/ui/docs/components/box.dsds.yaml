@@ -6,6 +6,7 @@ metadata:
   tags: [layout, container, spacing, structure, box, div, wrapper, padding, margin]
   status:
     status: stable
+  group: component.layout
 sections:
   - kind: guidelines
     for: all
@@ -62,18 +63,20 @@ sections:
         example:
           title: How to satisfy this
           description: Review the rendered JSX and confirm no style={{ }} attribute contains a value covered by a Box prop. Check that tone, padding, paddingX, paddingY, width, and related props are used directly on the Box element.
-        checkedBy: manual
+        checks:
+          - kind: manual
       - id: box-padding-preferred-over-margin
         level: should
         statement: Use padding over margin when possible — padding keeps spacing inside the component's own box, so internal spacing on a Box should use the padding prop rather than margin.
         example:
           title: How to satisfy this
           description: Review Box usages where spacing is added to the element itself and confirm padding is used. Confirm margin is only present when external spacing between sibling elements is genuinely needed.
-        checkedBy: manual
-      - refs:
+        checks:
+          - kind: manual
+      - tags: [content]
+        refs:
           - to: shared-foundations#layout-primitive-no-text-styles
             rel: same-as
-        tags: [content]
       - id: box-no-as-button
         level: must-not
         statement: 'Never use as=''button''. Box does not reset browser defaults for button elements, and it does not fulfill the keyboard and ARIA contract a button requires. No Box element in the codebase should have as=''button'' or as="button" set. Use the Button component instead.'
@@ -82,7 +85,8 @@ sections:
           description: Search the file or component for as='button' or as="button" on any Box element. Replace any found instances with the Button component.
         alternatives:
           - to: button
-        checkedBy: manual
+        checks:
+          - kind: manual
       - id: box-no-inline-flex-styles
         level: must-not
         statement: "Don't use inline styles to apply flex layout to Box — no Box element should use style={{ display: 'flex' }} or a similar inline style. Wrap the content in a Flex component instead."
@@ -91,21 +95,24 @@ sections:
           description: "Review all Box usages and confirm none have style={{ display: 'flex' }} or style={{ display: 'inline-flex' }}. Replace any found instances by wrapping the content in a Flex component instead."
         alternatives:
           - to: flex
-        checkedBy: manual
+        checks:
+          - kind: manual
       - id: box-no-style-prop
         level: must-not
         statement: Don't use the style prop for attributes that have a matching Box prop (width, height, borderRadius, background, and similar) — no Box element should set these through style.
         example:
           title: How to satisfy this
           description: Inspect the style attribute on each Box element and verify none of its keys correspond to a prop Box exposes (width, height, borderRadius, background, padding, margin, etc.). Move any such values from style={{ }} to the equivalent Box prop.
-        checkedBy: manual
+        checks:
+          - kind: manual
       - id: box-no-display-grid-or-flex
         level: must-not
         statement: Do not pass display='grid' or display='flex' as a Box prop, and don't set display='inline-grid' or display='inline-flex' either — Box.display only accepts "none" | "block" | "inline-block". Use <Grid> for grid layouts and <Flex> for flex layouts.
         example:
           title: How to satisfy this
           description: Search for display='grid' or display='flex' on Box elements. Replace <Box display='grid'> with <Grid> and <Box display='flex'> with <Flex>.
-        checkedBy: manual
+        checks:
+          - kind: manual
   - kind: guidelines
     for: agent
     framing: how-to-use
@@ -152,9 +159,9 @@ refs:
   - to: grid
     rel: relates-to
     note: Two-axis layout for card grids and dashboards
-sourceFiles:
+source:
   - platform: react
-    file: packages/ui/src/components/box/Box.tsx
+    href: packages/ui/src/components/box/Box.tsx
 imports:
   - platform: react
     code: import { Box } from '@sanity/ui'

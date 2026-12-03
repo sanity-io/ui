@@ -6,6 +6,7 @@ metadata:
   tags: [list, item, row, button, interactive, selectable, navigation, current]
   status:
     status: beta
+  group: component.organization
 sections:
   - kind: guidelines
     for: all
@@ -98,9 +99,9 @@ refs:
   - to: list-item-image
     rel: relates-to
     note: Thumbnail for the start slot
-sourceFiles:
+source:
   - platform: react
-    file: packages/ui/src/components/list/List.tsx
+    href: packages/ui/src/components/list/List.tsx
 imports:
   - platform: react
     code: import { List } from '@sanity/ui'

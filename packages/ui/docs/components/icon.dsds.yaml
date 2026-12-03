@@ -6,6 +6,7 @@ metadata:
   tags: [icon, svg, vector shape, size, tone, iconography, symbol, indicator]
   status:
     status: stable
+  group: component.information
 sections:
   - kind: guidelines
     for: all
@@ -32,14 +33,16 @@ sections:
         example:
           title: How to satisfy this
           description: Inspect the rendered DOM and confirm aria-label is present on the Icon's SVG element. Use a screen reader to navigate to the icon and verify the label is announced.
-        checkedBy: manual
+        checks:
+          - kind: manual
       - id: decorative-icon-is-aria-hidden
         level: must
         statement: "An Icon that decorates adjacent text needs no extra prop. Icon hides itself from screen readers — it renders aria-hidden='true' — whenever it has no aria-label. Don't give a decorative icon an aria-label; that removes the automatic aria-hidden and the meaning is announced twice. Give a meaningful icon with no adjacent text an aria-label. An icon-only control is an IconButton, with aria-label on the IconButton, not the Icon."
         example:
           title: How to satisfy this
           description: Inspect the rendered DOM and confirm the Icon's SVG element carries aria-hidden='true' and no aria-label when adjacent text already conveys the meaning.
-        checkedBy: manual
+        checks:
+          - kind: manual
       - refs:
           - to: shared-foundations#tone-signals-state
             rel: same-as
@@ -52,14 +55,16 @@ sections:
         example:
           title: How to satisfy this
           description: Inspect the Icon and Text props in code and confirm the size values are equal. Review the rendered UI and confirm the icon height visually aligns with the text cap-height.
-        checkedBy: manual
+        checks:
+          - kind: manual
       - id: icon-muted-matches-text-muted
         level: should
         statement: When Icon appears alongside Text that has muted applied, apply muted to the Icon too, so both share the same reduced-contrast look.
         example:
           title: How to satisfy this
           description: Inspect the Icon and Text props in code and confirm muted is set on both. Review the rendered UI and confirm the icon and text share the same reduced-contrast appearance.
-        checkedBy: manual
+        checks:
+          - kind: manual
       - id: icon-trim-against-edges
         level: should
         statement: >-
@@ -71,9 +76,7 @@ sections:
       - id: choose-from-icons-entry
         level: should
         statement: >-
-          To choose an icon, look it up in the `icons` entry: every icon in
-          @sanity/icons, with its import path, purpose and other names it goes by.
-          Find an icon by purpose by searching `docs/icons.dsds.yaml` for the purpose word.
+          To choose an icon, look it up in the `icons` entry: every icon in @sanity/icons, with its import path, purpose and other names it goes by. Find an icon by purpose by searching `docs/icons.dsds.yaml` for the purpose word.
       - level: must-not
         statement: Don't set fontSize via inline styles — use the size prop.
       - refs:
@@ -142,9 +145,9 @@ refs:
   - to: icon-button
     rel: relates-to
     note: A button that displays an icon as its main label
-sourceFiles:
+source:
   - platform: react
-    file: packages/ui/src/components/icon/Icon.tsx
+    href: packages/ui/src/components/icon/Icon.tsx
 imports:
   - platform: react
     code: import { Icon } from '@sanity/ui'

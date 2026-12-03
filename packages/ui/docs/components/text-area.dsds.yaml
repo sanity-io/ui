@@ -6,6 +6,7 @@ metadata:
   tags: [textarea, form, input, multiline, text, text input, description, comment]
   status:
     status: beta
+  group: component.input
 sections:
   - kind: guidelines
     for: all
@@ -94,9 +95,9 @@ refs:
   - href: https://www.figma.com/design/NWmchNlsNdG66VBaCsTdSL/pjo-ui4-component-buildout?node-id=38-85
     rel: design
     role: Figma component
-sourceFiles:
+source:
   - platform: react
-    file: packages/ui/src/components/text-area/TextArea.tsx
+    href: packages/ui/src/components/text-area/TextArea.tsx
 imports:
   - platform: react
     code: import { TextArea } from '@sanity/ui'

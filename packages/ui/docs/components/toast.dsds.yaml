@@ -14,6 +14,7 @@ metadata:
     - warning
   status:
     status: beta
+  group: component.disclosure
 sections:
   - kind: guidelines
     for: all
@@ -114,9 +115,13 @@ alternatives:
   - to: dialog
   - to: popover
   - to: card
-sourceFiles:
+refs:
+  - href: https://www.figma.com/design/NWmchNlsNdG66VBaCsTdSL/pjo-ui4-component-buildout?node-id=19563-3838
+    rel: design
+    role: Figma component
+source:
   - platform: react
-    file: packages/ui/src/components/toast/Toast.tsx
+    href: packages/ui/src/components/toast/Toast.tsx
 imports:
   - platform: react
     code: import { Toast } from '@sanity/ui'
@@ -139,10 +144,6 @@ traits:
     kind: boolean
     id: closable
     description: 'Adds a close button that calls `onClose`. The close button is labelled `Dismiss: {title}`.'
-refs:
-  - href: https://www.figma.com/design/NWmchNlsNdG66VBaCsTdSL/pjo-ui4-component-buildout?node-id=19563-3838
-    rel: design
-    role: Figma component
 $extensions:
   com.sanity.ui:
     implementationStatus:

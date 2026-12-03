@@ -6,6 +6,7 @@ metadata:
   tags: [link, anchor, navigation, href, url, external, internal]
   status:
     status: beta
+  group: component.navigation
 sections:
   - kind: guidelines
     for: all
@@ -46,7 +47,8 @@ sections:
         example:
           title: How to satisfy this
           description: Review the component source or JSX and confirm that any link intended to open in a new tab passes openInNewTab={true} rather than target='_blank'. Inspect the rendered anchor element in DevTools and confirm rel='noopener noreferrer' is present alongside target='_blank'.
-        checkedBy: manual
+        checks:
+          - kind: manual
       - id: link-not-used-for-actions
         level: must-not
         statement: Don't use Link to trigger a side effect, such as opening a dialog, submitting data, or toggling state, without navigating to a new URL or fragment — use Button instead.
@@ -55,21 +57,24 @@ sections:
           description: Review each Link's onClick handler and href. Confirm the href is a real destination (URL, path, or fragment), not '#' or 'javascript:void(0)'. For any link that triggers an action, confirm the element has been replaced with a Button.
         alternatives:
           - to: button
-        checkedBy: manual
+        checks:
+          - kind: manual
       - id: link-no-nested-interactive
         level: must-not
         statement: "Don't nest interactive elements inside Link's children, such as a Button, input, select, textarea, or another anchor."
         example:
           title: How to satisfy this
           description: Inspect the rendered DOM and confirm there is no button, input, select, textarea, or anchor element descendant inside the Link's anchor tag. Review the JSX passed to the children prop and confirm it contains only non-interactive content (text, icons, inline images).
-        checkedBy: manual
+        checks:
+          - kind: manual
       - id: link-no-unsafe-blank-target
         level: must-not
         statement: Don't hand-set target='_blank' without also setting rel='noopener noreferrer' — use the openInNewTab prop, which sets both safely.
         example:
           title: How to satisfy this
           description: Search the codebase for target='_blank' and confirm every occurrence either uses the openInNewTab prop or explicitly includes rel='noopener noreferrer'. Inspect rendered anchor elements with target='_blank' in DevTools and confirm the rel attribute includes both 'noopener' and 'noreferrer'.
-        checkedBy: manual
+        checks:
+          - kind: manual
   - kind: guidelines
     for: all
     title: Content
@@ -84,9 +89,9 @@ alternatives:
     note: For actions that don't navigate
   - to: skip-to-content
     note: A built-in skip-navigation link that uses Link
-sourceFiles:
+source:
   - platform: react
-    file: packages/ui/src/components/link/Link.tsx
+    href: packages/ui/src/components/link/Link.tsx
 imports:
   - platform: react
     code: import { Link } from '@sanity/ui'

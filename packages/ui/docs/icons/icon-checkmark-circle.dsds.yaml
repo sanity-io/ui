@@ -5,17 +5,11 @@ description: Represents tasks in general, independent of completion state.
 metadata:
   status:
     status: stable
+  group: icon
   aliases:
     - Success Circle
     - Confirmed Circle
     - Done Circle
-refs:
-  - href: https://github.com/sanity-io/icons/blob/main/packages/icons/src/checkmark-circle.svg
-    rel: source
-$extensions:
-  com.sanity.ui:
-    iconOf: icons
-    described: true
 sections:
   - kind: guidelines
     for: all
@@ -38,3 +32,6 @@ sections:
         statement: To indicate success or a completed task. Use CheckmarkIcon instead.
         alternatives:
           - to: icon-checkmark
+refs:
+  - href: https://github.com/sanity-io/icons/blob/main/packages/icons/src/checkmark-circle.svg
+    rel: source

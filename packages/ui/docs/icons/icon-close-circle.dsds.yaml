@@ -5,6 +5,7 @@ description: The close circle icon from the Sanity icon set.
 metadata:
   status:
     status: stable
+  group: icon
   aliases:
     - Cancel Circle
     - Remove Circle
@@ -12,7 +13,3 @@ metadata:
 refs:
   - href: https://github.com/sanity-io/icons/blob/main/packages/icons/src/close-circle.svg
     rel: source
-$extensions:
-  com.sanity.ui:
-    iconOf: icons
-    described: false

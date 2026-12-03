@@ -6,6 +6,7 @@ metadata:
   tags: [list, rows, item, compound, document, navigation]
   status:
     status: beta
+  group: component.organization
 sections:
   - kind: guidelines
     for: all
@@ -114,9 +115,9 @@ refs:
   - to: avatar
     rel: relates-to
     note: Good as a start element before the row text
-sourceFiles:
+source:
   - platform: react
-    file: packages/ui/src/components/list/List.tsx
+    href: packages/ui/src/components/list/List.tsx
 imports:
   - platform: react
     code: import { List } from '@sanity/ui'

@@ -6,6 +6,7 @@ metadata:
   tags: [accessibility, skip-link, keyboard, navigation, WCAG, skip-to-content, bypass]
   status:
     status: beta
+  group: component.navigation
 sections:
   - kind: guidelines
     for: all
@@ -79,9 +80,9 @@ alternatives:
     note: The anchor primitive rendered inside SkipToContent
   - to: visually-hidden
     note: The hiding primitive SkipToContent composes; use `<VisuallyHidden visibleOnFocus>` directly for other skip-link patterns
-sourceFiles:
+source:
   - platform: react
-    file: packages/ui/src/components/skip-to-content/SkipToContent.tsx
+    href: packages/ui/src/components/skip-to-content/SkipToContent.tsx
 imports:
   - platform: react
     code: import { SkipToContent } from '@sanity/ui'

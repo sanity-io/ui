@@ -6,6 +6,7 @@ metadata:
   tags: [layout, container, surface, card, panel, tile, region, status, tone]
   status:
     status: stable
+  group: component.organization
 sections:
   - kind: guidelines
     for: all
@@ -54,14 +55,16 @@ sections:
         example:
           title: How to satisfy this
           description: Set density='compact' when the card appears inside a high-density list or table. Set density='loose' when the card is a featured or standalone element in a low-density layout. Leave density at the default 'regular' when the surrounding layout uses standard spacing.
-        checkedBy: manual
+        checks:
+          - kind: manual
       - id: card-wrapped-for-layout
         level: should
         statement: Wrap Card in Box or Flex to control layout sizing — Card handles appearance, the wrapper handles position — so layout sizing props like width, height, flexGrow, overflow, and position are applied to that Box or Flex wrapper, not directly to Card.
         example:
           title: How to satisfy this
           description: Inspect the component tree and confirm that sizing or positioning props appear on a Box or Flex element that is the direct parent of Card. Confirm that the Card element itself carries only density, tone, margin, and as props.
-        checkedBy: manual
+        checks:
+          - kind: manual
       - refs:
           - to: shared-foundations#card-not-for-structural-regions
             rel: same-as
@@ -71,7 +74,8 @@ sections:
         example:
           title: How to satisfy this
           description: Inspect the rendered component tree and confirm there is no Card inside another Card. Use Box, Flex, or VStack for all internal layout structure within a Card.
-        checkedBy: manual
+        checks:
+          - kind: manual
       - id: no-onclick-on-card
         level: must-not
         statement: Card carries no `onClick` or other interaction handler; interactive behaviour lives on a Button or PressArea instead.
@@ -79,9 +83,9 @@ sections:
           title: How to satisfy this
           description: Inspect the component tree and confirm that Card has no onClick, onKeyDown, onPointerDown, or similar event handler props. Use Button for actions where keyboard accessibility and focus management are required.
         checks:
-          - href: ../evals/cases.yaml
+          - kind: discriminative
+            href: ../evals/cases.yaml
             role: classifier
-        checkedBy: discriminative
         $extensions:
           io.jev:
             type: boolean
@@ -92,9 +96,9 @@ sections:
           title: How to satisfy this
           description: Inspect the Card element's props in the component tree and confirm no style prop is present with padding or border-radius values. Use the density prop to control padding and border-radius through the design token scale.
         checks:
-          - href: ../evals/cases.yaml
+          - kind: discriminative
+            href: ../evals/cases.yaml
             role: classifier
-        checkedBy: discriminative
         $extensions:
           io.jev:
             type: boolean
@@ -184,9 +188,9 @@ refs:
   - to: flex
     rel: relates-to
     note: Layout container without a visual surface
-sourceFiles:
+source:
   - platform: react
-    file: packages/ui/src/components/card/Card.tsx
+    href: packages/ui/src/components/card/Card.tsx
 imports:
   - platform: react
     code: import { Card } from '@sanity/ui'

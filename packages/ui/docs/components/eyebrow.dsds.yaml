@@ -6,6 +6,7 @@ metadata:
   tags: [typography, eyebrow, label, category, kicker, uppercase, font]
   status:
     status: stable
+  group: component.information
 sections:
   - kind: guidelines
     for: all
@@ -41,14 +42,16 @@ sections:
         example:
           title: How to satisfy this
           description: Read the source string and confirm it is not typed in all caps. Confirm no style or className sets text-transform on the Eyebrow.
-        checkedBy: manual
+        checks:
+          - kind: manual
       - id: eyebrow-paired-with-heading
         level: should
         statement: Place each Eyebrow directly above the Heading it categorizes, inside a shared stack with a small gap (gap={1} or gap={2} in a VStack).
         example:
           title: How to satisfy this
           description: Confirm the Eyebrow and its Heading share a VStack parent with a small gap. Confirm the Eyebrow is not used on its own without an adjacent Heading.
-        checkedBy: manual
+        checks:
+          - kind: manual
       - level: should
         statement: Keep Eyebrow text to one to three words, with no trailing punctuation.
       - level: must-not
@@ -91,9 +94,9 @@ alternatives:
     note: Inline status labels with semantic tone
   - to: heading
     note: The semantic heading Eyebrow introduces
-sourceFiles:
+source:
   - platform: react
-    file: packages/ui/src/components/eyebrow/Eyebrow.tsx
+    href: packages/ui/src/components/eyebrow/Eyebrow.tsx
 imports:
   - platform: react
     code: import { Eyebrow } from '@sanity/ui'

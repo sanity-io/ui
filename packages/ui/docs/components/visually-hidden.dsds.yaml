@@ -15,6 +15,7 @@ metadata:
     - aria-label
   status:
     status: stable
+  group: component.layout
 sections:
   - kind: guidelines
     for: all
@@ -97,9 +98,9 @@ refs:
   - to: switch
     rel: relates-to
     note: Input components that use VisuallyHidden internally to hide the native `<input>` while keeping it focusable and announceable
-sourceFiles:
+source:
   - platform: react
-    file: packages/ui/src/components/visually-hidden/VisuallyHidden.tsx
+    href: packages/ui/src/components/visually-hidden/VisuallyHidden.tsx
 imports:
   - platform: react
     code: import { VisuallyHidden } from '@sanity/ui'

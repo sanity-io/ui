@@ -5,17 +5,11 @@ description: Inline layout elements.
 metadata:
   status:
     status: stable
+  group: icon
   aliases:
     - Inline
     - Span
     - Text Element
-refs:
-  - href: https://github.com/sanity-io/icons/blob/main/packages/icons/src/inline-element.svg
-    rel: source
-$extensions:
-  com.sanity.ui:
-    iconOf: icons
-    described: true
 sections:
   - kind: guidelines
     for: all
@@ -30,3 +24,6 @@ sections:
         statement: For spliting a layout horizontally. Use SplitHorizontalIcon instead.
         alternatives:
           - to: icon-split-horizontal
+refs:
+  - href: https://github.com/sanity-io/icons/blob/main/packages/icons/src/inline-element.svg
+    rel: source

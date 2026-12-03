@@ -6,6 +6,7 @@ metadata:
   tags: [tooltip, group, toolbar, action-bar]
   status:
     status: beta
+  group: component.disclosure
 sections:
   - kind: guidelines
     for: all
@@ -60,9 +61,9 @@ refs:
   - to: tooltip
     rel: relates-to
     note: The floating label that TooltipGroup coordinates
-sourceFiles:
+source:
   - platform: react
-    file: packages/ui/src/components/tooltip-group/TooltipGroup.tsx
+    href: packages/ui/src/components/tooltip-group/TooltipGroup.tsx
 imports:
   - platform: react
     code: import { TooltipGroup } from '@sanity/ui'

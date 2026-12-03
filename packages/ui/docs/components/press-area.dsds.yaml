@@ -17,6 +17,7 @@ metadata:
     - press-area
   status:
     status: beta
+  group: component.action
 sections:
   - kind: guidelines
     for: all
@@ -65,9 +66,9 @@ sections:
         level: must
         statement: 'PressArea renders a native `<button>` or `<a>`, never a `<div role="button">`.'
         checks:
-          - href: ../evals/cases.yaml
+          - kind: discriminative
+            href: ../evals/cases.yaml
             role: classifier
-        checkedBy: discriminative
         $extensions:
           io.jev:
             type: boolean
@@ -198,9 +199,9 @@ refs:
   - to: list-item-button
     rel: relates-to
     note: Action trigger inside a Popover list
-sourceFiles:
+source:
   - platform: react
-    file: packages/ui/src/components/press-area/PressArea.tsx
+    href: packages/ui/src/components/press-area/PressArea.tsx
 imports:
   - platform: react
     code: import { PressArea } from '@sanity/ui'

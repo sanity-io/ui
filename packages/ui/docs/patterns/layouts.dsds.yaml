@@ -51,8 +51,8 @@ sections:
       - level: must
         statement: Place the primary action (`level="primary"`) first (inline-start) in a Content Toolbar action row, with only one primary action per action area.
         tags: [interaction]
-      - level: must
-        id: destructive-critical-icon
+      - id: destructive-critical-icon
+        level: must
         statement: 'Give destructive actions `tone="critical"` and an `ErrorOutlineIcon` through `iconStart` (`iconStart={ErrorOutlineIcon}`).'
         tags: [visual-design]
         refines:
@@ -148,14 +148,14 @@ sections:
       - level: must
         statement: Open a confirm dialog for destructive actions in layouts, with the confirm button repeating the action verb.
         tags: [content]
-      - refs:
+      - tags: [content]
+        refs:
           - to: content-guidelines#sentence-case-all-system-set
             rel: same-as
-        tags: [content]
-      - refs:
+      - tags: [accessibility]
+        refs:
           - to: semantics#app-shell-landmark-regions
             rel: same-as
-        tags: [accessibility]
       - level: must
         statement: Make layouts work at a 320px viewport width without horizontal scrolling — hide sidebars behind toggle buttons or stack the layout into a single column, using `Flex` with `flexWrap="wrap"` and avoiding fixed `px` widths on layout columns. A three-column layout that does not collapse will overflow at narrow widths.
         evidence:

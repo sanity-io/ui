@@ -6,6 +6,7 @@ metadata:
   tags: [radio, form, input, single-select, choice, option, group]
   status:
     status: beta
+  group: component.input
 sections:
   - kind: guidelines
     for: all
@@ -65,7 +66,8 @@ sections:
       - id: radio-has-accessible-name
         level: must
         statement: Every Radio has an accessible name from a linked label element, aria-label or aria-labelledby. Radio has no label prop.
-        checkedBy: manual
+        checks:
+          - kind: manual
       - level: must-not
         statement: 'Passing hasError to Radio. Radio has no error state. Instead: Show a visible message near the group and link each Radio to it with aria-describedby.'
       - refs:
@@ -117,10 +119,10 @@ sections:
     for: all
     items:
       - title: Example — single handler for a Radio group
+        description: Use `checked` and `onChange` to control each radio from React state. Only the newly-selected Radio fires `onChange`. The previously-checked Radio does not fire a "deselect" event, so derive deselection from the next selection in state. Each `id` and `htmlFor` pair gives its option its name.
         ref:
           href: ../examples/radio-1.tsx
           rel: source
-        description: Use `checked` and `onChange` to control each radio from React state. Only the newly-selected Radio fires `onChange`. The previously-checked Radio does not fire a "deselect" event, so derive deselection from the next selection in state. Each `id` and `htmlFor` pair gives its option its name.
 alternatives:
   - to: checkbox
     note: multi-select or boolean toggle
@@ -132,9 +134,9 @@ refs:
   - href: https://www.figma.com/design/5mhVqXlldJEEB2VWZeKQ4i/Sanity-UI?node-id=31902-99
     rel: design
     role: Figma component (v5)
-sourceFiles:
+source:
   - platform: react
-    file: packages/ui/src/components/radio/Radio.tsx
+    href: packages/ui/src/components/radio/Radio.tsx
 imports:
   - platform: react
     code: import { Radio } from '@sanity/ui'

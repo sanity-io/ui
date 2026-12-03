@@ -5,15 +5,9 @@ description: Used exclusively to represent Sanity's branded Content Agent featur
 metadata:
   status:
     status: stable
+  group: icon
   aliases:
     - AI
-refs:
-  - href: https://github.com/sanity-io/icons/blob/main/packages/icons/src/sparkle.svg
-    rel: source
-$extensions:
-  com.sanity.ui:
-    iconOf: icons
-    described: true
 sections:
   - kind: guidelines
     for: all
@@ -24,3 +18,6 @@ sections:
         statement: To represent Sanity's Content Agent feature
       - level: should-not
         statement: For any purpose other than representing Sanity's Content Agent feature
+refs:
+  - href: https://github.com/sanity-io/icons/blob/main/packages/icons/src/sparkle.svg
+    rel: source

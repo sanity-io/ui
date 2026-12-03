@@ -5,17 +5,11 @@ description: Tablet device.
 metadata:
   status:
     status: stable
+  group: icon
   aliases:
     - Tablet
     - iPad
     - Device
-refs:
-  - href: https://github.com/sanity-io/icons/blob/main/packages/icons/src/tablet-device.svg
-    rel: source
-$extensions:
-  com.sanity.ui:
-    iconOf: icons
-    described: true
 sections:
   - kind: guidelines
     for: all
@@ -28,3 +22,6 @@ sections:
         statement: To represent general touch-based devices. Use MobileDeviceIcon instead.
         alternatives:
           - to: icon-mobile-device
+refs:
+  - href: https://github.com/sanity-io/icons/blob/main/packages/icons/src/tablet-device.svg
+    rel: source

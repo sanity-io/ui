@@ -6,6 +6,7 @@ metadata:
   tags: [code, monospace, syntax, snippet, pre, file path, API, terminal]
   status:
     status: stable
+  group: component.information
 sections:
   - kind: guidelines
     for: all
@@ -68,9 +69,9 @@ refs:
   - to: heading
     rel: relates-to
     note: Semantic page headings
-sourceFiles:
+source:
   - platform: react
-    file: packages/ui/src/components/code/Code.tsx
+    href: packages/ui/src/components/code/Code.tsx
 imports:
   - platform: react
     code: import { Code } from '@sanity/ui'

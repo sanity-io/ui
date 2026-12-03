@@ -7,6 +7,7 @@ metadata:
   status:
     status: experimental
     note: Exported from @sanity/ui 5.0.0-alpha.16, marked @alpha in the source. Its API can change without notice.
+  group: component.information
 sections:
   - kind: guidelines
     for: all
@@ -57,9 +58,6 @@ sections:
           href: ../examples/kbd-1.tsx
           rel: source
 
-sourceFiles:
-  - platform: react
-    file: packages/ui/src/components/kbd/KBD.tsx
 alternatives:
   - to: hotkeys
   - to: badge
@@ -67,6 +65,9 @@ refs:
   - href: https://www.figma.com/design/5mhVqXlldJEEB2VWZeKQ4i/Sanity-UI?node-id=33099-3768
     rel: design
     role: Figma component (v5)
+source:
+  - platform: react
+    href: packages/ui/src/components/kbd/KBD.tsx
 $extensions:
   com.sanity.ui:
     implementationStatus:

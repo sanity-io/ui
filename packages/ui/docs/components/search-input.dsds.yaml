@@ -6,6 +6,7 @@ metadata:
   tags: [search, input, form, search field, filter, query, loading, clear]
   status:
     status: beta
+  group: component.input
 sections:
   - kind: guidelines
     for: all
@@ -77,9 +78,9 @@ refs:
   - to: spinner
     rel: relates-to
     note: The loading indicator that replaces the search icon
-sourceFiles:
+source:
   - platform: react
-    file: packages/ui/src/components/search-input/SearchInput.tsx
+    href: packages/ui/src/components/search-input/SearchInput.tsx
 imports:
   - platform: react
     code: import { SearchInput } from '@sanity/ui'

@@ -6,6 +6,7 @@ metadata:
   tags: [avatar, user, profile, image, identity, person, agent, name, photo]
   status:
     status: beta
+  group: component.information
 sections:
   - kind: guidelines
     for: all
@@ -68,9 +69,9 @@ refs:
   - to: avatar-counter
     rel: relates-to
     note: The overflow count AvatarStack shows next to its avatars
-sourceFiles:
+source:
   - platform: react
-    file: packages/ui/src/components/avatar/Avatar.tsx
+    href: packages/ui/src/components/avatar/Avatar.tsx
 imports:
   - platform: react
     code: import { Avatar } from '@sanity/ui'

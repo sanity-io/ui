@@ -7,6 +7,7 @@ metadata:
   status:
     status: deprecated
     deprecationNotice: Use HStack instead
+  group: component.layout
 sections:
   - kind: guidelines
     for: all
@@ -53,9 +54,9 @@ refs:
   - to: flex
     rel: relates-to
     note: Full flex control, including `flexWrap` for rows that wrap
-sourceFiles:
+source:
   - platform: react
-    file: packages/ui/src/components/inline/Inline.tsx
+    href: packages/ui/src/components/inline/Inline.tsx
 imports:
   - platform: react
     code: import { HStack } from '@sanity/ui'

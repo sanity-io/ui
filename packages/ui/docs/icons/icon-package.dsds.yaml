@@ -5,17 +5,11 @@ description: Packages, or bundles, or collections.
 metadata:
   status:
     status: stable
+  group: icon
   aliases:
     - Bundle
     - Module
     - Dependency
-refs:
-  - href: https://github.com/sanity-io/icons/blob/main/packages/icons/src/package.svg
-    rel: source
-$extensions:
-  com.sanity.ui:
-    iconOf: icons
-    described: true
 sections:
   - kind: guidelines
     for: all
@@ -32,3 +26,6 @@ sections:
         statement: For directories/folders of files. Use FolderIcon instead.
         alternatives:
           - to: icon-folder
+refs:
+  - href: https://github.com/sanity-io/icons/blob/main/packages/icons/src/package.svg
+    rel: source

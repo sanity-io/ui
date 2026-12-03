@@ -7,6 +7,7 @@ metadata:
   status:
     status: experimental
     note: Exported from @sanity/ui 5.0.0-alpha.16, marked @alpha in the source. Its API can change without notice.
+  group: component.information
 sections:
   - kind: guidelines
     for: all
@@ -47,15 +48,15 @@ sections:
         statement: Detect the platform at runtime and pass the correct platform-specific key labels.
       - level: must-not
         statement: 'Using Hotkeys as the sole mechanism to discover a feature. Instead: Shortcuts should supplement visible UI — never gate functionality.'
-sourceFiles:
-  - platform: react
-    file: packages/ui/src/components/hotkeys/Hotkeys.tsx
 alternatives:
   - to: kbd
 refs:
   - href: https://www.figma.com/design/NWmchNlsNdG66VBaCsTdSL/pjo-ui4-component-buildout?node-id=144-7
     rel: design
     role: Figma component
+source:
+  - platform: react
+    href: packages/ui/src/components/hotkeys/Hotkeys.tsx
 $extensions:
   com.sanity.ui:
     implementationStatus:

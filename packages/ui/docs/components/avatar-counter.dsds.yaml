@@ -6,6 +6,7 @@ metadata:
   tags: [avatar, counter, count, overflow, more, users, avatarcounter]
   status:
     status: beta
+  group: component.information
 sections:
   - kind: guidelines
     for: all
@@ -52,9 +53,9 @@ refs:
   - to: avatar
     rel: relates-to
     note: The single person or agent the count stands in for
-sourceFiles:
+source:
   - platform: react
-    file: packages/ui/src/components/avatar-counter/AvatarCounter.tsx
+    href: packages/ui/src/components/avatar-counter/AvatarCounter.tsx
 imports:
   - platform: react
     code: import { AvatarCounter } from '@sanity/ui'

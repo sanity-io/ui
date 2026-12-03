@@ -6,6 +6,7 @@ metadata:
   tags: [tabs, tablist, tabpanel, navigation, views, tab, sections]
   status:
     status: beta
+  group: component.navigation
 sections:
   - kind: guidelines
     for: all
@@ -40,9 +41,9 @@ refs:
     rel: relates-to
     note: The button that selects this panel.
 
-sourceFiles:
+source:
   - platform: react
-    file: packages/ui/src/components/tabs/Tabs.tsx
+    href: packages/ui/src/components/tabs/Tabs.tsx
 imports:
   - platform: react
     code: import { Tabs } from '@sanity/ui'

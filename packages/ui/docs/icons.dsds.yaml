@@ -1,4 +1,4 @@
-schemaVersion: '0.24.0'
+schemaVersion: '0.25.0'
 name: Icons
 entries:
   - kind: entry
@@ -8,20 +8,6 @@ entries:
     metadata:
       status:
         status: stable
-    refs:
-      - href: https://www.npmjs.com/package/@sanity/icons
-        rel: source
-        role: '@sanity/icons on npm'
-      - href: https://github.com/sanity-io/icons/blob/main/LICENSE
-        rel: relates-to
-        role: MIT license
-    $extensions:
-      com.sanity.ui:
-        assetType: icon
-        formats:
-          - react
-          - svg
-        license: MIT
     sections:
       - kind: guidelines
         for: all
@@ -32,11 +18,13 @@ entries:
           - id: icon-accessible-name
             level: must
             statement: Give every meaningful icon an accessible name. A meaningful icon is one that conveys information or triggers an action with no visible text label beside it. Put aria-label on the interactive element around it (IconButton, Button, PressArea), or pass aria-label to Icon when it stands alone.
-            checkedBy: manual
+            checks:
+              - kind: manual
           - id: icon-decorative-hidden
             level: must
             statement: "Hide decorative icons from assistive technology. When an icon accompanies a visible text label that already names the action, the icon adds no information. Icon, and a component's icon prop such as Button's `iconStart`, hide the icon on their own unless it has an aria-label. A raw icon component from @sanity/icons rendered by itself does not: give it aria-hidden."
-            checkedBy: manual
+            checks:
+              - kind: manual
       - kind: guidelines
         for: all
         title: Usage
@@ -56,7 +44,22 @@ entries:
           - id: icon-no-substitute
             level: must-not
             statement: Do not substitute emoji, third-party icon sets, or hand-crafted SVGs for icons from @sanity/icons. This set is the single source of truth for Sanity product iconography.
-            checkedBy: manual
+            checks:
+              - kind: manual
+    refs:
+      - href: https://www.npmjs.com/package/@sanity/icons
+        rel: source
+        role: '@sanity/icons on npm'
+      - href: https://github.com/sanity-io/icons/blob/main/LICENSE
+        rel: relates-to
+        role: MIT license
+    $extensions:
+      com.sanity.ui:
+        assetType: icon
+        formats:
+          - react
+          - svg
+        license: MIT
 refs:
   - href: ./icons/icon-access-denied.dsds.yaml
     rel: file

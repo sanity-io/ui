@@ -22,6 +22,7 @@ metadata:
     - flexWrap
   status:
     status: stable
+  group: component.layout
 sections:
   - kind: guidelines
     for: all
@@ -63,18 +64,20 @@ sections:
         example:
           title: How to satisfy this
           description: 'Inspect the rendered layout and confirm that text, icons, and controls are left- or top-aligned by default. Check that center alignment is only applied where the design explicitly calls for it (for example, a dialog button row, a centered hero).'
-        checkedBy: manual
+        checks:
+          - kind: manual
       - id: flex-wrap-uses-gap
         level: should
         statement: Pair flexWrap='wrap' with the gap prop, not margin on child elements, to prevent item clipping in variable-count rows.
         example:
           title: How to satisfy this
           description: Inspect the Flex element in the source and confirm it carries a gap prop alongside flexWrap='wrap'. Verify that child elements do not carry margin-top, margin-left, or equivalent shorthand values intended to create inter-item spacing.
-        checkedBy: manual
-      - refs:
+        checks:
+          - kind: manual
+      - tags: [content]
+        refs:
           - to: shared-foundations#layout-primitive-no-text-styles
             rel: same-as
-        tags: [content]
       - id: flex-no-inline-styles
         level: must-not
         statement: Flex elements carry no `style` attribute for anything a Flex prop or a dedicated component already provides.
@@ -82,9 +85,9 @@ sections:
           title: How to satisfy this
           description: Review the JSX source and confirm the Flex element has no style={…} attribute. Where layout or visual adjustments are needed, use Flex props (gap, alignItems, etc.) or replace Flex with the appropriate component (Box, Card, etc.).
         checks:
-          - href: ../evals/cases.yaml
+          - kind: discriminative
+            href: ../evals/cases.yaml
             role: classifier
-        checkedBy: discriminative
         $extensions:
           io.jev:
             type: boolean
@@ -94,7 +97,8 @@ sections:
         example:
           title: How to satisfy this
           description: Tab through the Flex container using only the keyboard and confirm focus moves in the same sequence a sighted user would read the content. Inspect the DOM in browser DevTools and verify the source order of children reflects the correct reading sequence, not the reversed visual sequence.
-        checkedBy: manual
+        checks:
+          - kind: manual
       - id: flex-no-onclick
         level: must-not
         statement: 'Flex carries no `onClick` handler; it is a layout element, not an interactive one. Use Button for interactive surfaces.'
@@ -102,9 +106,9 @@ sections:
           title: How to satisfy this
           description: Inspect the JSX source and confirm no onClick prop is present on any Flex element. If a clickable surface is needed, wrap the content in a Button component instead.
         checks:
-          - href: ../evals/cases.yaml
+          - kind: discriminative
+            href: ../evals/cases.yaml
             role: classifier
-        checkedBy: discriminative
         $extensions:
           io.jev:
             type: boolean
@@ -166,9 +170,9 @@ refs:
     note: Owns the breakpoint table for responsive arrays
   - to: space
     rel: relates-to
-sourceFiles:
+source:
   - platform: react
-    file: packages/ui/src/components/flex/Flex.tsx
+    href: packages/ui/src/components/flex/Flex.tsx
 imports:
   - platform: react
     code: import { Flex } from '@sanity/ui'

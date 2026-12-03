@@ -6,6 +6,7 @@ metadata:
   tags: [badge, status, label, tag, count, indicator, chip, published, draft]
   status:
     status: beta
+  group: component.information
 sections:
   - kind: guidelines
     for: all
@@ -62,9 +63,9 @@ sections:
         level: must-not
         statement: Never put an emoji in a Badge's `text` or `children`. If the badge needs a symbol, use `iconStart` instead..
         checks:
-          - href: ../evals/cases.yaml
+          - kind: discriminative
+            href: ../evals/cases.yaml
             role: classifier
-        checkedBy: discriminative
         refines:
           - to: shared-foundations#no-emojis
         $extensions:
@@ -96,9 +97,9 @@ refs:
   - href: https://www.figma.com/design/5mhVqXlldJEEB2VWZeKQ4i/Sanity-UI?node-id=32275-2381
     rel: design
     role: Figma component (v5)
-sourceFiles:
+source:
   - platform: react
-    file: packages/ui/src/components/badge/Badge.tsx
+    href: packages/ui/src/components/badge/Badge.tsx
 imports:
   - platform: react
     code: import { Badge } from '@sanity/ui'

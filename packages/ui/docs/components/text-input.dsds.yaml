@@ -7,6 +7,7 @@ metadata:
   status:
     status: beta
     note: Added in 5.0.0-alpha.13.
+  group: component.input
 sections:
   - kind: guidelines
     for: all
@@ -112,9 +113,9 @@ refs:
   - href: https://www.figma.com/design/NWmchNlsNdG66VBaCsTdSL/pjo-ui4-component-buildout?node-id=29-1895
     rel: design
     role: Figma component
-sourceFiles:
+source:
   - platform: react
-    file: packages/ui/src/components/text-input/TextInput.tsx
+    href: packages/ui/src/components/text-input/TextInput.tsx
 imports:
   - platform: react
     code: import { TextInput } from '@sanity/ui'

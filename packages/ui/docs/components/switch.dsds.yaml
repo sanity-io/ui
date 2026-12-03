@@ -6,6 +6,7 @@ metadata:
   tags: [switch, toggle, boolean, form, on/off, setting, enable, disable]
   status:
     status: beta
+  group: component.input
 sections:
   - kind: guidelines
     for: all
@@ -69,7 +70,8 @@ sections:
       - id: switch-has-accessible-name
         level: must
         statement: Every Switch has an accessible name from a linked label element, aria-label or aria-labelledby. Switch has no label prop.
-        checkedBy: manual
+        checks:
+          - kind: manual
       - level: must
         statement: Changes commit on onChange. Don't defer them to a Save button, and don't add one beside a Switch.
       - refs:
@@ -127,10 +129,10 @@ sections:
     for: all
     items:
       - title: Example — commit on toggle
+        description: Use `checked` and `onChange` to control the switch from React state. A Switch commits on `onChange`. The `id` and `htmlFor` pair gives the switch its name. Use `aria-label` instead when the text can't be rendered visibly.
         ref:
           href: ../examples/switch-1.tsx
           rel: source
-        description: Use `checked` and `onChange` to control the switch from React state. A Switch commits on `onChange`. The `id` and `htmlFor` pair gives the switch its name. Use `aria-label` instead when the text can't be rendered visibly.
 alternatives:
   - to: checkbox
     note: multi-select or boolean within a form that's submitted later
@@ -140,9 +142,9 @@ refs:
   - href: https://www.figma.com/design/5mhVqXlldJEEB2VWZeKQ4i/Sanity-UI?node-id=31902-62
     rel: design
     role: Figma component (v5)
-sourceFiles:
+source:
   - platform: react
-    file: packages/ui/src/components/switch/Switch.tsx
+    href: packages/ui/src/components/switch/Switch.tsx
 imports:
   - platform: react
     code: import { Switch } from '@sanity/ui'

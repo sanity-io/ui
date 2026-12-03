@@ -5,6 +5,7 @@ description: DECORATIVE. USE WITH DISCRETION. ONLY USE IF ANOTHER ICON DOES NOT 
 metadata:
   status:
     status: stable
+  group: icon
   aliases:
     - Lightning
     - Fast
@@ -12,7 +13,3 @@ metadata:
 refs:
   - href: https://github.com/sanity-io/icons/blob/main/packages/icons/src/bolt.svg
     rel: source
-$extensions:
-  com.sanity.ui:
-    iconOf: icons
-    described: true

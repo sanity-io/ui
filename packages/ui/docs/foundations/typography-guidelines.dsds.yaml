@@ -56,9 +56,9 @@ sections:
         level: must-not
         statement: Don't truncate paragraph text. Clipping changes meaning. Reserve `truncate` for metadata and support labels.
         checks:
-          - href: ../evals/cases.yaml
+          - kind: discriminative
+            href: ../evals/cases.yaml
             role: classifier
-        checkedBy: discriminative
         $extensions:
           io.jev:
             type: boolean

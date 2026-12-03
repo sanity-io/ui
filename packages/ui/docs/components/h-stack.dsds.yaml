@@ -6,6 +6,7 @@ metadata:
   tags: [layout, horizontal, row, stack, gap, icon-label, hstack, inline, toolbar, flex]
   status:
     status: stable
+  group: component.layout
 sections:
   - kind: guidelines
     for: all
@@ -97,9 +98,9 @@ refs:
     role: Figma component (v5)
   - to: space
     rel: relates-to
-sourceFiles:
+source:
   - platform: react
-    file: packages/ui/src/components/h-stack/HStack.tsx
+    href: packages/ui/src/components/h-stack/HStack.tsx
 imports:
   - platform: react
     code: import { HStack } from '@sanity/ui'

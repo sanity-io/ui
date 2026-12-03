@@ -26,8 +26,8 @@ metadata:
 sections:
   - kind: guidelines
     for: all
-    title: Headings
     framing: how-to-use
+    title: Headings
     tags: [accessibility]
     items:
       - id: heading-as-explicit
@@ -39,7 +39,8 @@ sections:
         evidence:
           - href: https://www.w3.org/WAI/WCAG22/Understanding/info-and-relationships.html
             role: WCAG 1.3.1 Info and Relationships (A)
-        checkedBy: manual
+        checks:
+          - kind: manual
       - id: heading-level-from-outline
         level: must
         statement: Choose a heading's level from its place in the page outline. Set how big it looks with `size`. The two are independent and often differ. `<Heading as="h2" size={4}>` is an `h2` that looks like size 4.
@@ -49,14 +50,16 @@ sections:
         evidence:
           - href: https://www.w3.org/WAI/WCAG22/Understanding/info-and-relationships.html
             role: WCAG 1.3.1 Info and Relationships (A)
-        checkedBy: manual
+        checks:
+          - kind: manual
       - id: one-h1-per-page
         level: must
         statement: Give each page one `h1`, for the page title.
         example:
           title: How to satisfy this
           description: Run `document.querySelectorAll('h1').length` in the browser console on the rendered page. The result is 1.
-        checkedBy: manual
+        checks:
+          - kind: manual
       - id: heading-levels-sequential
         level: must
         statement: Don't skip heading levels. Each heading is at most one level deeper than the heading before it. An `h2` follows an `h1`, and an `h3` follows an `h2`. Screen reader users navigate by level, and a gap breaks their map of the page.
@@ -66,11 +69,12 @@ sections:
         evidence:
           - href: https://www.w3.org/WAI/WCAG22/Understanding/info-and-relationships.html
             role: WCAG 1.3.1 Info and Relationships (A)
-        checkedBy: manual
+        checks:
+          - kind: manual
   - kind: guidelines
     for: all
-    title: Elements rendered through `as`
     framing: how-to-use
+    title: Elements rendered through `as`
     tags: [accessibility]
     items:
       - id: landmark-requirements

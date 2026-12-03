@@ -6,6 +6,7 @@ metadata:
   tags: [layout, vertical, stack, column, gap, form, vstack, list, flex]
   status:
     status: stable
+  group: component.layout
 sections:
   - kind: guidelines
     for: all
@@ -48,8 +49,8 @@ sections:
     items:
       - level: must-not
         statement: "VStack accepts only as and gap. Don't pass any other prop directly as a JSX attribute (padding, tone, width/height, position, border, alignItems, justifyContent, flexGrow, overflowY)."
-      - level: must-not
-        id: no-vstack-for-centering
+      - id: no-vstack-for-centering
+        level: must-not
         statement: 'Do not use VStack for centered or space-between layouts. Use `<Flex flexDirection="column" justifyContent="center">` instead. Instead: Use Flex with flexDirection=''column'' and the appropriate alignItems or justifyContent.'
 
   - kind: guidelines
@@ -89,9 +90,9 @@ refs:
     role: Figma component (v5)
   - to: space
     rel: relates-to
-sourceFiles:
+source:
   - platform: react
-    file: packages/ui/src/components/v-stack/VStack.tsx
+    href: packages/ui/src/components/v-stack/VStack.tsx
 imports:
   - platform: react
     code: import { VStack } from '@sanity/ui'

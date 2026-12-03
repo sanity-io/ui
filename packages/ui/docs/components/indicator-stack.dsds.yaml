@@ -6,6 +6,7 @@ metadata:
   tags: [indicator, stack, status, dots, horizontal, mask]
   status:
     status: stable
+  group: component.feedback
 sections:
   - kind: guidelines
     for: all
@@ -66,9 +67,9 @@ refs:
   - to: avatar
     rel: relates-to
     note: Commonly paired with `IndicatorStack` to show online or notification state on a user
-sourceFiles:
+source:
   - platform: react
-    file: packages/ui/src/components/indicator-stack/IndicatorStack.tsx
+    href: packages/ui/src/components/indicator-stack/IndicatorStack.tsx
 imports:
   - platform: react
     code: import { IndicatorStack } from '@sanity/ui'
