@@ -5,13 +5,11 @@
   docCoverage: false
   context:
     docs:
-      - path: ui/guides/quick-start
-        reason: 'Full quick-start scaffold guide — layout structure, stylesheet import, SkipToContent, Link navigation, Container inside the scroll Box, heading hierarchy, and accessibility patterns'
-      - path: ui/guides/api-essentials
-        reason: 'Which component accepts which prop — Card spacing via density, VStack only as/gap, icons from per-icon subpaths, no onClick on Box or Card'
+      - path: ui/guides/getting-started
+        reason: 'Full scaffold guide — layout structure, stylesheet import, SkipToContent, Link navigation, Container inside the scroll Box, heading hierarchy, and accessibility patterns; and which component accepts which prop — Card spacing via density, VStack only as/gap, icons from per-icon subpaths, no onClick on Box or Card'
   prompt:
     text: |
-      Using the Sanity UI design system, build the complete three-region App.tsx scaffold described in the quick-start guide.
+      Using the Sanity UI design system, build the complete three-region App.tsx scaffold described in the getting-started guide.
 
       The layout must include:
 
@@ -79,7 +77,7 @@
   docCoverage: false
   context:
     docs:
-      - path: ui/guides/installation
+      - path: ui/guides/getting-started
         reason: 'The styles.css import is required — without it every component renders as unstyled HTML and no error is thrown; the exact specifier is @sanity/ui/styles.css; import it before your own global CSS because only the global reset is in a cascade layer'
   prompt:
     text: |
@@ -115,7 +113,7 @@
   docCoverage: false
   context:
     docs:
-      - path: ui/guides/api-essentials
+      - path: ui/guides/getting-started
         reason: 'Any CSS with a component-prop equivalent is passed as that prop; style is only for values with no prop path (a transform, a gradient, an aspect ratio, a CSS custom property); inline styles bypass the token system and break in dark mode; spacing is an integer step, sizing a CSS string'
       - path: ui/foundations/spacing-guidelines
         reason: 'Spacing scale — numeric steps that map to fixed pixel values'

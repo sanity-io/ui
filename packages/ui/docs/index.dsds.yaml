@@ -1,5 +1,5 @@
-$schema: https://designsystemdocspec.org/v0.23.1/dsds.bundled.yaml
-schemaVersion: 0.23.1
+$schema: https://designsystemdocspec.org/v0.23.2/dsds.bundled.yaml
+schemaVersion: '0.23.2'
 name: Sanity UI
 entries:
   - kind: system
@@ -10,13 +10,13 @@ entries:
       status:
         status: beta
       organization: Sanity
-      url: https://www.sanity.io/ui
-      version: 5.x-alpha
+      url: https://www.sanity.io/docs/ui
+      version: 5.0.0-alpha.27
       platforms:
         - react
       sourceRoot: ../../..
     refs:
-      - href: https://www.sanity.io/ui
+      - href: https://www.sanity.io/docs/ui
         rel: relates-to
         role: Sanity UI homepage
       - href: https://github.com/sanity-io/ui
@@ -66,7 +66,6 @@ shared:
             checkedBy: assisted
             refines:
               - to: button#button-icon-only-accessible-name
-              - to: quick-start#icon-only-aria-label
             $extensions:
               io.jev:
                 type: boolean
@@ -451,18 +450,9 @@ refs:
   - href: ./foundations/typography-guidelines.dsds.yaml
     rel: file
     role: Typography guidelines
-  - href: ./overview/component-reference.dsds.yaml
+  - href: ./overview/getting-started.dsds.yaml
     rel: file
-    role: Component reference
-  - href: ./overview/api-essentials.dsds.yaml
-    rel: file
-    role: API essentials
-  - href: ./overview/installation.dsds.yaml
-    rel: file
-    role: Installation
-  - href: ./overview/quick-start.dsds.yaml
-    rel: file
-    role: Quick start
+    role: Getting started
   - href: ./patterns/confirmation-dialogs.dsds.yaml
     rel: file
     role: Confirmation & action dialogs

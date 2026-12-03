@@ -37,7 +37,7 @@ sections:
     framing: how-to-use
     items:
       - refs:
-          - to: api-essentials#sizing-is-a-css-string
+          - to: getting-started#sizing-is-a-css-string
             rel: same-as
       - id: grid-columns-fluid-units
         level: should
@@ -85,7 +85,7 @@ sections:
           - to: semantics#list-semantics
             rel: same-as
       - refs:
-          - to: api-essentials#responsive-array-undefined-slot
+          - to: getting-started#responsive-array-undefined-slot
             rel: same-as
       - level: should
         statement: 'CSS grid placement (`gridColumn`, `gridRow`, `gridAutoFlow: "column dense"`) can visually reorder items without touching the DOM. Screen readers and keyboard users follow DOM order, not visual order. Never use grid placement to change the logical reading or focus sequence — keep visual order and DOM order in sync (WCAG 1.3.2 A).'

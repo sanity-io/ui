@@ -1,4 +1,4 @@
-schemaVersion: 0.23.1
+schemaVersion: '0.23.2'
 name: Icons
 entries:
   - kind: entry

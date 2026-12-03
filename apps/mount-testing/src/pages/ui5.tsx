@@ -20,8 +20,6 @@ import {
   HStack,
   Icon,
   IconButton,
-  Indicator,
-  IndicatorStack,
   KBD,
   Link,
   List,
@@ -271,23 +269,6 @@ export default function Ui5() {
       <Profiler id="Spinner" onRender={handleOnRender}>
         {iterator.map((i) => (
           <Spinner key={i} />
-        ))}
-      </Profiler>
-
-      <h2>{count} Indicators</h2>
-      <Profiler id="Indicator" onRender={handleOnRender}>
-        {iterator.map((i) => (
-          <Indicator key={i} tone="critical" label="Indicator" />
-        ))}
-      </Profiler>
-
-      <h2>{count} IndicatorStacks</h2>
-      <Profiler id="IndicatorStack" onRender={handleOnRender}>
-        {iterator.map((i) => (
-          <IndicatorStack key={i}>
-            <Indicator tone="critical" label="Critical" />
-            <Indicator tone="positive" label="Positive" />
-          </IndicatorStack>
         ))}
       </Profiler>
 

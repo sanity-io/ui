@@ -1,5 +1,6 @@
 .sui-Link {
-  color: inherit;
+  --link-color: inherit;
+  color: var(--link-color);
   text-decoration: none;
 }
 
