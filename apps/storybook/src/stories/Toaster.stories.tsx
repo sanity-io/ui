@@ -139,7 +139,7 @@ export const PauseTimers: Story = {
 
       // The pointer is over Toast 3 when it is removed, so no pointerleave event follows
       await userEvent.click(canvas.getByRole('button', {name: 'Dismiss: Toast 3'}))
-      await expect(canvas.queryByText('Toast 3', TOAST_TEXT)).toBeNull()
+      await waitFor(() => expect(canvas.queryByText('Toast 3', TOAST_TEXT)).toBeNull())
 
       await waitFor(
         () => expect(canvas.queryByText('Toast 4', TOAST_TEXT)).toBeNull(),
@@ -164,7 +164,7 @@ export const FocusRestoration: Story = {
       await userEvent.tab()
       await userEvent.keyboard('{Enter}')
 
-      await expect(canvas.queryByText('Toast 1', TOAST_TEXT)).toBeNull()
+      await waitFor(() => expect(canvas.queryByText('Toast 1', TOAST_TEXT)).toBeNull())
       await expect(pushButton).toHaveFocus()
     })
 
@@ -223,6 +223,10 @@ export const FocusRestoration: Story = {
         // Close Toast 5 so that the story ends with no toasts
         await userEvent.keyboard('{Enter}')
         await expect(pushButton).toHaveFocus()
+
+        // Wait for the exit, so that the next step starts with no closing toast.
+        // userEvent.tab() does not skip inert elements, as browsers do.
+        await waitFor(() => expect(canvas.queryByText('Toast 5', TOAST_TEXT)).toBeNull())
       },
     )
 
@@ -237,7 +241,7 @@ export const FocusRestoration: Story = {
       // userEvent.click moves focus to the clicked button first, as in Chrome and Firefox
       await userEvent.click(canvas.getByRole('button', {name: 'Dismiss: Toast 8'}))
 
-      await expect(canvas.queryByText('Toast 8', TOAST_TEXT)).toBeNull()
+      await waitFor(() => expect(canvas.queryByText('Toast 8', TOAST_TEXT)).toBeNull())
       await expect(pushButton).toHaveFocus()
 
       // Focus left the Toaster, so Toast 7's timer resumes. Wait for it, so that the
@@ -299,11 +303,18 @@ const renderAnnouncerPusher = () => (
 
 // Closes every open toast with its close button, so that a story ends with no toasts
 async function closeAllToasts(canvas: Parameters<NonNullable<Story['play']>>[0]['canvas']) {
-  let buttons = canvas.queryAllByRole('button', {name: /^Dismiss: /})
-  while (buttons.length > 0) {
-    // oxlint-disable-next-line no-await-in-loop -- each click removes a toast, so the clicks must run one after another
-    await userEvent.click(buttons[0])
-    buttons = canvas.queryAllByRole('button', {name: /^Dismiss: /})
+  // A closing toast stays in the DOM until its exit animation ends, so click each
+  // close button only one time
+  const clicked = new Set<HTMLElement>()
+  const nextButton = () =>
+    canvas.queryAllByRole('button', {name: /^Dismiss: /}).find((button) => !clicked.has(button))
+
+  let button = nextButton()
+  while (button) {
+    clicked.add(button)
+    // oxlint-disable-next-line no-await-in-loop -- the clicks must run one after another
+    await userEvent.click(button)
+    button = nextButton()
   }
 }
 
@@ -388,7 +399,7 @@ export const NoTimeLimit: Story = {
     await expect(canvas.getByText('Saved', TOAST_TEXT)).toBeInTheDocument()
 
     await closeAllToasts(canvas)
-    await expect(canvas.queryByText('Saved', TOAST_TEXT)).toBeNull()
+    await waitFor(() => expect(canvas.queryByText('Saved', TOAST_TEXT)).toBeNull())
   },
 }
 
@@ -514,5 +525,60 @@ export const ProgressBar: Story = {
     await waitFor(() =>
       expect(canvas.queryAllByText(/^(Timed|Forever)/, TOAST_TEXT)).toHaveLength(0),
     )
+  },
+}
+
+const findItem = (title: HTMLElement) => title.closest('li')
+
+// Tests the exit animation: a closed toast stays in the DOM until its exit ends
+// Runs only with Vitest, not surfaced in Storybook
+export const ExitAnimation: Story = {
+  tags: ['!dev', '!autodocs'],
+  render: renderAnnouncerPusher,
+  play: async ({canvas, step}) => {
+    await step('A closed toast is marked closing and inert, then removed', async () => {
+      await userEvent.click(canvas.getByRole('button', {name: 'Push neutral'}))
+      const item = findItem(await canvas.findByText('Saved', TOAST_TEXT))
+      await wait(PAUSE_CHECK) // let the entry animation end
+
+      await userEvent.click(canvas.getByRole('button', {name: 'Dismiss: Saved'}))
+
+      await expect(item).toHaveAttribute('data-closing')
+      await expect(item).toHaveAttribute('inert')
+      await waitFor(() => expect(item).not.toBeInTheDocument())
+    })
+
+    await step('A toast closed during its entry animation is still removed', async () => {
+      await userEvent.click(canvas.getByRole('button', {name: 'Push critical'}))
+      const item = findItem(await canvas.findByText('Publish failed', TOAST_TEXT))
+
+      // Close at once, while the entry animation still runs
+      await userEvent.click(canvas.getByRole('button', {name: 'Dismiss: Publish failed'}))
+
+      await waitFor(() => expect(item).not.toBeInTheDocument())
+    })
+
+    await step('An update by id during the exit keeps the toast', async () => {
+      const updateButton = canvas.getByRole('button', {name: 'Update fixed'})
+
+      await userEvent.click(updateButton)
+      const title = await canvas.findByText(/^Version \d+$/, TOAST_TEXT)
+      await wait(PAUSE_CHECK) // let the entry animation end
+
+      await userEvent.click(canvas.getByRole('button', {name: `Dismiss: ${title.textContent}`}))
+      await expect(findItem(title)).toHaveAttribute('data-closing')
+
+      // Push the same id again, during the exit
+      await userEvent.click(updateButton)
+      const updatedTitle = await canvas.findByText(/^Version \d+$/, TOAST_TEXT)
+      const item = findItem(updatedTitle)
+
+      await waitFor(() => expect(item).not.toHaveAttribute('data-closing'))
+      await wait(PAUSE_CHECK) // longer than the exit animation
+      await expect(item).toBeInTheDocument()
+
+      await closeAllToasts(canvas)
+      await waitFor(() => expect(item).not.toBeInTheDocument())
+    })
   },
 }
