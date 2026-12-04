@@ -1,4 +1,5 @@
-# Labelled cases for the guidelines that carry `rel: agent-test`.
+# Labelled cases for the guidelines that carry a `discriminative` check (a trained
+# classifier that returns a decision on code).
 #
 # A case is explicitly valid or invalid for a named guideline. Nothing is
 # inferred from absence.

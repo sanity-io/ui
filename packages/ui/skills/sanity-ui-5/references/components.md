@@ -65,8 +65,6 @@ These 41 components are exported, plus the hook `useIsClient`.
 |             | Avatar         | beta         | A person or agent                                                                  |
 |             | AvatarStack    | beta         | A group of avatars                                                                 |
 |             | AvatarCounter  | beta         | A count for hidden avatars                                                         |
-|             | Indicator      | beta         | A status dot                                                                       |
-|             | IndicatorStack | stable       | Two or more adjacent status dots                                                   |
 |             | List           | beta         | Structured rows. Includes `List.Item`, `List.ItemButton`, `List.ItemImage`         |
 | Disclosure  | Popover        | beta         | Secondary content on press                                                         |
 |             | Tooltip        | beta         | A text label on hover or focus                                                     |
@@ -136,7 +134,6 @@ Read `docs/components/<id>/<id>.dsds.yaml` for the full set. These are the ones 
 - **Avatar.** `name` is required. There is no `initials` prop. Do not size it with `style`.
 - **Spinner.** Pair it with a visible text label. It has no `tone` or `muted`. Set the container's `aria-busy`. Skip it for tasks under 200ms.
 - **HStack.** It accepts only `as` and `gap`. It wraps by default. Use Flex for a row that must stay on one line.
-- **Indicator.** Give it a `label` when it is the only status signal. Use `IndicatorStack` for adjacent dots.
 - **Link.** Do not use it to run a side effect. Use `openInNewTab` instead of setting `target` by hand.
 - **VisuallyHidden.** Do not put a button or link inside it. Do not use it to hide content you will show later.
 

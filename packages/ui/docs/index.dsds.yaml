@@ -54,9 +54,6 @@ shared:
           - id: container-inside-scroll-box
             level: must
             statement: Place `Container` inside the scroll `Box`, not around it. `Container` only constrains max-width; the scroll `Box` owns `flexGrow` and `overflowY`. Wrapping the scroll box in a Container caps the scroll region instead of the content.
-          - id: indicator-stack-for-adjacent-dots
-            level: must
-            statement: Use `IndicatorStack` whenever two or more `Indicator` dots appear side by side. It applies the cut-out mask between adjacent dots; bare Indicators placed next to each other render without it and read as one blurred shape.
           - id: icon-only-control-needs-name
             level: must
             statement: 'Every icon-only control has an `aria-label` on the control itself. That means an IconButton, or a Button with an icon and no `text`. The icon needs nothing: Icon hides itself when it has no `aria-label`, and IconButton hides its own icon. A tooltip does not supply an accessible name.'
@@ -331,12 +328,6 @@ refs:
   - href: ./components/icon/icon.dsds.yaml
     rel: file
     role: Icon
-  - href: ./components/indicator-stack/indicator-stack.dsds.yaml
-    rel: file
-    role: IndicatorStack
-  - href: ./components/indicator/indicator.dsds.yaml
-    rel: file
-    role: Indicator
   - href: ./components/inline/inline.dsds.yaml
     rel: file
     role: Inline

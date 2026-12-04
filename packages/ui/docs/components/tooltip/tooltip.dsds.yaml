@@ -30,7 +30,7 @@ sections:
             rel: same-as
       - id: tooltip-interactive-only
         level: must-not
-        statement: Never use Tooltip on a non-interactive element — text, a Badge, an Indicator, an Avatar, a bare Icon, or a Box or Card. Its trigger must be a button, a link, or a PressArea. Either put the information in visible text or wrap the non-interactive element in a PressArea.
+        statement: Never use Tooltip on a non-interactive element — text, a Badge, a status dot, an Avatar, a bare Icon, or a Box or Card. Its trigger must be a button, a link, or a PressArea. Either put the information in visible text or wrap the non-interactive element in a PressArea.
   - kind: guidelines
     for: all
     framing: how-to-use
@@ -115,9 +115,6 @@ refs:
   - to: icon-button
     rel: relates-to
     note: The most common trigger for a Tooltip
-  - to: indicator
-    rel: relates-to
-    note: Use a Tooltip for an indicator's meaning only when no adjacent text label is present. Wrap the Indicator in a PressArea so the Tooltip has a trigger.
 source:
   - platform: react
     href: packages/ui/src/components/tooltip/Tooltip.tsx

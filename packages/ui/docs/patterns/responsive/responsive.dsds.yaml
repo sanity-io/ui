@@ -135,7 +135,7 @@ sections:
           href: ./responsive.example-18.tsx
           rel: source
       - title: 2. Breakpoints and responsive arrays (6 of 6)
-        description: '**Alignment — centered on mobile, start on desktop:**'
+        description: '**Alignment — centered on mobile, left-aligned on desktop:**'
         ref:
           href: ./responsive.example-19.tsx
           rel: source

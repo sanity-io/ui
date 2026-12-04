@@ -20,11 +20,11 @@ Each tone carries a meaning. Use the meaning, not a raw color.
 
 Tone values are not the same across components. A tone the component does not take is a type error in v5.
 
-| Components                                     | Tones accepted                                                     |
-| ---------------------------------------------- | ------------------------------------------------------------------ |
-| Card, Box, Flex, Grid, Container               | `default`, `neutral`, `positive`, `suggest`, `caution`, `critical` |
-| Text, Heading, Icon, Eyebrow, Badge, Indicator | `neutral`, `positive`, `suggest`, `caution`, `critical`            |
-| Button                                         | `neutral`, `critical`                                              |
+| Components                          | Tones accepted                                                     |
+| ----------------------------------- | ------------------------------------------------------------------ |
+| Card, Box, Flex, Grid, Container    | `default`, `neutral`, `positive`, `suggest`, `caution`, `critical` |
+| Text, Heading, Icon, Eyebrow, Badge | `neutral`, `positive`, `suggest`, `caution`, `critical`            |
+| Button                              | `neutral`, `critical`                                              |
 
 `default` on the layout surfaces paints the page backdrop. Use `neutral` for a plain surface.
 

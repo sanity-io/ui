@@ -261,14 +261,6 @@ sections:
           - to: spinner
             rel: relates-to
             role: beta
-      - refs:
-          - to: indicator
-            rel: relates-to
-            role: beta
-      - refs:
-          - to: indicator-stack
-            rel: relates-to
-            role: beta
   # ------------------------------------------------------------------- Setup
   - kind: guidelines
     for: agent

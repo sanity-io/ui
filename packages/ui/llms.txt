@@ -2,12 +2,14 @@
 
 > Sanity UI 5 is a React component library. This file lists the documentation shipped in this package. Read the documents under `docs/` before you write code. Read the skills under `skills/` for the build workflow.
 
-The schema is DSDS, the Design System Documentation Spec, version 0.23.2. `docs/index.dsds.yaml` names it in its `$schema` and `schemaVersion` fields.
+The schema is DSDS, the Design System Documentation Spec, version 0.25.0. `docs/index.dsds.yaml` names it in its `$schema` and `schemaVersion` fields.
 Each document is a DSDS file, written as YAML. Its `guidelines` carry a level: `must`, `should`, `may`, `should-not`, or `must-not`. Its `$extensions` hold migration notes from v3.
 
 ## Start here
 
 - [Getting started](docs/overview/getting-started.dsds.yaml): Everything needed to start with Sanity UI 5: the component status table and exports, project setup, the props rules, and a three-region admin layout that follows the accessibility and responsive patterns.
+
+- [Icons](docs/icons.dsds.yaml): Interface icons for actions, objects and status, from the @sanity/icons package. Look up an icon here by its purpose before you choose one.
 
 ## Components
 
@@ -31,8 +33,6 @@ Each document is a DSDS file, written as YAML. Its `guidelines` carry a level: `
 - [Hotkeys](docs/components/hotkeys/hotkeys.dsds.yaml): Presents multi-key keyboard shortcuts.
 - [IconButton](docs/components/icon-button/icon-button.dsds.yaml): Triggers an action using an icon as the primary communicator.
 - [Icon](docs/components/icon/icon.dsds.yaml): Renders a sizable and tonable SVG icon from @sanity/icons.
-- [IndicatorStack](docs/components/indicator-stack/indicator-stack.dsds.yaml): A horizontal container for Indicator dots.
-- [Indicator](docs/components/indicator/indicator.dsds.yaml): A small colored dot that shows status at a glance.
 - [Inline](docs/components/inline/inline.dsds.yaml): Deprecated. Use HStack instead. Previously laid out children in a wrapping inline row. Maintained for backward compatibility only.
 - [KBD](docs/components/kbd/kbd.dsds.yaml): Presents a single keyboard shortcut.
 - [Link](docs/components/link/link.dsds.yaml): Acts as a navigational element to move across pages.
@@ -63,6 +63,9 @@ Each document is a DSDS file, written as YAML. Its `guidelines` carry a level: `
 - [VStack](docs/components/v-stack/v-stack.dsds.yaml): Stacks children vertically with even spacing.
 - [VisuallyHidden](docs/components/visually-hidden/visually-hidden.dsds.yaml): Hides content from sighted users while keeping it in the accessibility tree.
 
+- [SearchInput](docs/components/search-input/search-input.dsds.yaml): A single-line search field with a search icon, a clear button and a loading state.
+- [Toast](docs/components/toast/toast.dsds.yaml): Used to show brief status messages about completed actions, warnings, or errors.
+
 ## Patterns
 
 - [Confirmation & action dialogs](docs/patterns/confirmation-dialogs/confirmation-dialogs.dsds.yaml): Sanity UI has one modal overlay (Dialog) and one floating layer (Popover), and no built-in lightweight inline confirm. This pattern shows how to choose between a full Dialog and a Popover-based inline confirm, and the rules every confirmation surface must follow regardless of which shape is used: an informed confirm button, and a guaranteed way to close.
@@ -83,18 +86,20 @@ Each document is a DSDS file, written as YAML. Its `guidelines` carry a level: `
 - [Spacing guidelines](docs/foundations/spacing-guidelines/spacing-guidelines.dsds.yaml): How to apply the spacing scale in Sanity UI layout components, and how space shows what belongs together.
 - [Typography guidelines](docs/foundations/typography-guidelines/typography-guidelines.dsds.yaml): Rules and conventions for applying Sanity UI's type scale, components, hierarchy, and reading mechanics across product interfaces.
 
+- [Elevation guidelines](docs/foundations/elevation-guidelines/elevation-guidelines.dsds.yaml): How to use Sanity UI's six elevation levels. Covers why depth works, the rules, and tests to check your work.
+- [Layout](docs/foundations/layout/layout.dsds.yaml): Which layout component to reach for, Box, Flex, Card or Container, and which of them adds a visual surface.
+
 ## Tokens
 
-- [Sanity UI](docs/tokens/color.dsds.yaml):
-- [Sanity UI](docs/tokens/container-widths.dsds.yaml):
-- [Sanity UI](docs/tokens/content.dsds.yaml):
-- [Sanity UI](docs/tokens/font-family.dsds.yaml):
-- [Sanity UI](docs/tokens/font-weight.dsds.yaml):
-- [Sanity UI](docs/tokens/radius.dsds.yaml):
-- [Sanity UI](docs/tokens/semantic.dsds.yaml):
-- [Sanity UI](docs/tokens/shadow.dsds.yaml):
-- [Sanity UI](docs/tokens/space.dsds.yaml):
-- [Sanity UI](docs/tokens/typography.dsds.yaml):
+- [Sanity UI](docs/tokens/color.dsds.yaml): The color palette: gray, blue, purple, magenta, red, orange, yellow, green and cyan in steps 50 to 950, plus black and white.
+- [Sanity UI](docs/tokens/container-widths.dsds.yaml): Container max-widths, from the narrowest to the widest.
+- [Sanity UI](docs/tokens/font-family.dsds.yaml): The sans and mono font families.
+- [Sanity UI](docs/tokens/font-weight.dsds.yaml): The font weights: regular, medium, semibold and bold.
+- [Sanity UI](docs/tokens/radius.dsds.yaml): Corner radii, from none to round.
+- [Sanity UI](docs/tokens/semantic.dsds.yaml): Semantic color roles: background, foreground, separator, brand, state and opacity tokens, which components use instead of palette steps.
+- [Sanity UI](docs/tokens/shadow.dsds.yaml): Elevation shadows, from none to the highest.
+- [Sanity UI](docs/tokens/space.dsds.yaml): The spacing scale, steps 0 to 9, for padding, margin and gap.
+- [Sanity UI](docs/tokens/typography.dsds.yaml): Type styles: body, code, heading and eyebrow, each in sizes 0 to 5.
 
 ## Skills
 
