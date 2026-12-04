@@ -2,7 +2,7 @@ kind: component
 id: menu
 name: Menu
 description: >-
-  A contextual menu. It opens a list of actions from a trigger.
+  A contextual menu. It opens a list of actions from a trigger the user just pressed.
   Menu has five parts: Menu.Trigger, Menu.Content, Menu.Button, Menu.Submenu and Menu.Divider.
 metadata:
   tags: [menu, contextual, dropdown, overflow, more options, actions, submenu]
@@ -29,7 +29,7 @@ sections:
         alternatives:
           - to: list-item-button
       - level: should-not
-        statement: To choose one value that sets a form input value. Use Select instead.
+        statement: To choose one value that sets a form or view value. Use Select instead.
         alternatives:
           - to: select
       - level: should-not
