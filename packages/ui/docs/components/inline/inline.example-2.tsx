@@ -3,7 +3,6 @@ import { Badge, Box, HStack, Inline } from '@sanity/ui'
 // Before
 export function Before() {
   return (
-    // oxlint-disable-next-line typescript/no-deprecated -- the "Before" side of the migration uses the deprecated Inline
     <Inline gap={2} padding={3}>
       <Badge>One</Badge>
       <Badge>Two</Badge>
