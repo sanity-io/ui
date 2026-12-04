@@ -30,7 +30,7 @@ sections:
         alternatives:
           - to: list-item-button
       - level: should-not
-        statement: To choose one value that sets a form or view value. Use Select instead.
+        statement: To choose one value that sets a form input value. Use Select instead.
         alternatives:
           - to: select
       - level: should-not
