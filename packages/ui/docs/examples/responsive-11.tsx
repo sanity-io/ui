@@ -41,8 +41,11 @@ function AppShell({ nav, children }: { nav: (closeNav: () => void) => ReactNode;
 
       <Flex as="main" id="main" flexGrow={1} flexBasis="0" minWidth="0" overflow="hidden">
         {!isDesktop && (
-          <Popover id={NAV_ID} placement="bottom-start" content={navContent}>
-            <IconButton icon={MenuIcon} level="tertiary" aria-label="Show navigation" />
+          <Popover id={NAV_ID}>
+            <Popover.Trigger>
+              <IconButton icon={MenuIcon} level="tertiary" aria-label="Show navigation" />
+            </Popover.Trigger>
+            <Popover.Content placement="bottom-start">{navContent}</Popover.Content>
           </Popover>
         )}
         {children}
