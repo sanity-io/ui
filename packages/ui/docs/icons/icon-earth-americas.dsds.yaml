@@ -5,17 +5,11 @@ description: Representation of geo-region or time zones.
 metadata:
   status:
     status: stable
+  group: icon
   aliases:
     - Globe Americas
     - World
     - International
-refs:
-  - href: https://github.com/sanity-io/icons/blob/main/packages/icons/src/earth-americas.svg
-    rel: source
-$extensions:
-  com.sanity.ui:
-    iconOf: icons
-    described: true
 sections:
   - kind: guidelines
     for: all
@@ -26,8 +20,6 @@ sections:
         statement: 'Representing geo-region (example: Asia, Europe, etc.) or time zones.'
       - level: should-not
         statement: Representing specific geo-location. Use MarkerIcon instead.
-        alternatives:
-          - to: icon-marker
       - level: should-not
         statement: Representing public content. Use EarthGlobeIcon instead.
         alternatives:

@@ -1,0 +1,69 @@
+kind: component
+id: list-item-image
+name: List.ItemImage
+description: A thumbnail image for a List row.
+metadata:
+  tags: [list, item, image, thumbnail, avatar]
+  status:
+    status: beta
+  group: component.organization
+sections:
+  - kind: guidelines
+    for: all
+    framing: how-to-use
+    items:
+      - level: should
+        statement: Use the --aspect-ratio CSS custom property to change the image aspect ratio from the default square.
+      - level: must-not
+        statement: "Don't override width, height, or max-width with inline styles. The 42px max-width keeps rows visually even."
+  - kind: guidelines
+    for: agent
+    framing: how-to-use
+    items:
+      - refs:
+          - to: list#subcomponents-not-named-exports
+            rel: same-as
+
+  - kind: guidelines
+    for: all
+    title: Accessibility
+    tags: [accessibility]
+    items:
+      - id: list-item-image-alt-always-required
+        level: must
+        statement: Always pass `alt`. The component renders a native `<img>` with no implicit accessible name.
+      - id: only-image-decorative-row-title
+        level: must
+        statement: Use `alt=""` only when the image is decorative and the row title already describes the item.
+  - kind: examples
+    for: agent
+    items:
+      - title: Examples
+        description: |-
+          List.ItemImage renders a thumbnail up to 42px wide. It is square unless you set `--aspect-ratio`.
+
+          On a pressable row, pass List.ItemImage as the `start` of List.ItemButton. On a non-interactive row, put it first among the children of List.Item.
+        ref:
+          href: ./list-item-image.example-1.tsx
+          rel: source
+
+refs:
+  - to: list-item-button
+    rel: relates-to
+    note: The pressable row. Pass the image as its `start`
+  - to: list-item
+    rel: relates-to
+    note: The non-interactive row
+  - to: list
+    rel: relates-to
+    note: The root list component — see **List** for full compound component docs
+  - to: avatar
+    rel: relates-to
+    note: A good fit for user portraits inside list rows
+source:
+  - platform: react
+    href: packages/ui/src/components/list/List.tsx
+imports:
+  - platform: react
+    code: import { List } from '@sanity/ui'
+    package: '@sanity/ui'

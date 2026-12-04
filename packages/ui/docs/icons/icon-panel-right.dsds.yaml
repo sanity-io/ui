@@ -5,17 +5,11 @@ description: Toggle the visibility of a left panel or sidebar.
 metadata:
   status:
     status: stable
+  group: icon
   aliases:
     - Sidebar Right
     - Right Panel
     - East
-refs:
-  - href: https://github.com/sanity-io/icons/blob/main/packages/icons/src/panel-right.svg
-    rel: source
-$extensions:
-  com.sanity.ui:
-    iconOf: icons
-    described: true
 sections:
   - kind: guidelines
     for: all

@@ -90,6 +90,13 @@
       "rules": {
         "no-deprecated": "off"
       }
+    },
+    {
+      // The Inline docs show the deprecated component as the "before" of a migration.
+      "files": ["packages/ui/docs/components/inline/**"],
+      "rules": {
+        "typescript/no-deprecated": "off"
+      }
     }
   ]
 }

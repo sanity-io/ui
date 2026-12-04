@@ -5,17 +5,11 @@ description: Edit or modify actions.
 metadata:
   status:
     status: stable
+  group: icon
   aliases:
     - Modify
     - Change
     - Update
-refs:
-  - href: https://github.com/sanity-io/icons/blob/main/packages/icons/src/edit.svg
-    rel: source
-$extensions:
-  com.sanity.ui:
-    iconOf: icons
-    described: true
 sections:
   - kind: guidelines
     for: all
@@ -30,5 +24,3 @@ sections:
           - to: icon-add
       - level: should-not
         statement: For creating new written content. Use ComposeIcon instead.
-        alternatives:
-          - to: icon-compose

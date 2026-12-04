@@ -5,17 +5,11 @@ description: Non-permanent removal or subtraction of content/data.
 metadata:
   status:
     status: stable
+  group: icon
   aliases:
     - Minus
     - Delete
     - Subtract
-refs:
-  - href: https://github.com/sanity-io/icons/blob/main/packages/icons/src/remove.svg
-    rel: source
-$extensions:
-  com.sanity.ui:
-    iconOf: icons
-    described: true
 sections:
   - kind: guidelines
     for: all

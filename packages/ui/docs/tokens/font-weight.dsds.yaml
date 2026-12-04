@@ -1,4 +1,4 @@
-schemaVersion: '0.23.2'
+schemaVersion: '0.25.0'
 name: Sanity UI
 entries:
   - kind: token
@@ -9,9 +9,9 @@ entries:
       status:
         status: stable
       group: font-weight
-    tokenType: fontWeight
     source:
       href: ./dtcg/json/fontWeight.tokens.json#regular
+    tokenType: fontWeight
   - kind: token
     id: medium
     name: medium
@@ -20,9 +20,9 @@ entries:
       status:
         status: stable
       group: font-weight
-    tokenType: fontWeight
     source:
       href: ./dtcg/json/fontWeight.tokens.json#medium
+    tokenType: fontWeight
   - kind: token
     id: semibold
     name: semibold
@@ -31,9 +31,9 @@ entries:
       status:
         status: stable
       group: font-weight
-    tokenType: fontWeight
     source:
       href: ./dtcg/json/fontWeight.tokens.json#semibold
+    tokenType: fontWeight
   - kind: token
     id: bold
     name: bold
@@ -42,9 +42,9 @@ entries:
       status:
         status: stable
       group: font-weight
-    tokenType: fontWeight
     source:
       href: ./dtcg/json/fontWeight.tokens.json#bold
+    tokenType: fontWeight
   - kind: entry
     id: font-weight
     name: Font weights

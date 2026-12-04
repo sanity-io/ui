@@ -5,17 +5,11 @@ description: To represent AI or agentic features.
 metadata:
   status:
     status: stable
+  group: icon
   aliases:
     - Magic
     - AI
     - Enhanced
-refs:
-  - href: https://github.com/sanity-io/icons/blob/main/packages/icons/src/sparkles.svg
-    rel: source
-$extensions:
-  com.sanity.ui:
-    iconOf: icons
-    described: true
 sections:
   - kind: guidelines
     for: all
@@ -30,5 +24,3 @@ sections:
           - to: icon-compose-sparkles
       - level: should-not
         statement: For in-product celebrations or announcements. Use ConfettiIcon instead.
-        alternatives:
-          - to: icon-confetti

@@ -5,17 +5,11 @@ description: Configuration or advanced controls.
 metadata:
   status:
     status: stable
+  group: icon
   aliases:
     - Adjustments
     - Sliders
     - Tuning
-refs:
-  - href: https://github.com/sanity-io/icons/blob/main/packages/icons/src/controls.svg
-    rel: source
-$extensions:
-  com.sanity.ui:
-    iconOf: icons
-    described: true
 sections:
   - kind: guidelines
     for: all

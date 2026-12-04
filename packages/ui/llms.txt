@@ -2,95 +2,104 @@
 
 > Sanity UI 5 is a React component library. This file lists the documentation shipped in this package. Read the documents under `docs/` before you write code. Read the skills under `skills/` for the build workflow.
 
-The schema is DSDS, the Design System Documentation Spec, version 0.23.2. `docs/index.dsds.yaml` names it in its `$schema` and `schemaVersion` fields.
+The schema is DSDS, the Design System Documentation Spec, version 0.25.0. `docs/index.dsds.yaml` names it in its `$schema` and `schemaVersion` fields.
 Each document is a DSDS file, written as YAML. Its `guidelines` carry a level: `must`, `should`, `may`, `should-not`, or `must-not`. Its `$extensions` hold migration notes from v3.
 
 ## Start here
 
 - [Getting started](docs/overview/getting-started.dsds.yaml): Everything needed to start with Sanity UI 5: the component status table and exports, project setup, the props rules, and a three-region admin layout that follows the accessibility and responsive patterns.
 
+- [Icons](docs/icons.dsds.yaml): Interface icons for actions, objects and status, from the @sanity/icons package. Look up an icon here by its purpose before you choose one.
+
 ## Components
 
-- [AvatarCounter](docs/components/avatar-counter.dsds.yaml): A counter to display the number of people or agents in a group.
-- [AvatarStack](docs/components/avatar-stack.dsds.yaml): A visual representation of multiple people and/or agents. When there are more children than maxLength, it shows the rest as a count.
-- [Avatar](docs/components/avatar.dsds.yaml): A visual representation of a person or agent.
-- [Badge](docs/components/badge.dsds.yaml): A label used to communicate status, category, count, or other metadata inline.
-- [Box](docs/components/box.dsds.yaml): The lowest-level building block for containing UI elements. Provides spacing, borders, shadows, and semantic tone without adding flex or grid layout behavior.
-- [Button](docs/components/button.dsds.yaml): Used to trigger an action — like submitting a form, starting a dialog, or running a command.
-- [Card](docs/components/card.dsds.yaml): Groups related content into a single visual element.
-- [Checkbox](docs/components/checkbox.dsds.yaml): Enables the selection of an item or option.
-- [Code](docs/components/code.dsds.yaml): Used for inline code snippets and multi-line code blocks.
-- [Container](docs/components/container.dsds.yaml): A wrapper to constrain content to a maximum width and horizontally center it.
-- [Dialog](docs/components/dialog.dsds.yaml): Presents a gating task or decision that blocks other interaction until completed. Use it only in cases where a decision must be made to proceed.
-- [Divider](docs/components/divider.dsds.yaml): Renders a horizontal rule to break up sections of content.
-- [Eyebrow](docs/components/eyebrow.dsds.yaml): Displays a small amount of text that contextualizes or categorizes a subject.
-- [Flex](docs/components/flex.dsds.yaml): The lowest-level building block for laying out UI elements along a single axis.
-- [Grid](docs/components/grid.dsds.yaml): Renders a CSS grid layout container. Supports named props for all CSS grid properties with responsive arrays.
-- [HStack](docs/components/h-stack.dsds.yaml): HStack provides an opinionated horizontal layout with uniform gaps for simple use cases.
-- [Heading](docs/components/heading.dsds.yaml): Displays heading text to create logical hierarchy and page structure.
-- [Hotkeys](docs/components/hotkeys.dsds.yaml): Presents multi-key keyboard shortcuts.
-- [IconButton](docs/components/icon-button.dsds.yaml): Triggers an action using an icon as the primary communicator.
-- [Icon](docs/components/icon.dsds.yaml): Renders a sizable and tonable SVG icon from @sanity/icons.
-- [IndicatorStack](docs/components/indicator-stack.dsds.yaml): A horizontal container for Indicator dots.
-- [Indicator](docs/components/indicator.dsds.yaml): A small colored dot that shows status at a glance.
-- [Inline](docs/components/inline.dsds.yaml): Deprecated. Use HStack instead. Previously laid out children in a wrapping inline row. Maintained for backward compatibility only.
-- [KBD](docs/components/kbd.dsds.yaml): Presents a single keyboard shortcut.
-- [Link](docs/components/link.dsds.yaml): Acts as a navigational element to move across pages.
-- [List.ItemImage](docs/components/list-item-image.dsds.yaml): A thumbnail image slot inside a List.Item.
-- [List.ItemButton](docs/components/list-item-button.dsds.yaml): The interactive row inside a List.Item. Takes text, subtext, start, end, current and density.
-- [List.Item](docs/components/list-item.dsds.yaml): A single row inside a List.
-- [List](docs/components/list.dsds.yaml): A compound component for displaying structured rows.
-- [Popover](docs/components/popover.dsds.yaml): A floating layer to disclose secondary, contextually relevant content or actions.
-- [PressArea](docs/components/press-area.dsds.yaml): PressArea wraps a non-interactive element (Card, Box, Avatar) into an interactive target.
-- [Radio](docs/components/radio.dsds.yaml): Enables the selection from a small set of options (2–4).
-- [Select](docs/components/select.dsds.yaml): Allows the user to choose one option from medium-size set (5-20) within a dropdown list.
-- [SkipToContent](docs/components/skip-to-content.dsds.yaml): An accessibility helper that lets keyboard and screen-reader users skip past navigation to the main content.
-- [Spinner](docs/components/spinner.dsds.yaml): Displays a loading/processing indicator.
-- [Switch](docs/components/switch.dsds.yaml): A toggle control for binary on/off settings that take immediate effect.
-- [Tabs.Tab](docs/components/tab.dsds.yaml): A button that selects one Tabs.Panel. Use it inside Tabs.List.
-- [Tabs.List](docs/components/tabs-list.dsds.yaml): The row that holds the Tabs.Tab buttons. It renders with role="tablist", lays its tabs out in a row, and moves focus between them with the arrow keys.
-- [Tabs.Panel](docs/components/tabs-panel.dsds.yaml): The content for one tab. It shows when its value matches the selected Tabs value, and stays hidden otherwise.
-- [Tabs](docs/components/tabs.dsds.yaml): A family of components that switch between separate but related content sections. Tabs has three parts, each with its own entry: Tabs.List, Tabs.Tab and Tabs.Panel.
-- [TextArea](docs/components/text-area.dsds.yaml): A multi-line text field for longer freeform text, like descriptions and comments.
-- [TextInput](docs/components/text-input.dsds.yaml): Used to accept a single line of text like names, titles, zip codes.
-- [Text](docs/components/text.dsds.yaml): Displays body paragraphs, captions, and metadata.
-- [TooltipGroup](docs/components/tooltip-group.dsds.yaml): A container that lets the rest of a row's tooltips show at once after the first one has shown.
-- [Tooltip](docs/components/tooltip.dsds.yaml): A floating text label that shows information when a user hovers or focuses an element.
-- [VStack](docs/components/v-stack.dsds.yaml): Stacks children vertically with even spacing.
-- [VisuallyHidden](docs/components/visually-hidden.dsds.yaml): Hides content from sighted users while keeping it in the accessibility tree.
+- [AvatarCounter](docs/components/avatar-counter/avatar-counter.dsds.yaml): A counter to display the number of people or agents in a group.
+- [AvatarStack](docs/components/avatar-stack/avatar-stack.dsds.yaml): A visual representation of multiple people and/or agents. When there are more children than maxLength, it shows the rest as a count.
+- [Avatar](docs/components/avatar/avatar.dsds.yaml): A visual representation of a person or agent.
+- [Badge](docs/components/badge/badge.dsds.yaml): A label used to communicate status, category, count, or other metadata inline.
+- [Box](docs/components/box/box.dsds.yaml): The lowest-level building block for containing UI elements. Provides spacing, borders, shadows, and semantic tone without adding flex or grid layout behavior.
+- [Button](docs/components/button/button.dsds.yaml): Used to trigger an action — like submitting a form, starting a dialog, or running a command.
+- [Card](docs/components/card/card.dsds.yaml): Groups related content into a single visual element.
+- [Checkbox](docs/components/checkbox/checkbox.dsds.yaml): Enables the selection of an item or option.
+- [Code](docs/components/code/code.dsds.yaml): Used for inline code snippets and multi-line code blocks.
+- [Container](docs/components/container/container.dsds.yaml): A wrapper to constrain content to a maximum width and horizontally center it.
+- [Dialog](docs/components/dialog/dialog.dsds.yaml): Presents a gating task or decision that blocks other interaction until completed. Use it only in cases where a decision must be made to proceed.
+- [Divider](docs/components/divider/divider.dsds.yaml): Renders a horizontal rule to break up sections of content.
+- [Eyebrow](docs/components/eyebrow/eyebrow.dsds.yaml): Displays a small amount of text that contextualizes or categorizes a subject.
+- [Flex](docs/components/flex/flex.dsds.yaml): The lowest-level building block for laying out UI elements along a single axis.
+- [Grid](docs/components/grid/grid.dsds.yaml): Renders a CSS grid layout container. Supports named props for all CSS grid properties with responsive arrays.
+- [HStack](docs/components/h-stack/h-stack.dsds.yaml): HStack provides an opinionated horizontal layout with uniform gaps for simple use cases.
+- [Heading](docs/components/heading/heading.dsds.yaml): Displays heading text to create logical hierarchy and page structure.
+- [Hotkeys](docs/components/hotkeys/hotkeys.dsds.yaml): Presents multi-key keyboard shortcuts.
+- [IconButton](docs/components/icon-button/icon-button.dsds.yaml): Triggers an action using an icon as the primary communicator.
+- [Icon](docs/components/icon/icon.dsds.yaml): Renders a sizable and tonable SVG icon from @sanity/icons.
+- [Inline](docs/components/inline/inline.dsds.yaml): Deprecated. Use HStack instead. Previously laid out children in a wrapping inline row. Maintained for backward compatibility only.
+- [KBD](docs/components/kbd/kbd.dsds.yaml): Presents a single keyboard shortcut.
+- [Link](docs/components/link/link.dsds.yaml): Acts as a navigational element to move across pages.
+- [List.ItemImage](docs/components/list-item-image/list-item-image.dsds.yaml): A thumbnail image slot inside a List.Item.
+- [List.ItemButton](docs/components/list-item-button/list-item-button.dsds.yaml): The interactive row inside a List.Item. Takes text, subtext, start, end, current and density.
+- [List.Item](docs/components/list-item/list-item.dsds.yaml): A single row inside a List.
+- [List](docs/components/list/list.dsds.yaml): A compound component for displaying structured rows.
+- [Menu](docs/components/menu/menu.dsds.yaml): A contextual menu. It opens a list of actions from a trigger. Menu has five parts: Menu.Trigger, Menu.Content, Menu.Button, Menu.Submenu and Menu.Divider.
+- [Menu.Button](docs/components/menu-button/menu-button.dsds.yaml): One action inside a contextual menu. It renders as a menu item with role="menuitem", and it sits inside Menu.Content.
+- [Menu.Content](docs/components/menu-content/menu-content.dsds.yaml): The list that holds a contextual menu's items. It renders with role="menu", lays its items out in a column, and needs an accessible name.
+- [Menu.Submenu](docs/components/menu-submenu/menu-submenu.dsds.yaml): A menu item that opens a nested contextual menu on hover, click, Enter, Space or ArrowRight. Its items are Menu.Button and Menu.Divider parts inside Menu.Content.
+- [Popover](docs/components/popover/popover.dsds.yaml): A floating layer to disclose secondary, contextually relevant content or actions.
+- [PressArea](docs/components/press-area/press-area.dsds.yaml): PressArea wraps a non-interactive element (Card, Box, Avatar) into an interactive target.
+- [Radio](docs/components/radio/radio.dsds.yaml): Enables the selection from a small set of options (2–4).
+- [Select](docs/components/select/select.dsds.yaml): Allows the user to choose one option from medium-size set (5-20) within a dropdown list.
+- [SkipToContent](docs/components/skip-to-content/skip-to-content.dsds.yaml): An accessibility helper that lets keyboard and screen-reader users skip past navigation to the main content.
+- [Spinner](docs/components/spinner/spinner.dsds.yaml): Displays a loading/processing indicator.
+- [Switch](docs/components/switch/switch.dsds.yaml): A toggle control for binary on/off settings that take immediate effect.
+- [Tabs.Tab](docs/components/tab/tab.dsds.yaml): A button that selects one Tabs.Panel. Use it inside Tabs.List.
+- [Tabs.List](docs/components/tabs-list/tabs-list.dsds.yaml): The row that holds the Tabs.Tab buttons. It renders with role="tablist", lays its tabs out in a row, and moves focus between them with the arrow keys.
+- [Tabs.Panel](docs/components/tabs-panel/tabs-panel.dsds.yaml): The content for one tab. It shows when its value matches the selected Tabs value, and stays hidden otherwise.
+- [Tabs](docs/components/tabs/tabs.dsds.yaml): A family of components that switch between separate but related content sections. Tabs has three parts, each with its own entry: Tabs.List, Tabs.Tab and Tabs.Panel.
+- [TextArea](docs/components/text-area/text-area.dsds.yaml): A multi-line text field for longer freeform text, like descriptions and comments.
+- [TextInput](docs/components/text-input/text-input.dsds.yaml): Used to accept a single line of text like names, titles, zip codes.
+- [Text](docs/components/text/text.dsds.yaml): Displays body paragraphs, captions, and metadata.
+- [TooltipGroup](docs/components/tooltip-group/tooltip-group.dsds.yaml): A container that lets the rest of a row's tooltips show at once after the first one has shown.
+- [Tooltip](docs/components/tooltip/tooltip.dsds.yaml): A floating text label that shows information when a user hovers or focuses an element.
+- [VStack](docs/components/v-stack/v-stack.dsds.yaml): Stacks children vertically with even spacing.
+- [VisuallyHidden](docs/components/visually-hidden/visually-hidden.dsds.yaml): Hides content from sighted users while keeping it in the accessibility tree.
+
+- [SearchInput](docs/components/search-input/search-input.dsds.yaml): A single-line search field with a search icon, a clear button and a loading state.
+- [Toast](docs/components/toast/toast.dsds.yaml): Used to show brief status messages about completed actions, warnings, or errors.
 
 ## Patterns
 
-- [Confirmation & action dialogs](docs/patterns/confirmation-dialogs.dsds.yaml): Sanity UI has one modal overlay (Dialog) and one floating layer (Popover), and no built-in lightweight inline confirm. This pattern shows how to choose between a full Dialog and a Popover-based inline confirm, and the rules every confirmation surface must follow regardless of which shape is used: an informed confirm button, and a guaranteed way to close.
-- [Error messaging](docs/patterns/error-messaging.dsds.yaml): Guidelines for writing clear, actionable error messages that name the problem and direct users to the next step.
-- [Forms](docs/patterns/forms.dsds.yaml): Shared guidance for form fields and their inputs (Checkbox, Radio, Switch, TextInput, TextArea, Select) and the copy inside and around them: labels, placeholders, helper text, errors, empty states, success confirmations, and buttons. Rules that hold for every form field live here once; each component page references them and adds only what is specific to that input.
-- [Layout guidelines](docs/patterns/layouts.dsds.yaml): The Sanity UI application layout system: a Navigation sidebar, a Content area (with its own toolbar and display), and an Inspection sidebar, composed into five shell layouts. Covers layout structure, navigation patterns, action placement, sidebar show/hide behavior, responsiveness, and the accessibility rules that hold the whole thing together.
-- [Loading states](docs/patterns/loading-states.dsds.yaml): Guidelines for handling the three distinct loading moments in Sanity UI: initial load, in-place refresh, and pending actions.
-- [Messaging](docs/patterns/messaging.dsds.yaml): Rules and guidance for writing tooltips, confirm dialogs, and status messages in Sanity UI.
-- [Sidebar navigation pattern](docs/patterns/navigation.dsds.yaml): Sanity UI has no built-in NavItem or SidebarLink component. This pattern shows the canonical way to build keyboard-accessible sidebar navigation by composing List + List.ItemButton, instead of hand-building nav items from a native button or Box as="button". Use this pattern for persistent sidebar navigation, not for a popover menu.
-- [Responsive](docs/patterns/responsive.dsds.yaml): A complete reference for building responsive Sanity UI layouts using spacing tokens, breakpoint arrays, reflow patterns, grid columns, sizing props, text overflow, and overflow portal rules.
+- [Confirmation & action dialogs](docs/patterns/confirmation-dialogs/confirmation-dialogs.dsds.yaml): Sanity UI has one modal overlay (Dialog) and one floating layer (Popover), and no built-in lightweight inline confirm. This pattern shows how to choose between a full Dialog and a Popover-based inline confirm, and the rules every confirmation surface must follow regardless of which shape is used: an informed confirm button, and a guaranteed way to close.
+- [Error messaging](docs/patterns/error-messaging/error-messaging.dsds.yaml): Guidelines for writing clear, actionable error messages that name the problem and direct users to the next step.
+- [Forms](docs/patterns/forms/forms.dsds.yaml): Shared guidance for form fields and their inputs (Checkbox, Radio, Switch, TextInput, TextArea, Select) and the copy inside and around them: labels, placeholders, helper text, errors, empty states, success confirmations, and buttons. Rules that hold for every form field live here once; each component page references them and adds only what is specific to that input.
+- [Layout guidelines](docs/patterns/layouts/layouts.dsds.yaml): The Sanity UI application layout system: a Navigation sidebar, a Content area (with its own toolbar and display), and an Inspection sidebar, composed into five shell layouts. Covers layout structure, navigation patterns, action placement, sidebar show/hide behavior, responsiveness, and the accessibility rules that hold the whole thing together.
+- [Loading states](docs/patterns/loading-states/loading-states.dsds.yaml): Guidelines for handling the three distinct loading moments in Sanity UI: initial load, in-place refresh, and pending actions.
+- [Messaging](docs/patterns/messaging/messaging.dsds.yaml): Rules and guidance for writing tooltips, confirm dialogs, and status messages in Sanity UI.
+- [Sidebar navigation pattern](docs/patterns/navigation/navigation.dsds.yaml): Sanity UI has no built-in NavItem or SidebarLink component. This pattern shows the canonical way to build keyboard-accessible sidebar navigation by composing List + List.ItemButton, instead of hand-building nav items from a native button or Box as="button". Use this pattern for persistent sidebar navigation, not for a popover menu.
+- [Responsive](docs/patterns/responsive/responsive.dsds.yaml): A complete reference for building responsive Sanity UI layouts using spacing tokens, breakpoint arrays, reflow patterns, grid columns, sizing props, text overflow, and overflow portal rules.
 
 ## Foundations
 
-- [Accessibility guidelines](docs/foundations/accessibility-guidelines.dsds.yaml): Rules, requirements and the review checklist for accessible color, content, iconography, motion, spacing, and typography in Sanity UI.
-- [Color guidelines](docs/foundations/color-guidelines.dsds.yaml): Explains Sanity UI's color principles, token layers, semantic tone system, interaction states, and practical rules for applying color in interface design.
-- [Content guidelines](docs/foundations/content-guidelines.dsds.yaml): Rules and principles governing UI copy, naming, labels, casing, internationalization, and truncation in Sanity UI.
-- [Semantics](docs/foundations/semantics.dsds.yaml): The HTML a component renders, and what it owes assistive technology. Covers heading structure, landmark elements, and lists rendered through `as`.
-- [Spacing guidelines](docs/foundations/spacing-guidelines.dsds.yaml): How to apply the spacing scale in Sanity UI layout components, and how space shows what belongs together.
-- [Typography guidelines](docs/foundations/typography-guidelines.dsds.yaml): Rules and conventions for applying Sanity UI's type scale, components, hierarchy, and reading mechanics across product interfaces.
+- [Accessibility guidelines](docs/foundations/accessibility-guidelines/accessibility-guidelines.dsds.yaml): Rules, requirements and the review checklist for accessible color, content, iconography, motion, spacing, and typography in Sanity UI.
+- [Color guidelines](docs/foundations/color-guidelines/color-guidelines.dsds.yaml): Explains Sanity UI's color principles, token layers, semantic tone system, interaction states, and practical rules for applying color in interface design.
+- [Content guidelines](docs/foundations/content-guidelines/content-guidelines.dsds.yaml): Rules and principles governing UI copy, naming, labels, casing, internationalization, and truncation in Sanity UI.
+- [Semantics](docs/foundations/semantics/semantics.dsds.yaml): The HTML a component renders, and what it owes assistive technology. Covers heading structure, landmark elements, and lists rendered through `as`.
+- [Spacing guidelines](docs/foundations/spacing-guidelines/spacing-guidelines.dsds.yaml): How to apply the spacing scale in Sanity UI layout components, and how space shows what belongs together.
+- [Typography guidelines](docs/foundations/typography-guidelines/typography-guidelines.dsds.yaml): Rules and conventions for applying Sanity UI's type scale, components, hierarchy, and reading mechanics across product interfaces.
+
+- [Elevation guidelines](docs/foundations/elevation-guidelines/elevation-guidelines.dsds.yaml): How to use Sanity UI's six elevation levels. Covers why depth works, the rules, and tests to check your work.
+- [Layout](docs/foundations/layout/layout.dsds.yaml): Which layout component to reach for, Box, Flex, Card or Container, and which of them adds a visual surface.
 
 ## Tokens
 
-- [Sanity UI](docs/tokens/color.dsds.yaml):
-- [Sanity UI](docs/tokens/container-widths.dsds.yaml):
-- [Sanity UI](docs/tokens/content.dsds.yaml):
-- [Sanity UI](docs/tokens/font-family.dsds.yaml):
-- [Sanity UI](docs/tokens/font-weight.dsds.yaml):
-- [Sanity UI](docs/tokens/radius.dsds.yaml):
-- [Sanity UI](docs/tokens/semantic.dsds.yaml):
-- [Sanity UI](docs/tokens/shadow.dsds.yaml):
-- [Sanity UI](docs/tokens/space.dsds.yaml):
-- [Sanity UI](docs/tokens/typography.dsds.yaml):
+- [Sanity UI](docs/tokens/color.dsds.yaml): The color palette: gray, blue, purple, magenta, red, orange, yellow, green and cyan in steps 50 to 950, plus black and white.
+- [Sanity UI](docs/tokens/container-widths.dsds.yaml): Container max-widths, from the narrowest to the widest.
+- [Sanity UI](docs/tokens/font-family.dsds.yaml): The sans and mono font families.
+- [Sanity UI](docs/tokens/font-weight.dsds.yaml): The font weights: regular, medium, semibold and bold.
+- [Sanity UI](docs/tokens/radius.dsds.yaml): Corner radii, from none to round.
+- [Sanity UI](docs/tokens/semantic.dsds.yaml): Semantic color roles: background, foreground, separator, brand, state and opacity tokens, which components use instead of palette steps.
+- [Sanity UI](docs/tokens/shadow.dsds.yaml): Elevation shadows, from none to the highest.
+- [Sanity UI](docs/tokens/space.dsds.yaml): The spacing scale, steps 0 to 9, for padding, margin and gap.
+- [Sanity UI](docs/tokens/typography.dsds.yaml): Type styles: body, code, heading and eyebrow, each in sizes 0 to 5.
 
 ## Skills
 

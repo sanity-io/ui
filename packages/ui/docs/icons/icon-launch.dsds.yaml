@@ -5,17 +5,11 @@ description: To indicate a link external from Sanity.
 metadata:
   status:
     status: stable
+  group: icon
   aliases:
     - Open
     - External
     - Start
-refs:
-  - href: https://github.com/sanity-io/icons/blob/main/packages/icons/src/launch.svg
-    rel: source
-$extensions:
-  com.sanity.ui:
-    iconOf: icons
-    described: true
 sections:
   - kind: guidelines
     for: all
@@ -26,9 +20,5 @@ sections:
         statement: To indicate an external link
       - level: should-not
         statement: For internal navigation with the current Studio or application. Use ArrowRightIcon instead.
-        alternatives:
-          - to: icon-arrow-right
       - level: should-not
         statement: For navigation to a different Studio or application. Use ArrowTopRightIcon instead.
-        alternatives:
-          - to: icon-arrow-top-right
