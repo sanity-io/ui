@@ -4,7 +4,7 @@ import type {ToastEntry} from './toaster.props'
 
 function isPoliteTone(tone: ToastTone): boolean {
   // Default, neutral, and positive tones are interpreted as role='status' (or 'polite');
-  // caution and critical tones are intereted as role='alert' and are announce immediately.
+  // caution and critical tones are intereted as role='alert' and are announced immediately.
   return tone === 'default' || tone === 'neutral' || tone === 'positive'
 }
 

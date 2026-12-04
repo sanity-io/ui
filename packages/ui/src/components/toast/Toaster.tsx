@@ -88,6 +88,7 @@ export function Toaster({children}: ToasterProps) {
     if (!event.currentTarget.contains(event.relatedTarget)) setHasFocus(false)
   }
 
+  // Hide and show the Toaster popover based on the presence of Toasts
   useEffect(() => {
     const container = containerRef.current
     if (!container) return
@@ -103,7 +104,7 @@ export function Toaster({children}: ToasterProps) {
   return (
     <ToastContext.Provider value={{push}}>
       {children}
-      {/* We use a <section> as the landmark for screen readers; the <ol> inside it keeps list semantics, so screen readers announce the toast count */}
+      {/* We use a <section> as a landmark for screen readers; the <ol> inside it keeps list semantics, so screen readers announce the toast count */}
       {/* oxlint-disable-next-line jsx-a11y/no-noninteractive-element-interactions -- focus events from Toast close buttons bubble up to the <section>, where we handle them */}
       <section
         ref={containerRef}
