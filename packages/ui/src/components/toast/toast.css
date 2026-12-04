@@ -11,7 +11,7 @@
   --color: inherit;
 }
 
-.sui-ToastProgress {
+.sui-Toast-Progress {
   --progress-color: var(--foreground-low);
   background-color: var(--progress-color);
   inset: auto 0 0;
@@ -27,7 +27,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .sui-ToastProgress {
+  .sui-Toast-Progress {
     display: none;
   }
 }

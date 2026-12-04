@@ -12,7 +12,7 @@ import {Text} from '../text/Text'
 import {type ToastProps, toastProps, type ToastOwnProps} from './toast.props'
 
 const toastClassName = suffixClassName('sui-Toast')
-const progressClassName = suffixClassName('sui-ToastProgress')
+const progressClassName = suffixClassName('sui-Toast-Progress')
 
 /** @internal */
 export function Toast({
@@ -78,7 +78,7 @@ export function Toast({
           key={updatedAt}
           className={clsx(progressClassName, 'sui-position-absolute')}
           style={{'--toast-duration': `${duration}ms`} as CSSProperties}
-          data-ui="ToastProgress"
+          data-ui="Toast-Progress"
           aria-hidden
         />
       )}

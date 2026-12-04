@@ -30,8 +30,8 @@
   overflow: hidden;
 }
 
-.sui-Toaster[data-paused] .sui-ToastProgress,
-.sui-Toaster li[data-closing] .sui-ToastProgress {
+.sui-Toaster[data-paused] .sui-Toast-Progress,
+.sui-Toaster li[data-closing] .sui-Toast-Progress {
   animation-play-state: paused;
 }
 

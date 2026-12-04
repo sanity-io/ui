@@ -466,7 +466,7 @@ function ProgressPusher() {
 const findProgress = (toastTitle: HTMLElement) =>
   toastTitle
     .closest('[data-ui="Toast"]')
-    ?.querySelector<HTMLElement>('[data-ui="ToastProgress"]') ?? null
+    ?.querySelector<HTMLElement>('[data-ui="Toast-Progress"]') ?? null
 
 // Tests the progress bar that shows the time left before a toast closes
 // Runs only with Vitest, not surfaced in Storybook
