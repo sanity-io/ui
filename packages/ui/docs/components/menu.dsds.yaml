@@ -2,9 +2,8 @@ kind: component
 id: menu
 name: Menu
 description: >-
-  A contextual menu. It opens a list of actions from a trigger the user just pressed.
-  Menu has four parts, each with its own entry where noted: Menu.Trigger, Menu.Content,
-  Menu.Button and Menu.Submenu.
+  A contextual menu. It opens a list of actions from a trigger.
+  Menu has four parts: Menu.Trigger, Menu.Content, Menu.Button and Menu.Submenu.
 metadata:
   tags: [menu, contextual, dropdown, overflow, more options, actions, submenu]
   status:
