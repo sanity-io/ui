@@ -156,15 +156,15 @@ traits:
     description: CSS font-size property.
     values:
       - id: '0'
-        description: Smallest.
+        description: Smallest, 17px.
       - id: '1'
-        description: Small.
+        description: Small, 21px.
       - id: '2'
-        description: Medium (default).
+        description: Medium (default), 25px.
       - id: '3'
-        description: Large.
+        description: Large, 29px.
       - id: '4'
-        description: Extra large.
+        description: Extra large, 33px.
   - traitType: variant
     kind: enum
     id: tone

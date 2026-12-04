@@ -61,14 +61,22 @@ sections:
       - level: must
         statement: Popover has no `open`, `onOpen` or `onClose` prop. Its trigger opens it, and the browser closes it on Escape or an outside click. Do not mirror its open state in React state.
       - level: must
+        statement: Render `Popover.Trigger` and `Popover.Content` inside a `Popover`. Rendered outside one, they throw an error that names the part.
+      - level: should
+        statement: Don't expect the content to exist before the first open. `Popover.Content` mounts its children the first time the popover opens, then keeps them mounted while it is closed. State and effects in the content start on first open and survive later closes.
+      - level: may
+        statement: Set `id` on `Popover` to choose the id the content gets, and the `popoverTarget` the trigger points at. It defaults to a generated id. Set it when other code needs to find the content, such as `document.getElementById(id)?.hidePopover()`. `Popover.Content` takes no `id` or `popover` prop.
+      - level: may
+        statement: Pass `onToggle` or `onBeforeToggle` to `Popover.Content` to react to the popover opening or closing. `event.newState` is `'open'` or `'closed'`. Popover runs its own handlers first and then yours.
+      - level: must
         statement: The child of `Popover.Trigger` must be a single React element (not a string, fragment, or array). `Popover.Trigger` clones it.
       - level: must
         statement: That child must render a button element. The popovertarget attribute is only honoured on buttons, so Button, IconButton, and a bare button work; a Box, Text, or div renders but never opens.
       - level: must
-        statement: Move focus into the content when the panel opens. An auto popover does not move focus on its own. Do not use `autoFocus` for this. It causes usability problems for sighted and non-sighted users, and the `jsx-a11y/no-autofocus` lint rule flags it. Put the first control in a small component that focuses it in a `useEffect`. The content stays mounted while the popover is closed, so the effect runs each time the panel opens.
+        statement: Move focus into the content when the panel opens. An auto popover does not move focus on its own. Do not use `autoFocus` for this. It causes usability problems for sighted and non-sighted users, and the `jsx-a11y/no-autofocus` lint rule flags it. Focus the first control from the `onToggle` handler on `Popover.Content`, when `event.newState` is `'open'`. Do not use a `useEffect` in the content for this. Popover mounts its content the first time it opens and keeps it mounted after, so an effect with no dependencies runs once and never again on later opens.
         example:
           title: Focus the first control when the panel opens
-          description: A filter panel whose first Select is focused by a small component's `useEffect`. Opening the Popover moves focus into the panel, so the next key press lands on the first filter, not back on the trigger.
+          description: A filter panel whose first Select is focused by the `onToggle` handler. Opening the Popover moves focus into the panel, so the next key press lands on the first filter, not back on the trigger.
           ref:
             href: ./popover.example-1.tsx
             rel: source

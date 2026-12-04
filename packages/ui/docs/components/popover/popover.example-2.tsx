@@ -1,16 +1,11 @@
 import {Button, Popover, Text, TextInput, VStack} from '@sanity/ui'
-import {type ReactNode, useEffect, useRef, useState} from 'react'
+import {type ToggleEvent, useRef, useState} from 'react'
 
-// Focuses the first control inside the panel each time the panel opens. See
-// popover-1.tsx for why this uses an effect instead of autoFocus.
-function FocusOnOpen({children}: {children: ReactNode}) {
-  const ref = useRef<HTMLDivElement>(null)
-
-  useEffect(() => {
-    ref.current?.querySelector<HTMLElement>('input, button')?.focus()
-  }, [])
-
-  return <div ref={ref}>{children}</div>
+// Focuses the first control inside the panel each time it opens. See popover.example-1.tsx
+// for why this uses the toggle event, not autoFocus or an effect.
+function focusFirstControl(event: ToggleEvent<HTMLDivElement>) {
+  if (event.newState !== 'open') return
+  event.currentTarget.querySelector<HTMLElement>('input, button')?.focus()
 }
 
 // Close the popover from code once the form inside it is submitted.
@@ -25,28 +20,26 @@ export function RenamePopover({name, onRename}: {name: string; onRename: (next: 
       <Popover.Trigger>
         <Button level="secondary" text="Rename" />
       </Popover.Trigger>
-      <Popover.Content ref={popoverRef}>
-        <FocusOnOpen>
-          <form
-            onSubmit={(event) => {
-              event.preventDefault()
-              onRename(value)
-              popoverRef.current?.hidePopover()
-            }}
-          >
-            <VStack gap={2}>
-              <Text as="label" size={1} htmlFor="rename">
-                Name
-              </Text>
-              <TextInput
-                id="rename"
-                value={value}
-                onChange={(e) => setValue(e.currentTarget.value)}
-              />
-              <Button type="submit" text="Save" />
-            </VStack>
-          </form>
-        </FocusOnOpen>
+      <Popover.Content ref={popoverRef} onToggle={focusFirstControl}>
+        <form
+          onSubmit={(event) => {
+            event.preventDefault()
+            onRename(value)
+            popoverRef.current?.hidePopover()
+          }}
+        >
+          <VStack gap={2}>
+            <Text as="label" size={1} htmlFor="rename">
+              Name
+            </Text>
+            <TextInput
+              id="rename"
+              value={value}
+              onChange={(e) => setValue(e.currentTarget.value)}
+            />
+            <Button type="submit" text="Save" />
+          </VStack>
+        </form>
       </Popover.Content>
     </Popover>
   )

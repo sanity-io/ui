@@ -51,6 +51,9 @@ sections:
         statement: Use tone='neutral' for plain metadata and a semantic tone (positive, suggest, caution, critical) for status.
         refines:
           - to: shared-foundations#tone-signals-state
+      - id: badge-density-matches-context
+        level: should
+        statement: Use `density` to match the layout around the Badge. Set `compact` in a high-density list or table row, or beside size 0 text. Leave it at the default `regular` elsewhere.
       - level: should
         statement: Use the iconStart prop for a leading icon. Don't nest an Icon as a child — iconStart sizes and aligns it against the badge's own padding automatically.
       - level: should-not
@@ -75,6 +78,10 @@ sections:
     for: agent
     framing: how-to-use
     items:
+      - level: must
+        statement: Size a Badge with `density`, which takes `compact` or `regular` and defaults to `regular`. Badge has no `size`, `padding` or `fontSize` prop, so don't add one or override its spacing with `style`.
+      - level: should
+        statement: '`density` sets the label size together with the padding. It resizes the `text` prop only: `compact` uses size 0 text and `regular` uses size 1. Text you put in `children` keeps its own size, so set density with `text`.'
       - level: should-not
         statement: Don't use `children` to add text to Badge unless it is critical to add custom styling. Use the `text` prop instead.
       - level: must-not
@@ -104,7 +111,7 @@ traits:
   - traitType: variant
     kind: enum
     id: tone
-    description: Semantic color of the badge.
+    description: Semantic color of the badge. The `text` label and a component passed to `iconStart` take the same tone.
     values:
       - id: neutral
         description: Gray. Default. No semantic meaning.
@@ -116,3 +123,12 @@ traits:
         description: Yellow/amber. Needs attention, in review.
       - id: critical
         description: Red. Error, failed, rejected, deprecated.
+  - traitType: variant
+    kind: enum
+    id: density
+    description: Composite prop setting the label size and the padding together.
+    values:
+      - id: compact
+        description: Size 0 text, padding {space-1} on every side. For high-density lists and table rows.
+      - id: regular
+        description: Size 1 text, padding {space-1} above and below and {space-2} at the sides. Default. A Badge with `iconStart` uses {space-1} padding on every side at either density.

@@ -40,6 +40,10 @@ Each document is a DSDS file, written as YAML. Its `guidelines` carry a level: `
 - [List.ItemButton](docs/components/list-item-button/list-item-button.dsds.yaml): The interactive row inside a List.Item. Takes text, subtext, start, end, current and density.
 - [List.Item](docs/components/list-item/list-item.dsds.yaml): A single row inside a List.
 - [List](docs/components/list/list.dsds.yaml): A compound component for displaying structured rows.
+- [Menu](docs/components/menu/menu.dsds.yaml): A contextual menu. It opens a list of actions from a trigger. Menu has five parts: Menu.Trigger, Menu.Content, Menu.Button, Menu.Submenu and Menu.Divider.
+- [Menu.Button](docs/components/menu-button/menu-button.dsds.yaml): One action inside a contextual menu. It renders as a menu item with role="menuitem", and it sits inside Menu.Content.
+- [Menu.Content](docs/components/menu-content/menu-content.dsds.yaml): The list that holds a contextual menu's items. It renders with role="menu", lays its items out in a column, and needs an accessible name.
+- [Menu.Submenu](docs/components/menu-submenu/menu-submenu.dsds.yaml): A menu item that opens a nested contextual menu on hover, click, Enter, Space or ArrowRight. Its items are Menu.Button and Menu.Divider parts inside Menu.Content.
 - [Popover](docs/components/popover/popover.dsds.yaml): A floating layer to disclose secondary, contextually relevant content or actions.
 - [PressArea](docs/components/press-area/press-area.dsds.yaml): PressArea wraps a non-interactive element (Card, Box, Avatar) into an interactive target.
 - [Radio](docs/components/radio/radio.dsds.yaml): Enables the selection from a small set of options (2–4).

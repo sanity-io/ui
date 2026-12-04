@@ -3,7 +3,7 @@ id: menu
 name: Menu
 description: >-
   A contextual menu. It opens a list of actions from a trigger.
-  Menu has four parts: Menu.Trigger, Menu.Content, Menu.Button and Menu.Submenu.
+  Menu has five parts: Menu.Trigger, Menu.Content, Menu.Button, Menu.Submenu and Menu.Divider.
 metadata:
   tags: [menu, contextual, dropdown, overflow, more options, actions, submenu]
   status:
@@ -78,7 +78,7 @@ sections:
       - level: must
         statement: Menu.Trigger wraps the control that opens the menu. Its child must render a `<button>` — typically Button or IconButton. Menu attaches menu keyboard behaviour and `aria-haspopup="menu"` through `Popover.Trigger`.
       - level: must
-        statement: Menu has subcomponent entries for `menu-content`, `menu-button` and `menu-submenu`. Read each one's entry in `docs/components/` before you write it. Menu.Divider wraps Divider, so read the `divider` entry for its props.
+        statement: Menu has subcomponent entries for `menu-content`, `menu-button` and `menu-submenu`. Read each one's entry in `docs/components/` before you write it. Menu.Divider wraps Divider and takes its props except `margin`, so read the `divider` entry for them.
       - level: must-not
         statement: Don't write a subcomponent's props from memory or from this entry. This entry does not list them. Each subcomponent entry states which props it takes, and its props table may be empty; the statements in that entry are the source of truth.
       - level: must-not
@@ -90,6 +90,8 @@ sections:
     items:
       - level: should
         statement: Use Menu.Trigger, Menu.Content, Menu.Button and Menu.Submenu together. They set the menu and menuitem roles and the keyboard focus that the pattern needs.
+      - level: should
+        statement: 'Expect this keyboard behaviour without adding any. On the trigger, Enter, Space and ArrowDown open the menu and focus the first item, and ArrowUp opens it and focuses the last. A click opens it and focuses the menu surface, not an item. Inside the menu, ArrowUp and ArrowDown move between items and wrap at the ends, and Home and End jump to the first and last. Items are not in the Tab order. Tab closes the menu, and any menu it is nested in. Escape and an outside click close it through the browser.'
 alternatives:
   - to: popover
   - to: select
@@ -111,9 +113,9 @@ refs:
     rel: relates-to
     note: The separator Menu.Divider renders.
 
-sourceFiles:
+source:
   - platform: react
-    file: packages/ui/src/components/menu/Menu.tsx
+    href: packages/ui/src/components/menu/Menu.tsx
 imports:
   - platform: react
     code: import { Menu } from '@sanity/ui'

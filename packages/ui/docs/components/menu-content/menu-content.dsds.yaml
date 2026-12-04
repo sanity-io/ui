@@ -47,9 +47,9 @@ refs:
     rel: relates-to
     note: A nested list this list can hold.
 
-sourceFiles:
+source:
   - platform: react
-    file: packages/ui/src/components/menu/Menu.tsx
+    href: packages/ui/src/components/menu/Menu.tsx
 imports:
   - platform: react
     code: import { Menu } from '@sanity/ui'
