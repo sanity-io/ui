@@ -37,7 +37,7 @@ sections:
       - id: top-layer-in-scroll
         level: must
         statement: >-
-          Tooltip and Popover render in the browser's top layer, so a scrollable or `overflow: hidden` ancestor does not clip them. Set their boolean `portal` prop only when an ancestor with `transform`, `filter` or `contain` breaks their positioning.
+          Tooltip and Popover render in the browser's top layer, so a scrollable or `overflow: hidden` ancestor does not clip them. Set `portal` on Tooltip or on `Popover.Content` only when an ancestor with `transform`, `filter` or `contain` breaks their positioning.
       - level: must
         statement: Use spacing scale tokens (0–9) for all `padding`, `margin`, `gap`, `rowGap`, and `columnGap` props — never guess with inline pixel styles.
       - level: must
@@ -336,7 +336,7 @@ sections:
     freeform:
       - title: '8. `overflow: hidden` and portal-dependent components'
         body: |-
-          Tooltip and Popover render in the browser's top layer, so a container with `overflow="hidden"` or `overflowY="auto"` does not clip them. Set their boolean `portal` prop only when an ancestor with `transform`, `filter` or `contain` breaks their positioning.
+          Tooltip and Popover render in the browser's top layer, so a container with `overflow="hidden"` or `overflowY="auto"` does not clip them. Set `portal` on Tooltip or on `Popover.Content` only when an ancestor with `transform`, `filter` or `contain` breaks their positioning.
   - kind: section
     for: all
     freeform:
@@ -371,7 +371,7 @@ sections:
           - [ ] All gap values use scale tokens, not inline px values
 
           **Menus and popovers**
-          - [ ] Any Tooltip or Popover under a `transform`, `filter` or `contain` ancestor sets `portal`
+          - [ ] Any Tooltip or `Popover.Content` under a `transform`, `filter` or `contain` ancestor sets `portal`
 
           **Grid**
           - [ ] `gridTemplateColumns` uses `fr`, `auto`, or `minmax()` — not fixed pixel widths

@@ -134,11 +134,14 @@ export const WithPortal: Story = {
 
 export const WithPopover: Story = {
   render: (props) => (
-    <Tooltip {...props} anchorName="tooltip-popover" content="Tooltip Content">
-      <Popover anchorName="tooltip-popover" content="Popover Content">
-        <Button text="Open Tooltip or Popover" />
-      </Popover>
-    </Tooltip>
+    <Popover {...props}>
+      <Popover.Trigger>
+        <Tooltip content="Tooltip Content">
+          <Button text="Open Tooltip or Popover" />
+        </Tooltip>
+      </Popover.Trigger>
+      <Popover.Content>Popover Content</Popover.Content>
+    </Popover>
   ),
   play: async ({canvas}) => {
     const trigger = await canvas.findByRole('button', {name: 'Open Tooltip or Popover'})

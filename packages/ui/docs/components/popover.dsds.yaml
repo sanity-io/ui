@@ -20,9 +20,9 @@ sections:
       - level: should-not
         statement: To display critical information the user needs for their workflow.
       - level: should-not
-        statement: To provide a standard list of options in a contextual menu. Use a List with List.ItemButton inside this Popover instead.
+        statement: To provide a standard list of options in a contextual menu. Use Menu instead.
         alternatives:
-          - to: list-item-button
+          - to: menu
       - level: must-not
         statement: To display helper text via hover or focus. Use Tooltip instead.
         alternatives:
@@ -61,9 +61,9 @@ sections:
       - level: must
         statement: Popover has no `open`, `onOpen` or `onClose` prop. Its trigger opens it, and the browser closes it on Escape or an outside click. Do not mirror its open state in React state.
       - level: must
-        statement: The child of Popover must be a single React element (not a string, fragment, or array). Popover clones it.
+        statement: The child of `Popover.Trigger` must be a single React element (not a string, fragment, or array). `Popover.Trigger` clones it.
       - level: must
-        statement: The child must render a button element. The popovertarget attribute is only honoured on buttons, so Button, IconButton, and a bare button work; a Box, Text, or div renders but never opens.
+        statement: That child must render a button element. The popovertarget attribute is only honoured on buttons, so Button, IconButton, and a bare button work; a Box, Text, or div renders but never opens.
       - level: must
         statement: Move focus into the content when the panel opens. An auto popover does not move focus on its own. Do not use `autoFocus` for this. It causes usability problems for sighted and non-sighted users, and the `jsx-a11y/no-autofocus` lint rule flags it. Put the first control in a small component that focuses it in a `useEffect`. The content stays mounted while the popover is closed, so the effect runs each time the panel opens.
         example:
@@ -73,7 +73,7 @@ sections:
             href: ../examples/popover-1.tsx
             rel: source
       - level: should
-        statement: To open or close a Popover from code, put a `ref` on it. The ref reaches the native popover element, so `ref.current?.hidePopover()`, `showPopover()` and `togglePopover()` work. Use `hidePopover()` to close it after a form inside it submits.
+        statement: To open or close a Popover from code, put a `ref` on `Popover.Content`. The ref reaches the native popover element, so `ref.current?.hidePopover()`, `showPopover()` and `togglePopover()` work. Use `hidePopover()` to close it after a form inside it submits.
         example:
           title: Close the popover when its form submits
           description: A rename form inside a Popover. On submit it saves the name and closes the popover through the ref.
@@ -85,9 +85,9 @@ sections:
       - level: should
         statement: Set portal only when an ancestor clips or misplaces the content.
       - level: may
-        statement: Set the same anchorName on a Tooltip and a Popover to attach both to one trigger, with the Tooltip nested inside the Popover.
+        statement: Nest a Tooltip inside `Popover.Trigger` to attach both to one trigger.
       - level: must-not
-        statement: Don't set aria-expanded on the trigger by hand. Popover attaches popovertarget, and browsers implementing invoker semantics reflect aria-expanded themselves.
+        statement: Don't set `popoverTarget` or `aria-expanded` on the trigger by hand. `Popover.Trigger` attaches them when it clones the trigger.
       - level: must-not
         statement: Escape and outside-click dismissal come from the browser. Do not reimplement them.
       - level: must-not
@@ -97,7 +97,9 @@ alternatives:
   - to: dialog
     note: Use when the content must block the rest of the page or gate a task
   - to: tooltip
-    note: Use when the floating content is a short, non-interactive label. Share a trigger with a Popover via `anchorName`
+    note: Use when the floating content is a short, non-interactive label. Nest inside `Popover.Trigger` to share one trigger with a Popover.
+  - to: menu
+    note: Use when the floating content is a list of contextual actions with menu keyboard behaviour
   - to: list-item-button
 refs:
   - to: button
@@ -108,7 +110,7 @@ refs:
     note: The required trigger for a Popover
   - to: card
     rel: relates-to
-    note: Compose inside `content` when the floating surface needs its own tone, padding, or border
+    note: Compose inside `Popover.Content` when the floating surface needs its own tone, padding, or border
 source:
   - platform: react
     href: packages/ui/src/components/popover/Popover.tsx
@@ -121,7 +123,7 @@ traits:
     kind: enum
     id: placement
     description: >-
-      Position of the floating layer relative to its trigger. Keeps the content in the viewport and clear of whatever sits next to the trigger. Each value declares a fallback on the opposite side, so the browser flips the layer rather than letting it overflow.
+      `Popover.Content` prop. Position of the floating layer relative to its trigger. Keeps the content in the viewport and clear of whatever sits next to the trigger. Each value declares a fallback on the opposite side, so the browser flips the layer rather than letting it overflow.
     values:
       - id: top
         description: Above the trigger, centered.
@@ -153,12 +155,12 @@ traits:
     kind: boolean
     id: portal
     description: >-
-      Renders the floating content into document.body through a React portal instead of inline. Rarely needed. The content already sits in the browser's top layer, so overflow ancestors do not clip it. Use when an ancestor with transform, filter, or contain creates a containing block that breaks anchor positioning. Portalled content does not render during server-side rendering.
+      `Popover.Content` prop. Renders the floating content into document.body through a React portal instead of inline. Rarely needed. The content already sits in the browser's top layer, so overflow ancestors do not clip it. Use when an ancestor with transform, filter, or contain creates a containing block that breaks anchor positioning. Portalled content does not render during server-side rendering.
   - traitType: variant
     kind: boolean
     id: fullBleed
     description: >-
-      Removes the content box padding, so the content reaches the edges of the floating layer. Use for setting custom spacing within Popover or content that should take up the entire space, such as an image. Padding is on by default.
+      `Popover.Content` prop. Removes the content box padding, so the content reaches the edges of the floating layer. Use for setting custom spacing within Popover or content that should take up the entire space, such as an image. Padding is on by default.
 $extensions:
   com.sanity.ui:
     migrationGuide:
@@ -169,9 +171,9 @@ $extensions:
         ### Key differences
 
         - **Popover is no longer controlled.** `open` is removed. The trigger opens the Popover; you cannot drive it from state.
-        - **`children` is now the trigger, not a positioning reference.** In v3, `children` was the reference element and could be omitted in favor of `referenceElement`. In v5, `children` is required and must render a `<button>`.
-        - **Positioning is CSS, not JavaScript.** Floating UI is gone. `placement` maps to a CSS class, and viewport flipping uses `position-try-fallbacks`.
-        - **Card styling props are gone.** v3 Popover rendered a `PopoverCard` and accepted `radius`, `shadow`, `tone`, `padding`, `overflow`, and `width`. v5 applies a fixed radius, shadow, and padding. Compose a `Card` inside `content` if you need more.
+        - **Compound components replace the flat props.** v3's `children` trigger and `content` prop become `Popover.Trigger` and `Popover.Content`. The trigger must render a `<button>`.
+        - **Positioning is CSS, not JavaScript.** Floating UI is gone. `placement` on `Popover.Content` maps to a CSS class, and viewport flipping uses `position-try-fallbacks`.
+        - **Card styling props are gone.** v3 Popover rendered a `PopoverCard` and accepted `radius`, `shadow`, `tone`, `padding`, `overflow`, and `width`. v5 applies a fixed radius, shadow, and padding. Compose a `Card` inside `Popover.Content` if you need more.
         - **No arrow.** The `arrow` prop is removed.
         - **No layer management.** `zOffset`, `onActivate`, and the `Layer` context are gone. The browser's top layer handles stacking.
 
@@ -180,19 +182,19 @@ $extensions:
         | v3 prop | v5 prop | Notes |
         | :---- | :---- | :---- |
         | `open` | — | Removed. The Popover is uncontrolled and driven by the trigger. |
-        | `content` | `content` | Same purpose |
-        | `children` | `children` | Now required, and must render a `<button>`. It is the trigger, not just a positioning reference. |
-        | `placement` | `placement` | Same values, same default (`'bottom'`) |
-        | `portal` | `portal` | Now `boolean` only; v3 also accepted a portal name string |
+        | `content` | — | Use `Popover.Content` for the floating layer. |
+        | `children` | `Popover.Trigger` | The trigger must render a `<button>`. |
+        | `placement` | `Popover.Content` `placement` | Same values, same default (`'bottom'`) |
+        | `portal` | `Popover.Content` `portal` | Now `boolean` only; v3 also accepted a portal name string |
         | `arrow` | — | Removed |
         | `disabled` | — | Removed. Conditionally render the trigger without a Popover instead. |
         | `modal` | — | Removed. Use **Dialog** when interaction beneath the layer must be blocked. |
         | `animate` | — | Removed. The open and close transition is always applied. |
         | `fallbackPlacements`, `placementStrategy`, `preventOverflow`, `constrainSize` | — | Removed. CSS `position-try-fallbacks` flips the popover automatically. |
         | `matchReferenceWidth`, `width` | — | Removed. Size the content yourself. |
-        | `referenceElement` | `anchorName` | Point a Popover at a shared anchor by name rather than by element reference. |
+        | `referenceElement` | — | The trigger inside `Popover.Trigger` is the anchor. A nested `Tooltip` shares it automatically. |
         | `boundaryElement`, `floatingBoundary`, `referenceBoundary` | — | Removed. The viewport is the boundary. |
-        | `radius`, `shadow`, `tone`, `padding`, `overflow` | — | Removed. Compose a **Card** inside `content` for custom surface styling. |
+        | `radius`, `shadow`, `tone`, `padding`, `overflow` | — | Removed. Compose a **Card** inside `Popover.Content` for custom surface styling. |
         | `scheme` | — | Removed |
         | `zOffset`, `onActivate` | — | Removed. The browser's top layer handles stacking. |
         | `updateRef`, `__unstable_margins` | — | Removed |

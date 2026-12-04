@@ -18,8 +18,11 @@ function FocusOnOpen({children}: {children: ReactNode}) {
 // A filter panel. Opening it moves focus to the first filter.
 export function FilterPopover() {
   return (
-    <Popover
-      content={
+    <Popover>
+      <Popover.Trigger>
+        <Button text="Filters" level="secondary" />
+      </Popover.Trigger>
+      <Popover.Content>
         <FocusOnOpen>
           <VStack gap={3}>
             <VStack gap={1}>
@@ -40,9 +43,7 @@ export function FilterPopover() {
             </Flex>
           </VStack>
         </FocusOnOpen>
-      }
-    >
-      <Button text="Filters" level="secondary" />
+      </Popover.Content>
     </Popover>
   )
 }

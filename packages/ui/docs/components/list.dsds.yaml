@@ -22,10 +22,9 @@ sections:
         alternatives:
           - to: v-stack
       - level: should-not
-        statement: For action menus or dropdown options. Use List.ItemButton rows inside a Popover instead.
+        statement: For action menus or dropdown options. Use Menu instead.
         alternatives:
-          - to: popover
-          - to: list-item-button
+          - to: menu
       - level: should-not
         statement: For table data with column headers. Use a table element directly.
   - kind: guidelines
@@ -140,7 +139,7 @@ $extensions:
         // v3 pattern
         <Stack space={1}>
           <Card padding={3}>
-            <Flex align="center" gap={3}>
+            <Flex alignItems="center" gap={3}>
               <Text weight="semibold">{item.title}</Text>
             </Flex>
           </Card>
