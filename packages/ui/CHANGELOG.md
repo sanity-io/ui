@@ -1,5 +1,13 @@
 # @sanity/ui
 
+## 5.0.0-alpha.30
+
+### Patch Changes
+
+- 3a394b9: adds Toaster, useToast, and related Toast functionality
+- 0c91870: refactor popover and menu to use trigger and content compound components
+- f1810ff: update docs
+
 ## 5.0.0-alpha.29
 
 ### Patch Changes
