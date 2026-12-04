@@ -20,9 +20,9 @@
   padding-block-start: var(--space-3);
   pointer-events: auto;
   animation:
-    sui-toast-grow 230ms var(--timing-lazy),
+    sui-toast-grow 200ms var(--timing-curve),
     /* `backwards` keeps the toast hidden during its delay */
-    sui-toast-appear 230ms var(--timing-lazy) 115ms backwards;
+    sui-toast-appear 200ms var(--timing-curve) 100ms backwards;
 }
 
 .sui-Toaster li > .sui-Toast {
@@ -41,8 +41,8 @@
  */
 .sui-Toaster li[data-closing] {
   animation:
-    sui-toast-fade-out 130ms ease-out forwards,
-    sui-toast-collapse 130ms ease-out 65ms forwards;
+    sui-toast-fade-out 125ms ease-out forwards,
+    sui-toast-collapse 125ms ease-out 60ms forwards;
 }
 
 @keyframes sui-toast-grow {
