@@ -12,6 +12,6 @@
     "pnpm-lock.yaml",
     "packages/ui/src/**/*.css",
     ".ailf/**",
-    "packages/ui/docs/examples/**"
+    "packages/ui/docs/**/*.example-*"
   ]
 }

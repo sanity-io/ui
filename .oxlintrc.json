@@ -19,8 +19,7 @@
     "**/next-env.d.ts",
     "**/*.css.d.ts",
     "pnpm-lock.yaml",
-    ".ailf/**",
-    "packages/ui/docs/examples/**"
+    ".ailf/**"
   ],
   "options": {
     "denyWarnings": true,

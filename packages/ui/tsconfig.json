@@ -6,5 +6,5 @@
     }
   },
   "include": ["./**/*.cjs", "./**/*.mts", "./**/*.ts", "./**/*.tsx"],
-  "exclude": ["./node_modules", "./docs/examples"]
+  "exclude": ["./node_modules", "./docs/**/*.example-*"]
 }

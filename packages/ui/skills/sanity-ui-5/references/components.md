@@ -15,7 +15,7 @@ Read this file when you choose a component, check whether it exists, or look for
 
 1. Check its status in the table below, or in the status table in `docs/overview/getting-started.dsds.yaml`.
 2. Check the export with the listing in `setup.md`. An unexported import is a build error.
-3. Read its constraints in `docs/components/<id>.dsds.yaml`.
+3. Read its constraints in `docs/components/<id>/<id>.dsds.yaml`.
 
 Status values:
 
@@ -117,7 +117,7 @@ When you need one of these, build a stand-in from components that exist, and tel
 
 ## Constraints that bite
 
-Read `docs/components/<id>.dsds.yaml` for the full set. These are the ones that cause the most rework.
+Read `docs/components/<id>/<id>.dsds.yaml` for the full set. These are the ones that cause the most rework.
 
 - **Button.** Use it with a text label. Use `IconButton` for icon-only actions. Do not place a Tooltip on a disabled button. Do not disable a submit button to block an incomplete form. Allow submission and show feedback.
 - **IconButton.** `icon` and `aria-label` are both required. Do not use it in a Dialog or a decision prompt. Use a Button with a visible label.

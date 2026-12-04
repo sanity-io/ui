@@ -271,208 +271,208 @@ shared:
             level: must-not
             statement: Do not use Flex or Grid to simulate a table. It has no row or cell semantics, so screen readers cannot announce row counts or move by column.
 refs:
-  - href: ./components/avatar.dsds.yaml
+  - href: ./components/avatar/avatar.dsds.yaml
     rel: file
     role: Avatar
-  - href: ./components/avatar-counter.dsds.yaml
+  - href: ./components/avatar-counter/avatar-counter.dsds.yaml
     rel: file
     role: AvatarCounter
-  - href: ./components/avatar-stack.dsds.yaml
+  - href: ./components/avatar-stack/avatar-stack.dsds.yaml
     rel: file
     role: AvatarStack
-  - href: ./components/badge.dsds.yaml
+  - href: ./components/badge/badge.dsds.yaml
     rel: file
     role: Badge
-  - href: ./components/box.dsds.yaml
+  - href: ./components/box/box.dsds.yaml
     rel: file
     role: Box
-  - href: ./components/button.dsds.yaml
+  - href: ./components/button/button.dsds.yaml
     rel: file
     role: Button
-  - href: ./components/card.dsds.yaml
+  - href: ./components/card/card.dsds.yaml
     rel: file
     role: Card
-  - href: ./components/checkbox.dsds.yaml
+  - href: ./components/checkbox/checkbox.dsds.yaml
     rel: file
     role: Checkbox
-  - href: ./components/code.dsds.yaml
+  - href: ./components/code/code.dsds.yaml
     rel: file
     role: Code
-  - href: ./components/container.dsds.yaml
+  - href: ./components/container/container.dsds.yaml
     rel: file
     role: Container
-  - href: ./components/dialog.dsds.yaml
+  - href: ./components/dialog/dialog.dsds.yaml
     rel: file
     role: Dialog
-  - href: ./components/divider.dsds.yaml
+  - href: ./components/divider/divider.dsds.yaml
     rel: file
     role: Divider
-  - href: ./components/eyebrow.dsds.yaml
+  - href: ./components/eyebrow/eyebrow.dsds.yaml
     rel: file
     role: Eyebrow
-  - href: ./components/flex.dsds.yaml
+  - href: ./components/flex/flex.dsds.yaml
     rel: file
     role: Flex
-  - href: ./components/grid.dsds.yaml
+  - href: ./components/grid/grid.dsds.yaml
     rel: file
     role: Grid
-  - href: ./components/h-stack.dsds.yaml
+  - href: ./components/h-stack/h-stack.dsds.yaml
     rel: file
     role: HStack
-  - href: ./components/heading.dsds.yaml
+  - href: ./components/heading/heading.dsds.yaml
     rel: file
     role: Heading
-  - href: ./components/hotkeys.dsds.yaml
+  - href: ./components/hotkeys/hotkeys.dsds.yaml
     rel: file
     role: Hotkeys
-  - href: ./components/icon-button.dsds.yaml
+  - href: ./components/icon-button/icon-button.dsds.yaml
     rel: file
     role: IconButton
-  - href: ./components/icon.dsds.yaml
+  - href: ./components/icon/icon.dsds.yaml
     rel: file
     role: Icon
-  - href: ./components/indicator-stack.dsds.yaml
+  - href: ./components/indicator-stack/indicator-stack.dsds.yaml
     rel: file
     role: IndicatorStack
-  - href: ./components/indicator.dsds.yaml
+  - href: ./components/indicator/indicator.dsds.yaml
     rel: file
     role: Indicator
-  - href: ./components/inline.dsds.yaml
+  - href: ./components/inline/inline.dsds.yaml
     rel: file
     role: Inline
-  - href: ./components/kbd.dsds.yaml
+  - href: ./components/kbd/kbd.dsds.yaml
     rel: file
     role: KBD
-  - href: ./components/link.dsds.yaml
+  - href: ./components/link/link.dsds.yaml
     rel: file
     role: Link
-  - href: ./components/list-item-button.dsds.yaml
+  - href: ./components/list-item-button/list-item-button.dsds.yaml
     rel: file
     role: List.ItemButton
-  - href: ./components/list-item-image.dsds.yaml
+  - href: ./components/list-item-image/list-item-image.dsds.yaml
     rel: file
     role: List.ItemImage
-  - href: ./components/list-item.dsds.yaml
+  - href: ./components/list-item/list-item.dsds.yaml
     rel: file
     role: List.Item
-  - href: ./components/list.dsds.yaml
+  - href: ./components/list/list.dsds.yaml
     rel: file
     role: List
-  - href: ./components/menu.dsds.yaml
+  - href: ./components/menu/menu.dsds.yaml
     rel: file
     role: Menu
-  - href: ./components/menu-button.dsds.yaml
+  - href: ./components/menu-button/menu-button.dsds.yaml
     rel: file
     role: Menu.Button
-  - href: ./components/menu-content.dsds.yaml
+  - href: ./components/menu-content/menu-content.dsds.yaml
     rel: file
     role: Menu.Content
-  - href: ./components/menu-submenu.dsds.yaml
+  - href: ./components/menu-submenu/menu-submenu.dsds.yaml
     rel: file
     role: Menu.Submenu
-  - href: ./components/popover.dsds.yaml
+  - href: ./components/popover/popover.dsds.yaml
     rel: file
     role: Popover
-  - href: ./components/press-area.dsds.yaml
+  - href: ./components/press-area/press-area.dsds.yaml
     rel: file
     role: PressArea
-  - href: ./components/radio.dsds.yaml
+  - href: ./components/radio/radio.dsds.yaml
     rel: file
     role: Radio
-  - href: ./components/select.dsds.yaml
+  - href: ./components/select/select.dsds.yaml
     rel: file
     role: Select
-  - href: ./components/skip-to-content.dsds.yaml
+  - href: ./components/skip-to-content/skip-to-content.dsds.yaml
     rel: file
     role: SkipToContent
-  - href: ./components/spinner.dsds.yaml
+  - href: ./components/spinner/spinner.dsds.yaml
     rel: file
     role: Spinner
-  - href: ./components/switch.dsds.yaml
+  - href: ./components/switch/switch.dsds.yaml
     rel: file
     role: Switch
-  - href: ./components/tabs.dsds.yaml
+  - href: ./components/tabs/tabs.dsds.yaml
     rel: file
     role: Tabs
-  - href: ./components/tab.dsds.yaml
+  - href: ./components/tab/tab.dsds.yaml
     rel: file
     role: Tabs.Tab
-  - href: ./components/tabs-list.dsds.yaml
+  - href: ./components/tabs-list/tabs-list.dsds.yaml
     rel: file
     role: Tabs.List
-  - href: ./components/tabs-panel.dsds.yaml
+  - href: ./components/tabs-panel/tabs-panel.dsds.yaml
     rel: file
     role: Tabs.Panel
-  - href: ./components/text.dsds.yaml
+  - href: ./components/text/text.dsds.yaml
     rel: file
     role: Text
-  - href: ./components/text-area.dsds.yaml
+  - href: ./components/text-area/text-area.dsds.yaml
     rel: file
     role: TextArea
-  - href: ./components/text-input.dsds.yaml
+  - href: ./components/text-input/text-input.dsds.yaml
     rel: file
     role: TextInput
-  - href: ./components/toast.dsds.yaml
+  - href: ./components/toast/toast.dsds.yaml
     rel: file
     role: Toast
-  - href: ./components/search-input.dsds.yaml
+  - href: ./components/search-input/search-input.dsds.yaml
     rel: file
     role: SearchInput
-  - href: ./components/tooltip-group.dsds.yaml
+  - href: ./components/tooltip-group/tooltip-group.dsds.yaml
     rel: file
     role: TooltipGroup
-  - href: ./components/tooltip.dsds.yaml
+  - href: ./components/tooltip/tooltip.dsds.yaml
     rel: file
     role: Tooltip
-  - href: ./components/v-stack.dsds.yaml
+  - href: ./components/v-stack/v-stack.dsds.yaml
     rel: file
     role: VStack
-  - href: ./components/visually-hidden.dsds.yaml
+  - href: ./components/visually-hidden/visually-hidden.dsds.yaml
     rel: file
     role: VisuallyHidden
-  - href: ./foundations/accessibility-guidelines.dsds.yaml
+  - href: ./foundations/accessibility-guidelines/accessibility-guidelines.dsds.yaml
     rel: file
     role: Accessibility guidelines
-  - href: ./foundations/color-guidelines.dsds.yaml
+  - href: ./foundations/color-guidelines/color-guidelines.dsds.yaml
     rel: file
     role: Color guidelines
-  - href: ./foundations/content-guidelines.dsds.yaml
+  - href: ./foundations/content-guidelines/content-guidelines.dsds.yaml
     rel: file
     role: Content guidelines
-  - href: ./foundations/semantics.dsds.yaml
+  - href: ./foundations/semantics/semantics.dsds.yaml
     rel: file
     role: Semantics
-  - href: ./foundations/spacing-guidelines.dsds.yaml
+  - href: ./foundations/spacing-guidelines/spacing-guidelines.dsds.yaml
     rel: file
     role: Spacing guidelines
-  - href: ./foundations/typography-guidelines.dsds.yaml
+  - href: ./foundations/typography-guidelines/typography-guidelines.dsds.yaml
     rel: file
     role: Typography guidelines
   - href: ./overview/getting-started.dsds.yaml
     rel: file
     role: Getting started
-  - href: ./patterns/confirmation-dialogs.dsds.yaml
+  - href: ./patterns/confirmation-dialogs/confirmation-dialogs.dsds.yaml
     rel: file
     role: Confirmation & action dialogs
-  - href: ./patterns/error-messaging.dsds.yaml
+  - href: ./patterns/error-messaging/error-messaging.dsds.yaml
     rel: file
     role: Error messaging
-  - href: ./patterns/forms.dsds.yaml
+  - href: ./patterns/forms/forms.dsds.yaml
     rel: file
     role: Forms and form copy
-  - href: ./patterns/layouts.dsds.yaml
+  - href: ./patterns/layouts/layouts.dsds.yaml
     rel: file
     role: Layout guidelines
-  - href: ./patterns/loading-states.dsds.yaml
+  - href: ./patterns/loading-states/loading-states.dsds.yaml
     rel: file
     role: Loading states
-  - href: ./patterns/messaging.dsds.yaml
+  - href: ./patterns/messaging/messaging.dsds.yaml
     rel: file
     role: Messaging
-  - href: ./patterns/navigation.dsds.yaml
+  - href: ./patterns/navigation/navigation.dsds.yaml
     rel: file
     role: Sidebar navigation pattern
-  - href: ./patterns/responsive.dsds.yaml
+  - href: ./patterns/responsive/responsive.dsds.yaml
     rel: file
     role: Responsive
   - href: ./tokens/color.dsds.yaml
