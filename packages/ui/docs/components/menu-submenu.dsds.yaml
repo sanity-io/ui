@@ -27,7 +27,7 @@ sections:
     framing: how-to-use
     items:
       - level: must
-        statement: Write Menu.Submenu with `Menu.Trigger` and `Menu.Content`, the same compound pattern as Menu. Put a Menu.Button in `Menu.Trigger` for the group label, and the nested actions in `Menu.Content`.
+        statement: Use `Menu.Trigger` and `Menu.Content` as direct children of `Menu.Submenu` — the same compound pattern as Menu. Put a `Menu.Button` in `Menu.Trigger` for the submenu label, and the nested actions in `Menu.Content`.
       - level: should
         statement: Keep the trigger label short. It names the group of actions inside it.
       - level: must-not
