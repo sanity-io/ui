@@ -1,0 +1,71 @@
+kind: component
+id: menu-submenu
+name: Menu.Submenu
+description: A menu item that opens a nested contextual menu on hover, click or Enter. Its items are Menu.Button and Menu.Divider parts inside Menu.Content.
+metadata:
+  tags: [menu, submenu, nested, group, menu-submenu, sub-actions]
+  status:
+    status: beta
+sections:
+  - kind: guidelines
+    for: all
+    framing: when-to-use
+    title: When to use
+    items:
+      - level: should
+        statement: To group related sub-actions behind one item, such as 'Add' with 'Image' and 'Document' inside it.
+      - level: should-not
+        statement: When the sub-actions fit as top-level items. Don't nest items only to group them.
+      - level: should-not
+        statement: For a single sub-action. Use Menu.Button instead.
+        alternatives:
+          - to: menu-button
+      - level: should-not
+        statement: When nesting would go more than two levels deep.
+  - kind: guidelines
+    for: all
+    framing: how-to-use
+    items:
+      - level: must
+        statement: Use `Menu.Trigger` and `Menu.Content` as direct children of `Menu.Submenu` — the same compound pattern as Menu. Put a `Menu.Button` in `Menu.Trigger` for the submenu label, and the nested actions in `Menu.Content`.
+      - level: should
+        statement: Keep the trigger label short. It names the group of actions inside it.
+      - level: must-not
+        statement: Don't add a chevron icon at the end of the trigger Menu.Button. Menu.Submenu renders one on its own.
+  - kind: guidelines
+    for: agent
+    framing: how-to-use
+    items:
+      - level: must
+        statement: >-
+          Give the nested `Menu.Content` its own `aria-label` or `aria-labelledby`.
+          Example: `<Menu.Submenu><Menu.Trigger><Menu.Button text="Add" /></Menu.Trigger><Menu.Content aria-label="Add">…</Menu.Content></Menu.Submenu>`.
+      - level: must
+        statement: Menu.Submenu is a nested Menu built on Popover. It only accepts optional `id` like Menu. Put `placement` and `portal` on its nested `Menu.Content`; submenu content defaults placement to `right-start` when you omit it.
+      - level: should
+        statement: Submenus open on pointer enter. Click or Enter on the trigger focuses the first item in the nested list.
+alternatives:
+  - to: menu-button
+refs:
+  - to: menu
+    rel: relates-to
+    note: The parent component.
+  - to: menu-content
+    rel: relates-to
+    note: The nested list this item opens.
+  - to: menu-button
+    rel: relates-to
+    note: The trigger and items inside the nested list.
+
+sourceFiles:
+  - platform: react
+    file: packages/ui/src/components/menu/Menu.tsx
+imports:
+  - platform: react
+    code: import { Menu } from '@sanity/ui'
+    package: '@sanity/ui'
+$extensions:
+  com.sanity.ui:
+    implementationStatus:
+      context: Implementation status. Lets a tool tell a component that is coming from one that does not exist, without parsing the status note.
+      implemented: true
