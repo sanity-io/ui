@@ -1,7 +1,11 @@
-import {useContext} from 'react'
+import {createContext, useContext} from 'react'
 
-import {ToastContext} from './toastContext'
 import type {ToastContextValue} from './toaster.props'
+
+/** @internal */
+export const ToastContext = createContext<ToastContextValue | null>(null)
+
+ToastContext.displayName = 'ToastContext'
 
 /** @beta */
 export function useToast(): ToastContextValue {

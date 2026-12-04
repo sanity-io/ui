@@ -4,7 +4,6 @@ import {useEffect, useEffectEvent, useRef, useState, type FocusEvent} from 'reac
 import {suffixClassName} from '../../utils/suffixClassName'
 import {Toast} from './Toast'
 import {ToastAnnouncer} from './ToastAnnouncer'
-import {ToastContext} from './toastContext'
 import type {
   ToastEntry,
   ToastParams,
@@ -12,6 +11,7 @@ import type {
   ToasterItemProps,
   ToastContextValue,
 } from './toaster.props'
+import {ToastContext} from './useToast'
 
 const DEFAULT_TOAST_DURATION = 5000
 const toasterClassName = suffixClassName('sui-Toaster')
