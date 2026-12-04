@@ -78,7 +78,7 @@ sections:
       - level: should
         statement: Set portal only when an ancestor clips or misplaces the label.
       - level: may
-        statement: Set the same anchorName on a Tooltip and a Popover to attach both to one trigger, with the Tooltip nested inside the Popover.
+        statement: Nest a Tooltip inside `Popover.Trigger` to attach both to one trigger.
       - refs:
           - to: tooltip#no-tooltip-on-disabled
             rel: same-as
@@ -103,7 +103,7 @@ sections:
 
 alternatives:
   - to: popover
-    note: Use when the floating content is interactive or contains more than a short label. Share a trigger with a Tooltip via `anchorName`
+    note: Use when the floating content is interactive or contains more than a short label. Wrap the trigger in `Popover` and nest the Tooltip in `Popover.Trigger` to share one button.
 refs:
   - href: https://www.figma.com/design/5mhVqXlldJEEB2VWZeKQ4i/Sanity-UI?node-id=33882-565
     rel: design
@@ -212,5 +212,4 @@ $extensions:
         | `boundaryElement` | — | Removed. The viewport is the boundary. |
         | `radius`, `shadow`, `padding`, `scheme` | — | Removed. The tooltip surface has a fixed style. |
         | `zOffset`, `onActivate` | — | Removed. The browser's top layer handles stacking. |
-        | — | `anchorName` | New. Share one trigger between a Tooltip and a Popover. |
         | `TooltipDelayGroupProvider` | `TooltipGroup` | Now a rendered element, not a context provider |

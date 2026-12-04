@@ -4,22 +4,29 @@ import {type PlacementProps, placementProps} from '../../props/placement'
 import type {PropDef} from '../../types/PropDef'
 
 /** @beta */
-export interface PopoverProps
-  extends Omit<ComponentProps<'div'>, 'children' | 'content'>, PlacementProps {
+export interface PopoverProps {
   /**
-   * Shared anchor identifier.
-   * @remarks Set the same value on a Tooltip and a Popover to point both at one trigger.
+   * Sets the `id` on content and `popoverTarget` on trigger.
    */
-  anchorName?: ReactNode
+  id?: string
+  /**
+   * The trigger and content nodes.
+   */
+  children?: ReactNode
+}
+
+/** @beta */
+export interface PopoverTriggerProps {
   /**
    * The trigger element.
    * @remarks Popover clones it and attaches the `popovertarget` attribute that opens the floating layer.
    */
   children: ReactElement<Record<string, unknown>>
-  /**
-   * The floating content.
-   */
-  content?: ReactNode
+}
+
+/** @beta */
+export interface PopoverContentProps
+  extends Omit<ComponentProps<'div'>, 'id' | 'popover'>, PlacementProps {
   /**
    * Removes popover padding.
    */
@@ -30,13 +37,7 @@ export interface PopoverProps
   portal?: boolean
 }
 
-export const popoverProps: Record<string, PropDef> = {
-  anchorName: {
-    type: 'string',
-  },
-  content: {
-    type: 'string',
-  },
+export const popoverContentProps: Record<string, PropDef> = {
   fullBleed: {
     type: 'boolean',
     className: 'p0',

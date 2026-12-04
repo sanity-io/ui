@@ -360,6 +360,18 @@ refs:
   - href: ./components/list.dsds.yaml
     rel: file
     role: List
+  - href: ./components/menu.dsds.yaml
+    rel: file
+    role: Menu
+  - href: ./components/menu-button.dsds.yaml
+    rel: file
+    role: Menu.Button
+  - href: ./components/menu-content.dsds.yaml
+    rel: file
+    role: Menu.Content
+  - href: ./components/menu-submenu.dsds.yaml
+    rel: file
+    role: Menu.Submenu
   - href: ./components/popover.dsds.yaml
     rel: file
     role: Popover

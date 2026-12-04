@@ -64,7 +64,7 @@ sections:
 
           <List>
             <List.Item>
-              <Flex align="center" gap={3}>
+              <Flex alignItems="center" gap={3}>
                 <List.ItemImage src="/thumb.jpg" alt="" />
                 <Text size={1}>My document</Text>
               </Flex>
@@ -86,7 +86,7 @@ sections:
 
           <List>
             <List.Item>
-              <Flex align="center" gap={3}>
+              <Flex alignItems="center" gap={3}>
                 <List.ItemImage src="/thumb.jpg" alt="Document thumbnail" />
                 <Text size={1}>My document</Text>
               </Flex>

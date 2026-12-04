@@ -397,8 +397,11 @@ export default function Ui5() {
       <h2>{count} Popover</h2>
       <Profiler id="Popover" onRender={handleOnRender}>
         {iterator.map((i) => (
-          <Popover key={i} content="Popover Content">
-            <Button level="tertiary" text="Open Popover" />
+          <Popover key={i}>
+            <Popover.Trigger>
+              <Button level="tertiary" text="Open Popover" />
+            </Popover.Trigger>
+            <Popover.Content>Popover Content</Popover.Content>
           </Popover>
         ))}
       </Profiler>
@@ -406,25 +409,22 @@ export default function Ui5() {
       <h2>{count} Menu</h2>
       <Profiler id="Menu" onRender={handleOnRender}>
         {iterator.map((i) => (
-          <Menu
-            key={i}
-            menu={
-              <Menu.Content aria-label="Menu">
-                <Menu.Button text="Item 1" />
-                <Menu.Divider />
-                <Menu.Submenu
-                  menu={
-                    <Menu.Content aria-label="Submenu">
-                      <Menu.Button text="Submenu Item 1" />
-                    </Menu.Content>
-                  }
-                >
+          <Menu key={i}>
+            <Menu.Trigger>
+              <Button level="tertiary" text="Open Menu" />
+            </Menu.Trigger>
+            <Menu.Content aria-label="Menu">
+              <Menu.Button text="Item 1" />
+              <Menu.Divider />
+              <Menu.Submenu>
+                <Menu.Trigger>
                   <Menu.Button text="Open Submenu" />
-                </Menu.Submenu>
-              </Menu.Content>
-            }
-          >
-            <Button level="tertiary" text="Open Menu" />
+                </Menu.Trigger>
+                <Menu.Content aria-label="Submenu">
+                  <Menu.Button text="Submenu Item 1" />
+                </Menu.Content>
+              </Menu.Submenu>
+            </Menu.Content>
           </Menu>
         ))}
       </Profiler>
