@@ -9,7 +9,7 @@ export interface ToastOwnProps {
   title: string
   /** An optional brief description, used to provide supplemental information or context */
   description?: string
-  /** If true, users can dismiss the Toast manually via a close button */
+  /** If true, users can dismiss the Toast manually via a close button. Defaults to true. */
   closable?: boolean
   /** Optional icon for the Toast */
   icon?: ElementType | ReactNode

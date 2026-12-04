@@ -19,7 +19,7 @@ export function Toast({
   tone = 'default',
   title,
   description,
-  closable,
+  closable = true,
   onClose,
   duration,
   updatedAt,
