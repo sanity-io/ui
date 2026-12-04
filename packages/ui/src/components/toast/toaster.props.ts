@@ -7,8 +7,6 @@ import type {ToastOwnProps} from './toast.props'
 export type ToastParams = ToastOwnProps & {
   /** Use an existing id to update an existing Toast */
   id?: string
-  /** Time in ms before the toast is dismissed */
-  duration?: number
 }
 
 /** @internal */

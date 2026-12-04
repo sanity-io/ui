@@ -15,6 +15,11 @@ export interface ToastOwnProps {
   icon?: ElementType | ReactNode
   /** A subset of the global tones. Has accessibility implications - please see the Toast docs. */
   tone?: ToastTone
+  /**
+   * Time in ms before the Toast closes. Use `Infinity` to keep it open until the
+   * user closes it. A finite duration also shows a progress bar.
+   */
+  duration?: number
   /** Called when the user clicks the close button or the toast’s duration elapses. */
   onClose?: () => void
 }
@@ -22,8 +27,6 @@ export interface ToastOwnProps {
 /** @internal */
 export interface ToastProps
   extends Omit<ComponentProps<'div'>, keyof ToastOwnProps | 'children'>, ToastOwnProps {
-  /** Time in ms before the Toast closes. Shows a progress bar when finite. */
-  duration?: number
   /** When the Toast was last pushed or updated. A change restarts the timer and progress bar. */
   updatedAt?: number
 }
