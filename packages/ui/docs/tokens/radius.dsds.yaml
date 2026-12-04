@@ -11,7 +11,7 @@ entries:
       group: radius
     tokenType: dimension
     source:
-      href: ./dtcg/json/radius.tokens.json#radius-0
+      href: https://github.com/sanity-labs/design-tokens/blob/v0.0.2-alpha.12/dist/json/radius.tokens.json#radius-0
   - kind: token
     id: radius-1
     name: radius-1
@@ -22,7 +22,7 @@ entries:
       group: radius
     tokenType: dimension
     source:
-      href: ./dtcg/json/radius.tokens.json#radius-1
+      href: https://github.com/sanity-labs/design-tokens/blob/v0.0.2-alpha.12/dist/json/radius.tokens.json#radius-1
   - kind: token
     id: radius-2
     name: radius-2
@@ -33,7 +33,7 @@ entries:
       group: radius
     tokenType: dimension
     source:
-      href: ./dtcg/json/radius.tokens.json#radius-2
+      href: https://github.com/sanity-labs/design-tokens/blob/v0.0.2-alpha.12/dist/json/radius.tokens.json#radius-2
   - kind: token
     id: radius-3
     name: radius-3
@@ -44,7 +44,7 @@ entries:
       group: radius
     tokenType: dimension
     source:
-      href: ./dtcg/json/radius.tokens.json#radius-3
+      href: https://github.com/sanity-labs/design-tokens/blob/v0.0.2-alpha.12/dist/json/radius.tokens.json#radius-3
   - kind: token
     id: radius-4
     name: radius-4
@@ -55,7 +55,7 @@ entries:
       group: radius
     tokenType: dimension
     source:
-      href: ./dtcg/json/radius.tokens.json#radius-4
+      href: https://github.com/sanity-labs/design-tokens/blob/v0.0.2-alpha.12/dist/json/radius.tokens.json#radius-4
   - kind: token
     id: radius-5
     name: radius-5
@@ -66,7 +66,7 @@ entries:
       group: radius
     tokenType: dimension
     source:
-      href: ./dtcg/json/radius.tokens.json#radius-5
+      href: https://github.com/sanity-labs/design-tokens/blob/v0.0.2-alpha.12/dist/json/radius.tokens.json#radius-5
   - kind: token
     id: radius-6
     name: radius-6
@@ -77,7 +77,7 @@ entries:
       group: radius
     tokenType: dimension
     source:
-      href: ./dtcg/json/radius.tokens.json#radius-6
+      href: https://github.com/sanity-labs/design-tokens/blob/v0.0.2-alpha.12/dist/json/radius.tokens.json#radius-6
   - kind: token
     id: radius-round
     name: radius-round
@@ -88,7 +88,7 @@ entries:
       group: radius
     tokenType: dimension
     source:
-      href: ./dtcg/json/radius.tokens.json#radius-round
+      href: https://github.com/sanity-labs/design-tokens/blob/v0.0.2-alpha.12/dist/json/radius.tokens.json#radius-round
   - kind: entry
     id: radius
     name: Radius scale
@@ -136,7 +136,7 @@ entries:
               | `6` | `radius-6` | Extra-large containers |
               | `full` | `radius-round` | Fully rounded — pills, avatars, circular buttons |
 
-              The sizes live in `docs/tokens/dtcg/json/radius.tokens.json`. `radius-round` is a fixed large value, not a step in the numeric progression. Use it when a shape should read as a pill or circle at any size.
+              The sizes live in `https://github.com/sanity-labs/design-tokens/blob/v0.0.2-alpha.12/dist/json/radius.tokens.json`. `radius-round` is a fixed large value, not a step in the numeric progression. Use it when a shape should read as a pill or circle at any size.
           - title: Related
             body: |-
               - **Card** — couples its corner rounding to the `density` prop.
@@ -148,6 +148,6 @@ entries:
           - title: Intent
             body: Choose a corner-rounding step by surface size. Use `radius="full"` only for pills and circles.
     refs:
-      - href: ./dtcg/json/radius.tokens.json
+      - href: https://github.com/sanity-labs/design-tokens/blob/v0.0.2-alpha.12/dist/json/radius.tokens.json
         rel: source
         role: DTCG source

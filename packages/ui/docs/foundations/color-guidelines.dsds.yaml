@@ -120,7 +120,7 @@ sections:
           | Green | {green-50} | {green-100} | {green-200} | {green-300} | {green-400} | {green-500} | {green-600} | {green-700} | {green-800} | {green-900} | {green-950} |
           | Cyan | {cyan-50} | {cyan-100} | {cyan-200} | {cyan-300} | {cyan-400} | {cyan-500} | {cyan-600} | {cyan-700} | {cyan-800} | {cyan-900} | {cyan-950} |
 
-          The palette also has {black} and {white}. The values come from `tokens/dtcg/json/color.tokens.json`.
+          The palette also has {black} and {white}.
   - kind: section
     for: all
     freeform:
