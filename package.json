@@ -30,7 +30,7 @@
     "@changesets/cli": "^3.0.3",
     "@types/node": "catalog:",
     "eslint-plugin-storybook": "^10.6.9",
-    "knip": "^6.44.2",
+    "knip": "^6.51.1",
     "oxfmt": "^0.80.0",
     "oxlint": "^1.95.0",
     "tsrs": "^0.25.0-ts7.1.0-beta",
