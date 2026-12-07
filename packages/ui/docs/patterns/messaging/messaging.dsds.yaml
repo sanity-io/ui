@@ -39,8 +39,9 @@ sections:
     items:
       - level: must
         statement: 'The title names the action and the thing. For example: "Delete ''About us'' page?" Not "Are you sure?"'
-      - level: must
-        statement: 'The confirm button repeats the action verb. For example: "Delete 3 items," not "Confirm."'
+      - refs:
+          - to: button#confirm-button-names-action
+            rel: same-as
       - level: must
         statement: The cancel button says "Cancel."
       - level: should

@@ -56,7 +56,7 @@ shared:
             statement: Place `Container` inside the scroll `Box`, not around it. `Container` only constrains max-width; the scroll `Box` owns `flexGrow` and `overflowY`. Wrapping the scroll box in a Container caps the scroll region instead of the content.
           - id: icon-only-control-needs-name
             level: must
-            statement: 'Every icon-only control has an `aria-label` on the control itself. That means an IconButton, or a Button with an icon and no `text`. The icon needs nothing: Icon hides itself when it has no `aria-label`, and IconButton hides its own icon. A tooltip does not supply an accessible name.'
+            statement: 'Every icon-only control has an `aria-label` on the control itself. An icon-only control is an IconButton, not a Button with an icon and no `text`. The icon needs nothing: Icon hides itself when it has no `aria-label`, and IconButton hides its own icon. A tooltip does not supply an accessible name.'
             checks:
               - kind: discriminative
                 href: ./evals/cases.yaml
@@ -155,16 +155,9 @@ shared:
             $extensions:
               io.jev:
                 type: boolean
-          - id: no-emojis
-            level: must-not
-            statement: Never use emojis in any way outside of user reactions. Emojis must never be used for decorative purposes. If a visual symbol is necessary, use Icon instead.
-            checks:
-              - kind: discriminative
-                href: ./evals/cases.yaml
-                role: classifier
-            $extensions:
-              io.jev:
-                type: boolean
+          - refs:
+              - to: content-guidelines#no-emojis
+                rel: same-as
           - id: error-state-never-disabled
             level: must-not
             statement: Never disable an input that is in an error or critical state. A disabled control cannot receive focus. The user cannot reach the field to correct the problem. Assistive technology skips disabled inputs, which strands the error message without the element it describes. Keep the field enabled and carry the problem through tone, an accessible description, and visible text. When a field must stop accepting input, clear the error state first, or mark it read-only instead.

@@ -30,7 +30,7 @@ sections:
       - level: must
         statement: Place Menu.Button inside Menu.Content, so it has the menuitem role inside a menu.
       - level: should
-        statement: Pass an icon as `start`, and a shortcut or status as `end`.
+        statement: Pass an icon as `start`, and a shortcut or status as `end`. Both take a rendered element, such as `start={<Icon icon={EditIcon} size={1} />}`. Pass the icon element, not the component. `start={EditIcon}` is a TypeScript error (TS2322). A string renders as text, not as an icon.
       - level: should-not
         statement: Don't use `subtext` unless the item needs extra context to be understood.
       - level: should
@@ -45,6 +45,10 @@ sections:
         statement: Menu.Button takes every prop of List.ItemButton, including `start`, `end`, `subtext`, `current`, `as` and `href`. Read the `list-item-button` entry for their types and defaults.
       - level: must-not
         statement: Don't set `role` on Menu.Button. It sets role="menuitem" itself.
+      - level: must-not
+        statement: "Don't pass an icon component to `start` or `end`, as in `start={EditIcon}`. Both are ReactNode slots. Pass an element: `start={<Icon icon={EditIcon} size={1} />}`. This is the same rule as List.ItemButton."
+      - level: must-not
+        statement: Menu.Button defaults to `density="loose"`. Don't set `density="compact"` on it. The only other value is `regular`, as on List.ItemButton.
   - kind: guidelines
     for: all
     title: Content

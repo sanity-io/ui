@@ -27,7 +27,7 @@ sections:
         alternatives:
           - to: text-input
       - level: should-not
-        statement: When there are 4 or fewer options inside a form context. Use Radio instead.
+        statement: When there are 4 or fewer options, in a form or anywhere else. Use Radio instead.
         alternatives:
           - to: radio
       - level: should-not

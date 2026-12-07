@@ -25,8 +25,16 @@ sections:
         $extensions:
           io.jev:
             type: boolean
-      - level: must-not
-        statement: Don't use emojis. Use icons when a visual symbol is needed.
+      - id: no-emojis
+        level: must-not
+        statement: Never use emojis in UI text, headings, labels, or a visual symbol, except as a user's own reaction. Screen readers announce an emoji by its name in the middle of a sentence or heading, it renders differently on each platform, and in a leading position it reads as an icon without Icon's sizing or accessible name. Use Icon when a visual symbol is needed.
+        checks:
+          - kind: discriminative
+            href: ../../evals/cases.yaml
+            role: classifier
+        $extensions:
+          io.jev:
+            type: boolean
   - kind: guidelines
     for: all
     framing: how-to-use

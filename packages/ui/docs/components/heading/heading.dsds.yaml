@@ -63,7 +63,7 @@ sections:
             href: ../../evals/cases.yaml
             role: classifier
         refines:
-          - to: shared-foundations#no-emojis
+          - to: content-guidelines#no-emojis
         $extensions:
           io.jev:
             type: boolean
@@ -79,13 +79,13 @@ sections:
           - kind: manual
       - id: heading-no-emojis
         level: must-not
-        statement: Never use an emoji as a start-aligned icon on a Heading, and never place an emoji anywhere in heading text. In the leading position an emoji reads as an icon but carries none of Icon's sizing, alignment, or accessible-name behaviour, and assistive technology announces its CLDR name as part of the heading — corrupting the outline that heading levels exist to provide.
+        statement: Never place an emoji in heading text or use one as a leading icon. The emoji rule and its reasons are in content guidelines. An emoji in a heading also corrupts the outline that heading levels provide.
         checks:
           - kind: discriminative
             href: ../../evals/cases.yaml
             role: classifier
         refines:
-          - to: shared-foundations#no-emojis
+          - to: content-guidelines#no-emojis
         $extensions:
           io.jev:
             type: boolean
