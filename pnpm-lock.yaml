@@ -286,7 +286,7 @@ importers:
         specifier: ^10.6.10
         version: 10.6.10(eslint@10.16.0(jiti@2.7.0)(supports-color@8.1.1))(supports-color@8.1.1)(typescript@7.0.2)
       knip:
-        specifier: ^6.44.2
+        specifier: ^6.52.0
         version: 6.52.0(@clack/prompts@1.9.0)
       oxfmt:
         specifier: ^0.82.0
