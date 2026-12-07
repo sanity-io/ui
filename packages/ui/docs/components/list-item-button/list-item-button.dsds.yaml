@@ -49,9 +49,9 @@ sections:
     framing: how-to-use
     items:
       - level: must-not
-        statement: "Don't pass a component to `start` or `end`, as in `start={SearchIcon}`. They take a rendered element, `start={<SearchIcon />}`, and a component is a TypeScript error (TS2322). Use an element with a size, such as `start={<Icon icon={SearchIcon} size={1} />}`, rather than a bare glyph."
+        statement: Don't pass a component to `start` or `end`, as in `start={SearchIcon}`. They take a rendered element, `start={<SearchIcon />}`, and a component is a TypeScript error (TS2322). Use an element with a size, such as `start={<Icon icon={SearchIcon} size={1} />}`, rather than a bare glyph.
       - level: must-not
-        statement: 'Don''t pass `density="compact"` to List.ItemButton. The installed type is `Responsive<"regular" | "loose">`, so compact fails type-checking. Use `regular` for a sidebar or panel row.'
+        statement: Don''t pass `density="compact"` to List.ItemButton. The installed type is `Responsive<"regular" | "loose">`, so compact fails type-checking. Use `regular` for a sidebar or panel row.
       - id: button-props-forward
         level: must
         statement: Props other than `as`, `current`, `density`, `start`, `end`, `text`, `subtext` and `children` pass to the inner button or anchor. Put `onClick`, `href` and `aria-*` on List.ItemButton.
