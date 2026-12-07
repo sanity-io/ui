@@ -96,7 +96,7 @@ sections:
     items:
       - level: must
         statement: >-
-          Leave `closable` on for any Toast that contains a critical message or notice. Don't set it to `false` on a Toast with `duration: Infinity`, because the user then has no way to remove it.
+          Leave `closable` on and  for Any Toast that contains a critical message or notice should be set to `duration: Infinity` with `closable` on to ensure the message does not auto-hide.
       - level: must
         statement: >-
           A Toast closes itself after `duration`, which defaults to 5000 ms. Use `duration: Infinity` and `closable` on for a failure the user has to act on, so the message doesn't disappear before they read it.
