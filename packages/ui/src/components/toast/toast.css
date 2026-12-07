@@ -12,12 +12,12 @@
 }
 
 .sui-Toast-Progress {
-  --progress-color: var(--foreground-low);
-  background-color: var(--progress-color);
+  --sui-progress-color: var(--sui-foreground-low);
+  background-color: var(--sui-progress-color);
   inset: auto 0 0;
   height: 2px;
   transform-origin: left;
-  animation: sui-toast-progress var(--toast-duration) linear forwards;
+  animation: sui-toast-progress var(--sui-toast-duration) linear forwards;
 }
 
 @keyframes sui-toast-progress {
