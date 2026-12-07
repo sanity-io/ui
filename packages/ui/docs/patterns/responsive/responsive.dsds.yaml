@@ -50,12 +50,15 @@ sections:
     freeform:
       - title: Overview
         body: Sanity UI experiences should work across all devices. A Sanity interface isn't done until it's responsive. This document covers spacing tokens, breakpoint arrays, reflow patterns, grid columns, sizing props, text overflow, and overflow portal rules for building responsive layouts.
-  - kind: section
+  - kind: guidelines
     for: all
-    freeform:
-      - title: 'Quick reference: breakpoints'
-        body: |-
-          Every layout prop accepting `Responsive<T>` also accepts an array. Each array position maps to a `min-width` breakpoint. Position `0` is the base (no media query — applies from 0px up, including 320px).
+    title: Responsive arrays
+    tags: [responsive]
+    items:
+      - id: responsive-array-shape
+        level: must
+        statement: |-
+          Pass an array to a `Responsive<T>` prop to set one value per breakpoint, read mobile first. Each slot applies from its `min-width` up. Position `[0]` is the base: no media query, so it applies from 0px up, including 320px. An array has at most six slots, and any slot past the sixth is ignored.
 
           | Array index | Min-width | Typical target |
           |-------------|-----------|----------------|
@@ -65,17 +68,6 @@ sections:
           | `[3]` | `900px` | Tablet / small laptop |
           | `[4]` | `1200px` | Desktop |
           | `[5]` | `1800px` | Large desktop and ultra-wide |
-
-          Slot limits and undefined-slot behavior are in the Responsive arrays section below.
-  - kind: guidelines
-    for: all
-    title: Responsive arrays
-    tags: [responsive]
-    items:
-      - id: responsive-array-shape
-        level: must
-        statement: >-
-          Pass an array to a `Responsive<T>` prop to set one value per breakpoint, read mobile first. Each slot applies from its `min-width` up, and the breakpoint table in the quick reference gives the widths. An array has at most six slots, and any slot past the sixth is ignored.
       - id: responsive-array-undefined-keyword
         level: must
         statement: >-
