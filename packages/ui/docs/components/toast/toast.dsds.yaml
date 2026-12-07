@@ -1,7 +1,7 @@
 kind: component
 id: toast
 name: Toast
-description: Shows brief status messages about completed actions, warnings, or errors. Toasts appear one above another in the corner of the page, and close themselves unless they are told to stay open. There is no Toast component to import. Render one Toaster, and show toasts with useToast().push(). Toast is the name of the message, not an export.
+description: Shows brief status messages about completed actions, warnings, or errors. Toasts appear one above another in the corner of the page, and close themselves unless they are told to stay open. There is no Toast component to import. Wrap your application in the Toaster component, and show toasts with useToast().push(). Toast is the name of the message, not an export.
 metadata:
   tags:
     - toast
