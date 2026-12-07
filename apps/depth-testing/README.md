@@ -9,6 +9,8 @@ Two near-identical pages, one per library:
 
 Both routes are stubs for now — add the component tree you want to compare to each, keeping them in sync so the comparison stays fair.
 
+The "Send a subspace message" button pushes one toast with no time limit, so the monitor can measure the toast provider's DOM. Each page wraps its tree in its library's toast provider.
+
 ## Running
 
 - `pnpm dev` — dev server.
