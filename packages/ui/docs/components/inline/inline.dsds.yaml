@@ -7,6 +7,8 @@ metadata:
   status:
     status: deprecated
     deprecationNotice: Use HStack instead
+    replacedBy:
+      - to: h-stack
   group: component.layout
 sections:
   - kind: guidelines

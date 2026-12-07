@@ -231,13 +231,13 @@ sections:
         statement: 'Write labels in the present tense, with the second person implied: `Delivery address`, not `Your delivery address`.'
         example:
           title: Examples
-          description: ✅ `Delivery address`, `Date of birth`. ❌ `Your delivery address`, `Enter your date of birth`.
+          description: '`Delivery address`, `Date of birth`. ❌ `Your delivery address`, `Enter your date of birth`.'
       - id: label-not-question-or-instruction
         level: must-not
         statement: Don't write a label as a question, an instruction, or a request. The label names the field; instructions go in helper text or a placeholder.
         example:
           title: Examples
-          description: ❌ `What's your name?`, `Please enter your password`, `Type your email below`. ✅ `Name`, `Password`.
+          description: ❌ `What's your name?`, `Please enter your password`, `Type your email below`. `Name`, `Password`.
   - kind: guidelines
     for: all
     framing: how-to-use
@@ -248,7 +248,7 @@ sections:
         statement: Lead an example placeholder with `ex:`, and don't use `ex:` for a format or a constraint. Use sentence case, and no trailing punctuation unless the example includes it.
         example:
           title: Examples
-          description: '✅ `ex: Jane Cooper`, `(555) 123-4567`, `Letters and numbers only`, `you@example.com`. ❌ `[Your email here]`, `example@example.com`, `Name` (restates the label).'
+          description: '`ex: Jane Cooper`, `(555) 123-4567`, `Letters and numbers only`, `you@example.com`. ❌ `[Your email here]`, `example@example.com`, `Name` (restates the label).'
   - kind: guidelines
     for: all
     framing: how-to-use
@@ -259,7 +259,7 @@ sections:
         statement: Use helper text when a field has a constraint the user needs upfront, a format to match, an optional field whose purpose isn't obvious, or a choice with lasting consequences.
         example:
           title: Examples
-          description: ✅ `Must be at least 12 characters with one number.`, `Use the format YYYY-MM-DD.`, `We'll only contact you about urgent issues.`
+          description: "`Must be at least 12 characters with one number.`, `Use the format YYYY-MM-DD.`, `We'll only contact you about urgent issues.`"
       - id: helper-text-format
         level: should
         statement: Write helper text as a complete sentence in sentence case, ending with a period. Keep it under 100 characters, and under 60 when possible, in plain language.
@@ -285,7 +285,7 @@ sections:
         statement: Name the field or problem, state the cause briefly, and say what to do when action is needed.
         example:
           title: Examples
-          description: ✅ `Email address is missing an @ symbol. Use the format name@example.com.` ❌ `Invalid input.`, `Please correct the errors above.`, `INVALID EMAIL`.
+          description: '`Email address is missing an @ symbol. Use the format name@example.com.` ❌ `Invalid input.`, `Please correct the errors above.`, `INVALID EMAIL`.'
       - id: error-format
         level: should
         statement: Write error messages in sentence case, ending with a period, in two sentences at most, as the error messaging pattern sets.
@@ -305,7 +305,7 @@ sections:
         statement: When a search has no matches, say so briefly. Echo the query back when it helps.
         example:
           title: Examples
-          description: ✅ `No matches found.`, `No results for "[query]".`
+          description: '`No matches found.`, `No results for "[query]".`'
   - kind: guidelines
     for: all
     framing: how-to-use
@@ -316,7 +316,7 @@ sections:
         statement: 'Match the button verb to the action: `Create` for creating, `Save changes` or `Update` for editing, and a destructive verb such as `Delete`, `Remove`, or `Cancel subscription` for destructive actions.'
         example:
           title: Examples
-          description: ✅ `Create project`, `Save changes`, `Send invitation`. ❌ `Submit`, `OK`, `Done` (past tense, but nothing is done yet).
+          description: '`Create project`, `Save changes`, `Send invitation`. ❌ `Submit`, `OK`, `Done` (past tense, but nothing is done yet).'
   - kind: guidelines
     for: all
     framing: how-to-use

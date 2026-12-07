@@ -57,9 +57,8 @@ sections:
           href: ./tooltip-group.example-1.tsx
           rel: source
 
-refs:
+uses:
   - to: tooltip
-    rel: relates-to
     note: The floating label that TooltipGroup coordinates
 source:
   - platform: react

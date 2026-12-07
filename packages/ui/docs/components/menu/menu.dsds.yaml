@@ -6,6 +6,7 @@ description: >-
   Menu has five parts: Menu.Trigger, Menu.Content, Menu.Button, Menu.Submenu and Menu.Divider.
 metadata:
   tags: [menu, contextual, dropdown, overflow, more options, actions, submenu]
+  group: component.action
   status:
     status: beta
 uses:

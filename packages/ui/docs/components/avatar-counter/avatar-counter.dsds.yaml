@@ -17,8 +17,6 @@ sections:
         statement: To show how many more people there are, next to avatars laid out without AvatarStack.
       - level: should-not
         statement: Inside AvatarStack. Use its `maxLength` prop, which adds the count for you.
-        alternatives:
-          - to: avatar-stack
       - level: should-not
         statement: For counts that are not people or agents. Use Badge instead.
         alternatives:
@@ -47,7 +45,6 @@ sections:
       - level: should
         statement: '**Say what the number counts.** Without an `aria-label`, screen readers announce AvatarCounter as "+ 3 more". Set one that names the people, such as "3 more reviewers".'
 alternatives:
-  - to: avatar-stack
   - to: badge
 refs:
   - to: avatar

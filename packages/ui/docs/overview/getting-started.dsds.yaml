@@ -114,18 +114,6 @@ sections:
             rel: relates-to
             role: beta
       - refs:
-          - to: list-item
-            rel: relates-to
-            role: beta
-      - refs:
-          - to: list-item-image
-            rel: relates-to
-            role: beta
-      - refs:
-          - to: list-item-button
-            rel: relates-to
-            role: beta
-      - refs:
           - to: avatar-stack
             rel: relates-to
             role: beta
@@ -215,18 +203,6 @@ sections:
             role: beta
       - refs:
           - to: tabs
-            rel: relates-to
-            role: beta
-      - refs:
-          - to: tab
-            rel: relates-to
-            role: beta
-      - refs:
-          - to: tabs-list
-            rel: relates-to
-            role: beta
-      - refs:
-          - to: tabs-panel
             rel: relates-to
             role: beta
       - refs:
@@ -484,10 +460,9 @@ sections:
         refs:
           - to: semantic-tokens
             rel: relates-to
-      - id: responsive-array-undefined-slot
-        level: must
-        statement: >-
-          Use a responsive array with at most six slots, one per breakpoint: `[base, 360px, 600px, 900px, 1200px, 1800px]`. Each value applies from its `min-width` up. For a step or keyword prop, `undefined` keeps the previous value: `padding={[2, undefined, 4]}`. For a CSS string or number prop, fill every slot up to the last one you set, because `undefined` resets the value.
+      - refs:
+          - to: responsive#responsive-array-shape
+            rel: same-as
       - level: must
         statement: >-
           Use CSS property names for layout: `flexDirection`, `alignItems`, `justifyContent` and `flexWrap` on `Flex`, and `gridTemplateColumns` on `Grid`. Don't use `direction`, `align`, `justify`, `wrap` or `columns`, and don't pass the flex props to `Box`.
@@ -537,6 +512,37 @@ sections:
         statement: >-
           Don't override a component's color, spacing or radius through CSS custom properties. Use custom properties only in custom markup, to match the system.
 
+  - kind: guidelines
+    for: agent
+    framing: how-to-use
+    title: Inline styles
+    items:
+      - id: inline-style-replace-with-prop
+        level: must-not
+        statement: |-
+          Don't use `style={{ ... }}` for a value that a prop already sets. Use the prop instead:
+
+          | Inline style | Replace with |
+          |---|---|
+          | `style={{ padding: '12px' }}` | `padding={3}` |
+          | `style={{ gap: '8px' }}` | `gap={2}` (on Flex or Grid) |
+          | `style={{ width: '260px' }}` | `width="260px"` |
+          | `style={{ minWidth: '0' }}` | `minWidth="0"` |
+          | `style={{ height: '100vh' }}` | `height="100vh"` |
+          | `style={{ minHeight: '100vh' }}` | `minHeight="100vh"` |
+          | `style={{ overflow: 'hidden' }}` | `overflow="hidden"` |
+          | `style={{ overflowY: 'auto' }}` | `overflowY="auto"` |
+          | `style={{ flexGrow: 1 }}` | `flexGrow={1}` |
+          | `style={{ flexShrink: 0 }}` | `flexShrink={0}` |
+          | `style={{ display: 'flex' }}` | Use `<Flex>` instead of `<Box>` |
+          | `style={{ flexDirection: 'column' }}` | `flexDirection="column"` on Flex |
+          | `style={{ overflow: 'hidden', whiteSpace: 'nowrap', textOverflow: 'ellipsis' }}` | `truncate={1}` on Heading or Text |
+          | `style={{ fontSize: '24px' }}` on an icon | Wrap in `<Text as="span" size={3}>` |
+          | `style={{ borderRadius: '4px' }}` | `radius={2}` on Box or use Card `density` |
+          | `style={{ background: 'var(--card-bg)' }}` on Box | Use a Card ancestor or `tone` on Box |
+      - id: inline-style-only-without-prop
+        level: should
+        statement: Use an inline style only for a value that has no prop equivalent and can't be expressed with a spacing token.
   - kind: steps
     for: all
     ordered: false

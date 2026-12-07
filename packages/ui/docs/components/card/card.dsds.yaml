@@ -137,12 +137,12 @@ sections:
             rel: same-as
       - level: should
         statement: When the whole Card surface should be pressable, wrap it in PressArea. PressArea renders a native button or anchor and leaves Card to carry the visual state.
-        alternatives:
+        uses:
           - to: press-area
             note: The supported way to make a whole Card pressable.
       - level: must-not
         statement: Card has no keyboard activation, focus management, or ARIA role. Do not use `as="button"` — wrap the Card in a PressArea, which renders a native button or anchor and leaves the Card to carry the visual state. Use Button when the action needs a labelled control rather than a whole pressable surface.
-        alternatives:
+        uses:
           - to: press-area
             note: The supported way to make a whole Card pressable.
   - kind: examples

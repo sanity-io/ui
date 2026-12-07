@@ -37,8 +37,6 @@ sections:
         statement: Don't set `size` on each Avatar inside AvatarStack. Use the stack's `size` prop. It overrides the size of every child.
       - level: must-not
         statement: Don't add an AvatarCounter yourself. Use the `maxLength` prop.
-        alternatives:
-          - to: avatar-counter
       - level: must-not
         statement: Don't put anything but Avatar inside AvatarStack.
       - level: must-not
@@ -62,6 +60,16 @@ sections:
         statement: '**Each Avatar still needs its own `aria-label`.** Stacking Avatars does not change the rules in the Avatar doc. Name each one the way you would a standalone Avatar.'
       - level: should
         statement: '**AvatarStack names the overflow count.** It labels the count, for example "+ 3 more users". With no children it shows 0, labelled "No users".'
+  - kind: definitions
+    for: all
+    context: anatomy
+    title: Anatomy
+    items:
+      - id: avatar-counter
+        term: AvatarCounter
+        definition: The count AvatarStack shows when it truncates its children. Set the limit with `maxLength`. AvatarStack renders it, so don't add one yourself.
+        uses:
+          - to: avatar-counter
 alternatives:
   - to: avatar
 refs:

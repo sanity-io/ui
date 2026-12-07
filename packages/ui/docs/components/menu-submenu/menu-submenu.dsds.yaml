@@ -4,6 +4,7 @@ name: Menu.Submenu
 description: A menu item that opens a nested contextual menu on hover, click, Enter, Space or ArrowRight.
 metadata:
   tags: [menu, submenu, nested, group, menu-submenu, sub-actions]
+  group: component.action
   status:
     status: beta
 sections:
@@ -44,8 +45,6 @@ sections:
         statement: Menu.Submenu is a nested Menu built on Popover. It only accepts optional `id` like Menu. Put `placement` and `portal` on its nested `Menu.Content`; submenu content defaults placement to `right-start` when you omit it.
       - level: should
         statement: Submenus open on pointer enter. Click, Enter, Space or ArrowRight on the trigger opens it and focuses the first item in the nested list. ArrowLeft inside the nested list closes it and returns focus to the trigger. Moving the pointer onto another item in the parent menu closes an open submenu.
-alternatives:
-  - to: menu-button
 refs:
   - to: menu
     rel: relates-to

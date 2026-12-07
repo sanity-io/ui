@@ -102,13 +102,15 @@ sections:
     for: agent
     items:
       - title: Form-field pairing (canonical example)
-        description: The canonical form-field pairing. A `Text` with `as="label"` links to the input via `htmlFor` ↔ `id`; the label text is passed as children.
+        description: The canonical form-field pairing. A `Text` with `as="label"` links to the input via `htmlFor` that matches the input's `id`; the label text is passed as children.
         ref:
           href: ./text-input.example-1.tsx
           rel: source
 alternatives:
   - to: text-area
+    note: Multi-line text, such as a description or a comment
   - to: select
+    note: One option from a fixed set. Select suits 5 to 20 options
 source:
   - platform: react
     href: packages/ui/src/components/text-input/TextInput.tsx

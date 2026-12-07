@@ -1,12 +1,9 @@
-import { Heading, Text, VStack } from '@sanity/ui'
+import {Heading, Text, VStack} from '@sanity/ui'
 
 // ✗ Inline overflow styles bypass the spacing scale and break in flex containers
 export function Wrong1() {
   return (
-    <Heading
-      as="h2"
-      style={{ overflow: 'hidden', whiteSpace: 'nowrap', textOverflow: 'ellipsis' }}
-    >
+    <Heading as="h2" style={{overflow: 'hidden', whiteSpace: 'nowrap', textOverflow: 'ellipsis'}}>
       Long title
     </Heading>
   )
@@ -15,7 +12,9 @@ export function Wrong1() {
 // ✓ Single-line truncation
 export function Correct1() {
   return (
-    <Heading as="h2" truncate={1}>Long title</Heading>
+    <Heading as="h2" truncate={1}>
+      Long title
+    </Heading>
   )
 }
 
@@ -41,8 +40,12 @@ export function Wrong2() {
 export function Correct3() {
   return (
     <VStack gap={2}>
-      <Text size={1} weight="semibold" truncate={1}>{document.title}</Text>
-      <Text size={1} muted truncate={1}>{document.author} · {document.updatedAt}</Text>
+      <Text size={1} weight="semibold" truncate={1}>
+        {document.title}
+      </Text>
+      <Text size={1} muted truncate={1}>
+        {document.author} · {document.updatedAt}
+      </Text>
     </VStack>
   )
 }

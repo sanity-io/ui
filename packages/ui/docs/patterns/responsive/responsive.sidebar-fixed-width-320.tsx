@@ -1,10 +1,12 @@
-import { Box, Flex } from '@sanity/ui'
+import {Box, Flex} from '@sanity/ui'
 
 // ✗ FAILS — sidebar won't collapse below 260px (no flexWrap, no flexShrink)
 export function Wrong1() {
   return (
     <Flex>
-      <Box width="260px" flexShrink={0}>Sidebar</Box>
+      <Box width="260px" flexShrink={0}>
+        Sidebar
+      </Box>
       <Box flexGrow={1}>Content</Box>
     </Flex>
   )
@@ -15,7 +17,9 @@ export function Wrong2() {
   return (
     <Flex flexWrap="wrap" minHeight="100vh">
       <Box width="260px">Sidebar</Box>
-      <Box flexGrow={1} minWidth="0">Content</Box>
+      <Box flexGrow={1} minWidth="0">
+        Content
+      </Box>
     </Flex>
   )
 }
@@ -24,18 +28,10 @@ export function Wrong2() {
 export function Correct() {
   return (
     <Flex flexWrap="wrap" minHeight="100vh">
-      <Box
-        flexBasis={['100%', '100%', '100%', '260px']}
-        flexShrink={0}
-      >
+      <Box flexBasis={['100%', '100%', '100%', '260px']} flexShrink={0}>
         Sidebar
       </Box>
-      <Box
-        flexBasis={['100%', '100%', '100%', '0']}
-        flexGrow={1}
-        minWidth="0"
-        overflow="hidden"
-      >
+      <Box flexBasis={['100%', '100%', '100%', '0']} flexGrow={1} minWidth="0" overflow="hidden">
         Content
       </Box>
     </Flex>

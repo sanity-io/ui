@@ -1,10 +1,8 @@
-import { Box } from '@sanity/ui'
+import {Box} from '@sanity/ui'
 
 // Single value — applies at all breakpoints
 export function Example1() {
-  return (
-    <Box padding={3} />
-  )
+  return <Box padding={3} />
 }
 
 // Array — different value per breakpoint

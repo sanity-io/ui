@@ -1,4 +1,4 @@
-import { Heading } from '@sanity/ui'
+import {Heading} from '@sanity/ui'
 
 export function Example() {
   return (

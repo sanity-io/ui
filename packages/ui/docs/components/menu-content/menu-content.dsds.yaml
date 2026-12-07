@@ -4,6 +4,7 @@ name: Menu.Content
 description: The list that holds a contextual menu's items. It renders with role="menu", lays its items out in a column, and needs an accessible name.
 metadata:
   tags: [menu, content, list, menu-content, role-menu]
+  group: component.action
   status:
     status: beta
 sections:

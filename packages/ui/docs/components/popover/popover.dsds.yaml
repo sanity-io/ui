@@ -108,7 +108,6 @@ alternatives:
     note: Use when the floating content is a short, non-interactive label. Nest inside `Popover.Trigger` to share one trigger with a Popover.
   - to: menu
     note: Use when the floating content is a list of contextual actions with menu keyboard behaviour
-  - to: list-item-button
 refs:
   - to: button
     rel: relates-to

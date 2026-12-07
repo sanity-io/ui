@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import {useState} from 'react'
 
 // ✗ Inspector stays open on mobile — never hides
 export function useInspectorWrong() {

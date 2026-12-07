@@ -4,6 +4,7 @@ name: Menu.Button
 description: One action inside a contextual menu. It renders as a menu item with role="menuitem", and it sits inside Menu.Content.
 metadata:
   tags: [menu, item, action, menu-item, menu-button, list-item]
+  group: component.action
   status:
     status: beta
 sections:
@@ -59,7 +60,9 @@ sections:
         statement: Lead an action label with a verb, such as 'Delete item' or 'Add user'.
 alternatives:
   - to: button
+uses:
   - to: list-item-button
+    note: Menu.Button is built on List.ItemButton and takes its props.
 refs:
   - to: menu-content
     rel: relates-to
@@ -67,9 +70,6 @@ refs:
   - to: menu-submenu
     rel: relates-to
     note: When nested in Menu.Trigger, opens a nested list of Menu.Button items.
-  - to: list-item-button
-    rel: relates-to
-    note: Menu.Button is built on List.ItemButton and takes its props.
 
 source:
   - platform: react

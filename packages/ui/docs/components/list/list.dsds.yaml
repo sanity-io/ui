@@ -91,11 +91,29 @@ sections:
       - level: must-not
         statement: '`List.Item` renders as `<li>`. Do not use it outside a `<ul>` or `<ol>`.'
 
+  - kind: definitions
+    for: all
+    context: anatomy
+    title: Anatomy
+    items:
+      - id: list-item
+        term: List.Item
+        definition: The non-interactive row. It renders as an li inside the List.
+        uses:
+          - to: list-item
+      - id: list-item-button
+        term: List.ItemButton
+        definition: The pressable row. It goes inside a List.Item.
+        uses:
+          - to: list-item-button
+      - id: list-item-image
+        term: List.ItemImage
+        definition: A thumbnail for a row, passed as the start or end slot of a List.ItemButton.
+        uses:
+          - to: list-item-image
 alternatives:
   - to: v-stack
     note: Plain vertical stacking without list semantics
-  - to: list-item-button
-    note: Action rows inside a Popover
 refs:
   - to: space
     rel: relates-to

@@ -23,10 +23,6 @@ sections:
           - to: forms#choose-control-by-option-count
             rel: same-as
       - level: should-not
-        statement: When there are more than 20 options to choose from, or when the options are asynchronously loaded. Use a TextInput with a filtered list instead.
-        alternatives:
-          - to: text-input
-      - level: should-not
         statement: When there are 4 or fewer options inside a form context. Use Radio instead.
         alternatives:
           - to: radio
@@ -142,7 +138,7 @@ alternatives:
   - to: radio
     note: Single-select from 2–4 options, all visible at once
   - to: text-input
-    note: Single-select from a large or async option set, with filtering
+    note: Use TextInput with a search pattern
   - to: checkbox
     note: Multi-select from a small option set
   - to: popover

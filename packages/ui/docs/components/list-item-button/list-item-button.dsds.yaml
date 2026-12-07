@@ -87,6 +87,7 @@ sections:
 alternatives:
   - to: list-item
     note: The non-interactive row. See **List.Item**
+uses:
   - to: press-area
     note: The lower-level interaction primitive List.ItemButton is built on
 refs:

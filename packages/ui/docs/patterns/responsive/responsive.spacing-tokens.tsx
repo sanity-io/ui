@@ -1,10 +1,10 @@
-import { Box, Flex } from '@sanity/ui'
+// Common values: gap={2} for toolbar icon rows, gap={3} for flex rows, padding={3} for cards and nav items, padding={4} for the content area.
+
+import {Box, Flex} from '@sanity/ui'
 
 // ✗ Undiscoverable pixel values via inline style
 export function Wrong() {
-  return (
-    <Box style={{ padding: '12px', gap: '8px' }} />
-  )
+  return <Box style={{padding: '12px', gap: '8px'}} />
 }
 
 // ✓ Token-based — scales with user font-size settings

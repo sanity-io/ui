@@ -156,7 +156,7 @@ traits:
   - traitType: variant
     kind: enum
     id: truncate
-    description: 'Limits the text to a set number of lines and adds an ellipsis once it overflows. Takes a positive integer and accepts a responsive array (`truncate={[1, 1, 2]}`). Fill every slot up to the last one you set: `undefined` in a slot turns truncation off at that breakpoint. Unset means no truncation. Use it for metadata and support labels only — never for body text or a preview of it.'
+    description: 'Limits the text to a set number of lines and adds an ellipsis once it overflows. Takes a positive integer and accepts a responsive array (`truncate={[1, 1, 2]}`). Array rules are in the Responsive pattern (`responsive#responsive-array-truncate`). Unset means no truncation. Use it for metadata and support labels only — never for body text or a preview of it.'
     values:
       - id: '1'
         description: 'One line. Clipped with `text-overflow: ellipsis` and `white-space: nowrap`, applied through the `sui-text-overflow` class.'
