@@ -331,7 +331,7 @@ importers:
         specifier: ^4.18.1
         version: 4.18.1
       next:
-        specifier: ^16.4.6
+        specifier: ^16.5.0
         version: 16.5.0(@babel/core@7.29.17(supports-color@8.1.1))(@playwright/test@1.65.2)(@types/node@26.6.11)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       pako:
         specifier: ^3.0.3
