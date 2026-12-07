@@ -70,8 +70,9 @@ sections:
     tags: [accessibility]
     items:
       - id: h-stack-dom-order-not-css-order
-        level: must-not
-        statement: Don’t use CSS to change the visual order of HStack's children. Children render in DOM order — screen readers do not detect CSS order changes.
+        refs:
+          - to: semantics#dom-order-is-reading-order
+            rel: same-as
   - kind: examples
     for: agent
     items:

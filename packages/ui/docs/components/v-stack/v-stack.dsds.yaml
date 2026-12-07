@@ -61,8 +61,9 @@ sections:
       - level: should
         statement: Using `as="ul"` or `as="ol"` with VStack needs extra setup. Children must be `<li>` elements and `role="list"` must be applied.
       - id: v-stack-dom-order-not-css-order
-        level: must-not
-        statement: Don’t use CSS to change the visual order of VStack's children. Children render in DOM order–meaning screen readers will not detect CSS order changes.
+        refs:
+          - to: semantics#dom-order-is-reading-order
+            rel: same-as
   - kind: examples
     for: agent
     items:

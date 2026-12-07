@@ -144,8 +144,9 @@ sections:
         statement: Do not use `as` to render `<ul>` or `<ol>`. Use VStack instead.
         alternatives:
           - to: v-stack
-      - level: must-not
-        statement: Do not use CSS `order` or grid placement on Box children to reorder them from source order. Screen readers and keyboard navigation follow DOM order, not visual order (WCAG 1.3.2 A).
+      - refs:
+          - to: semantics#dom-order-is-reading-order
+            rel: same-as
 
 alternatives:
   - to: flex

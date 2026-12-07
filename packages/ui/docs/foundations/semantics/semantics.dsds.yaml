@@ -114,6 +114,25 @@ sections:
         evidence:
           - href: https://www.w3.org/WAI/WCAG22/Understanding/info-and-relationships.html
             role: WCAG 1.3.1 Info and Relationships (A)
+  - kind: guidelines
+    for: all
+    framing: how-to-use
+    title: Reading order
+    tags: [accessibility]
+    items:
+      - id: dom-order-is-reading-order
+        level: must-not
+        statement: "Don't use CSS `order`, `flex-direction: row-reverse` or `column-reverse`, or grid placement (`gridColumn`, `gridRow`) to show children in a different sequence from the DOM. Screen readers and keyboard focus follow DOM order, so a visual reorder changes the reading and tab order without the user seeing it. To change the sequence, change the source order of the markup."
+        example:
+          title: How to satisfy this
+          description: Read the children of each layout in source order. Tab through the layout and confirm focus moves in the order a sighted user reads it.
+        evidence:
+          - href: https://www.w3.org/WAI/WCAG22/Understanding/meaningful-sequence.html
+            role: WCAG 1.3.2 Meaningful Sequence (A)
+          - href: https://www.w3.org/WAI/WCAG22/Understanding/focus-order.html
+            role: WCAG 2.4.3 Focus Order (A)
+        checks:
+          - kind: manual
   - kind: section
     for: all
     freeform:

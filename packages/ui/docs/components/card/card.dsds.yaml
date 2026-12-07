@@ -109,10 +109,9 @@ sections:
     for: agent
     framing: how-to-use
     items:
-      - level: must
-        statement: Use Card's `density` prop as the method for setting a Card's size. It handles padding and radius together. This is an intentional design decision to keep Card usage consistent
-      - level: must-not
-        statement: 'Do not put a Box inside Card to change its padding. Density is the only spacing control Card has: when no value is an exact fit, use the closest one.'
+      - id: density-sets-spacing
+        level: must
+        statement: Set a Card's spacing with `density` alone. It sets padding and border-radius together, with the values in the `density` trait, and it is the only spacing control Card has. Don't put a Box inside Card to change its padding. When no value is an exact fit, use the closest one.
 
   - kind: guidelines
     for: all
@@ -149,33 +148,18 @@ sections:
     for: agent
     items:
       - title: Adding internal padding (1 of 2)
-        description: Use Card's `density` prop to set padding, gap, and border-radius together. Density is the primary approach — it keeps spacing on the design token scale.
+        description: Set spacing with `density`, as described in `density-sets-spacing`.
         ref:
           href: ./card.example-1.tsx
           rel: source
       - title: Adding internal padding (2 of 2)
         description: |-
-          Do not add an inner `Box` to change Card's padding, even when no density option is an exact fit. Use the closest one.
+          Don't add an inner `Box` to change Card's padding. See `density-sets-spacing`.
 
           The same applies to every other layout prop. See the no-layout-props rule in the guidelines above.
         ref:
           href: ./card.example-2.tsx
           rel: source
-  - kind: section
-    for: agent
-    freeform:
-      - title: density values
-        body: |-
-          Card's `density` prop sets padding, gap, and border-radius together via the design token scale. It is the primary way to control spacing inside a Card.
-
-          | Value | Padding | Description |
-          |-------|---------|-------------|
-          | `compact` | {space-3} | Tighter spacing for dense lists or sidebars |
-          | `regular` | {space-4} | Default. Standard spacing |
-          | `loose` | {space-5} | More breathing room for featured content |
-
-          Density also propagates a spacing context to nested components.
-
 alternatives:
   - to: box
     note: Structural container without a visual surface
@@ -213,7 +197,7 @@ traits:
   - traitType: variant
     kind: enum
     id: density
-    description: Composite prop setting padding, gap, and border-radius together.
+    description: Composite prop setting padding, gap, and border-radius together. It is the primary way to control spacing inside a Card, and it passes a spacing context to nested components.
     values:
       - id: compact
         description: Padding {space-3}, radius {radius-2}. For high-density lists and table rows.
@@ -236,7 +220,7 @@ $extensions:
 
         - v5 components use CSS classes with a static stylesheet as opposed to `styled-components`.
         - Card no longer inherits all Box props (padding, margin, overflow, flex, grid). The new Card accepts only `density`, `tone`, `margin*`, and `as`.
-        - `density` replaces `padding` \+ `radius`. Instead of setting padding and radius separately, choose `'compact'` ({space-3} padding, {radius-2} radius), `'regular'` ({space-4}, {radius-3}), or `'loose'` ({space-5}, {radius-4}).
+        - `density` replaces `padding` \+ `radius`. Instead of setting padding and radius separately, choose `'compact'`, `'regular'` or `'loose'`. The token values are in the `density` trait.
         - Layout props are rejected by the type checker. `flexGrow`, `width`, `overflow`, `position`, and every other layout prop fail to compile on Card. Wrap Card in a Box or Flex.
         - `tone` values have changed. There is no `'muted'` or `'transparent'` tone. Use `'default'` for the base tone. Available: `'default'`, `'neutral'`, `'positive'`, `'suggest'`, `'caution'`, `'critical'`.
         - No `scheme` prop. Dark mode inversion is no longer done at the Card level.
@@ -246,19 +230,11 @@ $extensions:
 
         | v3 prop | v5 prop | Notes |
         | :---- | :---- | :---- |
-        | `padding` | –– | Removed. Use `density` (couples padding \+ radius). Pick the closest density; do not nest a Box inside Card to recreate a v3 padding value. |
+        | `padding` | –– | Removed. Use `density` (couples padding \+ radius). See `density-sets-spacing`. |
         | `radius` | –– | Removed. Use `density` (couples padding \+ radius). |
         | `shadow` | –– | Removed. Use `tone` for surface treatment. |
         | `border` | –– | Removed. Always rendered. Cannot be opted out of. |
         | `scheme` | –– | Removed. Use `tone` instead. |
-
-        ### `density` scale
-
-        | Density | Padding | Radius |
-        | :---- | :---- | :---- |
-        | `compact` | {space-3} | {radius-2} |
-        | `regular` | {space-4} | {radius-3} |
-        | `loose` | {space-5} | {radius-4} |
 
         ### Detailed list of differences
 

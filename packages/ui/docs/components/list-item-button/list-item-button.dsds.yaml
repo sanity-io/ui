@@ -42,10 +42,16 @@ sections:
         statement: Don't place a button, link or other interactive element inside List.ItemButton, in `start`, `end` or children.
       - level: must-not
         statement: Don't use List.ItemButton outside of a List.Item inside a List.
+      - level: must-not
+        statement: Don't use `density="compact"` on List.ItemButton. It has two values, `regular` and `loose`. Card and Badge have compact; List.ItemButton does not.
   - kind: guidelines
     for: agent
     framing: how-to-use
     items:
+      - level: must-not
+        statement: Don't pass a component to `start` or `end`, as in `start={SearchIcon}`. They take a rendered element, `start={<SearchIcon />}`, and a component is a TypeScript error (TS2322). Use an element with a size, such as `start={<Icon icon={SearchIcon} size={1} />}`, rather than a bare glyph.
+      - level: must-not
+        statement: Don''t pass `density="compact"` to List.ItemButton. The installed type is `Responsive<"regular" | "loose">`, so compact fails type-checking. Use `regular` for a sidebar or panel row.
       - id: button-props-forward
         level: must
         statement: Props other than `as`, `current`, `density`, `start`, `end`, `text`, `subtext` and `children` pass to the inner button or anchor. Put `onClick`, `href` and `aria-*` on List.ItemButton.
@@ -59,17 +65,11 @@ sections:
   - kind: section
     for: all
     freeform:
-      - title: Slots and density
+      - title: Slots
         body: |-
           Content renders in this order: `start`, then the text block made of `text`, `subtext` and children, then `end`. Use `start` for a thumbnail or icon. Use `end` for a non-interactive badge, icon or timestamp.
 
-          | Density | gap | paddingX | minHeight |
-          |---------|-----|----------|-----------|
-          | `compact` | 2 | 1 | 33px |
-          | `regular` | 2 | 2 | 37px |
-          | `loose` | 3 | 3 | 45px |
-
-          `regular` is the default. Density is a single prop. Set it, rather than padding or height, on the row.
+          `start` and `end` take a rendered element, such as `<Icon icon={SearchIcon} size={1} />`, `<List.ItemImage>` or a Badge. They do not take a component: `start={SearchIcon}` is a TypeScript error. Both slots are type `ReactNode`, so a string renders as plain text, not an icon.
 
   - kind: examples
     for: all
@@ -115,11 +115,9 @@ traits:
   - traitType: variant
     kind: enum
     id: density
-    description: Composite prop setting horizontal padding, gap and minimum height together.
+    description: Composite prop setting horizontal padding, gap and minimum height together. Set it on the row, rather than padding or height. Two values only, and there is no compact. Card and Badge have one, List.ItemButton does not, and density="compact" is a TypeScript error.
     values:
-      - id: compact
-        description: Padding 1, gap 2, minimum height 33px.
       - id: regular
-        description: Padding 2, gap 2, minimum height 37px (default).
+        description: Padding 2, gap 2, minimum height 25px (default).
       - id: loose
-        description: Padding 3, gap 3, minimum height 45px.
+        description: Padding 3, gap 3, minimum height 33px.
