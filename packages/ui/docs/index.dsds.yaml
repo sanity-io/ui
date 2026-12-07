@@ -56,7 +56,7 @@ shared:
             statement: Place `Container` inside the scroll `Box`, not around it. `Container` only constrains max-width; the scroll `Box` owns `flexGrow` and `overflowY`. Wrapping the scroll box in a Container caps the scroll region instead of the content.
           - id: icon-only-control-needs-name
             level: must
-            statement: 'Every icon-only control has an `aria-label` on the control itself. An icon-only control is an IconButton, not a Button with an icon and no `text`. The icon needs nothing: Icon hides itself when it has no `aria-label`, and IconButton hides its own icon. A tooltip does not supply an accessible name.'
+            statement: Every icon-only control has an `aria-label` on the control itself. An icon-only control is an IconButton, not a Button with an icon and no `text`. The icon needs nothing: Icon hides itself when it has no `aria-label`, and IconButton hides its own icon. A tooltip does not supply an accessible name.
             checks:
               - kind: discriminative
                 href: ./evals/cases.yaml
