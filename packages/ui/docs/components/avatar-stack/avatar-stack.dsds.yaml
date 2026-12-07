@@ -72,10 +72,6 @@ sections:
           - to: avatar-counter
 alternatives:
   - to: avatar
-refs:
-  - to: avatar-counter
-    rel: relates-to
-    note: The count AvatarStack shows when it truncates its children
 source:
   - platform: react
     href: packages/ui/src/components/avatar-stack/AvatarStack.tsx

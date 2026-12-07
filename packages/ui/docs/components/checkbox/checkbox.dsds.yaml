@@ -126,6 +126,9 @@ sections:
         ref:
           href: ./checkbox.example-1.tsx
           rel: source
+uses:
+  - to: visually-hidden
+    note: Uses VisuallyHidden to hide the native input while keeping it focusable.
 alternatives:
   - to: switch
     note: boolean toggle that takes effect immediately

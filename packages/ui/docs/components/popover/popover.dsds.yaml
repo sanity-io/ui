@@ -102,6 +102,11 @@ sections:
       - level: must-not
         statement: Do not trigger Popover on hover — trigger on click or keyboard press only.
 
+uses:
+  - to: button
+    note: The required trigger for a Popover
+  - to: icon-button
+    note: The required trigger for a Popover
 alternatives:
   - to: dialog
     note: Use when the content must block the rest of the page or gate a task
@@ -110,12 +115,6 @@ alternatives:
   - to: menu
     note: Use when the floating content is a list of contextual actions with menu keyboard behaviour
 refs:
-  - to: button
-    rel: relates-to
-    note: The required trigger for a Popover
-  - to: icon-button
-    rel: relates-to
-    note: The required trigger for a Popover
   - to: card
     rel: relates-to
     note: Compose inside `Popover.Content` when the floating surface needs its own tone, padding, or border

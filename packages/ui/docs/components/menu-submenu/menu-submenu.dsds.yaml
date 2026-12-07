@@ -45,13 +45,13 @@ sections:
         statement: Menu.Submenu is a nested Menu built on Popover. It only accepts optional `id` like Menu. Put `placement` and `portal` on its nested `Menu.Content`; submenu content defaults placement to `right-start` when you omit it.
       - level: should
         statement: Submenus open on pointer enter. Click, Enter, Space or ArrowRight on the trigger opens it and focuses the first item in the nested list. ArrowLeft inside the nested list closes it and returns focus to the trigger. Moving the pointer onto another item in the parent menu closes an open submenu.
+uses:
+  - to: menu-content
+    note: The nested list this item opens.
 refs:
   - to: menu
     rel: relates-to
     note: The parent component.
-  - to: menu-content
-    rel: relates-to
-    note: The nested list this item opens.
   - to: menu-button
     rel: relates-to
     note: The trigger and items inside the nested list.

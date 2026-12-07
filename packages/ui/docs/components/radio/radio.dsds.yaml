@@ -120,6 +120,9 @@ sections:
         ref:
           href: ./radio.example-1.tsx
           rel: source
+uses:
+  - to: visually-hidden
+    note: Uses VisuallyHidden to hide the native input while keeping it focusable.
 alternatives:
   - to: checkbox
     note: multi-select or boolean toggle

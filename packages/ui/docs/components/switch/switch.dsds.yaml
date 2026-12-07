@@ -130,6 +130,9 @@ sections:
         ref:
           href: ./switch.example-1.tsx
           rel: source
+uses:
+  - to: visually-hidden
+    note: Uses VisuallyHidden to hide the native input while keeping it focusable.
 alternatives:
   - to: checkbox
     note: multi-select or boolean within a form that's submitted later

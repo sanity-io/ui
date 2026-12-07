@@ -117,12 +117,6 @@ alternatives:
 refs:
   - to: space
     rel: relates-to
-  - to: list-item
-    rel: relates-to
-    note: The non-interactive row
-  - to: list-item-button
-    rel: relates-to
-    note: The interactive row. Also the action row inside a Popover
   - to: badge
     rel: relates-to
     note: Good as an `end` element for status indicators
