@@ -322,7 +322,7 @@ importers:
         specifier: workspace:*
         version: link:../../packages/ui
       '@uiw/codemirror-themes':
-        specifier: ^4.25.13
+        specifier: ^4.25.14
         version: 4.25.14(@codemirror/language@6.13.1)(@codemirror/state@6.7.6)(@codemirror/view@6.44.2)
       '@uiw/react-codemirror':
         specifier: ^4.25.13
