@@ -30,7 +30,8 @@ sections:
         statement: On in-place refresh when content is already shown, keep the content visible and show progress — not a full-screen message.
       - level: should
         statement: Use "-ing" wording for progress shown as status text, such as a "Saving…" message beside the form. Do not change a Button's label while it loads.
-      - level: must-not
+      - id: no-empty-and-loading-together
+        level: must-not
         statement: Never render an empty state and a loading state at the same time.
   - kind: section
     for: agent

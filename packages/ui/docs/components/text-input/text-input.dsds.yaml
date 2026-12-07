@@ -54,9 +54,6 @@ sections:
       - refs:
           - to: shared-foundations#error-state-never-disabled
             rel: same-as
-      - refs:
-          - to: forms#placeholder-not-a-label
-            rel: same-as
       - level: must-not
         statement: Don't horizontally stack more than two TextInputs in a row.
   - kind: guidelines

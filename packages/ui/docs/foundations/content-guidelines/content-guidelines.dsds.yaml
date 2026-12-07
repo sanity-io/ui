@@ -43,20 +43,32 @@ sections:
         statement: One name per concept, everywhere. The same thing has the same name in the UI, the docs, the code, and the Figma library. Synonyms force translation for humans and mislead agents.
       - level: must
         statement: Names are short, plain, and self-describing. No clever names. No acronyms. A name that becomes an acronym has failed.
-      - level: should
-        statement: Manage recurring strings as named content tokens. Cancel, generic errors, and other repeats map one concept to one string in one place — for example `error.required-field`. One source keeps the wording in sync.
+      - id: recurring-strings-one-source
+        level: should
+        statement: Keep each recurring string in one place. Cancel, generic errors, and other repeats map one concept to one string, so every surface shows the same wording. One source keeps the wording in sync.
       - level: should-not
         statement: Avoid names that sound alike. "Tag" and "Tab" sound alike and cause real errors. Fix the names before shipping.
   - kind: guidelines
     for: all
     framing: how-to-use
     items:
+      - id: labels-are-noun-phrases
+        level: must-not
+        statement: >-
+          Don't write a label as a question, an instruction, or a request. The label names the thing, and instructions go in helper text or a placeholder. Write `Delivery address`, not `Your delivery address`, and `Name`, not `What's your name?`
+      - id: no-cancel-back-close-mix
+        level: must-not
+        statement: >-
+          Don't mix Cancel, Back and Close on the same control. Each implies a different result: abandon without saving, return to a previous step, or dismiss with nothing pending.
       - id: start-with-a-verb
         level: must
         statement: Start with a verb. "Publish," not "Publishing." "Upload image," not "Image upload."
       - id: name-the-action
         level: must
-        statement: 'Name the specific action or destination in every label: buttons, links, menu items and accessible names. Generic labels such as "OK", "Submit", "Confirm", "Done", "Yes", "Go", "Click here", "Read more" and "Get started" don''t say what will happen. Out of context they also sound the same, and screen reader users often move through a page by its list of links and buttons (WCAG 2.4.4). Write "Export as CSV", not "Submit"; "Delete 3 items", not "Confirm"; "Read the upload limits", not "Read more".'
+        statement: 'Name the specific action or destination in every label: buttons, links, menu items and accessible names. Generic labels such as "OK", "Submit", "Confirm", "Done", "Yes", "Go", "Click here", "Read more" and "Get started" don''t say what will happen. Out of context they also sound the same, and screen reader users often move through a page by its list of links and buttons. Write "Export as CSV", not "Submit"; "Delete 3 items", not "Confirm"; "Read the upload limits", not "Read more".'
+        evidence:
+          - href: https://www.w3.org/WAI/WCAG22/Understanding/link-purpose-in-context.html
+            role: WCAG 2.4.4 Link Purpose (In Context) (A)
         checks:
           - kind: discriminative
             href: ../../evals/cases.yaml
@@ -90,9 +102,9 @@ sections:
       - id: keep-proper-noun-casing
         level: must
         statement: Proper nouns, brand names, and common short forms (CSV, JSON, URL) keep their own casing.
-      - id: no-period-on-fragments
+      - id: no-trailing-punctuation-on-fragments
         level: must
-        statement: No dot at the end of fragments. Button labels, menu items, tooltip fragments, and headings carry no dot. Full sentences in body text and errors follow normal rules.
+        statement: No dot or colon at the end of fragments. Button labels, menu items, form labels, tooltip fragments, and headings carry neither. A form label needs no colon, because its position beside the input already shows what it labels. Full sentences in body text and errors follow normal rules.
       - id: figures-for-counts
         level: must
         statement: Use figures, not words, for counts. "Delete 3 items," not "Delete three items."
@@ -143,6 +155,24 @@ sections:
       - id: shorten-before-truncating
         level: should
         statement: Shorten the text first. The best truncation is no truncation.
+  - kind: guidelines
+    for: all
+    framing: how-to-use
+    title: Voice
+    items:
+      - id: voice-direct
+        level: should
+        statement: Be direct. Write `Name`, not `Could you please tell us your name?`
+      - id: voice-plain
+        level: should
+        statement: Be plain. Write `Must be at least 12 characters`, not `Please ensure your password meets the minimum length requirements.`
+      - id: voice-specific
+        level: should
+        statement: Be specific. Write `Email address must include an @ symbol`, not `Invalid email.`
+      - id: voice-kind
+        level: must-not
+        statement: >-
+          Don't blame the user, and don't apologize on the software's behalf. Say what is true and what to do next. "Sorry, that email looks wrong" is wrong, because the system isn't sorry, it's wrong. "INVALID INPUT" and "You entered this incorrectly" blame the user.
   - kind: section
     for: all
     freeform:
@@ -181,9 +211,9 @@ sections:
   - kind: section
     for: all
     freeform:
-      - title: Content tokens
+      - title: Canonical terms
         body: |-
-          Naming above sets the rule: manage recurring concepts as named content tokens, one term per concept. This is the catalog — canonical terms for the concepts that drift most in practice, evidenced by a full audit of Sanity Studio's shipped microcopy (see studio-microcopy-audit-2026-08-18.md). Use the canonical term. Everything under "Retire" is a synonym error, not a stylistic choice.
+          Naming above sets the rule: use one canonical term per recurring concept. This is the catalog — canonical terms for the concepts that drift most in practice, evidenced by a full audit of Sanity Studio's shipped microcopy (see studio-microcopy-audit-2026-08-18.md). Use the canonical term. Everything under "Retire" is a synonym error, not a stylistic choice.
 
           ### Removing and undoing content
 

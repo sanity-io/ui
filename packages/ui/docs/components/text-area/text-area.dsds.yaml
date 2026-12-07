@@ -53,9 +53,6 @@ sections:
       - refs:
           - to: shared-foundations#error-state-never-disabled
             rel: same-as
-      - refs:
-          - to: forms#placeholder-not-a-label
-            rel: same-as
       - level: must-not
         statement: Don't use `readOnly` for long text people need to read or copy. A read-only TextArea ignores the pointer and mouse users can't scroll or select its text. Show the text with Text instead.
         alternatives:

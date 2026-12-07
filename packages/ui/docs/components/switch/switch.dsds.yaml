@@ -97,9 +97,6 @@ sections:
       - refs:
           - to: forms#label-no-trailing-period
             rel: same-as
-      - refs:
-          - to: forms#label-no-trailing-colon
-            rel: same-as
   - kind: guidelines
     for: all
     title: Accessibility
