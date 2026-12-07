@@ -542,7 +542,7 @@ sections:
           | `style={{ background: 'var(--card-bg)' }}` on Box | Use a Card ancestor or `tone` on Box |
       - id: inline-style-only-without-prop
         level: should
-        statement: Use an inline style only for a value that has no prop equivalent and can't be expressed with a spacing token.
+        statement: 'Use an inline style only for a value with no prop or token equivalent, such as an arbitrary `gridTemplateColumns` string, a `transform` offset, or a CSS custom property override.'
   - kind: steps
     for: all
     ordered: false
