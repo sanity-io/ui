@@ -1,4 +1,11 @@
-import type {ComponentProps, ComponentType, ReactElement, SVGProps} from 'react'
+import type {
+  ComponentProps,
+  ComponentType,
+  ForwardRefExoticComponent,
+  ReactElement,
+  RefAttributes,
+  SVGProps,
+} from 'react'
 
 import {type MarginProps, marginProps} from '../../props/margin'
 import {type ToneProps, toneProps} from '../../props/tone'
@@ -7,13 +14,17 @@ import {ICON_SIZE, type IconSize} from '../../types/Icon'
 import type {PropDef} from '../../types/PropDef'
 import type {Responsive} from '../../types/Responsive'
 
+export type IconComponent =
+  | ComponentType<SVGProps<SVGSVGElement>>
+  | ForwardRefExoticComponent<Omit<SVGProps<SVGSVGElement>, 'ref'> & RefAttributes<SVGSVGElement>>
+
 /** @public */
 export interface IconProps
   extends ComponentProps<'svg'>, Pick<TypographyProps, 'muted'>, MarginProps, ToneProps {
   /**
    * The icon component to render.
    */
-  icon: ComponentType<SVGProps<SVGSVGElement>> | ReactElement<SVGProps<SVGSVGElement>>
+  icon: IconComponent | ReactElement<SVGProps<SVGSVGElement>>
   /**
    * Sets icon size.
    */

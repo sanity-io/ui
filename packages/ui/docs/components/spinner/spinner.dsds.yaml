@@ -70,9 +70,6 @@ sections:
       - id: aria-busy
         level: must
         statement: Set aria-busy='true' on the container that is loading. Remove it when loading completes.
-      - id: role
-        level: must
-        statement: Wrap the Spinner and its label in a container with role='status'. Screen readers announce the loading message when it appears. The role implies aria-live='polite' so the announcement does not cut off the user.
       - id: aria-label
         level: must
         statement: "Spinner ships with a built-in role='status' and aria-label='Loading...', so a bare <Spinner /> is announced by screen readers as 'Loading...' — it is not hidden from assistive technology. Pass your own aria-label to announce a more specific state (for example, 'Loading documents'); it overrides the default."

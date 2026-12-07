@@ -84,13 +84,13 @@ sections:
           - to: shared-foundations#tone-paired-with-second-channel
       - id: text-no-emojis
         level: must-not
-        statement: Never intersperse emojis with text, under any circumstances — not inline mid-sentence, not as a bullet substitute, not as a leading or trailing accent. An emoji inside a Text run is announced by its CLDR name in the middle of the sentence, disrupts line-height and vertical rhythm, and renders differently on every platform. When a visual symbol is required, use Icon beside the Text.
+        statement: Never place an emoji in a Text run, inline or as a bullet, leading or trailing accent. The emoji rule and its reasons are in content guidelines. When a visual symbol is required, use Icon beside the Text.
         checks:
           - kind: discriminative
             href: ../../evals/cases.yaml
             role: classifier
         refines:
-          - to: shared-foundations#no-emojis
+          - to: content-guidelines#no-emojis
         $extensions:
           io.jev:
             type: boolean

@@ -251,7 +251,3 @@ $extensions:
         | `<SomeIcon style={{ color: '...' }} />` | `<Icon icon={SomeIcon} tone="..." />` | Use the `tone` prop with a semantic value. |
         | `<Text muted size={N}><SomeIcon /></Text>` | `<Icon icon={SomeIcon} size={N} muted />` | `muted` is now a first-class prop on Icon. |
         | `<Button><SomeIcon /></Button>` | `<IconButton icon={SomeIcon} />` | Don't wrap Icon in a button — use `IconButton` and pass the icon component to its `icon` prop. |
-
-        ### Breaking changes
-
-        Icon has no breaking changes from v3; it's new in v5. Migrate to Icon at your own pace.

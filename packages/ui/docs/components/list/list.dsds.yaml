@@ -32,7 +32,7 @@ sections:
     framing: how-to-use
     items:
       - level: should
-        statement: Set density on each List.ItemButton row. Use density='compact' in sidebars and panels, and density='loose' for touch-first UIs.
+        statement: Set density on each List.ItemButton row. Use density='regular' (the default) in sidebars and panels, and density='loose' for touch-first UIs. List.ItemButton has no compact density.
       - level: should
         statement: Use `gap` on List to set the space between rows. It takes the Space scale (0–9) or `inherit`. Rows have no spacing of their own.
       - level: should

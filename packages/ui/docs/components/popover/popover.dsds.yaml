@@ -92,8 +92,9 @@ sections:
         statement: The content box has its own padding. Put the content straight inside; a padded wrapper doubles the padding.
       - level: should
         statement: Set portal only when an ancestor clips or misplaces the content.
-      - level: may
-        statement: Nest a Tooltip inside `Popover.Trigger` to attach both to one trigger.
+      - refs:
+          - to: tooltip#nest-inside-popover-trigger
+            rel: same-as
       - level: must-not
         statement: Don't set `popoverTarget` or `aria-expanded` on the trigger by hand. `Popover.Trigger` attaches them when it clones the trigger.
       - level: must-not
@@ -105,7 +106,7 @@ alternatives:
   - to: dialog
     note: Use when the content must block the rest of the page or gate a task
   - to: tooltip
-    note: Use when the floating content is a short, non-interactive label. Nest inside `Popover.Trigger` to share one trigger with a Popover.
+    note: Use when the floating content is a short, non-interactive label. To share one trigger with a Popover, see Tooltip.
   - to: menu
     note: Use when the floating content is a list of contextual actions with menu keyboard behaviour
   - to: list-item-button
