@@ -15,18 +15,9 @@ metadata:
     - text area
     - select
     - validation
-    - accessible name
     - tutorial
     - copy
-    - UX writing
     - placeholder
-    - helper text
-    - error message
-    - empty state
-    - success confirmation
-    - buttons
-    - voice and tone
-    - content tokens
   status:
     status: stable
 sections:

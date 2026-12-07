@@ -8,15 +8,12 @@ metadata:
     - errors
     - messaging
     - copy
-    - accessibility
     - feedback
     - error
     - error message
     - validation
     - field error
-    - tone
     - critical
-    - WCAG
   status:
     status: stable
 sections:

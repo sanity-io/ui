@@ -111,10 +111,10 @@ sections:
             rel: source
       - title: Learn the breakpoint syntax
         description: |-
-          Pass an array with one slot per breakpoint. The rules are in the Responsive arrays section.
+          Pass an array with one slot per breakpoint. Syntax and examples are in the Responsive arrays section.
         refs:
-          - href: ./responsive.breakpoint-array-syntax.tsx
-            rel: source
+          - to: responsive#responsive-array-shape
+            rel: relates-to
       - title: Stack column on mobile, row on desktop
         description: |-
           Change `flexDirection` and `gap` together at each breakpoint.
@@ -181,8 +181,8 @@ sections:
         refs:
           - href: ./responsive.truncate-text.tsx
             rel: source
-          - href: ./responsive.truncate-responsive-lines.tsx
-            rel: source
+          - to: responsive#responsive-array-truncate
+            rel: relates-to
       - title: Keep toolbars from overflowing
         description: |-
           Five labeled buttons overflow at 375px, even with `flexWrap`. On mobile, show icon-only buttons with an `aria-label`, and move secondary actions into a Popover.
