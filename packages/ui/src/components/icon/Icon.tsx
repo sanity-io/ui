@@ -1,9 +1,9 @@
 import clsx from 'clsx'
-import {cloneElement, createElement, isValidElement, type ComponentType, type SVGProps} from 'react'
+import {cloneElement, createElement, isValidElement} from 'react'
 
 import {getProps} from '../../utils/getProps'
 import {suffixClassName} from '../../utils/suffixClassName'
-import {type IconProps, iconProps} from './icon.props'
+import {type IconComponent, type IconProps, iconProps} from './icon.props'
 
 const iconClassName = suffixClassName('sui-Icon')
 
@@ -41,7 +41,7 @@ export function Icon({icon, size = 2, ...props}: IconProps) {
         >
           {iconElement
             ? cloneElement(iconElement, elementProps)
-            : createElement(icon as ComponentType<SVGProps<SVGSVGElement>>, elementProps)}
+            : createElement(icon as IconComponent, elementProps)}
         </span>
       )
     }
@@ -55,7 +55,7 @@ export function Icon({icon, size = 2, ...props}: IconProps) {
 
   return iconElement
     ? cloneElement(iconElement, elementProps)
-    : createElement(icon as ComponentType<SVGProps<SVGSVGElement>>, elementProps)
+    : createElement(icon as IconComponent, elementProps)
 }
 
 export type {IconProps}
