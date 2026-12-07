@@ -245,7 +245,7 @@ catalogs:
       specifier: ^6.7.0
       version: 6.7.0
     tsdown:
-      specifier: ^0.23.7
+      specifier: ^0.23.8
       version: 0.23.8
     typescript:
       specifier: 7.0.2
