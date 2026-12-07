@@ -22,7 +22,7 @@ sections:
     title: When to use
     items:
       - level: should
-        statement: "To confirm an action that completed in the background, for example 'Document published'."
+        statement: To confirm an action that completed in the background, for example 'Document published'.
       - level: should
         statement: To warn about a non-blocking issue. Use `tone="caution"`.
       - level: should
@@ -134,7 +134,8 @@ sections:
       - level: should
         statement: Use specific past-tense titles, such as '3 items deleted', instead of generic ones, such as 'Success'.
       - level: must-not
-        statement: "Using vague titles like 'Success' or 'Error'. Instead: write the action and its result, such as 'Document published' or 'Upload failed. The file exceeds the size limit.'"
+        statement: >-
+          Using vague titles like 'Success' or 'Error'. Instead: write the action and its result, such as 'Document published' or 'Upload failed. The file exceeds the size limit.'
       - level: must-not
         statement: 'Pushing a Toast for every item in a batch. Instead: push one Toast that summarizes the batch.'
       - level: must-not
@@ -184,4 +185,5 @@ traits:
   - traitType: variant
     kind: boolean
     id: closable
-    description: 'Adds a close button that calls `onClose` and removes the toast. The close button is labelled `Dismiss: {title}`. On by default.'
+    description: >-
+      Adds a close button that calls `onClose` and removes the toast. The close button is labelled `Dismiss: {title}`. On by default.
