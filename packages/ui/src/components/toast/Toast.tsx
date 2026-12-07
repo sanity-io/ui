@@ -1,6 +1,6 @@
 import CloseIcon from '@sanity/icons/Close'
 import clsx from 'clsx'
-import {isValidElement, type CSSProperties} from 'react'
+import {isValidElement} from 'react'
 
 import {getProps} from '../../utils/getProps'
 import {suffixClassName} from '../../utils/suffixClassName'
@@ -77,7 +77,7 @@ export function Toast({
         <div
           key={updatedAt}
           className={clsx(progressClassName, 'sui-position-absolute')}
-          style={{'--toast-duration': `${duration}ms`} as CSSProperties}
+          style={{'--toast-duration': `${duration}ms`}}
           data-ui="Toast-Progress"
           aria-hidden
         />
