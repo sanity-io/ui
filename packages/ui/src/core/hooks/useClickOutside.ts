@@ -1,3 +1,5 @@
+import {tombstone} from '../helpers/tombstone'
+
 /**
  * @public
  */
@@ -23,12 +25,6 @@ export type ClickOutsideElements = (HTMLElement | null | (HTMLElement | null)[])
  * return <button ref={buttonRef} />
  * ```
  */
-export function useClickOutside(
-  _listener?: never,
-  _elementsArg?: never,
-  _boundaryElement?: never,
-): never {
-  throw new Error(
-    '`useClickOutside` was removed in @sanity/ui v4. Use `useClickOutsideEvent` instead.',
-  )
-}
+export const useClickOutside = /* @__PURE__ */ tombstone(
+  '`useClickOutside` was removed in @sanity/ui v4. Use `useClickOutsideEvent` instead.',
+)

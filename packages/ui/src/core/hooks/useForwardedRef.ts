@@ -1,3 +1,5 @@
+import {tombstone} from '../helpers/tombstone'
+
 /**
  * @beta
  * @deprecated use `useImperativeHandle` instead
@@ -8,8 +10,6 @@
  * +useImperativeHandle(forwardedRef, () => ref.current)
  * ```
  */
-export function useForwardedRef(_ref?: never): never {
-  throw new Error(
-    '`useForwardedRef` was removed in @sanity/ui v4. Use `useRef` and `useImperativeHandle` instead.',
-  )
-}
+export const useForwardedRef = /* @__PURE__ */ tombstone(
+  '`useForwardedRef` was removed in @sanity/ui v4. Use `useRef` and `useImperativeHandle` instead.',
+)

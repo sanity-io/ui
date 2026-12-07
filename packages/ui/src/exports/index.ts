@@ -1,6 +1,8 @@
 'use client'
 
 // oxlint-disable no-deprecated -- deprecated API members are re-exported for backwards compatibility
+import {type Tombstone, tombstone} from '../core/helpers/tombstone'
+
 // This entry point deliberately avoids `export *` barrels: every member of
 // the public API is re-exported here directly from the module that defines
 // it, keeping module graphs small for bundlers, test runners and runtimes.
@@ -268,109 +270,176 @@ export type {ThemeInput} from '../theme/system/v0/input'
 
 // Tombstones for exports that moved to their own entry points, so that
 // importing the root entry point never references their heavy dependencies
-// (`@floating-ui/react-dom`, `motion`, `react-refractor`). They are
-// type-level only (`declare` emits no JavaScript) and exist so editors and
-// agents can tell where a symbol went.
+// (`@floating-ui/react-dom`, `motion`, `react-refractor`). Every use that
+// TypeScript checks fails with a message that names the new entry point. The
+// components and hooks also throw it when code that is not type checked renders
+// or calls them; a context stand-in can't, so `TooltipDelayGroupContext` has no
+// runtime export and bundlers keep reporting it as missing.
 
 /** @deprecated Moved to `@sanity/ui/autocomplete` */
-export declare const Autocomplete: never
+export const Autocomplete = /* @__PURE__ */ tombstone(
+  '`Autocomplete` moved out of `@sanity/ui` in v4. Import it from `@sanity/ui/autocomplete` instead.',
+)
 /** @deprecated Moved to `@sanity/ui/autocomplete` */
-export type AutocompleteInputChangeMsg = never
+export type AutocompleteInputChangeMsg =
+  Tombstone<'`AutocompleteInputChangeMsg` moved out of `@sanity/ui` in v4. Import it from `@sanity/ui/autocomplete` instead.'> & {}
 /** @deprecated Moved to `@sanity/ui/autocomplete` */
-export type AutocompleteInputFoocusMsg = never
+export type AutocompleteInputFoocusMsg =
+  Tombstone<'`AutocompleteInputFoocusMsg` moved out of `@sanity/ui` in v4. Import it from `@sanity/ui/autocomplete` instead.'> & {}
 /** @deprecated Moved to `@sanity/ui/autocomplete` */
-export type AutocompleteMsg = never
+export type AutocompleteMsg =
+  Tombstone<'`AutocompleteMsg` moved out of `@sanity/ui` in v4. Import it from `@sanity/ui/autocomplete` instead.'> & {}
 /** @deprecated Moved to `@sanity/ui/autocomplete` */
-export type AutocompleteOpenButtonProps = never
+export type AutocompleteOpenButtonProps =
+  Tombstone<'`AutocompleteOpenButtonProps` moved out of `@sanity/ui` in v4. Import it from `@sanity/ui/autocomplete` instead.'> & {}
 /** @deprecated Moved to `@sanity/ui/autocomplete` */
-export type AutocompleteProps = never
+export type AutocompleteProps =
+  Tombstone<'`AutocompleteProps` moved out of `@sanity/ui` in v4. Import it from `@sanity/ui/autocomplete` instead.'> & {}
 /** @deprecated Moved to `@sanity/ui/autocomplete` */
-export type AutocompleteRootBlurMsg = never
+export type AutocompleteRootBlurMsg =
+  Tombstone<'`AutocompleteRootBlurMsg` moved out of `@sanity/ui` in v4. Import it from `@sanity/ui/autocomplete` instead.'> & {}
 /** @deprecated Moved to `@sanity/ui/autocomplete` */
-export type AutocompleteRootClearMsg = never
+export type AutocompleteRootClearMsg =
+  Tombstone<'`AutocompleteRootClearMsg` moved out of `@sanity/ui` in v4. Import it from `@sanity/ui/autocomplete` instead.'> & {}
 /** @deprecated Moved to `@sanity/ui/autocomplete` */
-export type AutocompleteRootEscapeMsg = never
+export type AutocompleteRootEscapeMsg =
+  Tombstone<'`AutocompleteRootEscapeMsg` moved out of `@sanity/ui` in v4. Import it from `@sanity/ui/autocomplete` instead.'> & {}
 /** @deprecated Moved to `@sanity/ui/autocomplete` */
-export type AutocompleteRootOpenMsg = never
+export type AutocompleteRootOpenMsg =
+  Tombstone<'`AutocompleteRootOpenMsg` moved out of `@sanity/ui` in v4. Import it from `@sanity/ui/autocomplete` instead.'> & {}
 /** @deprecated Moved to `@sanity/ui/autocomplete` */
-export type AutocompleteRootSetActiveValueMsg = never
+export type AutocompleteRootSetActiveValueMsg =
+  Tombstone<'`AutocompleteRootSetActiveValueMsg` moved out of `@sanity/ui` in v4. Import it from `@sanity/ui/autocomplete` instead.'> & {}
 /** @deprecated Moved to `@sanity/ui/autocomplete` */
-export type AutocompleteRootSetListFocusedMsg = never
+export type AutocompleteRootSetListFocusedMsg =
+  Tombstone<'`AutocompleteRootSetListFocusedMsg` moved out of `@sanity/ui` in v4. Import it from `@sanity/ui/autocomplete` instead.'> & {}
 /** @deprecated Moved to `@sanity/ui/autocomplete` */
-export type AutocompleteState = never
+export type AutocompleteState =
+  Tombstone<'`AutocompleteState` moved out of `@sanity/ui` in v4. Import it from `@sanity/ui/autocomplete` instead.'> & {}
 /** @deprecated Moved to `@sanity/ui/autocomplete` */
-export type AutocompleteValueChangeMsg = never
+export type AutocompleteValueChangeMsg =
+  Tombstone<'`AutocompleteValueChangeMsg` moved out of `@sanity/ui` in v4. Import it from `@sanity/ui/autocomplete` instead.'> & {}
 /** @deprecated Moved to `@sanity/ui/autocomplete` */
-export type BaseAutocompleteOption = never
+export type BaseAutocompleteOption =
+  Tombstone<'`BaseAutocompleteOption` moved out of `@sanity/ui` in v4. Import it from `@sanity/ui/autocomplete` instead.'> & {}
 /** @deprecated Moved to `@sanity/ui/breadcrumbs` */
-export declare const Breadcrumbs: never
+export const Breadcrumbs = /* @__PURE__ */ tombstone(
+  '`Breadcrumbs` moved out of `@sanity/ui` in v4. Import it from `@sanity/ui/breadcrumbs` instead.',
+)
 /** @deprecated Moved to `@sanity/ui/breadcrumbs` */
-export type BreadcrumbsProps = never
+export type BreadcrumbsProps =
+  Tombstone<'`BreadcrumbsProps` moved out of `@sanity/ui` in v4. Import it from `@sanity/ui/breadcrumbs` instead.'> & {}
 /** @deprecated Moved to `@sanity/ui/code` */
-export declare const Code: never
+export const Code = /* @__PURE__ */ tombstone(
+  '`Code` moved out of `@sanity/ui` in v4. Import it from `@sanity/ui/code` instead.',
+)
 /** @deprecated Moved to `@sanity/ui/code` */
-export type CodeOwnProps = never
+export type CodeOwnProps =
+  Tombstone<'`CodeOwnProps` moved out of `@sanity/ui` in v4. Import it from `@sanity/ui/code` instead.'> & {}
 /** @deprecated Moved to `@sanity/ui/code` */
-export type CodeProps = never
+export type CodeProps =
+  Tombstone<'`CodeProps` moved out of `@sanity/ui` in v4. Import it from `@sanity/ui/code` instead.'> & {}
 /** @deprecated Moved to `@sanity/ui/menu` */
-export declare const Menu: never
+export const Menu = /* @__PURE__ */ tombstone(
+  '`Menu` moved out of `@sanity/ui` in v4. Import it from `@sanity/ui/menu` instead.',
+)
 /** @deprecated Moved to `@sanity/ui/menu` */
-export declare const MenuButton: never
+export const MenuButton = /* @__PURE__ */ tombstone(
+  '`MenuButton` moved out of `@sanity/ui` in v4. Import it from `@sanity/ui/menu` instead.',
+)
 /** @deprecated Moved to `@sanity/ui/menu` */
-export type MenuButtonProps = never
+export type MenuButtonProps =
+  Tombstone<'`MenuButtonProps` moved out of `@sanity/ui` in v4. Import it from `@sanity/ui/menu` instead.'> & {}
 /** @deprecated Moved to `@sanity/ui/menu` */
-export declare const MenuDivider: never
+export const MenuDivider = /* @__PURE__ */ tombstone(
+  '`MenuDivider` moved out of `@sanity/ui` in v4. Import it from `@sanity/ui/menu` instead.',
+)
 /** @deprecated Moved to `@sanity/ui/menu` */
-export type MenuDividerProps = never
+export type MenuDividerProps =
+  Tombstone<'`MenuDividerProps` moved out of `@sanity/ui` in v4. Import it from `@sanity/ui/menu` instead.'> & {}
 /** @deprecated Moved to `@sanity/ui/menu` */
-export declare const MenuGroup: never
+export const MenuGroup = /* @__PURE__ */ tombstone(
+  '`MenuGroup` moved out of `@sanity/ui` in v4. Import it from `@sanity/ui/menu` instead.',
+)
 /** @deprecated Moved to `@sanity/ui/menu` */
-export type MenuGroupOwnProps = never
+export type MenuGroupOwnProps =
+  Tombstone<'`MenuGroupOwnProps` moved out of `@sanity/ui` in v4. Import it from `@sanity/ui/menu` instead.'> & {}
 /** @deprecated Moved to `@sanity/ui/menu` */
-export type MenuGroupProps = never
+export type MenuGroupProps =
+  Tombstone<'`MenuGroupProps` moved out of `@sanity/ui` in v4. Import it from `@sanity/ui/menu` instead.'> & {}
 /** @deprecated Moved to `@sanity/ui/menu` */
-export declare const MenuItem: never
+export const MenuItem = /* @__PURE__ */ tombstone(
+  '`MenuItem` moved out of `@sanity/ui` in v4. Import it from `@sanity/ui/menu` instead.',
+)
 /** @deprecated Moved to `@sanity/ui/menu` */
-export type MenuItemOwnProps = never
+export type MenuItemOwnProps =
+  Tombstone<'`MenuItemOwnProps` moved out of `@sanity/ui` in v4. Import it from `@sanity/ui/menu` instead.'> & {}
 /** @deprecated Moved to `@sanity/ui/menu` */
-export type MenuItemProps = never
+export type MenuItemProps =
+  Tombstone<'`MenuItemProps` moved out of `@sanity/ui` in v4. Import it from `@sanity/ui/menu` instead.'> & {}
 /** @deprecated Moved to `@sanity/ui/menu` */
-export type MenuProps = never
+export type MenuProps =
+  Tombstone<'`MenuProps` moved out of `@sanity/ui` in v4. Import it from `@sanity/ui/menu` instead.'> & {}
 /** @deprecated Moved to `@sanity/ui/popover` */
-export declare const Popover: never
+export const Popover = /* @__PURE__ */ tombstone(
+  '`Popover` moved out of `@sanity/ui` in v4. Import it from `@sanity/ui/popover` instead.',
+)
 /** @deprecated Moved to `@sanity/ui/popover` */
-export type PopoverMargins = never
+export type PopoverMargins =
+  Tombstone<'`PopoverMargins` moved out of `@sanity/ui` in v4. Import it from `@sanity/ui/popover` instead.'> & {}
 /** @deprecated Moved to `@sanity/ui/popover` */
-export type PopoverProps = never
+export type PopoverProps =
+  Tombstone<'`PopoverProps` moved out of `@sanity/ui` in v4. Import it from `@sanity/ui/popover` instead.'> & {}
 /** @deprecated Moved to `@sanity/ui/popover` */
-export type PopoverUpdateCallback = never
+export type PopoverUpdateCallback =
+  Tombstone<'`PopoverUpdateCallback` moved out of `@sanity/ui` in v4. Import it from `@sanity/ui/popover` instead.'> & {}
 /** @deprecated Moved to `@sanity/ui/popover` */
-export type PopoverWidth = never
+export type PopoverWidth =
+  Tombstone<'`PopoverWidth` moved out of `@sanity/ui` in v4. Import it from `@sanity/ui/popover` instead.'> & {}
 /** @deprecated Moved to `@sanity/ui/toast` */
-export declare const Toast: never
+export const Toast = /* @__PURE__ */ tombstone(
+  '`Toast` moved out of `@sanity/ui` in v4. Import it from `@sanity/ui/toast` instead.',
+)
 /** @deprecated Moved to `@sanity/ui/toast` */
-export type ToastContextValue = never
+export type ToastContextValue =
+  Tombstone<'`ToastContextValue` moved out of `@sanity/ui` in v4. Import it from `@sanity/ui/toast` instead.'> & {}
 /** @deprecated Moved to `@sanity/ui/toast` */
-export type ToastParams = never
+export type ToastParams =
+  Tombstone<'`ToastParams` moved out of `@sanity/ui` in v4. Import it from `@sanity/ui/toast` instead.'> & {}
 /** @deprecated Moved to `@sanity/ui/toast` */
-export type ToastProps = never
+export type ToastProps =
+  Tombstone<'`ToastProps` moved out of `@sanity/ui` in v4. Import it from `@sanity/ui/toast` instead.'> & {}
 /** @deprecated Moved to `@sanity/ui/toast` */
-export declare const ToastProvider: never
+export const ToastProvider = /* @__PURE__ */ tombstone(
+  '`ToastProvider` moved out of `@sanity/ui` in v4. Import it from `@sanity/ui/toast` instead.',
+)
 /** @deprecated Moved to `@sanity/ui/toast` */
-export type ToastProviderProps = never
+export type ToastProviderProps =
+  Tombstone<'`ToastProviderProps` moved out of `@sanity/ui` in v4. Import it from `@sanity/ui/toast` instead.'> & {}
 /** @deprecated Moved to `@sanity/ui/toast` */
-export declare const useToast: never
+export const useToast = /* @__PURE__ */ tombstone(
+  '`useToast` moved out of `@sanity/ui` in v4. Import it from `@sanity/ui/toast` instead.',
+)
 /** @deprecated Moved to `@sanity/ui/tooltip` */
-export declare const Tooltip: never
+export const Tooltip = /* @__PURE__ */ tombstone(
+  '`Tooltip` moved out of `@sanity/ui` in v4. Import it from `@sanity/ui/tooltip` instead.',
+)
 /** @deprecated Moved to `@sanity/ui/tooltip` */
-export declare const TooltipDelayGroupContext: never
+export declare const TooltipDelayGroupContext: Tombstone<'`TooltipDelayGroupContext` moved out of `@sanity/ui` in v4. Import it from `@sanity/ui/tooltip` instead.'>
 /** @deprecated Moved to `@sanity/ui/tooltip` */
-export type TooltipDelayGroupContextValue = never
+export type TooltipDelayGroupContextValue =
+  Tombstone<'`TooltipDelayGroupContextValue` moved out of `@sanity/ui` in v4. Import it from `@sanity/ui/tooltip` instead.'> & {}
 /** @deprecated Moved to `@sanity/ui/tooltip` */
-export declare const TooltipDelayGroupProvider: never
+export const TooltipDelayGroupProvider = /* @__PURE__ */ tombstone(
+  '`TooltipDelayGroupProvider` moved out of `@sanity/ui` in v4. Import it from `@sanity/ui/tooltip` instead.',
+)
 /** @deprecated Moved to `@sanity/ui/tooltip` */
-export type TooltipDelayGroupProviderProps = never
+export type TooltipDelayGroupProviderProps =
+  Tombstone<'`TooltipDelayGroupProviderProps` moved out of `@sanity/ui` in v4. Import it from `@sanity/ui/tooltip` instead.'> & {}
 /** @deprecated Moved to `@sanity/ui/tooltip` */
-export type TooltipProps = never
+export type TooltipProps =
+  Tombstone<'`TooltipProps` moved out of `@sanity/ui` in v4. Import it from `@sanity/ui/tooltip` instead.'> & {}
 /** @deprecated Moved to `@sanity/ui/tooltip` */
-export declare const useTooltipDelayGroup: never
+export const useTooltipDelayGroup = /* @__PURE__ */ tombstone(
+  '`useTooltipDelayGroup` moved out of `@sanity/ui` in v4. Import it from `@sanity/ui/tooltip` instead.',
+)
