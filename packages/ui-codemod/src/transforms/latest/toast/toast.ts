@@ -5,11 +5,9 @@ import {
   type Collection,
   type FileInfo,
   type JSCodeshift,
-  type Node,
   type ObjectExpression,
 } from 'jscodeshift'
 
-import type {AnyExpression} from '../../../types/AnyExpression'
 import type {BaseOptions} from '../../../types/BaseOptions'
 import {getComponentLocalNames} from '../../../utils/getComponentLocalNames'
 import {getHookResultUsages} from '../../../utils/getHookResultUsages'
@@ -20,40 +18,6 @@ import {transformAttributes} from '../../../utils/transformAttributes'
 import {transformComponent} from '../../../utils/transformComponent'
 import {DEFAULT_UI_PACKAGE, transformImport} from '../../../utils/transformImport'
 import {TOAST_PROVIDER_MODS, TOAST_STATUS_TO_TONE, TOAST_WARNINGS} from './toast.mods'
-
-type PropertyNode = Node & {
-  type: 'ObjectProperty' | 'Property'
-  key: Node & {name?: string; value?: unknown}
-  value: AnyExpression
-  computed?: boolean
-  shorthand?: boolean
-}
-
-function isProperty(node: Node): node is PropertyNode {
-  return node.type === 'ObjectProperty' || node.type === 'Property'
-}
-
-function getPropertyKey(property: PropertyNode): string | null {
-  if (property.computed) {
-    return null
-  }
-
-  if (property.key.type === 'Identifier') {
-    return property.key.name ?? null
-  }
-
-  if (property.key.type === 'StringLiteral' || property.key.type === 'Literal') {
-    return typeof property.key.value === 'string' ? property.key.value : null
-  }
-
-  return null
-}
-
-function isNumber(node: Node, value: number): boolean {
-  const literal = node as Node & {value?: unknown}
-
-  return (node.type === 'NumericLiteral' || node.type === 'Literal') && literal.value === value
-}
 
 /**
  * Applies the v5 changes to the object literal passed to `push()`.
@@ -82,16 +46,22 @@ function transformPushArgument(j: JSCodeshift, callPath: ASTPath<CallExpression>
   }
 
   arg.properties.forEach((property, index) => {
-    if (property.type === 'SpreadElement' || property.type === 'SpreadProperty') {
+    if (j.SpreadElement.check(property)) {
       hasSpread = true
       return
     }
 
-    if (!isProperty(property)) {
+    // Only plain keys such as `status: …`. The command parses with Babel ('tsx'), so
+    // properties are ObjectProperty nodes. A quoted or computed key is left as it is.
+    if (
+      !j.ObjectProperty.check(property) ||
+      property.computed ||
+      property.key.type !== 'Identifier'
+    ) {
       return
     }
 
-    const key = getPropertyKey(property)
+    const key = property.key.name
 
     if (key === 'status') {
       // `status` is now `tone`, with new values
@@ -131,7 +101,11 @@ function transformPushArgument(j: JSCodeshift, callPath: ASTPath<CallExpression>
       return
     }
 
-    if (key === 'duration' && isNumber(property.value, 0.01)) {
+    if (
+      key === 'duration' &&
+      j.NumericLiteral.check(property.value) &&
+      property.value.value === 0.01
+    ) {
       warn(TOAST_WARNINGS.instantDismiss)
     }
   })

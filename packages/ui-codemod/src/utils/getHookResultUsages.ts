@@ -1,6 +1,6 @@
 import type {API, ASTPath, MemberExpression, Node} from 'jscodeshift'
 
-/** A property read on the hook's result, for example `useToast().push` or `toast.push`. */
+/** A property read on a variable that holds the hook's result, for example `toast.push`. */
 export interface HookMemberAccess {
   property: string
   path: ASTPath<MemberExpression>
@@ -51,7 +51,6 @@ function getScopePath(j: API['jscodeshift'], path: ASTPath): ASTPath {
 
 /**
  * Finds how the results of calls to a hook are used, for each of the hook's local names:
- * - `hook().prop`
  * - `const result = hook()`, then `result.prop`
  * - `const {prop} = hook()` and `const {prop: alias} = hook()`
  *
@@ -76,17 +75,6 @@ export function getHookResultUsages(
     }
 
     const parent = callPath.parentPath as ASTPath
-
-    // hook().prop
-    if (j.MemberExpression.check(parent.node) && parent.node.object === callPath.node) {
-      const property = getMemberPropertyName(parent.node)
-
-      if (property) {
-        usages.memberAccesses.push({property, path: parent as ASTPath<MemberExpression>})
-      }
-
-      return
-    }
 
     if (!j.VariableDeclarator.check(parent.node) || parent.node.init !== callPath.node) {
       return

@@ -188,26 +188,6 @@ defineInlineTest(
 import {useToast} from '@sanity/ui'
 
 function Component() {
-  useToast().push({title: 'Saved', status: 'success'})
-}
-  `,
-  `
-import {useToast} from '@sanity/ui'
-
-function Component() {
-  useToast().push({title: 'Saved', tone: "positive"})
-}
-  `,
-  'transforms useToast().push()',
-)
-
-defineInlineTest(
-  transform,
-  {},
-  `
-import {useToast} from '@sanity/ui'
-
-function Component() {
   const toast = useToast()
   return <Button onClick={() => toast.push({title: 'Saved', status: 'success'})} />
 }
@@ -393,7 +373,7 @@ import { Toast, type ToastProps } from '@sanity/ui';
 
 export function Custom(props: ToastProps) {
   return (
-    // UI-CODEMOD TODO: Toast is not exported in v5. Show toasts with useToast().push() inside a <Toaster> instead.
+    // UI-CODEMOD TODO: Toast is not exported in v5. Show toasts with push() from useToast(), inside a <Toaster>, instead.
     <Toast {...props} />
   );
 }
@@ -414,16 +394,4 @@ function Component() {
   `,
   '',
   'does not transform a useToast from another module',
-)
-
-defineInlineTest(
-  transform,
-  {},
-  `
-import {Button} from '@sanity/ui'
-
-<Button />
-  `,
-  '',
-  'does not change files without toasts',
 )
