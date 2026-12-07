@@ -92,13 +92,9 @@ sections:
           io.jev:
             type: boolean
       - id: flex-reverse-order
-        level: must-not
-        statement: Don't use row-reverse or column-reverse to change sort order — these only change visual order, not tab order. When a reverse direction is used, the DOM order of child elements must still match the intended reading and tab order.
-        example:
-          title: How to satisfy this
-          description: Tab through the Flex container using only the keyboard and confirm focus moves in the same sequence a sighted user would read the content. Inspect the DOM in browser DevTools and verify the source order of children reflects the correct reading sequence, not the reversed visual sequence.
-        checks:
-          - kind: manual
+        refs:
+          - to: semantics#dom-order-is-reading-order
+            rel: same-as
       - id: flex-no-onclick
         level: must-not
         statement: 'Flex carries no `onClick` handler; it is a layout element, not an interactive one. Use Button for interactive surfaces.'
@@ -145,8 +141,9 @@ sections:
       - refs:
           - to: shared-foundations#layout-primitive-as-not-behavioral
             rel: same-as
-      - level: must-not
-        statement: 'Do not use `flex-direction: row-reverse` or `flex-direction: column-reverse` when children contain content users interact with or read. Do not use CSS `order` on Flex children. Screen readers and keyboard follow DOM order, not visual order (WCAG 1.3.2 A, WCAG 2.4.3 A). If visual reordering cannot be avoided, confirm the DOM order produces a logical reading sequence.'
+      - refs:
+          - to: semantics#dom-order-is-reading-order
+            rel: same-as
   - kind: examples
     for: agent
     items:

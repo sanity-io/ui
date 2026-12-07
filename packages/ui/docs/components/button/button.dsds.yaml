@@ -97,7 +97,7 @@ sections:
           - to: accessibility-guidelines#disabled-control-no-tooltip
       - id: text-label-required
         level: must-not
-        statement: Don't use Button without a text label. Button relies on the text label to describe its purpose. Use IconButton in cases where the icon is the only visual indicator.
+        statement: Don't use Button with only an icon and no `text`. Use IconButton for an icon-only control, and give it an `aria-label`. Button relies on its text label to describe its purpose.
       - level: must
         statement: Button defaults to `type="button"`. To submit a form, set `type="submit"` explicitly.
       - level: must-not
@@ -162,6 +162,9 @@ sections:
       - refs:
           - to: content-guidelines#sentence-case-all-system-set
             rel: same-as
+      - id: confirm-button-names-action
+        level: must
+        statement: 'A confirm button names the action it performs, and its consequence once that is known, such as "Delete 3 items" or "Delete (3 refs)." Don''t use a bare "Confirm." Confirm buttons in dialogs and popovers follow this rule.'
   - kind: definitions
     for: all
     title: Content

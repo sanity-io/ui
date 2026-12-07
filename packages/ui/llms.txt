@@ -64,7 +64,7 @@ Each document is a DSDS file, written as YAML. Its `guidelines` carry a level: `
 - [VisuallyHidden](docs/components/visually-hidden/visually-hidden.dsds.yaml): Hides content from sighted users while keeping it in the accessibility tree.
 
 - [SearchInput](docs/components/search-input/search-input.dsds.yaml): A single-line search field with a search icon, a clear button and a loading state.
-- [Toast](docs/components/toast/toast.dsds.yaml): Used to show brief status messages about completed actions, warnings, or errors.
+- [Toast](docs/components/toast/toast.dsds.yaml): The message pattern for brief status feedback. Toast is not an export. Render a Toaster once and push toasts with useToast. Toasts stack in the corner of the page and close themselves unless told to stay open.
 
 ## Patterns
 

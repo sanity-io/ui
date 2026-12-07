@@ -78,8 +78,9 @@ sections:
         statement: There is no disabled prop. To suppress a tooltip conditionally, render the trigger with or without the Tooltip wrapper.
       - level: should
         statement: Set portal only when an ancestor clips or misplaces the label.
-      - level: may
-        statement: Nest a Tooltip inside `Popover.Trigger` to attach both to one trigger.
+      - id: nest-inside-popover-trigger
+        level: may
+        statement: Nest a Tooltip inside `Popover.Trigger` to attach both to one trigger. This is the canonical rule for sharing a trigger between a Tooltip and a Popover.
       - refs:
           - to: tooltip#no-tooltip-on-disabled
             rel: same-as
