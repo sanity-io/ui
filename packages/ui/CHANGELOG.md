@@ -1,5 +1,11 @@
 # @sanity/ui
 
+## 4.4.15
+
+### Patch Changes
+
+- [#3451](https://github.com/sanity-io/ui/pull/3451) [`40ed311`](https://github.com/sanity-io/ui/commit/40ed311e3aeb13e01973b902ab00f334ae99f9b6) Thanks [@stipsan](https://github.com/stipsan)! - fix(deps): update dependency motion to ^15.0.1
+
 ## 4.4.14
 
 ### Patch Changes
