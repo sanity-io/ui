@@ -5,17 +5,11 @@ description: Sorting or ordering a group of items.
 metadata:
   status:
     status: stable
+  group: icon
   aliases:
     - Order
     - Arrange
     - Organize
-refs:
-  - href: https://github.com/sanity-io/icons/blob/main/packages/icons/src/sort.svg
-    rel: source
-$extensions:
-  com.sanity.ui:
-    iconOf: icons
-    described: true
 sections:
   - kind: guidelines
     for: all
@@ -36,5 +30,3 @@ sections:
           - to: icon-filter
       - level: should-not
         statement: To indicate a transfer of information. Use TransferIcon instead.
-        alternatives:
-          - to: icon-transfer

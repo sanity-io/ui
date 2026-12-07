@@ -1,4 +1,4 @@
-schemaVersion: '0.23.2'
+schemaVersion: '0.25.0'
 name: Sanity UI
 entries:
   - kind: token
@@ -9,9 +9,9 @@ entries:
       status:
         status: stable
       group: color
-    tokenType: color
     source:
       href: ./dtcg/json/color.tokens.json#gray-50
+    tokenType: color
   - kind: token
     id: gray-100
     name: gray-100
@@ -20,9 +20,9 @@ entries:
       status:
         status: stable
       group: color
-    tokenType: color
     source:
       href: ./dtcg/json/color.tokens.json#gray-100
+    tokenType: color
   - kind: token
     id: gray-200
     name: gray-200
@@ -31,9 +31,9 @@ entries:
       status:
         status: stable
       group: color
-    tokenType: color
     source:
       href: ./dtcg/json/color.tokens.json#gray-200
+    tokenType: color
   - kind: token
     id: gray-300
     name: gray-300
@@ -42,9 +42,9 @@ entries:
       status:
         status: stable
       group: color
-    tokenType: color
     source:
       href: ./dtcg/json/color.tokens.json#gray-300
+    tokenType: color
   - kind: token
     id: gray-400
     name: gray-400
@@ -53,9 +53,9 @@ entries:
       status:
         status: stable
       group: color
-    tokenType: color
     source:
       href: ./dtcg/json/color.tokens.json#gray-400
+    tokenType: color
   - kind: token
     id: gray-500
     name: gray-500
@@ -64,9 +64,9 @@ entries:
       status:
         status: stable
       group: color
-    tokenType: color
     source:
       href: ./dtcg/json/color.tokens.json#gray-500
+    tokenType: color
   - kind: token
     id: gray-600
     name: gray-600
@@ -75,9 +75,9 @@ entries:
       status:
         status: stable
       group: color
-    tokenType: color
     source:
       href: ./dtcg/json/color.tokens.json#gray-600
+    tokenType: color
   - kind: token
     id: gray-700
     name: gray-700
@@ -86,9 +86,9 @@ entries:
       status:
         status: stable
       group: color
-    tokenType: color
     source:
       href: ./dtcg/json/color.tokens.json#gray-700
+    tokenType: color
   - kind: token
     id: gray-800
     name: gray-800
@@ -97,9 +97,9 @@ entries:
       status:
         status: stable
       group: color
-    tokenType: color
     source:
       href: ./dtcg/json/color.tokens.json#gray-800
+    tokenType: color
   - kind: token
     id: gray-900
     name: gray-900
@@ -108,9 +108,9 @@ entries:
       status:
         status: stable
       group: color
-    tokenType: color
     source:
       href: ./dtcg/json/color.tokens.json#gray-900
+    tokenType: color
   - kind: token
     id: gray-950
     name: gray-950
@@ -119,9 +119,9 @@ entries:
       status:
         status: stable
       group: color
-    tokenType: color
     source:
       href: ./dtcg/json/color.tokens.json#gray-950
+    tokenType: color
   - kind: token
     id: blue-50
     name: blue-50
@@ -130,9 +130,9 @@ entries:
       status:
         status: stable
       group: color
-    tokenType: color
     source:
       href: ./dtcg/json/color.tokens.json#blue-50
+    tokenType: color
   - kind: token
     id: blue-100
     name: blue-100
@@ -141,9 +141,9 @@ entries:
       status:
         status: stable
       group: color
-    tokenType: color
     source:
       href: ./dtcg/json/color.tokens.json#blue-100
+    tokenType: color
   - kind: token
     id: blue-200
     name: blue-200
@@ -152,9 +152,9 @@ entries:
       status:
         status: stable
       group: color
-    tokenType: color
     source:
       href: ./dtcg/json/color.tokens.json#blue-200
+    tokenType: color
   - kind: token
     id: blue-300
     name: blue-300
@@ -163,9 +163,9 @@ entries:
       status:
         status: stable
       group: color
-    tokenType: color
     source:
       href: ./dtcg/json/color.tokens.json#blue-300
+    tokenType: color
   - kind: token
     id: blue-400
     name: blue-400
@@ -174,9 +174,9 @@ entries:
       status:
         status: stable
       group: color
-    tokenType: color
     source:
       href: ./dtcg/json/color.tokens.json#blue-400
+    tokenType: color
   - kind: token
     id: blue-500
     name: blue-500
@@ -185,9 +185,9 @@ entries:
       status:
         status: stable
       group: color
-    tokenType: color
     source:
       href: ./dtcg/json/color.tokens.json#blue-500
+    tokenType: color
   - kind: token
     id: blue-600
     name: blue-600
@@ -196,9 +196,9 @@ entries:
       status:
         status: stable
       group: color
-    tokenType: color
     source:
       href: ./dtcg/json/color.tokens.json#blue-600
+    tokenType: color
   - kind: token
     id: blue-700
     name: blue-700
@@ -207,9 +207,9 @@ entries:
       status:
         status: stable
       group: color
-    tokenType: color
     source:
       href: ./dtcg/json/color.tokens.json#blue-700
+    tokenType: color
   - kind: token
     id: blue-800
     name: blue-800
@@ -218,9 +218,9 @@ entries:
       status:
         status: stable
       group: color
-    tokenType: color
     source:
       href: ./dtcg/json/color.tokens.json#blue-800
+    tokenType: color
   - kind: token
     id: blue-900
     name: blue-900
@@ -229,9 +229,9 @@ entries:
       status:
         status: stable
       group: color
-    tokenType: color
     source:
       href: ./dtcg/json/color.tokens.json#blue-900
+    tokenType: color
   - kind: token
     id: blue-950
     name: blue-950
@@ -240,9 +240,9 @@ entries:
       status:
         status: stable
       group: color
-    tokenType: color
     source:
       href: ./dtcg/json/color.tokens.json#blue-950
+    tokenType: color
   - kind: token
     id: purple-50
     name: purple-50
@@ -251,9 +251,9 @@ entries:
       status:
         status: stable
       group: color
-    tokenType: color
     source:
       href: ./dtcg/json/color.tokens.json#purple-50
+    tokenType: color
   - kind: token
     id: purple-100
     name: purple-100
@@ -262,9 +262,9 @@ entries:
       status:
         status: stable
       group: color
-    tokenType: color
     source:
       href: ./dtcg/json/color.tokens.json#purple-100
+    tokenType: color
   - kind: token
     id: purple-200
     name: purple-200
@@ -273,9 +273,9 @@ entries:
       status:
         status: stable
       group: color
-    tokenType: color
     source:
       href: ./dtcg/json/color.tokens.json#purple-200
+    tokenType: color
   - kind: token
     id: purple-300
     name: purple-300
@@ -284,9 +284,9 @@ entries:
       status:
         status: stable
       group: color
-    tokenType: color
     source:
       href: ./dtcg/json/color.tokens.json#purple-300
+    tokenType: color
   - kind: token
     id: purple-400
     name: purple-400
@@ -295,9 +295,9 @@ entries:
       status:
         status: stable
       group: color
-    tokenType: color
     source:
       href: ./dtcg/json/color.tokens.json#purple-400
+    tokenType: color
   - kind: token
     id: purple-500
     name: purple-500
@@ -306,9 +306,9 @@ entries:
       status:
         status: stable
       group: color
-    tokenType: color
     source:
       href: ./dtcg/json/color.tokens.json#purple-500
+    tokenType: color
   - kind: token
     id: purple-600
     name: purple-600
@@ -317,9 +317,9 @@ entries:
       status:
         status: stable
       group: color
-    tokenType: color
     source:
       href: ./dtcg/json/color.tokens.json#purple-600
+    tokenType: color
   - kind: token
     id: purple-700
     name: purple-700
@@ -328,9 +328,9 @@ entries:
       status:
         status: stable
       group: color
-    tokenType: color
     source:
       href: ./dtcg/json/color.tokens.json#purple-700
+    tokenType: color
   - kind: token
     id: purple-800
     name: purple-800
@@ -339,9 +339,9 @@ entries:
       status:
         status: stable
       group: color
-    tokenType: color
     source:
       href: ./dtcg/json/color.tokens.json#purple-800
+    tokenType: color
   - kind: token
     id: purple-900
     name: purple-900
@@ -350,9 +350,9 @@ entries:
       status:
         status: stable
       group: color
-    tokenType: color
     source:
       href: ./dtcg/json/color.tokens.json#purple-900
+    tokenType: color
   - kind: token
     id: purple-950
     name: purple-950
@@ -361,9 +361,9 @@ entries:
       status:
         status: stable
       group: color
-    tokenType: color
     source:
       href: ./dtcg/json/color.tokens.json#purple-950
+    tokenType: color
   - kind: token
     id: magenta-50
     name: magenta-50
@@ -372,9 +372,9 @@ entries:
       status:
         status: stable
       group: color
-    tokenType: color
     source:
       href: ./dtcg/json/color.tokens.json#magenta-50
+    tokenType: color
   - kind: token
     id: magenta-100
     name: magenta-100
@@ -383,9 +383,9 @@ entries:
       status:
         status: stable
       group: color
-    tokenType: color
     source:
       href: ./dtcg/json/color.tokens.json#magenta-100
+    tokenType: color
   - kind: token
     id: magenta-200
     name: magenta-200
@@ -394,9 +394,9 @@ entries:
       status:
         status: stable
       group: color
-    tokenType: color
     source:
       href: ./dtcg/json/color.tokens.json#magenta-200
+    tokenType: color
   - kind: token
     id: magenta-300
     name: magenta-300
@@ -405,9 +405,9 @@ entries:
       status:
         status: stable
       group: color
-    tokenType: color
     source:
       href: ./dtcg/json/color.tokens.json#magenta-300
+    tokenType: color
   - kind: token
     id: magenta-400
     name: magenta-400
@@ -416,9 +416,9 @@ entries:
       status:
         status: stable
       group: color
-    tokenType: color
     source:
       href: ./dtcg/json/color.tokens.json#magenta-400
+    tokenType: color
   - kind: token
     id: magenta-500
     name: magenta-500
@@ -427,9 +427,9 @@ entries:
       status:
         status: stable
       group: color
-    tokenType: color
     source:
       href: ./dtcg/json/color.tokens.json#magenta-500
+    tokenType: color
   - kind: token
     id: magenta-600
     name: magenta-600
@@ -438,9 +438,9 @@ entries:
       status:
         status: stable
       group: color
-    tokenType: color
     source:
       href: ./dtcg/json/color.tokens.json#magenta-600
+    tokenType: color
   - kind: token
     id: magenta-700
     name: magenta-700
@@ -449,9 +449,9 @@ entries:
       status:
         status: stable
       group: color
-    tokenType: color
     source:
       href: ./dtcg/json/color.tokens.json#magenta-700
+    tokenType: color
   - kind: token
     id: magenta-800
     name: magenta-800
@@ -460,9 +460,9 @@ entries:
       status:
         status: stable
       group: color
-    tokenType: color
     source:
       href: ./dtcg/json/color.tokens.json#magenta-800
+    tokenType: color
   - kind: token
     id: magenta-900
     name: magenta-900
@@ -471,9 +471,9 @@ entries:
       status:
         status: stable
       group: color
-    tokenType: color
     source:
       href: ./dtcg/json/color.tokens.json#magenta-900
+    tokenType: color
   - kind: token
     id: magenta-950
     name: magenta-950
@@ -482,9 +482,9 @@ entries:
       status:
         status: stable
       group: color
-    tokenType: color
     source:
       href: ./dtcg/json/color.tokens.json#magenta-950
+    tokenType: color
   - kind: token
     id: red-50
     name: red-50
@@ -493,9 +493,9 @@ entries:
       status:
         status: stable
       group: color
-    tokenType: color
     source:
       href: ./dtcg/json/color.tokens.json#red-50
+    tokenType: color
   - kind: token
     id: red-100
     name: red-100
@@ -504,9 +504,9 @@ entries:
       status:
         status: stable
       group: color
-    tokenType: color
     source:
       href: ./dtcg/json/color.tokens.json#red-100
+    tokenType: color
   - kind: token
     id: red-200
     name: red-200
@@ -515,9 +515,9 @@ entries:
       status:
         status: stable
       group: color
-    tokenType: color
     source:
       href: ./dtcg/json/color.tokens.json#red-200
+    tokenType: color
   - kind: token
     id: red-300
     name: red-300
@@ -526,9 +526,9 @@ entries:
       status:
         status: stable
       group: color
-    tokenType: color
     source:
       href: ./dtcg/json/color.tokens.json#red-300
+    tokenType: color
   - kind: token
     id: red-400
     name: red-400
@@ -537,9 +537,9 @@ entries:
       status:
         status: stable
       group: color
-    tokenType: color
     source:
       href: ./dtcg/json/color.tokens.json#red-400
+    tokenType: color
   - kind: token
     id: red-500
     name: red-500
@@ -548,9 +548,9 @@ entries:
       status:
         status: stable
       group: color
-    tokenType: color
     source:
       href: ./dtcg/json/color.tokens.json#red-500
+    tokenType: color
   - kind: token
     id: red-600
     name: red-600
@@ -559,9 +559,9 @@ entries:
       status:
         status: stable
       group: color
-    tokenType: color
     source:
       href: ./dtcg/json/color.tokens.json#red-600
+    tokenType: color
   - kind: token
     id: red-700
     name: red-700
@@ -570,9 +570,9 @@ entries:
       status:
         status: stable
       group: color
-    tokenType: color
     source:
       href: ./dtcg/json/color.tokens.json#red-700
+    tokenType: color
   - kind: token
     id: red-800
     name: red-800
@@ -581,9 +581,9 @@ entries:
       status:
         status: stable
       group: color
-    tokenType: color
     source:
       href: ./dtcg/json/color.tokens.json#red-800
+    tokenType: color
   - kind: token
     id: red-900
     name: red-900
@@ -592,9 +592,9 @@ entries:
       status:
         status: stable
       group: color
-    tokenType: color
     source:
       href: ./dtcg/json/color.tokens.json#red-900
+    tokenType: color
   - kind: token
     id: red-950
     name: red-950
@@ -603,9 +603,9 @@ entries:
       status:
         status: stable
       group: color
-    tokenType: color
     source:
       href: ./dtcg/json/color.tokens.json#red-950
+    tokenType: color
   - kind: token
     id: orange-50
     name: orange-50
@@ -614,9 +614,9 @@ entries:
       status:
         status: stable
       group: color
-    tokenType: color
     source:
       href: ./dtcg/json/color.tokens.json#orange-50
+    tokenType: color
   - kind: token
     id: orange-100
     name: orange-100
@@ -625,9 +625,9 @@ entries:
       status:
         status: stable
       group: color
-    tokenType: color
     source:
       href: ./dtcg/json/color.tokens.json#orange-100
+    tokenType: color
   - kind: token
     id: orange-200
     name: orange-200
@@ -636,9 +636,9 @@ entries:
       status:
         status: stable
       group: color
-    tokenType: color
     source:
       href: ./dtcg/json/color.tokens.json#orange-200
+    tokenType: color
   - kind: token
     id: orange-300
     name: orange-300
@@ -647,9 +647,9 @@ entries:
       status:
         status: stable
       group: color
-    tokenType: color
     source:
       href: ./dtcg/json/color.tokens.json#orange-300
+    tokenType: color
   - kind: token
     id: orange-400
     name: orange-400
@@ -658,9 +658,9 @@ entries:
       status:
         status: stable
       group: color
-    tokenType: color
     source:
       href: ./dtcg/json/color.tokens.json#orange-400
+    tokenType: color
   - kind: token
     id: orange-500
     name: orange-500
@@ -669,9 +669,9 @@ entries:
       status:
         status: stable
       group: color
-    tokenType: color
     source:
       href: ./dtcg/json/color.tokens.json#orange-500
+    tokenType: color
   - kind: token
     id: orange-600
     name: orange-600
@@ -680,9 +680,9 @@ entries:
       status:
         status: stable
       group: color
-    tokenType: color
     source:
       href: ./dtcg/json/color.tokens.json#orange-600
+    tokenType: color
   - kind: token
     id: orange-700
     name: orange-700
@@ -691,9 +691,9 @@ entries:
       status:
         status: stable
       group: color
-    tokenType: color
     source:
       href: ./dtcg/json/color.tokens.json#orange-700
+    tokenType: color
   - kind: token
     id: orange-800
     name: orange-800
@@ -702,9 +702,9 @@ entries:
       status:
         status: stable
       group: color
-    tokenType: color
     source:
       href: ./dtcg/json/color.tokens.json#orange-800
+    tokenType: color
   - kind: token
     id: orange-900
     name: orange-900
@@ -713,9 +713,9 @@ entries:
       status:
         status: stable
       group: color
-    tokenType: color
     source:
       href: ./dtcg/json/color.tokens.json#orange-900
+    tokenType: color
   - kind: token
     id: orange-950
     name: orange-950
@@ -724,9 +724,9 @@ entries:
       status:
         status: stable
       group: color
-    tokenType: color
     source:
       href: ./dtcg/json/color.tokens.json#orange-950
+    tokenType: color
   - kind: token
     id: yellow-50
     name: yellow-50
@@ -735,9 +735,9 @@ entries:
       status:
         status: stable
       group: color
-    tokenType: color
     source:
       href: ./dtcg/json/color.tokens.json#yellow-50
+    tokenType: color
   - kind: token
     id: yellow-100
     name: yellow-100
@@ -746,9 +746,9 @@ entries:
       status:
         status: stable
       group: color
-    tokenType: color
     source:
       href: ./dtcg/json/color.tokens.json#yellow-100
+    tokenType: color
   - kind: token
     id: yellow-200
     name: yellow-200
@@ -757,9 +757,9 @@ entries:
       status:
         status: stable
       group: color
-    tokenType: color
     source:
       href: ./dtcg/json/color.tokens.json#yellow-200
+    tokenType: color
   - kind: token
     id: yellow-300
     name: yellow-300
@@ -768,9 +768,9 @@ entries:
       status:
         status: stable
       group: color
-    tokenType: color
     source:
       href: ./dtcg/json/color.tokens.json#yellow-300
+    tokenType: color
   - kind: token
     id: yellow-400
     name: yellow-400
@@ -779,9 +779,9 @@ entries:
       status:
         status: stable
       group: color
-    tokenType: color
     source:
       href: ./dtcg/json/color.tokens.json#yellow-400
+    tokenType: color
   - kind: token
     id: yellow-500
     name: yellow-500
@@ -790,9 +790,9 @@ entries:
       status:
         status: stable
       group: color
-    tokenType: color
     source:
       href: ./dtcg/json/color.tokens.json#yellow-500
+    tokenType: color
   - kind: token
     id: yellow-600
     name: yellow-600
@@ -801,9 +801,9 @@ entries:
       status:
         status: stable
       group: color
-    tokenType: color
     source:
       href: ./dtcg/json/color.tokens.json#yellow-600
+    tokenType: color
   - kind: token
     id: yellow-700
     name: yellow-700
@@ -812,9 +812,9 @@ entries:
       status:
         status: stable
       group: color
-    tokenType: color
     source:
       href: ./dtcg/json/color.tokens.json#yellow-700
+    tokenType: color
   - kind: token
     id: yellow-800
     name: yellow-800
@@ -823,9 +823,9 @@ entries:
       status:
         status: stable
       group: color
-    tokenType: color
     source:
       href: ./dtcg/json/color.tokens.json#yellow-800
+    tokenType: color
   - kind: token
     id: yellow-900
     name: yellow-900
@@ -834,9 +834,9 @@ entries:
       status:
         status: stable
       group: color
-    tokenType: color
     source:
       href: ./dtcg/json/color.tokens.json#yellow-900
+    tokenType: color
   - kind: token
     id: yellow-950
     name: yellow-950
@@ -845,9 +845,9 @@ entries:
       status:
         status: stable
       group: color
-    tokenType: color
     source:
       href: ./dtcg/json/color.tokens.json#yellow-950
+    tokenType: color
   - kind: token
     id: green-50
     name: green-50
@@ -856,9 +856,9 @@ entries:
       status:
         status: stable
       group: color
-    tokenType: color
     source:
       href: ./dtcg/json/color.tokens.json#green-50
+    tokenType: color
   - kind: token
     id: green-100
     name: green-100
@@ -867,9 +867,9 @@ entries:
       status:
         status: stable
       group: color
-    tokenType: color
     source:
       href: ./dtcg/json/color.tokens.json#green-100
+    tokenType: color
   - kind: token
     id: green-200
     name: green-200
@@ -878,9 +878,9 @@ entries:
       status:
         status: stable
       group: color
-    tokenType: color
     source:
       href: ./dtcg/json/color.tokens.json#green-200
+    tokenType: color
   - kind: token
     id: green-300
     name: green-300
@@ -889,9 +889,9 @@ entries:
       status:
         status: stable
       group: color
-    tokenType: color
     source:
       href: ./dtcg/json/color.tokens.json#green-300
+    tokenType: color
   - kind: token
     id: green-400
     name: green-400
@@ -900,9 +900,9 @@ entries:
       status:
         status: stable
       group: color
-    tokenType: color
     source:
       href: ./dtcg/json/color.tokens.json#green-400
+    tokenType: color
   - kind: token
     id: green-500
     name: green-500
@@ -911,9 +911,9 @@ entries:
       status:
         status: stable
       group: color
-    tokenType: color
     source:
       href: ./dtcg/json/color.tokens.json#green-500
+    tokenType: color
   - kind: token
     id: green-600
     name: green-600
@@ -922,9 +922,9 @@ entries:
       status:
         status: stable
       group: color
-    tokenType: color
     source:
       href: ./dtcg/json/color.tokens.json#green-600
+    tokenType: color
   - kind: token
     id: green-700
     name: green-700
@@ -933,9 +933,9 @@ entries:
       status:
         status: stable
       group: color
-    tokenType: color
     source:
       href: ./dtcg/json/color.tokens.json#green-700
+    tokenType: color
   - kind: token
     id: green-800
     name: green-800
@@ -944,9 +944,9 @@ entries:
       status:
         status: stable
       group: color
-    tokenType: color
     source:
       href: ./dtcg/json/color.tokens.json#green-800
+    tokenType: color
   - kind: token
     id: green-900
     name: green-900
@@ -955,9 +955,9 @@ entries:
       status:
         status: stable
       group: color
-    tokenType: color
     source:
       href: ./dtcg/json/color.tokens.json#green-900
+    tokenType: color
   - kind: token
     id: green-950
     name: green-950
@@ -966,9 +966,9 @@ entries:
       status:
         status: stable
       group: color
-    tokenType: color
     source:
       href: ./dtcg/json/color.tokens.json#green-950
+    tokenType: color
   - kind: token
     id: cyan-50
     name: cyan-50
@@ -977,9 +977,9 @@ entries:
       status:
         status: stable
       group: color
-    tokenType: color
     source:
       href: ./dtcg/json/color.tokens.json#cyan-50
+    tokenType: color
   - kind: token
     id: cyan-100
     name: cyan-100
@@ -988,9 +988,9 @@ entries:
       status:
         status: stable
       group: color
-    tokenType: color
     source:
       href: ./dtcg/json/color.tokens.json#cyan-100
+    tokenType: color
   - kind: token
     id: cyan-200
     name: cyan-200
@@ -999,9 +999,9 @@ entries:
       status:
         status: stable
       group: color
-    tokenType: color
     source:
       href: ./dtcg/json/color.tokens.json#cyan-200
+    tokenType: color
   - kind: token
     id: cyan-300
     name: cyan-300
@@ -1010,9 +1010,9 @@ entries:
       status:
         status: stable
       group: color
-    tokenType: color
     source:
       href: ./dtcg/json/color.tokens.json#cyan-300
+    tokenType: color
   - kind: token
     id: cyan-400
     name: cyan-400
@@ -1021,9 +1021,9 @@ entries:
       status:
         status: stable
       group: color
-    tokenType: color
     source:
       href: ./dtcg/json/color.tokens.json#cyan-400
+    tokenType: color
   - kind: token
     id: cyan-500
     name: cyan-500
@@ -1032,9 +1032,9 @@ entries:
       status:
         status: stable
       group: color
-    tokenType: color
     source:
       href: ./dtcg/json/color.tokens.json#cyan-500
+    tokenType: color
   - kind: token
     id: cyan-600
     name: cyan-600
@@ -1043,9 +1043,9 @@ entries:
       status:
         status: stable
       group: color
-    tokenType: color
     source:
       href: ./dtcg/json/color.tokens.json#cyan-600
+    tokenType: color
   - kind: token
     id: cyan-700
     name: cyan-700
@@ -1054,9 +1054,9 @@ entries:
       status:
         status: stable
       group: color
-    tokenType: color
     source:
       href: ./dtcg/json/color.tokens.json#cyan-700
+    tokenType: color
   - kind: token
     id: cyan-800
     name: cyan-800
@@ -1065,9 +1065,9 @@ entries:
       status:
         status: stable
       group: color
-    tokenType: color
     source:
       href: ./dtcg/json/color.tokens.json#cyan-800
+    tokenType: color
   - kind: token
     id: cyan-900
     name: cyan-900
@@ -1076,9 +1076,9 @@ entries:
       status:
         status: stable
       group: color
-    tokenType: color
     source:
       href: ./dtcg/json/color.tokens.json#cyan-900
+    tokenType: color
   - kind: token
     id: cyan-950
     name: cyan-950
@@ -1087,9 +1087,9 @@ entries:
       status:
         status: stable
       group: color
-    tokenType: color
     source:
       href: ./dtcg/json/color.tokens.json#cyan-950
+    tokenType: color
   - kind: token
     id: black
     name: black
@@ -1098,9 +1098,9 @@ entries:
       status:
         status: stable
       group: color
-    tokenType: color
     source:
       href: ./dtcg/json/color.tokens.json#black
+    tokenType: color
   - kind: token
     id: white
     name: white
@@ -1109,9 +1109,9 @@ entries:
       status:
         status: stable
       group: color
-    tokenType: color
     source:
       href: ./dtcg/json/color.tokens.json#white
+    tokenType: color
   - kind: entry
     id: color-palette
     name: Color palette

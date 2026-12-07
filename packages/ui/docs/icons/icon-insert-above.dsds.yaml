@@ -5,17 +5,11 @@ description: Inserting content above an element in a vertical list.
 metadata:
   status:
     status: stable
+  group: icon
   aliases:
     - Add Above
     - Insert Before
     - Up
-refs:
-  - href: https://github.com/sanity-io/icons/blob/main/packages/icons/src/insert-above.svg
-    rel: source
-$extensions:
-  com.sanity.ui:
-    iconOf: icons
-    described: true
 sections:
   - kind: guidelines
     for: all

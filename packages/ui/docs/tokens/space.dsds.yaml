@@ -1,4 +1,4 @@
-schemaVersion: '0.23.2'
+schemaVersion: '0.25.0'
 name: Sanity UI
 entries:
   - kind: token
@@ -9,9 +9,9 @@ entries:
       status:
         status: stable
       group: space
-    tokenType: dimension
     source:
       href: ./dtcg/json/space.tokens.json#space-0
+    tokenType: dimension
   - kind: token
     id: space-1
     name: space-1
@@ -20,9 +20,9 @@ entries:
       status:
         status: stable
       group: space
-    tokenType: dimension
     source:
       href: ./dtcg/json/space.tokens.json#space-1
+    tokenType: dimension
   - kind: token
     id: space-2
     name: space-2
@@ -31,9 +31,9 @@ entries:
       status:
         status: stable
       group: space
-    tokenType: dimension
     source:
       href: ./dtcg/json/space.tokens.json#space-2
+    tokenType: dimension
   - kind: token
     id: space-3
     name: space-3
@@ -42,9 +42,9 @@ entries:
       status:
         status: stable
       group: space
-    tokenType: dimension
     source:
       href: ./dtcg/json/space.tokens.json#space-3
+    tokenType: dimension
   - kind: token
     id: space-4
     name: space-4
@@ -53,9 +53,9 @@ entries:
       status:
         status: stable
       group: space
-    tokenType: dimension
     source:
       href: ./dtcg/json/space.tokens.json#space-4
+    tokenType: dimension
   - kind: token
     id: space-5
     name: space-5
@@ -64,9 +64,9 @@ entries:
       status:
         status: stable
       group: space
-    tokenType: dimension
     source:
       href: ./dtcg/json/space.tokens.json#space-5
+    tokenType: dimension
   - kind: token
     id: space-6
     name: space-6
@@ -75,9 +75,9 @@ entries:
       status:
         status: stable
       group: space
-    tokenType: dimension
     source:
       href: ./dtcg/json/space.tokens.json#space-6
+    tokenType: dimension
   - kind: token
     id: space-7
     name: space-7
@@ -86,9 +86,9 @@ entries:
       status:
         status: stable
       group: space
-    tokenType: dimension
     source:
       href: ./dtcg/json/space.tokens.json#space-7
+    tokenType: dimension
   - kind: token
     id: space-8
     name: space-8
@@ -97,9 +97,9 @@ entries:
       status:
         status: stable
       group: space
-    tokenType: dimension
     source:
       href: ./dtcg/json/space.tokens.json#space-8
+    tokenType: dimension
   - kind: token
     id: space-9
     name: space-9
@@ -108,9 +108,9 @@ entries:
       status:
         status: stable
       group: space
-    tokenType: dimension
     source:
       href: ./dtcg/json/space.tokens.json#space-9
+    tokenType: dimension
   - kind: entry
     id: space
     name: Space scale

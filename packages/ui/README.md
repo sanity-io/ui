@@ -188,14 +188,12 @@ import {Button, Card, Text} from 'ui5' // v5
 
 ### Display
 
-| Component        | What it does                                                                                                         |
-| ---------------- | -------------------------------------------------------------------------------------------------------------------- |
-| `Card`           | Raised surface with background and `tone`. Does not accept padding, margin, or layout props — wrap content in `Box`. |
-| `Divider`        | Horizontal rule between content sections.                                                                            |
-| `Icon`           | Renders a `@sanity/icons` icon component. Always set `aria-label` or `aria-hidden`.                                  |
-| `Indicator`      | Status dot with `tone`.                                                                                              |
-| `IndicatorStack` | Grouped `Indicator` elements.                                                                                        |
-| `Spinner`        | Loading indicator.                                                                                                   |
+| Component | What it does                                                                                                         |
+| --------- | -------------------------------------------------------------------------------------------------------------------- |
+| `Card`    | Raised surface with background and `tone`. Does not accept padding, margin, or layout props — wrap content in `Box`. |
+| `Divider` | Horizontal rule between content sections.                                                                            |
+| `Icon`    | Renders a `@sanity/icons` icon component. Always set `aria-label` or `aria-hidden`.                                  |
+| `Spinner` | Loading indicator.                                                                                                   |
 
 ### Lists
 

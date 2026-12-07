@@ -265,8 +265,11 @@ function PopoverMountSection() {
           <div style={scrollAreaStyle}>
             <HStack gap={2}>
               {Array.from({length: POPOVER_COUNT}, (_, index) => (
-                <Popover key={index} content="Popover content">
-                  <Button text="Open Popover" />
+                <Popover key={index}>
+                  <Popover.Trigger>
+                    <Button text="Open Popover" />
+                  </Popover.Trigger>
+                  <Popover.Content>Popover content</Popover.Content>
                 </Popover>
               ))}
             </HStack>
@@ -286,25 +289,22 @@ function MenuInteractionSection() {
         </Text>
         <Text size={1}>Click to open menu.</Text>
 
-        <Menu
-          menu={
-            <Menu.Content aria-label="Menu">
-              <Menu.Button text="Item 1" />
-              <Menu.Divider />
-              <Menu.Submenu
-                menu={
-                  <Menu.Content aria-label="Submenu">
-                    <Menu.Button text="Submenu Item 1" />
-                  </Menu.Content>
-                }
-              >
+        <Menu>
+          <Menu.Trigger>
+            <Button level="tertiary" text="Menu Popover" />
+          </Menu.Trigger>
+          <Menu.Content aria-label="Menu" placement="bottom-start">
+            <Menu.Button text="Item 1" />
+            <Menu.Divider />
+            <Menu.Submenu>
+              <Menu.Trigger>
                 <Menu.Button text="Open Submenu" />
-              </Menu.Submenu>
-            </Menu.Content>
-          }
-          placement="bottom-start"
-        >
-          <Button level="tertiary" text="Menu Popover" />
+              </Menu.Trigger>
+              <Menu.Content aria-label="Submenu">
+                <Menu.Button text="Submenu Item 1" />
+              </Menu.Content>
+            </Menu.Submenu>
+          </Menu.Content>
         </Menu>
       </Flex>
     </Card>

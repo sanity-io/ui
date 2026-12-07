@@ -5,17 +5,11 @@ description: Adding a new or existing item to an element.
 metadata:
   status:
     status: stable
+  group: icon
   aliases:
     - Plus
     - Create
     - New
-refs:
-  - href: https://github.com/sanity-io/icons/blob/main/packages/icons/src/add.svg
-    rel: source
-$extensions:
-  com.sanity.ui:
-    iconOf: icons
-    described: true
 sections:
   - kind: guidelines
     for: all
@@ -36,13 +30,8 @@ sections:
         statement: To indicate showing UI columns/rows in the UI. Use split-horizontal or split-vertical instead.
       - level: should-not
         statement: To indicate inviting people/members to an organization or group. Use AddUserIcon instead.
-        alternatives:
-          - to: icon-add-user
       - level: should-not
         statement: 'For adding content in a list where position does matters. Use InsertAboveIcon or InsertBelowIcon instead. Best practices:'
-        alternatives:
-          - to: icon-insert-above
-          - to: icon-insert-below
       - level: should-not
         statement: Add a label with the icon when space permits.
       - level: should-not

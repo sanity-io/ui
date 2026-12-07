@@ -1,4 +1,4 @@
-schemaVersion: '0.23.2'
+schemaVersion: '0.25.0'
 name: Sanity UI
 entries:
   - kind: token
@@ -9,9 +9,9 @@ entries:
       status:
         status: stable
       group: container-widths
-    tokenType: dimension
     source:
       href: ./dtcg/json/container.tokens.json#container-0
+    tokenType: dimension
   - kind: token
     id: container-1
     name: container-1
@@ -20,9 +20,9 @@ entries:
       status:
         status: stable
       group: container-widths
-    tokenType: dimension
     source:
       href: ./dtcg/json/container.tokens.json#container-1
+    tokenType: dimension
   - kind: token
     id: container-2
     name: container-2
@@ -31,9 +31,9 @@ entries:
       status:
         status: stable
       group: container-widths
-    tokenType: dimension
     source:
       href: ./dtcg/json/container.tokens.json#container-2
+    tokenType: dimension
   - kind: token
     id: container-3
     name: container-3
@@ -42,9 +42,9 @@ entries:
       status:
         status: stable
       group: container-widths
-    tokenType: dimension
     source:
       href: ./dtcg/json/container.tokens.json#container-3
+    tokenType: dimension
   - kind: token
     id: container-4
     name: container-4
@@ -53,9 +53,9 @@ entries:
       status:
         status: stable
       group: container-widths
-    tokenType: dimension
     source:
       href: ./dtcg/json/container.tokens.json#container-4
+    tokenType: dimension
   - kind: token
     id: container-5
     name: container-5
@@ -64,9 +64,9 @@ entries:
       status:
         status: stable
       group: container-widths
-    tokenType: dimension
     source:
       href: ./dtcg/json/container.tokens.json#container-5
+    tokenType: dimension
   - kind: entry
     id: container-widths
     name: Container widths

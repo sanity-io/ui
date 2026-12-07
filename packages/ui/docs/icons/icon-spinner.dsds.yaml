@@ -5,17 +5,11 @@ description: To represent an active and indeterminate loading or processing stat
 metadata:
   status:
     status: stable
+  group: icon
   aliases:
     - Loading
     - Processing
     - Wait
-refs:
-  - href: https://github.com/sanity-io/icons/blob/main/packages/icons/src/spinner.svg
-    rel: source
-$extensions:
-  com.sanity.ui:
-    iconOf: icons
-    described: true
 sections:
   - kind: guidelines
     for: all

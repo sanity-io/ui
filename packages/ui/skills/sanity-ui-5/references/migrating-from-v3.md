@@ -72,9 +72,8 @@ v5 has no `ThemeProvider`, no `studioTheme`, and no runtime scheme switch. The c
 | A hand-built skip link                                                       | SkipToContent                         | New                                              |
 | A hand-built clickable surface                                               | PressArea                             | New                                              |
 | A `Stack` of cards or a custom `ul`                                          | List                                  | New                                              |
-| Styled dots built from Box                                                   | Indicator and IndicatorStack          | New                                              |
 
-New in v5, with no v3 equivalent: Divider, HStack, IconButton, IndicatorStack, Indicator, Link, List, PressArea, SkipToContent, TooltipGroup, VisuallyHidden.
+New in v5, with no v3 equivalent: Divider, HStack, IconButton, Link, List, PressArea, SkipToContent, TooltipGroup, VisuallyHidden.
 
 No v5 counterpart yet: Autocomplete, Menu and its parts, SegmentedControl, Skeleton, Toast, Breadcrumbs, Tree, and VirtualList. Layering and portal helpers have none either. Build a stand-in from components that exist, and tell the user. List the exports of the installed package (see `setup.md`) to see whether that has changed.
 

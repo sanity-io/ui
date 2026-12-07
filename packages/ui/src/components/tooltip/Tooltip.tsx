@@ -1,11 +1,12 @@
 import clsx from 'clsx'
-import {cloneElement, useId, useState, type ToggleEvent} from 'react'
+import {Children, cloneElement, useId, useState} from 'react'
 
 import {useIsClient} from '../../hooks/useIsClient'
 import {getProps} from '../../utils/getProps'
 import {mergeTriggerProps} from '../../utils/mergeTriggerProps'
 import {renderPortal} from '../../utils/renderPortal'
 import {suffixClassName} from '../../utils/suffixClassName'
+import {usePopoverContext} from '../popover/popover-context'
 import {type TooltipProps, tooltipProps} from './tooltip.props'
 
 const tooltipClassName = suffixClassName('sui-Tooltip')
@@ -21,42 +22,42 @@ function TooltipRoot({
     className,
     style,
     id: idProp,
-    anchorName,
     content,
     portal,
+    onBeforeToggle,
     triggerProps: forwardedTriggerProps,
     ...rest
   } = getProps({placement, ...props}, tooltipProps)
   const reactId = useId()
-  const id = idProp || reactId
-  const [dismissed, setDismissed] = useState(false)
+  const popoverContext = usePopoverContext()
   const isClient = useIsClient()
+  const [dismissed, setDismissed] = useState(false)
+  const id = idProp || reactId
+  const anchorId = popoverContext?.id ?? id
+  const child = Children.only(children)
 
-  const triggerProps = {
-    'aria-describedby': id,
-    'interestfor': id,
-    'style': {anchorName: `--sui-anchor-${anchorName || id}`},
-    'onMouseLeave': () => {
-      setDismissed(false)
-    },
-    'onBlur': () => {
-      setDismissed(false)
-    },
-    'onClick': () => {
-      setDismissed(true)
-      document.getElementById(id)?.hidePopover()
-    },
-  }
-
-  const trigger = children.type.forwardsTriggerProps
-    ? cloneElement(children, {triggerProps})
-    : cloneElement(children, mergeTriggerProps(children.props, forwardedTriggerProps, triggerProps))
-
-  const handleBeforeToggle = (e: ToggleEvent) => {
-    if (e.newState === 'open' && dismissed) {
-      e.preventDefault()
-    }
-  }
+  const trigger = cloneElement(
+    child,
+    mergeTriggerProps(
+      child.props,
+      {
+        'aria-describedby': id,
+        'interestfor': id,
+        'style': {anchorName: `--sui-anchor-${anchorId}`},
+        'onMouseLeave': () => {
+          setDismissed(false)
+        },
+        'onBlur': () => {
+          setDismissed(false)
+        },
+        'onClick': () => {
+          setDismissed(true)
+          document.getElementById(id)?.hidePopover()
+        },
+      },
+      forwardedTriggerProps,
+    ),
+  )
 
   return (
     <>
@@ -71,13 +72,18 @@ function TooltipRoot({
           )}
           style={{
             ...style,
-            positionAnchor: `--sui-anchor-${anchorName || id}`,
+            positionAnchor: `--sui-anchor-${anchorId}`,
           }}
           data-ui="Tooltip"
           role="tooltip"
           popover="hint"
           id={id}
-          onBeforeToggle={handleBeforeToggle}
+          onBeforeToggle={(e) => {
+            if (e.newState === 'open' && dismissed) {
+              e.preventDefault()
+            }
+            onBeforeToggle?.(e)
+          }}
           {...rest}
         >
           {content}

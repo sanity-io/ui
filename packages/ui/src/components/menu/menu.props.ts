@@ -2,16 +2,19 @@ import type {ElementType} from 'react'
 
 import type {DividerProps} from '../divider/divider.props'
 import type {ListItemButtonProps} from '../list/list.props'
-import type {PopoverProps} from '../popover/popover.props'
+import type {PopoverContentProps, PopoverProps, PopoverTriggerProps} from '../popover/popover.props'
 
 /** @beta */
-export interface MenuProps extends Omit<PopoverProps, 'content'> {
-  /** Menu content */
-  menu: React.ReactNode
-}
+export interface MenuProps extends PopoverProps {}
 
 /** @beta */
-export type MenuContentProps = Omit<React.ComponentProps<'div'>, 'role'> &
+export type MenuTriggerProps = PopoverTriggerProps
+
+/** @beta */
+export type MenuContentProps = Omit<
+  PopoverContentProps,
+  'aria-label' | 'aria-labelledby' | 'fullBleed' | 'role'
+> &
   (
     | {'aria-labelledby': string; 'aria-label'?: never}
     | {'aria-label': string; 'aria-labelledby'?: never}

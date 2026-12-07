@@ -5,17 +5,11 @@ description: To represent additional information or details.
 metadata:
   status:
     status: stable
+  group: icon
   aliases:
     - Information
     - Details
     - About
-refs:
-  - href: https://github.com/sanity-io/icons/blob/main/packages/icons/src/info-outline.svg
-    rel: source
-$extensions:
-  com.sanity.ui:
-    iconOf: icons
-    described: true
 sections:
   - kind: guidelines
     for: all
@@ -34,5 +28,3 @@ sections:
           - to: icon-help-circle
       - level: should-not
         statement: To represent documentation. Use BookIcon instead.
-        alternatives:
-          - to: icon-book

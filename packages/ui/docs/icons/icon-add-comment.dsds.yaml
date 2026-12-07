@@ -5,17 +5,11 @@ description: To provide an affordance for adding a comment or reply.
 metadata:
   status:
     status: stable
+  group: icon
   aliases:
     - Comment Add
     - New Comment
     - Reply
-refs:
-  - href: https://github.com/sanity-io/icons/blob/main/packages/icons/src/add-comment.svg
-    rel: source
-$extensions:
-  com.sanity.ui:
-    iconOf: icons
-    described: true
 sections:
   - kind: guidelines
     for: all
