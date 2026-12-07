@@ -74,7 +74,7 @@ sections:
           Import only `Toaster`, `useToast` and the `ToastTone` type from `@sanity/ui`. `Toast` is not exported, so `import { Toast }` fails. The Toast entry describes the message, and `Toaster` and `useToast` render and push it.
       - level: must
         statement: >-
-          Render one `Toaster` near the root of the app, and wrap every component that pushes a toast in it. `useToast()` throws when it is called outside a `Toaster`.
+          Render one `Toaster` near the root of the app so it wraps every component that pushes a toast in it. `useToast()` throws when it is called outside a `Toaster`.
       - level: must
         statement: >-
           Show a Toast with `useToast().push({...})`, which takes the same props as the Toast (`title`, `description`, `tone`, `icon`, `closable`, `duration`, `onClose`) and returns the toast's id. Don't render a `Toast` element yourself. It is internal and not exported.
