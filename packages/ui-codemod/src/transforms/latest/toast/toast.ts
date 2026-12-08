@@ -4,6 +4,7 @@ import {
   type CallExpression,
   type Collection,
   type FileInfo,
+  type ImportSpecifier,
   type JSCodeshift,
   type ObjectExpression,
 } from 'jscodeshift'
@@ -12,11 +13,14 @@ import type {BaseOptions} from '../../../types/BaseOptions'
 import {getComponentLocalNames} from '../../../utils/getComponentLocalNames'
 import {getHookResultUsages} from '../../../utils/getHookResultUsages'
 import {getMappingValue} from '../../../utils/getMappingValue'
+import {getStyledComponentAliases} from '../../../utils/getStyledComponentAliases'
 import {insertTodoWarning} from '../../../utils/insertTodoWarning'
 import {replaceElement} from '../../../utils/replaceElement'
+import {replaceStyledComponent} from '../../../utils/replaceStyledComponent'
 import {transformAttributes} from '../../../utils/transformAttributes'
 import {transformComponent} from '../../../utils/transformComponent'
 import {DEFAULT_UI_PACKAGE, transformImport} from '../../../utils/transformImport'
+import {transformStyledComponents} from '../../../utils/transformStyledComponents'
 import {TOAST_PROVIDER_MODS, TOAST_STATUS_TO_TONE, TOAST_WARNINGS} from './toast.mods'
 
 /**
@@ -119,20 +123,41 @@ function transformPushArgument(j: JSCodeshift, callPath: ASTPath<CallExpression>
   return hasChanges
 }
 
+/** Parents in which an identifier names a type, for example `const p: ToastProviderProps` */
+const TYPE_REFERENCE_PARENTS = new Set([
+  'TSTypeReference',
+  'TSExpressionWithTypeArguments',
+  'TSInterfaceHeritage',
+  'TSClassImplements',
+])
+
 /**
- * Renames the type import `ToastProviderProps` to `ToasterProps`, and its uses in the file.
+ * Renames the type import `ToastProviderProps` to `ToasterProps`, and its type references in
+ * the file. Moves the import to `toPackage` if it is still in `fromPackage`, which happens
+ * when the import is aliased (`transformImport` matches local names only).
  * Returns whether the AST was updated.
  */
-function renameProviderPropsType(j: JSCodeshift, root: Collection, packages: Set<string>): boolean {
+function renameProviderPropsType(
+  j: JSCodeshift,
+  root: Collection,
+  fromPackage: string,
+  toPackage: string,
+): boolean {
   let hasChanges = false
   let renameLocal = false
+  const packages = new Set([fromPackage, toPackage])
 
   root.find(j.ImportDeclaration).forEach((path) => {
-    if (!packages.has(path.node.source.value as string)) {
+    const source = path.node.source.value as string
+
+    if (!packages.has(source)) {
       return
     }
 
-    for (const spec of path.node.specifiers ?? []) {
+    const specifiers = path.node.specifiers ?? []
+    const moved: ImportSpecifier[] = []
+
+    for (const spec of specifiers) {
       if (
         spec.type !== 'ImportSpecifier' ||
         spec.imported.type !== 'Identifier' ||
@@ -151,14 +176,41 @@ function renameProviderPropsType(j: JSCodeshift, root: Collection, packages: Set
         renameLocal = true
       }
 
+      if (source === fromPackage && fromPackage !== toPackage) {
+        moved.push(spec)
+      }
+
       hasChanges = true
+    }
+
+    if (moved.length === 0) {
+      return
+    }
+
+    // Move the specifiers to an import from toPackage
+    path.node.specifiers = specifiers.filter((spec) => !moved.includes(spec as ImportSpecifier))
+
+    const declaration = j.importDeclaration(moved, j.stringLiteral(toPackage))
+
+    if (path.node.importKind === 'type') {
+      declaration.importKind = 'type'
+    }
+
+    path.insertAfter(declaration)
+
+    if (path.node.specifiers.length === 0) {
+      j(path).remove()
     }
   })
 
+  // Rename only type references, not object keys, property reads, or other bindings
   if (renameLocal) {
-    root.find(j.Identifier, {name: 'ToastProviderProps'}).forEach((path) => {
-      path.node.name = 'ToasterProps'
-    })
+    root
+      .find(j.Identifier, {name: 'ToastProviderProps'})
+      .filter((path) => TYPE_REFERENCE_PARENTS.has((path.parentPath as ASTPath).node.type))
+      .forEach((path) => {
+        path.node.name = 'ToasterProps'
+      })
   }
 
   return hasChanges
@@ -181,8 +233,16 @@ export default function transform(
       }
     }
 
-    // ToastProvider → Toaster, without the layout props
+    // ToastProvider → Toaster, without the layout props, including styled wrappers
     const providerNames = getComponentLocalNames(j, root, 'ToastProvider', options)
+    const providerStyledAliases = getStyledComponentAliases(
+      j,
+      root,
+      'ToastProvider',
+      fileInfo.path,
+      providerNames,
+      options,
+    )
 
     if (
       providerNames.size > 0 &&
@@ -201,8 +261,36 @@ export default function transform(
       markChanged()
     }
 
+    if (
+      providerNames.size > 0 &&
+      replaceStyledComponent(
+        j,
+        root,
+        {element: 'ToastProvider', localNames: providerNames},
+        'Toaster',
+      )
+    ) {
+      markChanged()
+    }
+
+    if (
+      transformStyledComponents(j, root, providerStyledAliases, () => true, {
+        callback: (path) =>
+          transformAttributes(j, path, TOAST_PROVIDER_MODS, TOAST_WARNINGS.provider),
+      })
+    ) {
+      markChanged()
+    }
+
     // ToastProviderProps → ToasterProps
-    if (renameProviderPropsType(j, root, packages)) {
+    if (
+      renameProviderPropsType(
+        j,
+        root,
+        fromPackage ?? DEFAULT_UI_PACKAGE,
+        toPackage ?? DEFAULT_UI_PACKAGE,
+      )
+    ) {
       markChanged()
     }
 
@@ -261,11 +349,13 @@ export default function transform(
 
     for (const binding of destructured) {
       if (binding.property === 'push') {
-        j(binding.scopePath)
-          .find(j.CallExpression, {callee: {type: 'Identifier', name: binding.localName}})
-          .forEach((path) => {
-            pushCalls.push(path)
-          })
+        for (const reference of binding.references) {
+          const parent = reference.parentPath as ASTPath
+
+          if (j.CallExpression.check(parent.node) && parent.node.callee === reference.node) {
+            pushCalls.push(parent as ASTPath<CallExpression>)
+          }
+        }
       }
 
       if (binding.property === 'version') {

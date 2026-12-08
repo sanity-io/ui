@@ -1,4 +1,6 @@
-import {defineInlineTest} from '../../../utils/testUtils'
+import {expect} from 'vitest'
+
+import {defineCrossFileTest, defineInlineTest} from '../../../utils/testUtils'
 import transform from './toast'
 
 defineInlineTest(
@@ -394,4 +396,221 @@ function Component() {
   `,
   '',
   'does not transform a useToast from another module',
+)
+
+defineInlineTest(
+  transform,
+  {},
+  `
+import {ToastProvider} from '@sanity/ui'
+import {styled} from 'styled-components'
+
+const StyledToastProvider = styled(ToastProvider)\`\`
+
+export function Root() {
+  return <StyledToastProvider padding={4}><App /></StyledToastProvider>
+}
+  `,
+  `
+import {Toaster} from '@sanity/ui'
+import {styled} from 'styled-components'
+
+const StyledToastProvider = styled(Toaster)\`\`
+
+export function Root() {
+  return <StyledToastProvider><App /></StyledToastProvider>;
+}
+  `,
+  'replaces ToastProvider in a styled wrapper, and removes the layout props from it',
+)
+
+defineInlineTest(
+  transform,
+  {fromPackage: '@legacy/ui', toPackage: '@sanity/ui'},
+  `
+import {type ToastProviderProps as P, Button} from '@legacy/ui'
+
+const props: P = {children: null}
+  `,
+  `
+import { Button } from '@legacy/ui';
+
+import { type ToasterProps as P } from "@sanity/ui";
+
+const props: P = {children: null}
+  `,
+  'moves an aliased ToastProviderProps import to toPackage, and renames it',
+)
+
+defineInlineTest(
+  transform,
+  {},
+  `
+import {type ToastProviderProps} from '@sanity/ui'
+
+const map = {ToastProviderProps: 1}
+const value = map.ToastProviderProps
+type Local = ToastProviderProps
+interface Mine extends ToastProviderProps {}
+  `,
+  `
+import {type ToasterProps} from '@sanity/ui'
+
+const map = {ToastProviderProps: 1}
+const value = map.ToastProviderProps
+type Local = ToasterProps
+interface Mine extends ToasterProps {}
+  `,
+  'renames only type references to ToastProviderProps',
+)
+
+defineInlineTest(
+  transform,
+  {},
+  `
+import {useToast} from '@sanity/ui'
+
+function Component() {
+  const toast = useToast()
+  const {push} = toast
+  push({title: 'A', status: 'error'})
+}
+  `,
+  `
+import {useToast} from '@sanity/ui'
+
+function Component() {
+  const toast = useToast()
+  const {push} = toast
+  push({title: 'A', tone: "critical"})
+}
+  `,
+  'transforms push destructured from a useToast() result variable',
+)
+
+defineInlineTest(
+  transform,
+  {},
+  `
+import {useToast} from '@sanity/ui'
+
+function Component() {
+  const {push} = useToast()
+  function addItem(push) {
+    push({status: 'draft'})
+  }
+  push({title: 'Saved', status: 'success'})
+}
+  `,
+  `
+import {useToast} from '@sanity/ui'
+
+function Component() {
+  const {push} = useToast()
+  function addItem(push) {
+    push({status: 'draft'})
+  }
+  push({title: 'Saved', tone: "positive"})
+}
+  `,
+  'does not transform a push that shadows the toast push',
+)
+
+defineInlineTest(
+  transform,
+  {},
+  `
+import {useToast} from '@sanity/ui'
+
+function Component() {
+  const toast = useToast()
+  const handle = (toast) => toast.push({status: 'draft'})
+  toast.push({title: 'Saved', status: 'success'})
+}
+  `,
+  `
+import {useToast} from '@sanity/ui'
+
+function Component() {
+  const toast = useToast()
+  const handle = (toast) => toast.push({status: 'draft'})
+  toast.push({title: 'Saved', tone: "positive"})
+}
+  `,
+  'does not transform a variable that shadows the useToast() result',
+)
+
+defineCrossFileTest(
+  transform,
+  {},
+  `
+    import {ToastProvider} from '@sanity/ui'
+
+    export const RootToaster = styled(ToastProvider)(({theme}) => ({}))
+  `,
+  `
+    import {RootToaster} from './Component.styled'
+
+    export function Root() {
+      return <RootToaster padding={4} zOffset={10} />
+    }
+  `,
+  (output) => {
+    expect(output.replace(/\s+/g, ' ')).toContain('<RootToaster />')
+  },
+  'removes the layout props from imported styled ToastProvider wrappers',
+)
+
+defineCrossFileTest(
+  transform,
+  {},
+  `
+    import {ToastProvider} from '@sanity/ui'
+
+    export const RootToaster = styled(ToastProvider)(({theme}) => ({}))
+  `,
+  `
+    import {ToastProvider} from 'another-package'
+    import {RootToaster} from './Component.styled'
+
+    export function Root() {
+      return (
+        <>
+          <RootToaster padding={4} />
+          <ToastProvider padding={4} />
+        </>
+      )
+    }
+  `,
+  (output) => {
+    expect(output.replace(/\s+/g, ' ')).toContain('<RootToaster />')
+    expect(output).toContain('<ToastProvider padding={4} />')
+  },
+  'does not transform an unrelated ToastProvider from another package',
+)
+
+defineCrossFileTest(
+  transform,
+  {},
+  `
+    import {ToastProvider} from '@sanity/ui'
+
+    export const RootToaster = styled(ToastProvider)(({theme}) => ({}))
+  `,
+  `
+    import {RootToaster} from './index'
+
+    export function Root() {
+      return <RootToaster padding={4} />
+    }
+  `,
+  (output) => {
+    expect(output.replace(/\s+/g, ' ')).toContain('<RootToaster />')
+  },
+  'transforms styled ToastProvider wrappers imported through barrel re-exports',
+  {
+    extraFiles: {
+      'index.ts': `export {RootToaster} from './Component.styled'`,
+    },
+  },
 )
