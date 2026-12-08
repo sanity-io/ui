@@ -210,7 +210,7 @@ sections:
             role: WCAG 2.4.1 Bypass Blocks (A)
       - id: heading-hierarchy
         level: must
-        statement: Use one `<h1>` per page for its title, and never skip a heading level. Set the level with `as` on Heading, by the page outline, not by visual size.
+        statement: Use one `<h1>` per page for its title, and never skip a heading level. Set the level with `as` on Heading in accordance with the page outline rather than visual size.
         evidence:
           - href: https://www.w3.org/WAI/WCAG22/Understanding/info-and-relationships.html
             role: WCAG 1.3.1 Info and Relationships (A)
