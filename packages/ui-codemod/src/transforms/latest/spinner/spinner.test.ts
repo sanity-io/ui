@@ -27,7 +27,7 @@ defineInlineTest(
   `,
   `
   <Spinner style={{
-    color: "var(--foreground-low)"
+    color: "var(--sui-foreground-low)"
   }} />
   `,
   'moves muted prop to style',
@@ -50,7 +50,7 @@ defineCrossFileTest(
   `,
   (output) => {
     expect(output.replace(/\s+/g, ' ')).toContain(
-      '<RootSpinner style={{ color: "var(--foreground-low)" }} />',
+      '<RootSpinner style={{ color: "var(--sui-foreground-low)" }} />',
     )
   },
   'transforms attributes on imported styled Spinner wrappers',
@@ -79,7 +79,7 @@ defineCrossFileTest(
   `,
   (output) => {
     expect(output.replace(/\s+/g, ' ')).toContain(
-      '<RootSpinner style={{ color: "var(--foreground-low)" }} />',
+      '<RootSpinner style={{ color: "var(--sui-foreground-low)" }} />',
     )
     expect(output).toContain('<Spinner muted />')
   },
@@ -103,7 +103,7 @@ defineCrossFileTest(
   `,
   (output) => {
     expect(output.replace(/\s+/g, ' ')).toContain(
-      '<RootSpinner style={{ color: "var(--foreground-low)" }} />',
+      '<RootSpinner style={{ color: "var(--sui-foreground-low)" }} />',
     )
   },
   'transforms styled Spinner wrappers imported through barrel re-exports',

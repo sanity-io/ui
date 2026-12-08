@@ -77,7 +77,7 @@ export function Toast({
         <div
           key={updatedAt}
           className={clsx(progressClassName, 'sui-position-absolute')}
-          style={{'--toast-duration': `${duration}ms`}}
+          style={{'--sui-toast-duration': `${duration}ms`}}
           data-ui="Toast-Progress"
           aria-hidden
         />

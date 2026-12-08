@@ -1,4 +1,4 @@
 .sui-Card {
-  --card-background: var(--background-low);
-  background-color: var(--card-background);
+  --sui-card-background: var(--sui-background-low);
+  background-color: var(--sui-card-background);
 }

@@ -17,12 +17,12 @@
 .sui-Toaster li {
   display: grid;
   grid-template-rows: 1fr;
-  padding-block-start: var(--space-3);
+  padding-block-start: var(--sui-space-3);
   pointer-events: auto;
   animation:
-    sui-toast-grow 200ms var(--timing-curve),
+    sui-toast-grow 200ms var(--sui-timing-curve),
     /* `backwards` keeps the toast hidden during its delay */
-    sui-toast-appear 200ms var(--timing-curve) 100ms backwards;
+    sui-toast-appear 200ms var(--sui-timing-curve) 100ms backwards;
 }
 
 .sui-Toaster li > .sui-Toast {

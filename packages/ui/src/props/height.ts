@@ -14,16 +14,16 @@ export const heightProps: Record<string, PropDef> = {
   height: {
     type: 'string',
     className: 'height',
-    variable: '--height',
+    variable: '--sui-height',
   },
   minHeight: {
     type: 'string',
     className: 'min-height',
-    variable: '--min-height',
+    variable: '--sui-min-height',
   },
   maxHeight: {
     type: 'string',
     className: 'max-height',
-    variable: '--max-height',
+    variable: '--sui-max-height',
   },
 }

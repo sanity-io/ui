@@ -15,7 +15,7 @@ export function Select({density = 'regular', hasError = false, ...props}: Select
   const {children, className, style, ...rest} = getProps({density, ...props}, selectProps)
 
   const anchorId = useId()
-  const anchorName = `--anchor-${anchorId}`
+  const anchorName = `--sui-anchor-${anchorId}`
 
   const selectClasses = clsx(selectClassName, 'sui-radius2', 'sui-width-full', className)
 

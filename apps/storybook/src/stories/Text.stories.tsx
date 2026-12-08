@@ -87,7 +87,7 @@ export const Trim: Story = {
     return (
       <Flex flexDirection="column" alignItems="flex-start" gap={2}>
         {TEXT_SIZE.map((size) => (
-          <Flex key={size} style={{border: '10px solid var(--gray-100)'}}>
+          <Flex key={size} style={{border: '10px solid var(--sui-gray-100)'}}>
             <Text {...props} size={size} trim>
               Text Size {size} Trim
             </Text>

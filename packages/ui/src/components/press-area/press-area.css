@@ -8,8 +8,8 @@
 }
 
 .sui-PressArea:focus-visible {
-  outline: var(--focus-outline);
-  outline-offset: var(--focus-offset);
+  outline: var(--sui-focus-outline);
+  outline-offset: var(--sui-focus-offset);
 }
 
 .sui-PressArea:disabled {
@@ -17,12 +17,12 @@
 }
 
 .sui-PressArea .sui-Text {
-  --press-area-color: inherit;
-  color: var(--press-area-color); 
+  --sui-press-area-color: inherit;
+  color: var(--sui-press-area-color);
 }
 
 .sui-PressArea .sui-Text:where(.sui-text-muted),
 .sui-PressArea [data-sanity-icon] {
-  --press-area-color-muted: inherit;
-  color: var(--press-area-color-muted); 
+  --sui-press-area-color-muted: inherit;
+  color: var(--sui-press-area-color-muted);
 }

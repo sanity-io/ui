@@ -1,5 +1,5 @@
 [class*='sui-border'] {
-  border-color: var(--separator-low, light-dark(var(--gray-200), var(--gray-800)));
+  border-color: var(--sui-separator-low, light-dark(var(--sui-gray-200), var(--sui-gray-800)));
 }
 
 @breakpoints {
