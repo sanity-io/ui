@@ -5,17 +5,11 @@ description: Product/feature usage or specific line chart data visualization.
 metadata:
   status:
     status: stable
+  group: icon
   aliases:
     - Growth
     - Trend
     - Increase
-refs:
-  - href: https://github.com/sanity-io/icons/blob/main/packages/icons/src/chart-upward.svg
-    rel: source
-$extensions:
-  com.sanity.ui:
-    iconOf: icons
-    described: true
 sections:
   - kind: guidelines
     for: all

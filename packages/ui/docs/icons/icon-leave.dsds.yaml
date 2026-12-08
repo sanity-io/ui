@@ -5,17 +5,11 @@ description: Leaving or exiting.
 metadata:
   status:
     status: stable
+  group: icon
   aliases:
     - Exit
     - Logout
     - Sign Out
-refs:
-  - href: https://github.com/sanity-io/icons/blob/main/packages/icons/src/leave.svg
-    rel: source
-$extensions:
-  com.sanity.ui:
-    iconOf: icons
-    described: true
 sections:
   - kind: guidelines
     for: all
@@ -30,6 +24,3 @@ sections:
           - to: icon-close
       - level: should-not
         statement: For toggling sidebars or panels. Use PanelLeftIcon or PanelRightIcon instead.
-        alternatives:
-          - to: icon-panel-left
-          - to: icon-panel-right

@@ -5,17 +5,11 @@ description: Unlocked or open state.
 metadata:
   status:
     status: stable
+  group: icon
   aliases:
     - Unlocked
     - Open
     - Public
-refs:
-  - href: https://github.com/sanity-io/icons/blob/main/packages/icons/src/unlock.svg
-    rel: source
-$extensions:
-  com.sanity.ui:
-    iconOf: icons
-    described: true
 sections:
   - kind: guidelines
     for: all
@@ -32,10 +26,5 @@ sections:
         statement: As a general toggle for locking/unlocking. Use UnlockIcon and LockIcon in conjunction.
       - level: should-not
         statement: To represent unlocking/undocking of interface elements. For sidebar locking/docking use PanelLeftIcon or PanelRightIcon instead.
-        alternatives:
-          - to: icon-panel-left
-          - to: icon-panel-right
       - level: should-not
         statement: To represent public content. Use EarthGlobeIcon instead.
-        alternatives:
-          - to: icon-earth-globe

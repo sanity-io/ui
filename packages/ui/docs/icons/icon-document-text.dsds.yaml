@@ -5,17 +5,11 @@ description: Text-based documents.
 metadata:
   status:
     status: stable
+  group: icon
   aliases:
     - Text File
     - Article
     - Written
-refs:
-  - href: https://github.com/sanity-io/icons/blob/main/packages/icons/src/document-text.svg
-    rel: source
-$extensions:
-  com.sanity.ui:
-    iconOf: icons
-    described: true
 sections:
   - kind: guidelines
     for: all

@@ -8,12 +8,12 @@
 }
 
 :where(body) {
-  background: light-dark(var(--white), var(--black));
+  background: light-dark(var(--sui-white), var(--sui-black));
 }
 
 /* Reset font and color-scheme for first sui- class in a tree */
 :where([class*="sui-"]):not(:where([class*="sui-"]) :where([class*="sui-"])) {
-  font-family: var(--sans);
+  font-family: var(--sui-sans);
   -webkit-font-smoothing: antialiased;
 }
 
@@ -82,7 +82,7 @@
   :where([class*="sui-"]) :where(code),
   :where(code):where([class*="sui-"])
 ) {
-  font-family: var(--mono);
+  font-family: var(--sui-mono);
 }
 
 /* Enforce no animations for users that prefer reduced motion */

@@ -1,4 +1,4 @@
-schemaVersion: '0.23.2'
+schemaVersion: '0.25.0'
 name: Sanity UI
 entries:
   - kind: token
@@ -9,9 +9,9 @@ entries:
       status:
         status: stable
       group: shadow
-    tokenType: shadow
     source:
       href: ./dtcg/json/shadow.tokens.json#shadow-0
+    tokenType: shadow
   - kind: token
     id: shadow-1
     name: shadow-1
@@ -20,9 +20,9 @@ entries:
       status:
         status: stable
       group: shadow
-    tokenType: shadow
     source:
       href: ./dtcg/json/shadow.tokens.json#shadow-1
+    tokenType: shadow
   - kind: token
     id: shadow-2
     name: shadow-2
@@ -31,9 +31,9 @@ entries:
       status:
         status: stable
       group: shadow
-    tokenType: shadow
     source:
       href: ./dtcg/json/shadow.tokens.json#shadow-2
+    tokenType: shadow
   - kind: token
     id: shadow-3
     name: shadow-3
@@ -42,9 +42,9 @@ entries:
       status:
         status: stable
       group: shadow
-    tokenType: shadow
     source:
       href: ./dtcg/json/shadow.tokens.json#shadow-3
+    tokenType: shadow
   - kind: token
     id: shadow-4
     name: shadow-4
@@ -53,9 +53,9 @@ entries:
       status:
         status: stable
       group: shadow
-    tokenType: shadow
     source:
       href: ./dtcg/json/shadow.tokens.json#shadow-4
+    tokenType: shadow
   - kind: token
     id: shadow-5
     name: shadow-5
@@ -64,9 +64,9 @@ entries:
       status:
         status: stable
       group: shadow
-    tokenType: shadow
     source:
       href: ./dtcg/json/shadow.tokens.json#shadow-5
+    tokenType: shadow
   - kind: entry
     id: shadow
     name: Shadow scale

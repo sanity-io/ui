@@ -51,7 +51,7 @@ defineInlineTest(
   `,
   `
   <TextInput style={{
-    padding: "var(--space-3)"
+    padding: "var(--sui-space-3)"
   }} />
   `,
   'moves the padding prop to a style value',
@@ -65,7 +65,7 @@ defineInlineTest(
   `,
   `
   <TextInput style={{
-    font: "var(--body-2)"
+    font: "var(--sui-body-2)"
   }} />
   `,
   'moves the fontSize prop to a font style value',
@@ -79,7 +79,7 @@ defineInlineTest(
   `,
   `
   <TextInput style={{
-    borderRadius: "var(--radius-2)"
+    borderRadius: "var(--sui-radius-2)"
   }} />
   `,
   'moves the radius prop to a borderRadius style value',
@@ -93,7 +93,7 @@ defineInlineTest(
   `,
   `
   <TextInput style={{
-    fontWeight: "var(--semibold)"
+    fontWeight: "var(--sui-semibold)"
   }} />
   `,
   'moves the weight prop to a fontWeight style value',
@@ -207,7 +207,7 @@ defineCrossFileTest(
   `,
   (output) => {
     expect(output.replace(/\s+/g, ' ')).toContain(
-      '<RootTextInput style={{ borderRadius: "var(--radius-2)" }} />',
+      '<RootTextInput style={{ borderRadius: "var(--sui-radius-2)" }} />',
     )
   },
   'transforms attributes on imported styled TextInput wrappers',

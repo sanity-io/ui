@@ -5,17 +5,11 @@ description: View or manage settings.
 metadata:
   status:
     status: stable
+  group: icon
   aliases:
     - Settings
     - Configuration
     - Preferences
-refs:
-  - href: https://github.com/sanity-io/icons/blob/main/packages/icons/src/cog.svg
-    rel: source
-$extensions:
-  com.sanity.ui:
-    iconOf: icons
-    described: true
 sections:
   - kind: guidelines
     for: all
@@ -26,8 +20,6 @@ sections:
         statement: Use to indicate settings for an item or application
       - level: should-not
         statement: For general tools or maintenance. Use WrenchIcon instead.
-        alternatives:
-          - to: icon-wrench
       - level: should-not
         statement: To represent local computer settings. Use DesktopIcon instead.
         alternatives:

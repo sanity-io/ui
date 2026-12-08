@@ -1,9 +1,9 @@
 .sui-Text {
-  --text-color: var(--foreground-high);
-  color: var(--text-color);
+  --sui-text-color: var(--sui-foreground-high);
+  color: var(--sui-text-color);
 }
 
 .sui-Text:where(.sui-text-muted) {
-  --text-color-muted: var(--foreground-low);
-  color: var(--text-color-muted);
+  --sui-text-color-muted: var(--sui-foreground-low);
+  color: var(--sui-text-color-muted);
 }

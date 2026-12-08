@@ -5,17 +5,11 @@ description: To represent content that is currently set as a favorite.
 metadata:
   status:
     status: stable
+  group: icon
   aliases:
     - Starred
     - Favorited
     - Rating
-refs:
-  - href: https://github.com/sanity-io/icons/blob/main/packages/icons/src/star-filled.svg
-    rel: source
-$extensions:
-  com.sanity.ui:
-    iconOf: icons
-    described: true
 sections:
   - kind: guidelines
     for: all
@@ -38,11 +32,7 @@ sections:
         statement: For new features. Use [TBD] instead.
       - level: should-not
         statement: For bookmarks. Use BookmarkIcon instead.
-        alternatives:
-          - to: icon-bookmark
       - level: should-not
         statement: For liking. Use HeartIcon instead.
-        alternatives:
-          - to: icon-heart
       - level: should-not
         statement: For rating. Use [TBD] instead.

@@ -48,9 +48,9 @@ defineInlineTest(
 
   <KBD
     style={{
-      font: "var(--body-1)",
-      padding: "var(--space-1)",
-      borderRadius: "var(--radius-1)"
+      font: "var(--sui-body-1)",
+      padding: "var(--sui-space-1)",
+      borderRadius: "var(--sui-radius-1)"
     }} />
   `,
   'moves deprecated props to style',

@@ -1,4 +1,4 @@
-schemaVersion: '0.23.2'
+schemaVersion: '0.25.0'
 name: Sanity UI
 entries:
   - kind: token
@@ -9,9 +9,9 @@ entries:
       status:
         status: stable
       group: font-family
-    tokenType: fontFamily
     source:
       href: ./dtcg/json/fontFamily.tokens.json#sans
+    tokenType: fontFamily
   - kind: token
     id: mono
     name: mono
@@ -20,9 +20,9 @@ entries:
       status:
         status: stable
       group: font-family
-    tokenType: fontFamily
     source:
       href: ./dtcg/json/fontFamily.tokens.json#mono
+    tokenType: fontFamily
   - kind: entry
     id: font-family
     name: Font families

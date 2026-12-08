@@ -1,6 +1,13 @@
 import {ChevronRightIcon} from '@sanity/icons/ChevronRight'
 import clsx from 'clsx'
-import {type ElementType, type KeyboardEvent, type MouseEvent, type PointerEvent} from 'react'
+import {
+  createContext,
+  useContext,
+  type ElementType,
+  type KeyboardEvent,
+  type MouseEvent,
+  type PointerEvent,
+} from 'react'
 
 import {handleKeyDownFocus} from '../../utils/handleKeyDownFocus'
 import {suffixClassName} from '../../utils/suffixClassName'
@@ -15,11 +22,14 @@ import {
   type MenuDividerProps,
   type MenuProps,
   type MenuSubmenuProps,
+  type MenuTriggerProps,
 } from './menu.props'
 
 const menuClassName = suffixClassName('sui-Menu')
 const menuButtonClassName = suffixClassName('sui-MenuButton')
 const menuSubmenuClassName = suffixClassName('sui-MenuSubmenu')
+
+const MenuSubmenuContext = createContext(false)
 
 function getTrigger(menu: HTMLElement) {
   for (const el of document.querySelectorAll<HTMLButtonElement>('[popovertarget]')) {
@@ -155,42 +165,80 @@ function handleItemPointerEnterFocus(e: PointerEvent<HTMLButtonElement>) {
   }
 }
 
-function MenuRoot({menu, children, className, onKeyDown, ...props}: MenuProps) {
-  return (
-    <Popover
-      className={clsx(menuClassName, className)}
-      data-ui="Menu"
-      content={menu}
-      fullBleed
-      triggerProps={{
-        'aria-haspopup': 'menu',
-        'onClick': handleTriggerClick,
-        'onKeyDown': handleTriggerKeyDownOpen,
-      }}
-      onKeyDown={(e) => {
-        handleKeyDownFocus(e, '[role="menuitem"]', 'vertical')
-        handlePopoverKeyDownClose(e)
-        onKeyDown?.(e)
-      }}
-      {...props}
-    >
-      {children}
-    </Popover>
-  )
+const menuTriggerProps = {
+  'aria-haspopup': 'menu',
+  'onClick': handleTriggerClick,
+  'onKeyDown': handleTriggerKeyDownOpen,
+} as const
+
+const submenuMenuTriggerProps = {
+  'popoverTargetAction': 'show',
+  'aria-haspopup': 'menu',
+  'onPointerEnter': handleTriggerPointerEnterOpen,
+  'onKeyDown': (e: KeyboardEvent<HTMLButtonElement>) => {
+    handleTriggerKeyDownOpen(e, 'horizontal')
+  },
+  'onClick': (e: MouseEvent<HTMLButtonElement>) => handleTriggerClick(e, true),
+  'end': <Icon icon={ChevronRightIcon} size={1} trim />,
+} as const
+
+function MenuRoot({children, ...props}: MenuProps) {
+  return <Popover {...props}>{children}</Popover>
 }
 
-function MenuContent(props: MenuContentProps) {
+function MenuTrigger({children}: MenuTriggerProps) {
+  const submenu = useContext(MenuSubmenuContext)
+  const triggerProps = submenu ? submenuMenuTriggerProps : menuTriggerProps
+
+  return <Popover.Trigger triggerProps={triggerProps}>{children}</Popover.Trigger>
+}
+
+function MenuContent({
+  children,
+  'aria-label': ariaLabel,
+  'aria-labelledby': ariaLabelledBy,
+  className,
+  onKeyDown,
+  placement,
+  portal,
+  ...popoverProps
+}: MenuContentProps) {
+  const submenu = useContext(MenuSubmenuContext)
+
   return (
-    <Flex
-      data-ui="MenuContent"
-      role="menu"
-      aria-orientation="vertical"
-      flexDirection="column"
-      padding={1}
-      gap={1}
-      tabIndex={-1}
-      {...props}
-    />
+    <Popover.Content
+      {...popoverProps}
+      fullBleed
+      placement={placement ?? (submenu ? 'right-start' : undefined)}
+      portal={portal !== undefined ? portal : submenu ? true : undefined}
+      className={clsx(submenu ? menuSubmenuClassName : menuClassName, className)}
+      data-ui={submenu ? 'MenuSubmenu' : 'Menu'}
+      onKeyDown={(e) => {
+        if (submenu) {
+          e.stopPropagation()
+          handleKeyDownFocus(e, '[role="menuitem"]')
+          handlePopoverKeyDownClose(e, 'horizontal')
+        } else {
+          handleKeyDownFocus(e, '[role="menuitem"]', 'vertical')
+          handlePopoverKeyDownClose(e)
+        }
+        onKeyDown?.(e)
+      }}
+    >
+      <Flex
+        data-ui="MenuContent"
+        role="menu"
+        aria-label={ariaLabel}
+        aria-labelledby={ariaLabelledBy}
+        aria-orientation="vertical"
+        flexDirection="column"
+        padding={1}
+        gap={1}
+        tabIndex={-1}
+      >
+        {children}
+      </Flex>
+    </Popover.Content>
   )
 }
 
@@ -212,42 +260,11 @@ function MenuButton<T extends ElementType = 'button'>({...props}: MenuButtonProp
   )
 }
 
-function MenuSubmenu({
-  menu,
-  children,
-  className,
-  placement = 'right-start',
-  onKeyDown,
-  ...props
-}: MenuSubmenuProps) {
+function MenuSubmenu({children, ...props}: MenuSubmenuProps) {
   return (
-    <Popover
-      className={clsx(menuSubmenuClassName, className)}
-      data-ui="MenuSubmenu"
-      content={menu}
-      portal
-      fullBleed
-      placement={placement}
-      triggerProps={{
-        'popoverTargetAction': 'show',
-        'aria-haspopup': 'menu',
-        'onPointerEnter': handleTriggerPointerEnterOpen,
-        'onKeyDown': (e: KeyboardEvent<HTMLButtonElement>) => {
-          handleTriggerKeyDownOpen(e, 'horizontal')
-        },
-        'onClick': (e: MouseEvent<HTMLButtonElement>) => handleTriggerClick(e, true),
-        'end': <Icon icon={ChevronRightIcon} size={1} trim />,
-      }}
-      onKeyDown={(e) => {
-        e.stopPropagation()
-        handleKeyDownFocus(e, '[role="menuitem"]')
-        handlePopoverKeyDownClose(e, 'horizontal')
-        onKeyDown?.(e)
-      }}
-      {...props}
-    >
-      {children}
-    </Popover>
+    <MenuSubmenuContext.Provider value={true}>
+      <Popover {...props}>{children}</Popover>
+    </MenuSubmenuContext.Provider>
   )
 }
 
@@ -257,10 +274,18 @@ function MenuDivider(props: MenuDividerProps) {
 
 /** @beta */
 export const Menu = Object.assign(MenuRoot, {
+  Trigger: MenuTrigger,
   Content: MenuContent,
   Button: MenuButton,
   Submenu: MenuSubmenu,
   Divider: MenuDivider,
 })
 
-export type {MenuProps, MenuContentProps, MenuButtonProps, MenuSubmenuProps, MenuDividerProps}
+export type {
+  MenuProps,
+  MenuTriggerProps,
+  MenuContentProps,
+  MenuButtonProps,
+  MenuSubmenuProps,
+  MenuDividerProps,
+}

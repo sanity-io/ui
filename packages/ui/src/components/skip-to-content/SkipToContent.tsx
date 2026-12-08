@@ -19,7 +19,7 @@ export function SkipToContent(props: SkipToContentProps) {
       underlined={false}
       className={clsx(
         skipToContentClassName,
-        'sui-position-absolute sui-top2 sui-left2 sui-display-inline-block sui-z-index sui-py2 sui-px3 sui-radius2 sui-text-body1',
+        'sui-position-absolute sui-top2 sui-left2 sui-display-inline-block sui-py2 sui-px3 sui-radius2 sui-text-body1',
         className,
       )}
       style={style}

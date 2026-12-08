@@ -91,7 +91,7 @@ Key props by component:
 - **Avatar:** `name` (required), `src`, `size` (0 to 2), `color`.
 - **List.ItemButton:** `as`, `current`, `density`, `start`, `end`, `text`, `subtext`. Use `current`, not `selected`.
 
-Read `docs/components/<id>.dsds.yaml` for the full list and the rules for each.
+Read `docs/components/<id>/<id>.dsds.yaml` for the full list and the rules for each.
 
 ## Prop names that people get wrong
 

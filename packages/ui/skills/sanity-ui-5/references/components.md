@@ -15,7 +15,7 @@ Read this file when you choose a component, check whether it exists, or look for
 
 1. Check its status in the table below, or in the status table in `docs/overview/getting-started.dsds.yaml`.
 2. Check the export with the listing in `setup.md`. An unexported import is a build error.
-3. Read its constraints in `docs/components/<id>.dsds.yaml`.
+3. Read its constraints in `docs/components/<id>/<id>.dsds.yaml`.
 
 Status values:
 
@@ -65,8 +65,6 @@ These 41 components are exported, plus the hook `useIsClient`.
 |             | Avatar         | beta         | A person or agent                                                                  |
 |             | AvatarStack    | beta         | A group of avatars                                                                 |
 |             | AvatarCounter  | beta         | A count for hidden avatars                                                         |
-|             | Indicator      | beta         | A status dot                                                                       |
-|             | IndicatorStack | stable       | Two or more adjacent status dots                                                   |
 |             | List           | beta         | Structured rows. Includes `List.Item`, `List.ItemButton`, `List.ItemImage`         |
 | Disclosure  | Popover        | beta         | Secondary content on press                                                         |
 |             | Tooltip        | beta         | A text label on hover or focus                                                     |
@@ -117,7 +115,7 @@ When you need one of these, build a stand-in from components that exist, and tel
 
 ## Constraints that bite
 
-Read `docs/components/<id>.dsds.yaml` for the full set. These are the ones that cause the most rework.
+Read `docs/components/<id>/<id>.dsds.yaml` for the full set. These are the ones that cause the most rework.
 
 - **Button.** Use it with a text label. Use `IconButton` for icon-only actions. Do not place a Tooltip on a disabled button. Do not disable a submit button to block an incomplete form. Allow submission and show feedback.
 - **IconButton.** `icon` and `aria-label` are both required. Do not use it in a Dialog or a decision prompt. Use a Button with a visible label.
@@ -136,7 +134,6 @@ Read `docs/components/<id>.dsds.yaml` for the full set. These are the ones that 
 - **Avatar.** `name` is required. There is no `initials` prop. Do not size it with `style`.
 - **Spinner.** Pair it with a visible text label. It has no `tone` or `muted`. Set the container's `aria-busy`. Skip it for tasks under 200ms.
 - **HStack.** It accepts only `as` and `gap`. It wraps by default. Use Flex for a row that must stay on one line.
-- **Indicator.** Give it a `label` when it is the only status signal. Use `IndicatorStack` for adjacent dots.
 - **Link.** Do not use it to run a side effect. Use `openInNewTab` instead of setting `target` by hand.
 - **VisuallyHidden.** Do not put a button or link inside it. Do not use it to hide content you will show later.
 

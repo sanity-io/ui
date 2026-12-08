@@ -5,17 +5,11 @@ description: To represent general vertically stacked content at normal density.
 metadata:
   status:
     status: stable
+  group: icon
   aliases:
     - List
     - Layers
     - Pile
-refs:
-  - href: https://github.com/sanity-io/icons/blob/main/packages/icons/src/stack.svg
-    rel: source
-$extensions:
-  com.sanity.ui:
-    iconOf: icons
-    described: true
 sections:
   - kind: guidelines
     for: all
@@ -36,8 +30,6 @@ sections:
           - to: icon-package
       - level: should-not
         statement: To represent lists. Use ListIcon instead.
-        alternatives:
-          - to: icon-list
       - level: should-not
         statement: To represent files or documents or any form of content. Use DocumentsIcon instead.
         alternatives:

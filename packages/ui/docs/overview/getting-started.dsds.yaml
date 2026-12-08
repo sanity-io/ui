@@ -30,218 +30,237 @@ sections:
     items:
       - level: must
         statement: >-
-          Verify a component's export before you write against it: run `node -e
-          "console.log(Object.keys(require('@sanity/ui')))"` in the project. The installed package wins
-          over this guide. Import a compound component, such as `List`, alone, and reach its parts with
-          dot access: `<List.Item>`, `<List.ItemButton>`.
+          Verify a component's export before you write against it: run `node -e "console.log(Object.keys(require('@sanity/ui')))"` in the project. The installed package wins over this guide. Import a compound component, such as `List`, alone, and reach its parts with dot access: `<List.Item>`, `<List.ItemButton>`.
       - level: must
         statement: >-
-          Check a component's status before you write code against it. Don't import a component whose
-          status is unavailable, because the import fails the build.
+          Check a component's status before you write code against it. Don't import a component whose status is unavailable, because the import fails the build.
       - level: must
         statement: >-
           Compose existing components. Don't write your own version of one.
       - id: icon-import-from-subpath
         level: must
         statement: >-
-          Import each icon from its own subpath, without the `Icon` suffix: `import {SearchIcon} from
-          '@sanity/icons/Search'`. Don't import from the package root, a type-only stub that passes `tsc`
-          and fails in the browser. To find an icon by purpose, search `docs/icons.dsds.yaml`.
+          Import each icon from its own subpath, without the `Icon` suffix: `import {SearchIcon} from '@sanity/icons/Search'`. Don't import from the package root, a type-only stub that passes `tsc` and fails in the browser. To find an icon by purpose, search `docs/icons.dsds.yaml`.
         checks:
-          - href: ../evals/cases.yaml
-            role: agent-test
-        checkedBy: assisted
+          - kind: discriminative
+            href: ../evals/cases.yaml
+            role: classifier
         $extensions:
           io.jev:
             type: boolean
       - level: should
         statement: >-
-          Read the pattern in `docs/patterns/` before you build a common pattern out of primitives, such
-          as landmarks and heading order.
-  - kind: section
+          Read the pattern in `docs/patterns/` before you build a common pattern out of primitives, such as landmarks and heading order.
+  - kind: definitions
     for: all
     title: Component status
-    freeform:
-      - title: Status definitions
-        body: |-
-          Each component's status in Sanity UI 5 is set by its own document. The list below links to each one.
-
-          - **stable**: exported from `@sanity/ui` 5 and ready to build with.
-          - **beta**: exported from `@sanity/ui` 5 and ready to build with. Its API may still change before 5.0.
-          - **deprecated**: still exported, but do not use it in new code. Its doc names the replacement.
-          - **experimental**: exported, but marked `@alpha` in the source. Its API can change without notice. Check it before you rely on it.
-  - kind: section
+    description: Each component's status in Sanity UI 5 is set by its own document. The list below links to each one.
+    items:
+      - term: stable
+        definition: Exported from `@sanity/ui` 5 and ready to build with.
+      - term: beta
+        definition: Exported from `@sanity/ui` 5 and ready to build with. Its API may still change before 5.0.
+      - term: deprecated
+        definition: Still exported, but do not use it in new code. Its doc names the replacement.
+      - term: experimental
+        definition: Exported, but marked `@alpha` in the source. Its API can change without notice. Check it before you rely on it.
+  - kind: definitions
     for: agent
-    title: Components by purpose
-    freeform:
-      - title: Layout
-        body: Composes content into logical arrangements.
-        refs:
+    title: Components
+    items:
+      - refs:
           - to: box
             rel: relates-to
             role: stable
+      - refs:
           - to: flex
             rel: relates-to
             role: stable
+      - refs:
           - to: grid
             rel: relates-to
             role: stable
+      - refs:
           - to: container
             rel: relates-to
             role: stable
+      - refs:
           - to: v-stack
             rel: relates-to
             role: stable
+      - refs:
           - to: h-stack
             rel: relates-to
             role: stable
+      - refs:
           - to: inline
             rel: relates-to
             role: deprecated
             note: '**Deprecated**: use HStack instead'
+      - refs:
           - to: visually-hidden
             rel: relates-to
             role: stable
-      - title: Organization
-        body: Orders content into logical groupings.
-        refs:
+      - refs:
           - to: card
             rel: relates-to
             role: stable
+      - refs:
           - to: divider
             rel: relates-to
             role: stable
+      - refs:
           - to: list
             rel: relates-to
             role: beta
+      - refs:
           - to: list-item
             rel: relates-to
             role: beta
+      - refs:
           - to: list-item-image
             rel: relates-to
             role: beta
+      - refs:
           - to: list-item-button
             rel: relates-to
             role: beta
+      - refs:
           - to: avatar-stack
             rel: relates-to
             role: beta
-      - title: Action
-        body: Triggers actions.
-        refs:
+      - refs:
           - to: button
             rel: relates-to
             role: beta
+      - refs:
           - to: press-area
             rel: relates-to
             role: beta
+      - refs:
           - to: icon-button
             rel: relates-to
             role: beta
-      - title: Information
-        body: Displays content in various formats.
-        refs:
+      - refs:
           - to: text
             rel: relates-to
             role: stable
+      - refs:
           - to: heading
             rel: relates-to
             role: stable
+      - refs:
           - to: code
             rel: relates-to
             role: stable
+      - refs:
           - to: icon
             rel: relates-to
             role: stable
+      - refs:
           - to: eyebrow
             rel: relates-to
             role: beta
+      - refs:
           - to: kbd
             rel: relates-to
             role: experimental
+      - refs:
           - to: hotkeys
             rel: relates-to
             role: experimental
+      - refs:
           - to: badge
             rel: relates-to
             role: beta
+      - refs:
           - to: avatar
             rel: relates-to
             role: beta
+      - refs:
           - to: avatar-counter
             rel: relates-to
             role: beta
-      - title: Disclosure
-        body: Reveals relevant or contextual content when requested.
-        refs:
+      - refs:
           - to: tooltip
             rel: relates-to
             role: beta
+      - refs:
           - to: tooltip-group
             rel: relates-to
             role: beta
+      - refs:
           - to: dialog
             rel: relates-to
             role: beta
+      - refs:
           - to: popover
             rel: relates-to
             role: beta
+      - refs:
           - to: toast
             rel: relates-to
             role: beta
-      - title: Discovery
-        body: Provides a way to find relevant content. No components are confirmed in the source taxonomy yet.
-      - title: Navigation
-        body: Allows traversal to different areas of an application.
-        refs:
+      - refs:
+          - to: menu
+            rel: relates-to
+            role: beta
+      - refs:
           - to: link
             rel: relates-to
             role: beta
+      - refs:
           - to: skip-to-content
             rel: relates-to
             role: beta
+      - refs:
           - to: tabs
             rel: relates-to
             role: beta
-      - title: Input
-        body: Provides a way to add or manipulate content.
-        refs:
+      - refs:
+          - to: tab
+            rel: relates-to
+            role: beta
+      - refs:
+          - to: tabs-list
+            rel: relates-to
+            role: beta
+      - refs:
+          - to: tabs-panel
+            rel: relates-to
+            role: beta
+      - refs:
           - to: checkbox
             rel: relates-to
             role: beta
+      - refs:
           - to: radio
             rel: relates-to
             role: beta
+      - refs:
           - to: switch
             rel: relates-to
             role: beta
+      - refs:
           - to: text-input
             rel: relates-to
             role: beta
+      - refs:
           - to: search-input
             rel: relates-to
             role: beta
+      - refs:
           - to: text-area
             rel: relates-to
             role: beta
+      - refs:
           - to: select
             rel: relates-to
             role: beta
-      - title: Feedback
-        body: Delivers a response to an action.
-        refs:
+      - refs:
           - to: spinner
             rel: relates-to
             role: beta
-          - to: indicator
-            rel: relates-to
-            role: beta
-          - to: indicator-stack
-            rel: relates-to
-            role: beta
-      - title: Messaging
-        body: Proactively communicates information. No components are confirmed in the source taxonomy yet.
-
   # ------------------------------------------------------------------- Setup
   - kind: guidelines
     for: agent
@@ -250,39 +269,28 @@ sections:
     items:
       - level: must
         statement: >-
-          Use React 19.2 or later with `@sanity/ui` v5. For a React 18 project, add npm overrides or use
-          `--legacy-peer-deps`.
+          Use React 19.2 or later with `@sanity/ui` v5. For a React 18 project, add npm overrides or use `--legacy-peer-deps`.
       - level: must
         statement: >-
-          Install `@sanity/ui@alpha`, or the exact v5 version that a task, team or lockfile names. Don't
-          install a bare `@sanity/ui`, because its `latest` tag is the pre-v5 line.
+          Install `@sanity/ui@alpha`, or the exact v5 version that a task, team or lockfile names. Don't install a bare `@sanity/ui`, because its `latest` tag is the pre-v5 line.
       - level: must
         statement: >-
-          Install `@sanity/icons` without a dist-tag, or with the exact version you were given. Its
-          `latest` tag is already the v5 line (5.2.1 and later).
+          Install `@sanity/icons` without a dist-tag, or with the exact version you were given. Its `latest` tag is already the v5 line (5.2.1 and later).
       - level: should
         statement: >-
-          Add `@sanity/icons` to your own `package.json` only when your app code imports icons directly.
-          It installs on its own as a dependency of `@sanity/ui`.
+          Add `@sanity/icons` to your own `package.json` only when your app code imports icons directly. It installs on its own as a dependency of `@sanity/ui`.
       - level: should
         statement: >-
-          Run `npx @sanity/ui@alpha doctor` before you inspect the entry file or `tsconfig.json` by hand.
-          It checks the stylesheet import, the tsconfig options, the install state and the React and Node
-          versions in one pass.
+          Run `npx @sanity/ui@alpha doctor` before you inspect the entry file or `tsconfig.json` by hand. It checks the stylesheet import, the tsconfig options, the install state and the React and Node versions in one pass.
       - level: should
         statement: >-
           For React 18 projects, add overrides to `package.json` before you run install: `{ "overrides": { "react": "^19.2", "react-dom": "^19.2" } }`. Use `--legacy-peer-deps` as a fallback if overrides are not an option.
       - level: must
         statement: >-
-          After an in-place upgrade of `@sanity/ui`, stop the dev server, delete
-          `node_modules/.sanity/vite`, and start the server again. Otherwise Vite serves the old
-          pre-bundle, which lacks v5 exports such as `Eyebrow`.
+          After an in-place upgrade of `@sanity/ui`, stop the dev server, delete `node_modules/.sanity/vite`, and start the server again. Otherwise Vite serves the old pre-bundle, which lacks v5 exports such as `Eyebrow`.
       - level: should
         statement: >-
-          In a monorepo, check the package manager and entry file that `init` and `doctor` report before
-          you run their commands. They read the lockfile and the entry file only in the directory they run
-          in. If they differ from your project, use your project's package manager, and add `import
-          '@sanity/ui/styles.css'` to the entry file the app loads first.
+          In a monorepo, check the package manager and entry file that `init` and `doctor` report before you run their commands. They read the lockfile and the entry file only in the directory they run in. If they differ from your project, use your project's package manager, and add `import '@sanity/ui/styles.css'` to the entry file the app loads first.
       - level: should-not
         statement: >-
           Don't add `react-refractor` to `package.json`. It installs as a dependency of `@sanity/ui`.
@@ -295,12 +303,10 @@ sections:
     items:
       - level: must
         statement: >-
-          Add `@types/react` and `@types/react-dom` to `devDependencies`. Without them, every file reports
-          `TS7016`, and components such as Switch, Radio and Card look broken.
+          Add `@types/react` and `@types/react-dom` to `devDependencies`. Without them, every file reports `TS7016`, and components such as Switch, Radio and Card look broken.
       - level: must
         statement: >-
-          Add `@vitejs/plugin-react` to `devDependencies` in a Vite project. Without it, the dev server
-          fails to start with `ERR_MODULE_NOT_FOUND`.
+          Add `@vitejs/plugin-react` to `devDependencies` in a Vite project. Without it, the dev server fails to start with `ERR_MODULE_NOT_FOUND`.
   - kind: guidelines
     for: agent
     framing: how-to-use
@@ -311,29 +317,22 @@ sections:
           For a new project, run `npx @sanity/ui@alpha init`. If it can't run, write `tsconfig.json` as shown in `project-files/tsconfig.json.example`. For an existing `tsconfig.json`, add only the required options, and don't replace the file.
       - level: must
         statement: >-
-          Keep `"jsx": "react-jsx"` in `compilerOptions`. Without it, every component fails with
-          `TS17004`. `doctor` checks this option.
+          Keep `"jsx": "react-jsx"` in `compilerOptions`. Without it, every component fails with `TS17004`. `doctor` checks this option.
       - level: must
         statement: >-
-          Use TypeScript 5 or later, with `"moduleResolution": "bundler"`. `"node"` and `"classic"` cannot
-          resolve Sanity UI's types. `doctor` checks this option.
+          Use TypeScript 5 or later, with `"moduleResolution": "bundler"`. `"node"` and `"classic"` cannot resolve Sanity UI's types. `doctor` checks this option.
       - level: should
         statement: >-
-          Keep `"app"` in `include`, even with no `app` folder. The CLI writes it, so the same config fits
-          projects that keep their sources in `app/`.
+          Keep `"app"` in `include`, even with no `app` folder. The CLI writes it, so the same config fits projects that keep their sources in `app/`.
       - level: must-not
         statement: >-
-          Don't add `compilerOptions` keys beyond the ones shown. An unknown key fails the build with
-          `TS5023`.
+          Don't add `compilerOptions` keys beyond the ones shown. An unknown key fails the build with `TS5023`.
       - level: must-not
         statement: >-
-          Type-check with `tsc --noEmit`, never a bare `tsc`. A bare `tsc` writes `.js` files beside your
-          sources, and Vite loads those instead of the `.tsx` files.
+          Type-check with `tsc --noEmit`, never a bare `tsc`. A bare `tsc` writes `.js` files beside your sources, and Vite loads those instead of the `.tsx` files.
       - level: must-not
         statement: >-
-          Don't change `tsconfig.json` to fix a build error. Fix the source under `src/`. The one
-          exception is a required option that `doctor` reports: add only that option, and leave the rest
-          of the file alone.
+          Don't change `tsconfig.json` to fix a build error. Fix the source under `src/`. The one exception is a required option that `doctor` reports: add only that option, and leave the rest of the file alone.
   - kind: section
     for: all
     title: Project files to start from
@@ -385,6 +384,8 @@ sections:
           npm install react@^19.2 react-dom@^19.2
           npm install @sanity/ui@alpha @sanity/icons
           ```
+
+          Commit the lockfile, and use `npm ci` to install from it. The lockfile keeps the exact version `alpha` resolved to, so every machine gets the same one.
 
           Afterwards, run `npx @sanity/ui@alpha doctor` to check packages, stylesheet import, `tsconfig.json`, and React/Node versions. In a monorepo, check the package manager and entry file it reports before you act on them. v5 has no `styled-components` dependency and no theme provider, so skip both.
       - title: 'Step 2: Set up the entry point'
@@ -465,11 +466,7 @@ sections:
           Pass each prop the value type it takes. A wrong type is a TypeScript error.
       - level: must
         statement: >-
-          Pass scale props as an integer step, never a string or a pixel value: `padding`, `margin`,
-          `gap`, `radius`, `top`, `right`, `bottom`, `left` and `inset`, `shadow`, and `size` on Text,
-          Heading, Code and Eyebrow. Write `<Box padding={2}>`. Position props also accept `"auto"`, and
-          `radius` accepts `"full"`. For a length outside the scale, such as `50%`, use `style`. The step
-          values are in the spacing, elevation and typography guidelines.
+          Pass scale props as an integer step, never a string or a pixel value: `padding`, `margin`, `gap`, `radius`, `top`, `right`, `bottom`, `left` and `inset`, `shadow`, and `size` on Text, Heading, Code and Eyebrow. Write `<Box padding={2}>`. Position props also accept `"auto"`, and `radius` accepts `"full"`. For a length outside the scale, such as `50%`, use `style`. The step values are in the spacing, elevation and typography guidelines.
         refs:
           - to: spacing-guidelines
             rel: relates-to
@@ -480,53 +477,39 @@ sections:
       - id: sizing-is-a-css-string
         level: must
         statement: >-
-          Pass sizing props as CSS strings, including zero: `width`, `height`, `minWidth`, `maxWidth`,
-          `minHeight`, `maxHeight`, `flexBasis` and `gridTemplateColumns`. Pass `flexGrow` and
-          `flexShrink` as numbers, never booleans. Write `<Flex flexGrow={1} minHeight="0">`.
+          Pass sizing props as CSS strings, including zero: `width`, `height`, `minWidth`, `maxWidth`, `minHeight`, `maxHeight`, `flexBasis` and `gridTemplateColumns`. Pass `flexGrow` and `flexShrink` as numbers, never booleans. Write `<Flex flexGrow={1} minHeight="0">`.
       - level: must
         statement: >-
-          Pass `tone` as a token key, never a CSS color: `<Badge tone="critical">`. On Button, use only
-          `neutral` or `critical`, and use `critical` only for a destructive action.
+          Pass `tone` as a token key, never a CSS color: `<Badge tone="critical">`. On Button, use only `neutral` or `critical`, and use `critical` only for a destructive action.
         refs:
           - to: semantic-tokens
             rel: relates-to
       - id: responsive-array-undefined-slot
         level: must
         statement: >-
-          Use a responsive array with at most six slots, one per breakpoint: `[base, 360px, 600px, 900px,
-          1200px, 1800px]`. Each value applies from its `min-width` up. For a step or keyword prop,
-          `undefined` keeps the previous value: `padding={[2, undefined, 4]}`. For a CSS string or number
-          prop, fill every slot up to the last one you set, because `undefined` resets the value.
+          Use a responsive array with at most six slots, one per breakpoint: `[base, 360px, 600px, 900px, 1200px, 1800px]`. Each value applies from its `min-width` up. For a step or keyword prop, `undefined` keeps the previous value: `padding={[2, undefined, 4]}`. For a CSS string or number prop, fill every slot up to the last one you set, because `undefined` resets the value.
       - level: must
         statement: >-
-          Use CSS property names for layout: `flexDirection`, `alignItems`, `justifyContent` and
-          `flexWrap` on `Flex`, and `gridTemplateColumns` on `Grid`. Don't use `direction`, `align`,
-          `justify`, `wrap` or `columns`, and don't pass the flex props to `Box`.
+          Use CSS property names for layout: `flexDirection`, `alignItems`, `justifyContent` and `flexWrap` on `Flex`, and `gridTemplateColumns` on `Grid`. Don't use `direction`, `align`, `justify`, `wrap` or `columns`, and don't pass the flex props to `Box`.
       - id: no-layout-props-actions
         level: must-not
         statement: >-
-          Put layout, spacing and sizing props on a wrapping `Box`, not on `Button` or `IconButton`.
-          `Text` and `Heading` accept only the margin props: `margin`, `marginX`, `marginY` and the side
-          props.
+          Put layout, spacing and sizing props on a wrapping `Box`, not on `Button` or `IconButton`. `Text` and `Heading` accept only the margin props: `margin`, `marginX`, `marginY` and the side props.
         checks:
-          - href: ../evals/cases.yaml
-            role: agent-test
-        checkedBy: assisted
+          - kind: discriminative
+            href: ../evals/cases.yaml
+            role: classifier
         $extensions:
           io.jev:
             type: boolean
       - id: prop-before-inline-style
         level: should
         statement: >-
-          Any CSS with a component-prop equivalent is passed as that prop, not
-          inside a `style` object. `style` is for values with no prop path —
-          a transform, a gradient, an aspect ratio, a CSS custom property.
-          A native element with no Sanity UI equivalent, such as `<table>`,
-          `<td>` or `<fieldset>`, has no props at all. `style` on it is correct.
+          Any CSS with a component-prop equivalent is passed as that prop, not inside a `style` object. `style` is for values with no prop path — a transform, a gradient, an aspect ratio, a CSS custom property. A native element with no Sanity UI equivalent, such as `<table>`, `<td>` or `<fieldset>`, has no props at all. `style` on it is correct.
         checks:
-          - href: ../evals/cases.yaml
-            role: agent-test
-        checkedBy: assisted
+          - kind: discriminative
+            href: ../evals/cases.yaml
+            role: classifier
         $extensions:
           io.jev:
             type: boolean
@@ -537,51 +520,80 @@ sections:
     items:
       - level: must
         statement: >-
-          Use the prop the component provides, even when it is coarser than the control you had in mind.
-          Card's spacing is `density` (`compact`, `regular` or `loose`). Card has no `padding`, `gap` or
-          `radius` prop.
+          Use the prop the component provides, even when it is coarser than the control you had in mind. Card's spacing is `density` (`compact`, `regular` or `loose`). Card has no `padding`, `gap` or `radius` prop.
       - level: must
         statement: >-
           Treat a missing knob as a decision. Pick the nearest value the system offers, and move on.
       - level: must
         statement: >-
-          Build the brief from the components the system provides, and match its content and structure.
-          Don't reproduce a visual treatment the system doesn't offer.
+          Build the brief from the components the system provides, and match its content and structure. Don't reproduce a visual treatment the system doesn't offer.
       - level: should-not
         statement: >-
-          Don't wrap a component in a Box only to add spacing the component withholds. That wrapper is an
-          override one level out.
+          Don't wrap a component in a Box only to add spacing the component withholds. That wrapper is an override one level out.
       - level: must-not
         statement: >-
           Don't restyle a design system component with `style={{ … }}` or a `className`.
       - level: must-not
         statement: >-
-          Don't override a component's color, spacing or radius through CSS custom properties. Use custom
-          properties only in custom markup, to match the system.
+          Don't override a component's color, spacing or radius through CSS custom properties. Use custom properties only in custom markup, to match the system.
 
-  - kind: section
+  - kind: steps
     for: all
-    title: Next steps
-    freeform:
-      - title: Recommended reading
-        body: |-
-          **Foundations**
-
-          - <dsds:layout>: which layout component to use, and which one adds a visual surface.
-          - <dsds:spacing-guidelines>: how to choose a spacing step.
-          - <dsds:typography-guidelines>: the type scale and heading hierarchy.
-          - <dsds:color-guidelines>: tones and the semantic color tokens.
-          - <dsds:elevation-guidelines>: the shadow levels and when to use each.
-          - <dsds:accessibility-guidelines>: the WCAG 2.2 AA requirements every screen meets.
-          - <dsds:content-guidelines>: UI copy, labels and casing.
-
-          **Patterns**
-
-          - <dsds:layouts>: app layouts and their regions.
-          - <dsds:navigation>: sidebar navigation built with List.
-          - <dsds:forms>: form fields, labels and errors.
-$extensions:
-  com.sanity.ui:
-    implementationStatus:
-      context: Implementation status. Lets a tool tell a component that is coming from one that does not exist, without parsing the status note.
-      implemented: true
+    ordered: false
+    title: Recommended reading, foundations
+    items:
+      - title: Layout
+        description: Which layout component to use, and which one adds a visual surface.
+        refs:
+          - to: layout
+            rel: relates-to
+      - title: Spacing
+        description: How to choose a spacing step.
+        refs:
+          - to: spacing-guidelines
+            rel: relates-to
+      - title: Typography
+        description: The type scale and heading hierarchy.
+        refs:
+          - to: typography-guidelines
+            rel: relates-to
+      - title: Color
+        description: Tones and the semantic color tokens.
+        refs:
+          - to: color-guidelines
+            rel: relates-to
+      - title: Elevation
+        description: The shadow levels and when to use each.
+        refs:
+          - to: elevation-guidelines
+            rel: relates-to
+      - title: Accessibility
+        description: The WCAG 2.2 AA requirements every screen meets.
+        refs:
+          - to: accessibility-guidelines
+            rel: relates-to
+      - title: Content
+        description: UI copy, labels and casing.
+        refs:
+          - to: content-guidelines
+            rel: relates-to
+  - kind: steps
+    for: all
+    ordered: false
+    title: Recommended reading, patterns
+    items:
+      - title: App layouts
+        description: App layouts and their regions.
+        refs:
+          - to: layouts
+            rel: relates-to
+      - title: Navigation
+        description: Sidebar navigation built with List.
+        refs:
+          - to: navigation
+            rel: relates-to
+      - title: Forms
+        description: Form fields, labels and errors.
+        refs:
+          - to: forms
+            rel: relates-to

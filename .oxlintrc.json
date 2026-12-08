@@ -47,7 +47,7 @@
         ]
       }
     ],
-    "import/no-unassigned-import": ["error", {"allow": ["**/*.css", "**/polyfills"]}],
+    "import/no-unassigned-import": ["error", {"allow": ["**/*.css", "**/polyfills", "**/react"]}],
     "react/exhaustive-deps": "error",
     "react/rules-of-hooks": "error",
     // React Compiler rules in the `restriction` category, which the configured categories do not enable
@@ -89,6 +89,13 @@
       "files": ["**/stories/**/*.tsx"],
       "rules": {
         "no-deprecated": "off"
+      }
+    },
+    {
+      // The Inline docs show the deprecated component as the "before" of a migration.
+      "files": ["packages/ui/docs/components/inline/**"],
+      "rules": {
+        "typescript/no-deprecated": "off"
       }
     }
   ]

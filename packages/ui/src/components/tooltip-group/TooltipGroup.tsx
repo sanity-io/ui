@@ -45,7 +45,7 @@ export function TooltipGroup<T extends ElementType = 'div'>(props: TooltipGroupP
       style={{
         ...style,
         ...(isActive && {
-          '--tooltip-delay-group': '0ms',
+          '--sui-tooltip-delay-group': '0ms',
         }),
       }}
       {...rest}

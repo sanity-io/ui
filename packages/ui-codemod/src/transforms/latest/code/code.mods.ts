@@ -49,10 +49,10 @@ export const CODE_MODS: AttributeMods = {
     type: 'style-mapped',
     style: 'fontWeight',
     mapping: {
-      regular: 'var(--regular)',
-      medium: 'var(--medium)',
-      semibold: 'var(--semibold)',
-      bold: 'var(--bold)',
+      regular: 'var(--sui-regular)',
+      medium: 'var(--sui-medium)',
+      semibold: 'var(--sui-semibold)',
+      bold: 'var(--sui-bold)',
     },
   },
   width: {

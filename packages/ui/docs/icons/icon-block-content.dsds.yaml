@@ -5,17 +5,11 @@ description: Block-based content or structured text.
 metadata:
   status:
     status: stable
+  group: icon
   aliases:
     - Content Block
     - Rich Text
     - Structured Content
-refs:
-  - href: https://github.com/sanity-io/icons/blob/main/packages/icons/src/block-content.svg
-    rel: source
-$extensions:
-  com.sanity.ui:
-    iconOf: icons
-    described: true
 sections:
   - kind: guidelines
     for: all
