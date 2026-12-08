@@ -46,7 +46,7 @@ sections:
             note: eslint rule
         refines:
           - to: content-guidelines#name-the-action
-          - to: shared-foundations#icon-only-control-needs-name
+          - to: accessibility-guidelines#icon-only-control-needs-name
       - refs:
           - to: accessibility-guidelines#tone-signals-state
             rel: same-as

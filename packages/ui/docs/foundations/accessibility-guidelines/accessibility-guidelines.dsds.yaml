@@ -65,9 +65,16 @@ sections:
     for: all
     framing: how-to-use
     items:
-      - refs:
-          - to: shared-foundations#icon-only-control-needs-name
-            rel: same-as
+      - id: icon-only-control-needs-name
+        level: must
+        statement: "Every icon-only control has an `aria-label` on the control itself, and keeps it in every state. Don't remove the label or swap it out conditionally. An icon-only control is an IconButton, not a Button with an icon and no `text`. The icon needs nothing: Icon hides itself when it has no `aria-label`, and IconButton hides its own icon. A tooltip does not supply an accessible name."
+        checks:
+          - kind: discriminative
+            href: ../../evals/cases.yaml
+            role: classifier
+        $extensions:
+          io.jev:
+            type: boolean
         example:
           title: Icon-only buttons
           description: A tooltip doesn't set an accessible name, so add `aria-label`.
@@ -86,6 +93,19 @@ sections:
         evidence:
           - href: https://www.w3.org/WAI/WCAG22/Understanding/non-text-content.html
             role: WCAG 1.1.1 Non-text Content (A)
+      - id: icon-not-sole-content-of-control
+        level: must-not
+        statement: Don't use Icon inside an interactive element. Use Button, with `iconStart` if it needs an icon, or IconButton when the icon is the only content.
+        checks:
+          - kind: discriminative
+            href: ../../evals/cases.yaml
+            role: classifier
+        $extensions:
+          io.jev:
+            type: boolean
+        evidence:
+          - href: https://www.w3.org/WAI/WCAG22/Understanding/name-role-value.html
+            role: WCAG 4.1.2 Name, Role, Value (A)
       - id: aria-disabled-keeps-focus
         level: must
         statement: Use `aria-disabled` instead of the HTML `disabled` attribute on any interactive element that must stay in the tab order. It keeps the element focusable but blocks its action.
@@ -95,8 +115,6 @@ sections:
       - id: disabled-control-no-tooltip
         level: must
         statement: Disabled controls must explain themselves. A disabled control can't surface a reason through a tooltip. Put the reason in reachable text, or use `aria-disabled` (see Tooltips).
-      - level: must
-        statement: An icon-only button's `aria-label` persists across every state. Do not remove it or swap it out conditionally.
       - level: should-not
         statement: Don't duplicate an accessible name that already exists. A decorative preview image's `alt` can repeat text already present in the surrounding accessible name — mark that image decorative instead of announcing the name twice.
       - refs:
@@ -220,6 +238,9 @@ sections:
         evidence:
           - href: https://www.w3.org/WAI/WCAG22/Understanding/language-of-page.html
             role: WCAG 3.1.1 Language of Page (A)
+      - id: layout-primitive-as-not-behavioral
+        level: must-not
+        statement: Do not use `as` to render `<button>`, `<dialog>`, `<select>`, `<details>`, `<summary>`, or `<fieldset>` on a layout primitive. Box, Container, Flex and Grid do not fulfil the keyboard, focus, or ARIA contracts those elements require. Use the matching Sanity UI component instead.
   - kind: guidelines
     for: all
     framing: how-to-use
@@ -253,9 +274,6 @@ sections:
     items:
       - level: must
         statement: Meaning must not be carried by color, motion, or icon appearance alone — always pair with a persistent, perceivable alternative such as an icon, label, or shape change.
-      - refs:
-          - to: shared-foundations#icon-only-control-needs-name
-            rel: same-as
   - kind: steps
     for: all
     ordered: false

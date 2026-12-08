@@ -79,7 +79,9 @@ sections:
             rel: same-as
       - id: box-no-as-button
         level: must-not
-        statement: 'Never use as=''button''. Box does not reset browser defaults for button elements, and it does not fulfill the keyboard and ARIA contract a button requires. No Box element in the codebase should have as=''button'' or as="button" set. Use the Button component instead.'
+        statement: 'No Box element in the codebase should have as=''button'' or as="button" set. Use the Button component instead.'
+        refines:
+          - to: accessibility-guidelines#layout-primitive-as-not-behavioral
         example:
           title: How to satisfy this
           description: Search the file or component for as='button' or as="button" on any Box element. Replace any found instances with the Button component.
@@ -141,7 +143,7 @@ sections:
           - href: https://www.w3.org/WAI/WCAG22/Understanding/reflow.html
             role: WCAG 1.4.10 Reflow (AA)
       - refs:
-          - to: shared-foundations#layout-primitive-as-not-behavioral
+          - to: accessibility-guidelines#layout-primitive-as-not-behavioral
             rel: same-as
       - level: must-not
         statement: Do not use `as` to render `<ul>` or `<ol>`. Use VStack instead.

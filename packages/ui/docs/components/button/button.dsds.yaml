@@ -101,6 +101,8 @@ sections:
       - id: text-label-required
         level: must-not
         statement: Don't use Button with only an icon and no `text`. Use IconButton for an icon-only control, and give it an `aria-label`. Button relies on its text label to describe its purpose.
+        refines:
+          - to: accessibility-guidelines#icon-not-sole-content-of-control
       - level: must
         statement: Button defaults to `type="button"`. To submit a form, set `type="submit"` explicitly.
       - level: must-not

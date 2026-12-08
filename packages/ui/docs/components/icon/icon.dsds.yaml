@@ -80,7 +80,7 @@ sections:
       - level: must-not
         statement: Don't set fontSize via inline styles — use the size prop.
       - refs:
-          - to: shared-foundations#icon-not-sole-content-of-control
+          - to: accessibility-guidelines#icon-not-sole-content-of-control
             rel: same-as
   - kind: guidelines
     for: agent
