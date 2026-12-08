@@ -96,6 +96,16 @@ export const WithButtons: Story = {
             end={<Icon size={1} icon={EditIcon} />}
             text="Fourth Item Title"
             subtext="Fourth item subtitle"
+            tone="critical"
+          />
+        </List.Item>
+
+        <List.Item>
+          <List.ItemButton
+            start={<List.ItemImage src="https://placehold.co/600x400" alt="Fifth item image" />}
+            end={<Icon size={1} icon={EditIcon} />}
+            text="Fifth Item Title"
+            subtext="Fifth item subtitle"
             current
           />
         </List.Item>
