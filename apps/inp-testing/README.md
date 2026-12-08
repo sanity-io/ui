@@ -19,6 +19,7 @@ Each page has six test sections. Every control is wired to React state, so a cli
 4. **Panel swap (300 cards)** — one button mounts or unmounts 300 cards, like opening a pane or dialog.
 5. **Tooltip mount (300 tooltips)** — one button mounts or unmounts 300 tooltip-wrapped buttons. Deliberately skips simulating interactions because the Popover API only allows one tooltip to be visible at a time in the POC.
 6. **Popover mount (300 popovers)** — one button mounts or unmounts 300 popover-wrapped buttons. Same Popover API restrictions as tooltip.
+7. **Toast push** — one button pushes one toast through each library's toast provider. The toasts close after 5 seconds. Quick clicks also measure a push while other toasts are open. The toasts appear in the bottom-right corner, over the monitor.
 
 A monitor in the bottom-right corner shows:
 

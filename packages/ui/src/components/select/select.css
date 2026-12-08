@@ -1,11 +1,11 @@
 .sui-Select {
-  --background-color: var(--backdrop);
-  --border-color: var(--separator-high);
-  --color: var(--foreground-high);
-  background-color: var(--background-color);
-  border: 1px solid var(--border-color);
-  font: var(--form-element-text);
-  color: var(--color);
+  --sui-background-color: var(--sui-backdrop);
+  --sui-border-color: var(--sui-separator-high);
+  --sui-color: var(--sui-foreground-high);
+  background-color: var(--sui-background-color);
+  border: 1px solid var(--sui-border-color);
+  font: var(--sui-form-element-text);
+  color: var(--sui-color);
 }
 
 .sui-Select-Icon {
@@ -16,19 +16,19 @@
 }
 
 .sui-Select-Icon svg {
-  --background-color: var(--backdrop);
-  background-color: var(--background-color);
+  --sui-background-color: var(--sui-backdrop);
+  background-color: var(--sui-background-color);
 }
 /**
   * Error
   */
 .sui-Select[aria-invalid="true"] {
-  --border-color: var(--error-separator);
-  --color: var(--error-foreground);
+  --sui-border-color: var(--sui-error-separator);
+  --sui-color: var(--sui-error-foreground);
 }
 
 .sui-Select[aria-invalid="true"] + .sui-Select-Icon svg {
-  color: var(--error-foreground);
+  color: var(--sui-error-foreground);
 }
 
 /**
@@ -36,8 +36,8 @@
   */
 .sui-Select:hover {
   border-color: light-dark(
-    oklch(from var(--border-color) calc(l - var(--hover-lightness-delta)) c h),
-    oklch(from var(--border-color) calc(l + var(--hover-lightness-delta)) c h)
+    oklch(from var(--sui-border-color) calc(l - var(--sui-hover-lightness-delta)) c h),
+    oklch(from var(--sui-border-color) calc(l + var(--sui-hover-lightness-delta)) c h)
   );
 }
 
@@ -45,21 +45,21 @@
   * Disabled
   */
 .sui-Select:disabled {
-  --background-color: var(--inert-background);
-  --border-color: var(--separator-low);
-  --color: var(--inert-foreground);
+  --sui-background-color: var(--sui-inert-background);
+  --sui-border-color: var(--sui-separator-low);
+  --sui-color: var(--sui-inert-foreground);
   pointer-events: none;
 }
 
 .sui-Select:disabled + .sui-Select-Icon svg {
-  --background-color: transparent;
-  color: var(--inert-foreground);
+  --sui-background-color: transparent;
+  color: var(--sui-inert-foreground);
 }
 
 /**
   * Focus
   */
 .sui-Select:focus-visible {
-  outline: var(--focus-outline);
-  outline-offset: var(--focus-offset);
+  outline: var(--sui-focus-outline);
+  outline-offset: var(--sui-focus-offset);
 }

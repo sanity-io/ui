@@ -5,8 +5,8 @@
   transition:
     display 150ms allow-discrete,
     overlay 150ms allow-discrete,
-    opacity 150ms var(--timing-linear),
-    scale 150ms var(--timing-curve);
+    opacity 150ms var(--sui-timing-linear),
+    scale 150ms var(--sui-timing-curve);
 }
 
 .sui-Dialog:not([open]) {
@@ -21,12 +21,12 @@
 }
 
 .sui-Dialog::backdrop {
-  --dialog-backdrop: hsl(from var(--separator-high) h s l / var(--overlay-opacity));
-  background-color: var(--dialog-backdrop);
+  --sui-dialog-backdrop: hsl(from var(--sui-separator-high) h s l / var(--sui-overlay-opacity));
+  background-color: var(--sui-dialog-backdrop);
   transition:
     display 150ms allow-discrete,
     overlay 150ms allow-discrete,
-    opacity 150ms var(--timing-linear);
+    opacity 150ms var(--sui-timing-linear);
 }
 
 .sui-Dialog:not([open])::backdrop {

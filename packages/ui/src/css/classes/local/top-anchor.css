@@ -1,4 +1,4 @@
 .sui-top-anchor {
-  inset-block-start: var(--top-anchor);
-  max-block-size: calc(100dvh - var(--top-anchor) * 2);
+  inset-block-start: var(--sui-top-anchor);
+  max-block-size: calc(100dvh - var(--sui-top-anchor) * 2);
 }

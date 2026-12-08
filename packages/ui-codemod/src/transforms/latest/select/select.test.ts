@@ -39,7 +39,7 @@ defineInlineTest(
   `,
   `
   <Select style={{
-    padding: "var(--space-3)"
+    padding: "var(--sui-space-3)"
   }} />
   `,
   'moves the padding prop to a style value',
@@ -53,7 +53,7 @@ defineInlineTest(
   `,
   `
   <Select style={{
-    font: "var(--body-2)"
+    font: "var(--sui-body-2)"
   }} />
   `,
   'moves the fontSize prop to a font style value',
@@ -67,7 +67,7 @@ defineInlineTest(
   `,
   `
   <Select style={{
-    borderRadius: "var(--radius-2)"
+    borderRadius: "var(--sui-radius-2)"
   }} />
   `,
   'moves the radius prop to a borderRadius style value',
@@ -158,7 +158,7 @@ defineCrossFileTest(
   `,
   (output) => {
     expect(output.replace(/\s+/g, ' ')).toContain(
-      '<RootSelect style={{ borderRadius: "var(--radius-2)" }} />',
+      '<RootSelect style={{ borderRadius: "var(--sui-radius-2)" }} />',
     )
   },
   'transforms attributes on imported styled Select wrappers',

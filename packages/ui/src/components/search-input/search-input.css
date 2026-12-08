@@ -1,17 +1,17 @@
 .sui-SearchInput {
-  --background-color: var(--backdrop);
-  --border-color: var(--separator-high);
-  --color: var(--foreground-high);
-  background-color: var(--background-color);
-  border: 1px solid var(--border-color);
-  font: var(--form-element-text);
-  color: var(--color);
+  --sui-background-color: var(--sui-backdrop);
+  --sui-border-color: var(--sui-separator-high);
+  --sui-color: var(--sui-foreground-high);
+  background-color: var(--sui-background-color);
+  border: 1px solid var(--sui-border-color);
+  font: var(--sui-form-element-text);
+  color: var(--sui-color);
   /* Use text-indent to clear the search icon */
-  text-indent: var(--space-4);
+  text-indent: var(--sui-space-4);
 }
 
 .sui-SearchInput::placeholder {
-  color: oklch(from var(--color) l c h / var(--placeholder-opacity));
+  color: oklch(from var(--sui-color) l c h / var(--sui-placeholder-opacity));
 }
 
 /* Hide webkit default clear button */
@@ -32,8 +32,8 @@
 }
 
 .sui-SearchInput-Icon svg {
-  --background-color: var(--backdrop);
-  background-color: var(--background-color);
+  --sui-background-color: var(--sui-backdrop);
+  background-color: var(--sui-background-color);
 }
 
 /* Shift search icon's left inset when SearchInput uses loose density */
@@ -71,22 +71,22 @@
 .sui-SearchInput-Clear [data-ui="PressArea"] {
   inline-size: 25px;
   aspect-ratio: 1;
-  border-radius: var(--radius-1);
+  border-radius: var(--sui-radius-1);
 }
 
 .sui-SearchInput-Clear [data-ui="PressArea"] svg {
-  --background-color: var(--backdrop);
-  background-color: var(--background-color);
-  border-radius: var(--radius-2);
+  --sui-background-color: var(--sui-backdrop);
+  background-color: var(--sui-background-color);
+  border-radius: var(--sui-radius-2);
 }
 
 .sui-SearchInput-Clear [data-ui="PressArea"]:hover svg {
-  --background-color: var(--background-high);
+  --sui-background-color: var(--sui-background-high);
 }
 
 .sui-SearchInput-Clear [data-ui="PressArea"]:focus-visible {
-  outline: var(--focus-outline);
-  outline-offset: var(--focus-offset);
+  outline: var(--sui-focus-outline);
+  outline-offset: var(--sui-focus-offset);
 }
 
 /**
@@ -94,8 +94,8 @@
   */
 .sui-SearchInput:hover {
   border-color: light-dark(
-    oklch(from var(--border-color) calc(l - var(--hover-lightness-delta)) c h),
-    oklch(from var(--border-color) calc(l + var(--hover-lightness-delta)) c h)
+    oklch(from var(--sui-border-color) calc(l - var(--sui-hover-lightness-delta)) c h),
+    oklch(from var(--sui-border-color) calc(l + var(--sui-hover-lightness-delta)) c h)
   );
 }
 
@@ -103,23 +103,23 @@
   * Disabled, read only
   */
 .sui-SearchInput:is(:disabled, :read-only) {
-  --background-color: var(--inert-background);
-  --border-color: var(--separator-low);
+  --sui-background-color: var(--sui-inert-background);
+  --sui-border-color: var(--sui-separator-low);
 }
 
 .sui-SearchInput:disabled {
-  --color: var(--inert-foreground);
+  --sui-color: var(--sui-inert-foreground);
 }
 
 .sui-SearchInput:is(:disabled, :read-only) + .sui-SearchInput-Icon svg {
-  --background-color: transparent;
-  color: var(--inert-foreground);
+  --sui-background-color: transparent;
+  color: var(--sui-inert-foreground);
 }
 
 /**
   * Focus
   */
 .sui-SearchInput:focus-visible {
-  outline: var(--focus-outline);
-  outline-offset: var(--focus-offset);
+  outline: var(--sui-focus-outline);
+  outline-offset: var(--sui-focus-offset);
 }

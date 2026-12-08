@@ -1,5 +1,7 @@
 'use client'
 
+import './react'
+
 export * from './components/avatar/Avatar'
 export * from './components/avatar-counter/AvatarCounter'
 export * from './components/avatar-stack/AvatarStack'

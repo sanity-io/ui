@@ -65,7 +65,7 @@ defineInlineTest(
   <Eyebrow
     style={{
       flex: "1 1 auto",
-      fontWeight: "var(--bold)"
+      fontWeight: "var(--sui-bold)"
     }}
     as="div"
     trim={true} />

@@ -43,7 +43,7 @@ function TooltipRoot({
       {
         'aria-describedby': id,
         'interestfor': id,
-        'style': {anchorName: `--anchor-${anchorId}`},
+        'style': {anchorName: `--sui-anchor-${anchorId}`},
         'onMouseLeave': () => {
           setDismissed(false)
         },
@@ -72,7 +72,7 @@ function TooltipRoot({
           )}
           style={{
             ...style,
-            positionAnchor: `--anchor-${anchorId}`,
+            positionAnchor: `--sui-anchor-${anchorId}`,
           }}
           data-ui="Tooltip"
           role="tooltip"

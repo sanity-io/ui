@@ -34,7 +34,7 @@ function PopoverTrigger({
 
   const triggerProps = {
     'popoverTarget': id,
-    'style': {anchorName: `--anchor-${id}`},
+    'style': {anchorName: `--sui-anchor-${id}`},
     'aria-expanded': open,
   }
 
@@ -74,7 +74,7 @@ function PopoverContent({
       )}
       style={{
         ...style,
-        positionAnchor: `--anchor-${id}`,
+        positionAnchor: `--sui-anchor-${id}`,
       }}
       popover="auto"
       id={id}

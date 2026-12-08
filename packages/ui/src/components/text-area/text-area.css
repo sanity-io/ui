@@ -1,24 +1,24 @@
 .sui-TextArea {
-  --background-color: var(--backdrop);
-  --border-color: var(--separator-high);
-  --color: var(--foreground-high);
-  background-color: var(--background-color);
-  border: 1px solid var(--border-color);
-  font: var(--form-element-text);
-  color: var(--color);
+  --sui-background-color: var(--sui-backdrop);
+  --sui-border-color: var(--sui-separator-high);
+  --sui-color: var(--sui-foreground-high);
+  background-color: var(--sui-background-color);
+  border: 1px solid var(--sui-border-color);
+  font: var(--sui-form-element-text);
+  color: var(--sui-color);
   resize: none;
 }
 
 .sui-TextArea::placeholder {
-  color: oklch(from var(--color) l c h / var(--placeholder-opacity));
+  color: oklch(from var(--sui-color) l c h / var(--sui-placeholder-opacity));
 }
 
 /**
   * Error
   */
 .sui-TextArea[aria-invalid="true"] {
-  --border-color: var(--error-separator);
-  --color: var(--error-foreground);
+  --sui-border-color: var(--sui-error-separator);
+  --sui-color: var(--sui-error-foreground);
 }
 
 /**
@@ -26,8 +26,8 @@
   */
 .sui-TextArea:hover {
   border-color: light-dark(
-    oklch(from var(--border-color) calc(l - var(--hover-lightness-delta)) c h),
-    oklch(from var(--border-color) calc(l + var(--hover-lightness-delta)) c h)
+    oklch(from var(--sui-border-color) calc(l - var(--sui-hover-lightness-delta)) c h),
+    oklch(from var(--sui-border-color) calc(l + var(--sui-hover-lightness-delta)) c h)
   );
 }
 
@@ -35,15 +35,15 @@
   * Disabled, read-only
   */
 .sui-TextArea:is(:disabled, :read-only) {
-  --background-color: var(--inert-background);
-  --border-color: var(--separator-low);
+  --sui-background-color: var(--sui-inert-background);
+  --sui-border-color: var(--sui-separator-low);
 }
 
 /**
   * Disabled
   */
 .sui-TextArea:disabled {
-  --color: var(--inert-foreground);
+  --sui-color: var(--sui-inert-foreground);
   pointer-events: none;
 }
 
@@ -51,6 +51,6 @@
   * Focus
   */
 .sui-TextArea:focus-visible {
-  outline: var(--focus-outline);
-  outline-offset: var(--focus-offset);
+  outline: var(--sui-focus-outline);
+  outline-offset: var(--sui-focus-offset);
 }
