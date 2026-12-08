@@ -226,7 +226,7 @@ sections:
     items:
       - id: tone-signals-state
         level: must
-        statement: 'Use `tone` only to signal a real state: `positive` for success, `caution` for a warning, `critical` for an error or a destructive action, and `suggest` for guidance or a soft nudge. Everything else stays `neutral`. Never apply a tone for decoration or emphasis. Tone is only the color channel, so a toned message must either lead with the state in words or carry an icon that reinforces it.'
+        statement: 'Use `tone` to signal a state, not for decoration: `positive` for success, `caution` for a warning, `critical` for an error or a destructive action, and `suggest` for guidance or a soft nudge. If these states do not apply, use `neutral` or no tone. Never apply a tone for purely aesthetic emphasis. Tone only effects the color channel, so a toned message must either lead with the state in words or carry an icon that reinforces it.'
         checks:
           - kind: discriminative
             href: ../../evals/cases.yaml
