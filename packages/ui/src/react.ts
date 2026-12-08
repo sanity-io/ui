@@ -5,5 +5,3 @@ declare module 'react' {
     [key: `--${string}`]: string | number | null | undefined
   }
 }
-
-export {}
