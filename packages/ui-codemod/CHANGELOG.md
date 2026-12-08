@@ -1,5 +1,11 @@
 # @sanity/ui-codemod
 
+## 1.0.0-alpha.19
+
+### Patch Changes
+
+- eb869c2: use prefixed tokens in transforms
+
 ## 1.0.0-alpha.18
 
 ### Patch Changes
