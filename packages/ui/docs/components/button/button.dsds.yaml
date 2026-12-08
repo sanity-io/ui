@@ -91,7 +91,10 @@ sections:
       - level: should
         statement: Use iconStart in Button for visual emphasis. Only when it doesn't hurt scannability. Keep icon/text button pairing to one button per group.
       - level: must-not
-        statement: '**Disabled strategy.** Never place a tooltip on a disabled button. The `disabled` prop uses HTML `disabled`, which removes it from the tab order, so keyboard users cannot reach the tooltip. When users need to find a disabled control, use `aria-disabled="true"` instead to keep it focusable while blocking action (WCAG 2.1.1 A). `loading={true}` also sets `aria-disabled`, so a loading button stays focusable.'
+        statement: '**Disabled strategy.** Never place a tooltip on a disabled button. The `disabled` prop uses HTML `disabled`, which removes it from the tab order, so keyboard users cannot reach the tooltip. When users need to find a disabled control, use `aria-disabled="true"` instead to keep it focusable while blocking action. `loading={true}` also sets `aria-disabled`, so a loading button stays focusable.'
+        evidence:
+          - href: https://www.w3.org/WAI/WCAG22/Understanding/keyboard.html
+            role: WCAG 2.1.1 Keyboard (A)
         tags: [accessibility]
         refines:
           - to: accessibility-guidelines#disabled-control-no-tooltip

@@ -121,7 +121,10 @@ sections:
           Leave `closable` on, so a user can dismiss a Toast without waiting for its timer.
       - level: should
         statement: >-
-          Keep a Toast on screen long enough to read. The timer pauses while the pointer is over the Toaster or focus is inside it, so a user who reads slowly can keep a Toast open by hovering or focusing it (WCAG 2.2.1). Don't rely on a timer alone when the message needs a reply.
+          Keep a Toast on screen long enough to read. The timer pauses while the pointer is over the Toaster or focus is inside it, so a user who reads slowly can keep a Toast open by hovering or focusing it. Don't rely on a timer alone when the message needs a reply.
+        evidence:
+          - href: https://www.w3.org/WAI/WCAG22/Understanding/timing-adjustable.html
+            role: WCAG 2.2.1 Timing Adjustable (A)
       - level: must
         statement: >-
           Pick the tone for its announcement. `neutral`, `positive` and `default` are announced politely, after the current speech. `caution` and `critical` are announced at once as an alert, so use them only for a warning or failure the user must know about now.

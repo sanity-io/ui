@@ -104,7 +104,10 @@ sections:
         statement: "`aria-labelledby` takes another element's `id` and uses that element's text as the control's accessible name, as an alternative to `aria-label`. Use it when the more specific descriptive text already exists elsewhere in the DOM. Checkbox, Radio and Switch forward it directly to the underlying `<input>`."
       - id: form-aria-label-includes-visible-text
         level: should
-        statement: When setting `aria-label` on a Checkbox, Radio or Switch, include the visible `label` text inside it. This satisfies WCAG 2.5.3 (Label in Name), so voice-control users can target the control by what they see on screen.
+        statement: When setting `aria-label` on a Checkbox, Radio or Switch, include the visible `label` text inside it. This satisfies the Label in Name rule, so voice-control users can target the control by what they see on screen.
+        evidence:
+          - href: https://www.w3.org/WAI/WCAG22/Understanding/label-in-name.html
+            role: WCAG 2.5.3 Label in Name (A)
       - id: label-available-to-screen-readers
         level: must
         statement: Give every form field a label that screen readers can reach. Keep the label visible by default. Hide it with VisuallyHidden only where the layout already shows what the field is for, such as a row checkbox in a table.

@@ -107,9 +107,15 @@ sections:
           - to: forms#programmatic-name-required
             rel: same-as
       - level: should
-        statement: '**Border contrast.** The default border must reach 3:1 against the field background (WCAG 1.4.11) — check this in both light and dark themes.'
+        statement: '**Border contrast.** The default border must reach 3:1 against the field background — check this in both light and dark themes.'
+        evidence:
+          - href: https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html
+            role: WCAG 1.4.11 Non-text Contrast (AA)
       - level: should
-        statement: '**Error text, not error color alone.** `hasError` sets `aria-invalid="true"` and recolors the border and the text. None of that says what is wrong. Describe the problem in text and link it with `aria-describedby` (WCAG 3.3.1).'
+        statement: '**Error text, not error color alone.** `hasError` sets `aria-invalid="true"` and recolors the border and the text. None of that says what is wrong. Describe the problem in text and link it with `aria-describedby`.'
+        evidence:
+          - href: https://www.w3.org/WAI/WCAG22/Understanding/error-identification.html
+            role: WCAG 3.3.1 Error Identification (A)
       - level: should
         statement: '**A disabled Select cannot be focused or clicked.** It leaves the tab order and sets `pointer-events: none`, so no hover or click reaches it and it is hidden from screen readers. Never rely on a disabled field to explain why it is unavailable.'
       - refs:

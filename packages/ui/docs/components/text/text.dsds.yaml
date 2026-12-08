@@ -119,7 +119,10 @@ sections:
     tags: [accessibility]
     items:
       - level: must
-        statement: Text must maintain 4.5:1 contrast against the background for standard text and 3:1 for large text (WCAG 1.4.3 AA). Take care with `muted` on non-white backgrounds.
+        statement: Text must maintain 4.5:1 contrast against the background for standard text and 3:1 for large text. Take care with `muted` on non-white backgrounds.
+        evidence:
+          - href: https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html
+            role: WCAG 1.4.3 Contrast (Minimum) (AA)
       - level: must
         statement: Text must remain legible at 200% browser zoom. Avoid fixed pixel units in overrides.
       - level: should

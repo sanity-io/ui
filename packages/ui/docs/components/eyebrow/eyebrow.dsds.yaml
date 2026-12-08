@@ -76,7 +76,10 @@ sections:
     tags: [accessibility]
     items:
       - level: must
-        statement: Eyebrow text must maintain 4.5:1 contrast against the background for standard text and 3:1 for large text (WCAG 1.4.3 AA). Check contrast again with `muted` set, since it lowers the color level.
+        statement: Eyebrow text must maintain 4.5:1 contrast against the background for standard text and 3:1 for large text. Check contrast again with `muted` set, since it lowers the color level.
+        evidence:
+          - href: https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html
+            role: WCAG 1.4.3 Contrast (Minimum) (AA)
       - level: should
         statement: Eyebrow defaults to `<span>`, an inline, non-semantic element. Use `as="p"` if the eyebrow needs to read as its own block-level text node.
       - level: should

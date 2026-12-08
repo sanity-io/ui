@@ -43,7 +43,10 @@ sections:
         alternatives:
           - to: tabs
       - level: should-not
-        statement: To wrap another interactive element (Button inside PressArea, PressArea inside PressArea). Nested interactives fail screen reader expectations (WCAG 4.1.2 A).
+        statement: To wrap another interactive element (Button inside PressArea, PressArea inside PressArea). Nested interactives fail screen reader expectations.
+        evidence:
+          - href: https://www.w3.org/WAI/WCAG22/Understanding/name-role-value.html
+            role: WCAG 4.1.2 Name, Role, Value (A)
       - id: press-area-no-backdrop
         level: must-not
         statement: "As a non-interactive backdrop, dialog overlay, or plain layout wrapper. PressArea must be activatable and cannot render as='div' — for a non-interactive surface use a styled Box."
@@ -89,10 +92,16 @@ sections:
         statement: Don't add role='button' to PressArea — it already renders a real <button>; overriding role breaks the native semantics.
       - id: don-add-custom-onkeydown-handle
         level: must-not
-        statement: Don't add a custom onKeyDown to handle Enter/Space — the native <button> and <a> already activate on those keys (WCAG 2.1.1 A).
+        statement: Don't add a custom onKeyDown to handle Enter/Space — the native <button> and <a> already activate on those keys.
+        evidence:
+          - href: https://www.w3.org/WAI/WCAG22/Understanding/keyboard.html
+            role: WCAG 2.1.1 Keyboard (A)
       - id: don-remove-focus-ring-outline
         level: must-not
-        statement: "Don't remove the focus ring with outline: none or override it with inline styles — the offset and color are tuned for system contrast (WCAG 2.4.7 AA)."
+        statement: "Don't remove the focus ring with outline: none or override it with inline styles — the offset and color are tuned for system contrast."
+        evidence:
+          - href: https://www.w3.org/WAI/WCAG22/Understanding/focus-visible.html
+            role: WCAG 2.4.7 Focus Visible (AA)
   - kind: guidelines
     for: agent
     framing: how-to-use

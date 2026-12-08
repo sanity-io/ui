@@ -122,7 +122,12 @@ sections:
     tags: [accessibility]
     items:
       - level: should
-        statement: '**Zoom and reflow.** Headings must stay legible at 400% zoom / 320px viewport width (WCAG 1.4.10 AA). Long headings should wrap, not clip. When using `truncate`, verify the clipped text still makes sense. Spacing tokens use `rem` and scale with user font-size settings (WCAG 1.4.12 AA).'
+        statement: '**Zoom and reflow.** Headings must stay legible at 400% zoom / 320px viewport width. Long headings should wrap, not clip. When using `truncate`, verify the clipped text still makes sense. Spacing tokens use `rem` and scale with user font-size settings.'
+        evidence:
+          - href: https://www.w3.org/WAI/WCAG22/Understanding/reflow.html
+            role: WCAG 1.4.10 Reflow (AA)
+          - href: https://www.w3.org/WAI/WCAG22/Understanding/text-spacing.html
+            role: WCAG 1.4.12 Text Spacing (AA)
 alternatives:
   - to: text
     note: Body copy and UI text, not semantic headings
