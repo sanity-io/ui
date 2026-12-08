@@ -134,7 +134,7 @@ sections:
           - to: semantics#list-semantics
             rel: same-as
       - refs:
-          - to: responsive#responsive-array-undefined-css
+          - to: responsive#responsive-array-null-css
             rel: same-as
       - level: should
         statement: Flex provides layout along an axis. It does not add keyboard handling, focus management, or ARIA state. If you render Flex as a semantic element via `as`, you own the behavior that element requires.

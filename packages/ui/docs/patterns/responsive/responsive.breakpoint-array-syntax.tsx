@@ -9,7 +9,7 @@ export function Example1() {
 export function Example2() {
   return (
     <>
-      <Box padding={[2, undefined, 3, 4]} />
+      <Box padding={[2, null, 3, 4]} />
       {/*         ^    ^          ^  ^
             base 360px      600px 900px   */}
     </>

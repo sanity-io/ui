@@ -81,7 +81,7 @@ sections:
         statement: Use PressArea only for interactive surfaces — a real press target. Never use it as a non-interactive backdrop, dialog overlay, or layout wrapper; render a styled Box for those.
       - id: press-area-constrained-as
         level: must
-        statement: Keep as constrained to 'button', 'a', or a React component. InteractiveAs<T> rejects arbitrary tags like 'div' or 'span'. Passing as='div' produces the error "Type 'string' is not assignable to type 'undefined'" — switch to 'button'/'a', or use Box if the element is not interactive.
+        statement: Keep as constrained to 'button', 'a', or a React component. InteractiveAs<T> rejects arbitrary tags like 'div' or 'span'. Passing as='div' produces the error "Type 'string' is not assignable to type 'null'" — switch to 'button'/'a', or use Box if the element is not interactive.
       - level: should
         statement: Set as='a' with href when the press changes the URL; omit as when the press performs an action. Real anchors give middle-click and 'Open in new tab' for free.
       - level: must-not

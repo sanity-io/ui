@@ -5,7 +5,7 @@ export function Example() {
   return (
     <Grid
       gridTemplateColumns={['1fr', '1fr', '1fr 1fr', '1fr 1fr', 'repeat(3, 1fr)']}
-      gap={[2, undefined, 3]}
+      gap={[2, null, 3]}
     />
   )
 }

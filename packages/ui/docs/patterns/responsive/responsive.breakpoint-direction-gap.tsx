@@ -2,7 +2,7 @@ import {Box, Flex} from '@sanity/ui'
 
 export function Example() {
   return (
-    <Flex flexDirection={['column', undefined, 'row']} gap={[2, undefined, 4]}>
+    <Flex flexDirection={['column', null, 'row']} gap={[2, null, 4]}>
       <Box flexBasis={['100%', '100%', '260px']} flexShrink={0}>
         Sidebar
       </Box>

@@ -4,9 +4,9 @@ import { Flex } from '@sanity/ui'
 export function Example() {
   return (
     <Flex
-      flexDirection={['column', undefined, 'row']}
-      gap={[2, undefined, 3]}
-      alignItems={['flex-start', undefined, 'center']}
+      flexDirection={['column', null, 'row']}
+      gap={[2, null, 3]}
+      alignItems={['flex-start', null, 'center']}
     />
   )
 }

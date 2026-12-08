@@ -63,18 +63,18 @@ sections:
           | `[3]` | `900px` | Tablet / small laptop |
           | `[4]` | `1200px` | Desktop |
           | `[5]` | `1800px` | Large desktop and ultra-wide |
-      - id: responsive-array-undefined-keyword
+      - id: responsive-array-null-keyword
         level: must
         statement: >-
-          On props that take a named value or a spacing step, such as `padding`, `gap`, `flexDirection` or `align`, `undefined` keeps the previous breakpoint's value. Use it to skip a breakpoint.
-      - id: responsive-array-undefined-css
+          On props that take a named value or a spacing step, such as `padding`, `gap`, `flexDirection` or `align`, `null` keeps the previous breakpoint's value. Use it to skip a breakpoint.
+      - id: responsive-array-null-css
         level: must
         statement: >-
-          On props that take a CSS value, such as `flexBasis`, `width`, `height` or `gridTemplateColumns`, `undefined` resets the prop to its default instead of keeping the previous value. Don't use `undefined` in an array entry.
+          On props that take a CSS value, such as `flexBasis`, `width`, `height` or `gridTemplateColumns`, `null` resets the prop to its default instead of keeping the previous value. Don't use `null` in an array entry.
       - id: responsive-array-truncate
         level: should
         statement: >-
-          On `truncate`, which takes a number, an `undefined` array entry turns truncation off at that breakpoint. Don't use `undefined` in an array entry.
+          On `truncate`, which takes a number, a `null` array entry turns truncation off at that breakpoint. Don't use `null` in an array entry.
   - kind: examples
     for: all
     items:
@@ -83,10 +83,10 @@ sections:
         ref:
           href: ./responsive.breakpoint-array-syntax.tsx
           rel: source
-      - title: Undefined entries on keyword and CSS props
+      - title: Null entries on keyword and CSS props
         description: Keyword props keep the previous value. CSS props reset, so write every entry.
         ref:
-          href: ./responsive.breakpoint-undefined-entries.tsx
+          href: ./responsive.breakpoint-null-entries.tsx
           rel: source
       - title: Truncate with a responsive array
         description: One line below 600px, and two lines from 600px up.
