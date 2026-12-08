@@ -110,7 +110,7 @@ sections:
         statement: Proper nouns, brand names, and common short forms (CSV, JSON, URL) keep their own casing.
       - id: no-trailing-punctuation-on-fragments
         level: must
-        statement: No dot or colon at the end of fragments. Button labels, menu items, form labels, tooltip fragments, and headings carry neither. A form label needs no colon, because its position beside the input already shows what it labels. Full sentences in body text and errors follow normal rules.
+        statement: No dot or colon at the end of fragments. Button labels, menu items, form labels, tooltip fragments, and headings carry neither. Full sentences in body text and errors follow normal rules.
       - id: figures-for-counts
         level: must
         statement: Use figures, not words, for counts. "Delete 3 items," not "Delete three items."
@@ -230,77 +230,6 @@ sections:
           **Names set expectations.** Readers and agents make large assumptions from a name alone. Standard, predictable names give predictable results.
 
           **Meaning carried by one channel is meaning some people miss.** A signal sent through color alone, or hover alone, reaches only the people who can use that channel. A second channel reaches the rest.
-  - kind: section
-    for: all
-    freeform:
-      - title: Canonical terms
-        body: |-
-          Naming above sets the rule: use one canonical term per recurring concept. This is the catalog — canonical terms for the concepts that drift most in practice, evidenced by a full audit of Sanity Studio's shipped microcopy (see studio-microcopy-audit-2026-08-18.md). Use the canonical term. Everything under "Retire" is a synonym error, not a stylistic choice.
-
-          ### Removing and undoing content
-
-          Six words compete for four distinct operations. Choose by what happens to the data.
-
-          | Concept | Canonical term | Use for | Retire | Example |
-          | --- | --- | --- | --- | --- |
-          | Permanently destroy an object | Delete | A document, comment, task, or release that will not come back. | — | "Delete this document? This can't be undone." |
-          | Abandon unsaved or unpublished edits | Discard | Return to the last saved or published state. The object itself survives. | — | "Discard changes" |
-          | Take an item out of a collection | Remove | The item still exists; only its membership changes. | Take out, exclude | "Remove from release" |
-          | Empty a field's value | Clear | The field stays; its content doesn't. | — | "Clear field" |
-          | Bring back a deleted object or a prior version | Restore | Undo a delete, or return to a version from history. | Revert | "Restore to this revision" |
-
-          Retire "Revert." One audited feature (document revision history) names its own button "Revert to revision," while its tooltip, confirm dialog, disabled state, and success toast all say "Restore" for the identical action. Restore is plainer and already wins 4-to-1 within that single feature — standardize on it everywhere.
-
-          ### Creating and naming new objects
-
-          "Create" and "New" are not synonyms once split by grammatical role:
-
-          | Role | Canonical term | Example |
-          | --- | --- | --- |
-          | Trigger button, menu item (verb-first, per Labels and actions) | Create + noun | "Create document," "Create release" |
-          | Dialog title, empty-state heading (noun phrase) | New + noun | "New document," "New release" |
-
-          Use both, consistently assigned by role. The problem isn't that both words exist — it's a single control disagreeing with its own tooltip and aria-label on which one to use. Every string describing one control must agree.
-
-          ### The docked side panel
-
-          | Concept | Canonical term | Retire |
-          | --- | --- | --- |
-          | A collapsible, docked auxiliary region attached to the main content (comments, tasks, field help) | Panel | Pane, inspector |
-          | The primary, persistent navigation rail | Sidebar | — |
-
-          "Sidebar" and "panel" name different things; keep them that way. "Pane" and "inspector" are retired synonyms for panel.
-
-          ### The modal surface
-
-          | Concept | Canonical term | Retire |
-          | --- | --- | --- |
-          | A focus-trapping overlay that blocks interaction until dismissed | Dialog | Modal |
-          | A non-modal, anchored floating surface that doesn't trap focus | Popover | — |
-
-          "Modal" describes a behavior (focus-trapping), not a component. Use "dialog" for the noun; "modal" only as an adjective if needed ("a modal dialog"). A control that could be described as "popover/dialog" is the bug — every control is one or the other, never both.
-
-          This row covers the generic UI-pattern vocabulary for product copy and code comments. As of @sanity/ui@5.0.0-alpha.7 the Sanity UI component identifier agrees with it: the component shipped as `Modal` in alpha.5 and was renamed to `Dialog` in alpha.7, so the canonical term and the component name are now the same word. Decision D1 in terminology-glossary-2026-08-18.md, which ruled the other way, was made on the opposite premise and is superseded.
-
-          ### Problem severity
-
-          | Concept | Canonical term | Use for | Retire (as a synonym) |
-          | --- | --- | --- | --- |
-          | Something invalid or broken that blocks progress | Error | Validation failures, failed operations | Issue, when it only ever means "error" |
-          | Something that may be a problem but doesn't block progress | Warning | Advisory, non-blocking notices | — |
-          | An aggregate that may include both | Issue | Only for a summary count that can mix errors and warnings — for example, "3 issues found" covering 2 errors and 1 warning | — |
-
-          If a string's own key says error but its value says "issue" — or the reverse — that's a bug, not a style choice.
-
-          ### Document and schema type errors
-
-          Use document type for any user-facing error about a specific document's type. Reserve schema type for developer- or config-level errors — a broken schema definition, not a document instance. Never use bare "type" alone in a title; it reads as an error-checker leak, not a sentence a person wrote.
-
-          ### Needs a product decision, not a copy fix
-
-          One concept family mixes vocabulary because the underlying product concepts may not be fully settled, not because the copy is careless. Flagged here rather than assigned a canonical term:
-
-          - Release scheduling. "Content Release," "Release," "Scheduled Draft," and "Scheduled publish" all appear for what looks like overlapping parts of one feature area. Resolve the taxonomy with the product team before naming it here.
 
   - kind: section
     for: all

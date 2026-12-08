@@ -143,8 +143,6 @@ sections:
 alternatives:
   - to: radio
     note: Single-select from 2–4 options, all visible at once
-  - to: text-input
-    note: Use TextInput with a search pattern
   - to: checkbox
     note: Multi-select from a small option set
   - to: popover

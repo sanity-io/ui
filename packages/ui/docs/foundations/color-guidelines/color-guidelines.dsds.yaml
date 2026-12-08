@@ -31,7 +31,7 @@ sections:
     items:
       - id: destructive-critical-tone
         level: must
-        statement: A destructive action should use `tone="critical"`. Destructive means the action removes data — delete, archive, revoke, terminate. All destructive actions should display an icon that reads as destructive and use a verb in the label naming what is lost.
+        statement: A destructive action should use `tone="critical"`. Destructive means the action removes data — delete, revoke, terminate. All destructive actions should display an icon that reads as destructive and use a verb in the label naming what is lost.
         checks:
           - kind: discriminative
             href: ../../evals/cases.yaml
