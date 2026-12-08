@@ -166,7 +166,7 @@ sections:
             rel: source
       - title: Let the outer container grow
         description: |-
-          Use `minHeight="100vh"` on the outermost layout so stacked content can grow. Use `height` only on an inner element that scrolls.
+          Use `minHeight="100dvh"` on the outermost layout so stacked content can grow. Use `height` only on an inner element that scrolls.
         refs:
           - href: ./responsive.outer-container-min-height.tsx
             rel: source
