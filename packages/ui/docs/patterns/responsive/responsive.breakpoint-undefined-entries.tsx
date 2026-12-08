@@ -10,7 +10,7 @@ export function Wrong() {
   return <Box flexBasis={['100%', undefined, '260px']} />
 }
 
-// ✓ Correct — every slot written
+// ✓ Correct — every prop written
 export function Correct2() {
   return <Box flexBasis={['100%', '100%', '260px']} />
 }

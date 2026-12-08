@@ -148,7 +148,7 @@ sections:
     for: agent
     items:
       - title: Responsive array breakpoints
-        description: Every Flex prop that accepts `Responsive<T>` takes a breakpoint array. Array rules and undefined-slot behavior are in the Responsive pattern (`responsive`).
+        description: Set `flexDirection` and `gap` per breakpoint. The array rules are in the Responsive pattern (`responsive`).
         ref:
           href: ./flex.example-1.tsx
           rel: source

@@ -65,11 +65,11 @@ sections:
   - kind: section
     for: all
     freeform:
-      - title: Slots
+      - title: Start, text and end
         body: |-
           Content renders in this order: `start`, then the text block made of `text`, `subtext` and children, then `end`. Use `start` for a thumbnail or icon. Use `end` for a non-interactive badge, icon or timestamp.
 
-          `start` and `end` take a rendered element, such as `<Icon icon={SearchIcon} size={1} />`, `<List.ItemImage>` or a Badge. They do not take a component: `start={SearchIcon}` is a TypeScript error. Both slots are type `ReactNode`, so a string renders as plain text, not an icon.
+          `start` and `end` take a rendered element, such as `<Icon icon={SearchIcon} size={1} />`, `<List.ItemImage>` or a Badge. They do not take a component: `start={SearchIcon}` is a TypeScript error. Both props are type `ReactNode`, so a string renders as plain text, not an icon.
 
   - kind: examples
     for: all
@@ -99,7 +99,7 @@ refs:
     note: The wrapper every List.ItemButton sits inside
   - to: list-item-image
     rel: relates-to
-    note: Thumbnail for the start slot
+    note: Thumbnail for the `start` prop
 source:
   - platform: react
     href: packages/ui/src/components/list/List.tsx

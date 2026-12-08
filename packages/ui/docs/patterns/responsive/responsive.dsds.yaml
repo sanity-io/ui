@@ -53,7 +53,7 @@ sections:
       - id: responsive-array-shape
         level: must
         statement: |-
-          Pass an array to a `Responsive<T>` prop to set one value per breakpoint. An array has at most six slots, and any slot past the sixth is ignored.
+          Every prop typed `Responsive<T>`, on any layout or text component, takes a breakpoint array. Pass one value per breakpoint. An array has at most six prop values, and any value past the sixth is ignored.
 
           | Array index | Applies from | Typical target |
           |-------------|-----------|----------------|
@@ -70,23 +70,23 @@ sections:
       - id: responsive-array-undefined-css
         level: must
         statement: >-
-          On props that take a CSS value, such as `flexBasis`, `width`, `height` or `gridTemplateColumns`, `undefined` resets the prop to its default instead of inheriting the previous value. Write every slot in the array, up to the last one you set.
+          On props that take a CSS value, such as `flexBasis`, `width`, `height` or `gridTemplateColumns`, `undefined` resets the prop to its default instead of keeping the previous value. Don't use `undefined` in an array entry.
       - id: responsive-array-truncate
         level: should
         statement: >-
-          On `truncate`, which takes a number, an `undefined` slot turns truncation off at that breakpoint. Fill every slot up to the last one you set.
+          On `truncate`, which takes a number, an `undefined` array entry turns truncation off at that breakpoint. Don't use `undefined` in an array entry.
   - kind: examples
     for: all
     items:
       - title: Breakpoint array syntax
-        description: One value per breakpoint. The first slot applies at every width.
+        description: One value per breakpoint. The first entry applies at every width.
         ref:
           href: ./responsive.breakpoint-array-syntax.tsx
           rel: source
-      - title: Undefined slots on keyword and CSS props
-        description: Keyword props keep the previous value. CSS props reset, so write every slot.
+      - title: Undefined entries on keyword and CSS props
+        description: Keyword props keep the previous value. CSS props reset, so write every entry.
         ref:
-          href: ./responsive.breakpoint-undefined-slots.tsx
+          href: ./responsive.breakpoint-undefined-entries.tsx
           rel: source
       - title: Truncate with a responsive array
         description: One line below 600px, and two lines from 600px up.
@@ -106,7 +106,7 @@ sections:
             rel: source
       - title: Learn the breakpoint syntax
         description: |-
-          Pass an array with one slot per breakpoint. Syntax and examples are in the Responsive arrays section.
+          Pass an array with one entry per breakpoint. Syntax and examples are in the Responsive arrays section.
         refs:
           - to: responsive#responsive-array-shape
             rel: relates-to

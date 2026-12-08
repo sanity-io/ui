@@ -47,7 +47,7 @@ sections:
       - level: must-not
         statement: Don't set `role` on Menu.Button. It sets role="menuitem" itself.
       - level: must-not
-        statement: "Don't pass an icon component to `start` or `end`, as in `start={EditIcon}`. Both are ReactNode slots. Pass an element: `start={<Icon icon={EditIcon} size={1} />}`. This is the same rule as List.ItemButton."
+        statement: "Don't pass an icon component to `start` or `end`, as in `start={EditIcon}`. Both are ReactNode props. Pass an element: `start={<Icon icon={EditIcon} size={1} />}`. This is the same rule as List.ItemButton."
       - level: must-not
         statement: Menu.Button defaults to `density="loose"`. Don't set `density="compact"` on it. The only other value is `regular`, as on List.ItemButton.
   - kind: guidelines

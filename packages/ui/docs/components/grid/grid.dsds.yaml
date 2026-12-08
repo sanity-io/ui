@@ -99,7 +99,7 @@ sections:
     for: agent
     items:
       - title: Responsive array breakpoints
-        description: Every Grid prop that accepts `Responsive<T>` takes a breakpoint array. Array rules and undefined-slot behavior are in the Responsive pattern (`responsive`).
+        description: Set `gridTemplateColumns` and `gap` per breakpoint. The array rules are in the Responsive pattern (`responsive`).
         ref:
           href: ./grid.example-1.tsx
           rel: source

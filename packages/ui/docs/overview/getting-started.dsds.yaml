@@ -58,7 +58,7 @@ sections:
           - to: shared-foundations#constrained-tokens
       - id: define-state-model-first
         level: should
-        statement: Define the complete state model before any visual design. Name every state, every transition, and every copy slot. A spec is not done until all keyboard behaviors are defined, all states are verifiable, and all ARIA properties are assigned.
+        statement: Define the complete state model before any visual design. Name every state, every transition, and every copy prop. A spec is not done until all keyboard behaviors are defined, all states are verifiable, and all ARIA properties are assigned.
       - id: prefer-component-over-native
         level: should
         statement: 'Use Sanity UI components before native elements that have a direct equivalent: `Box` (or `VStack`/`HStack`/`Flex`/`Grid`) instead of `div`, `Text` instead of `p` or `span`, `Heading` instead of `h1`–`h6`, `Button` instead of `button`, `Link` instead of `a`, `List` instead of `ul`/`ol`, `Divider` instead of `hr`.'

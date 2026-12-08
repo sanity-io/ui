@@ -85,7 +85,7 @@ sections:
         statement: Don't use `tone="suggest"` on a Toast. Toast accepts `default`, `neutral`, `positive`, `caution` and `critical`. For guidance, use `neutral`.
       - level: must-not
         statement: >-
-          Don't put a button, link or other control in a Toast. It renders the title, the description, and the close button, and has no slot for an action.
+          Don't put a button, link or other control in a Toast. It renders the title, the description, and the close button, and has no prop for an action.
       - level: must-not
         statement: >-
           Don't add a second live region for a Toast's message. The Toaster already announces each toast, so a copy in your own live region is read out twice.

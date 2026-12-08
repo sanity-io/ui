@@ -150,7 +150,7 @@ $extensions:
     migrationGuide:
       context: 'Migration guide for this component, covering the codemod and the changes it cannot make. Held as an extension because it is temporary: migration tooling and porting agents read it, and it should be dropped when Sanity UI 3 support ends.'
       guidance: |-
-        TextInput is now a plain native input. The sizing props and the icon, prefix, suffix and clear-button slots are gone. One `density` prop sets the spacing, and validation is a boolean named `hasError`.
+        TextInput is now a plain native input. The sizing props and the icon, prefix, suffix and clear-button props are gone. One `density` prop sets the spacing, and validation is a boolean named `hasError`.
 
         ### Detailed list of differences
 
@@ -160,15 +160,15 @@ $extensions:
         | `<TextInput padding={3} space={3} />` | `<TextInput density="loose" />` | `density` is `regular` or `loose`. Neither value reproduces a v3 `padding={3}` exactly |
         | `<TextInput radius={2} border={false} />` | `<TextInput />` | The radius is fixed at step 2, and the border is always drawn |
         | `<TextInput customValidity="Required" />` | `<TextInput hasError />` plus your own message | `hasError` sets `aria-invalid` and recolors the border and text. It renders no text |
-        | `<TextInput icon={SearchIcon} iconRight={…} />` | `<TextInput />` | No icon slots. Put an icon beside the field, not inside it |
-        | `<TextInput prefix="https://" suffix=".com" />` | `<TextInput />` | No prefix or suffix slots |
+        | `<TextInput icon={SearchIcon} iconRight={…} />` | `<TextInput />` | No icon props. Put an icon beside the field, not inside it |
+        | `<TextInput prefix="https://" suffix=".com" />` | `<TextInput />` | No prefix or suffix props |
         | `<TextInput clearButton onClear={…} />` | `<TextInput />` plus your own Button | No built-in clear button |
         | `<TextInput type="search" />` | `<TextInput type="search" />` | Unchanged. Every v3 text type still works, including `search` and `datetime-local` |
         | All other native `<input>` attributes | Forwarded unchanged | Pass them as before |
 
         ### Breaking changes
 
-        - **The v3 styling and slot props are TypeScript errors.** `fontSize`, `weight`, `padding`, `space`, `gap`, `radius`, `border`, `icon`, `iconRight`, `suffix`, `clearButton`, `onClear` and `customValidity` are not TextInput props. `prefix` still compiles, because it is a native HTML attribute, but it renders no text.
+        - **The v3 styling props and the icon, prefix, suffix and clear-button props are TypeScript errors.** `fontSize`, `weight`, `padding`, `space`, `gap`, `radius`, `border`, `icon`, `iconRight`, `suffix`, `clearButton`, `onClear` and `customValidity` are not TextInput props. `prefix` still compiles, because it is a native HTML attribute, but it renders no text.
         - **`customValidity` is replaced by `hasError`.** The old prop set the native validation message. The new one is styling plus `aria-invalid`. You own the message and where it appears.
         - **`type` means text types only.** The type excludes `button`, `checkbox`, `color`, `file`, `hidden`, `image`, `radio`, `range`, `reset` and `submit`, but TypeScript does not enforce it, because the prop still accepts any string. Every text type from v3 still works.
         - **`aria-invalid` follows `hasError`.** A hand-set `aria-invalid` is overwritten. Set `hasError` instead.
