@@ -59,7 +59,7 @@ sections:
             rel: same-as
       - id: status-message-timing
         level: must
-        statement: Don't auto-dismiss a status message before a slow reader or magnifier user has seen it. Keep it visible until the user dismisses it, or use a duration long enough to read.
+        statement: Don't auto-dismiss a status message before a slow reader has seen it. Keep it visible until the user dismisses it, or use a duration long enough to read.
       - refs:
           - to: accessibility-guidelines#status-live-region
             rel: relates-to
