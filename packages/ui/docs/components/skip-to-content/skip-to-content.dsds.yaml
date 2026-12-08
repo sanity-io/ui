@@ -14,7 +14,10 @@ sections:
     title: When to use
     items:
       - level: should
-        statement: On every page that contains repeated navigation (header, sidebar) before the main content. WCAG 2.4.1 (A) requires a way to bypass blocks of content.
+        statement: On every page that contains repeated navigation (header, sidebar) before the main content. Provide a way to bypass blocks of content.
+        evidence:
+          - href: https://www.w3.org/WAI/WCAG22/Understanding/bypass-blocks.html
+            role: WCAG 2.4.1 Bypass Blocks (A)
       - level: should
         statement: As the first focusable element in the document so the first Tab press lands on it.
       - level: should-not

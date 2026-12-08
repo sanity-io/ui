@@ -23,11 +23,7 @@ sections:
           - to: forms#choose-control-by-option-count
             rel: same-as
       - level: should-not
-        statement: When there are more than 20 options to choose from, or when the options are asynchronously loaded. Use a TextInput with a filtered list instead.
-        alternatives:
-          - to: text-input
-      - level: should-not
-        statement: When there are 4 or fewer options, in a form or anywhere else. Use Radio instead.
+        statement: When there are 4 or fewer options inside a form context. Use Radio instead.
         alternatives:
           - to: radio
       - level: should-not
@@ -78,7 +74,7 @@ sections:
       - checks:
           - kind: manual
         refs:
-          - to: shared-foundations#error-state-never-disabled
+          - to: forms#error-state-never-disabled
             rel: same-as
       - level: must-not
         statement: Don't add your own dropdown arrow. Select draws the picker icon itself, and the icon ignores pointer events.
@@ -111,9 +107,15 @@ sections:
           - to: forms#programmatic-name-required
             rel: same-as
       - level: should
-        statement: '**Border contrast.** The default border must reach 3:1 against the field background (WCAG 1.4.11) — check this in both light and dark themes.'
+        statement: '**Border contrast.** The default border must reach 3:1 against the field background — check this in both light and dark themes.'
+        evidence:
+          - href: https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html
+            role: WCAG 1.4.11 Non-text Contrast (AA)
       - level: should
-        statement: '**Error text, not error color alone.** `hasError` sets `aria-invalid="true"` and recolors the border and the text. None of that says what is wrong. Describe the problem in text and link it with `aria-describedby` (WCAG 3.3.1).'
+        statement: '**Error text, not error color alone.** `hasError` sets `aria-invalid="true"` and recolors the border and the text. None of that says what is wrong. Describe the problem in text and link it with `aria-describedby`.'
+        evidence:
+          - href: https://www.w3.org/WAI/WCAG22/Understanding/error-identification.html
+            role: WCAG 3.3.1 Error Identification (A)
       - level: should
         statement: '**A disabled Select cannot be focused or clicked.** It leaves the tab order and sets `pointer-events: none`, so no hover or click reaches it and it is hidden from screen readers. Never rely on a disabled field to explain why it is unavailable.'
       - refs:
@@ -141,8 +143,6 @@ sections:
 alternatives:
   - to: radio
     note: Single-select from 2–4 options, all visible at once
-  - to: text-input
-    note: Single-select from a large or async option set, with filtering
   - to: checkbox
     note: Multi-select from a small option set
   - to: popover

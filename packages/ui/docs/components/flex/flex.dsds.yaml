@@ -134,7 +134,7 @@ sections:
           - to: semantics#list-semantics
             rel: same-as
       - refs:
-          - to: getting-started#responsive-array-undefined-slot
+          - to: responsive#responsive-array-null-css
             rel: same-as
       - level: should
         statement: Flex provides layout along an axis. It does not add keyboard handling, focus management, or ARIA state. If you render Flex as a semantic element via `as`, you own the behavior that element requires.
@@ -148,7 +148,7 @@ sections:
     for: agent
     items:
       - title: Responsive array breakpoints
-        description: Every Flex prop that accepts `Responsive<T>` takes a breakpoint array. The Responsive pattern (`responsive`) has the breakpoint table and the rules for undefined slots.
+        description: Set `flexDirection` and `gap` per breakpoint. The array rules are in the Responsive pattern (`responsive`).
         ref:
           href: ./flex.example-1.tsx
           rel: source

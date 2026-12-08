@@ -48,10 +48,10 @@ sections:
           - to: content-guidelines#name-the-action
           - to: shared-foundations#icon-only-control-needs-name
       - refs:
-          - to: shared-foundations#tone-signals-state
+          - to: accessibility-guidelines#tone-signals-state
             rel: same-as
       - refs:
-          - to: shared-foundations#tone-paired-with-second-channel
+          - to: accessibility-guidelines#tone-signals-state
             rel: same-as
       - id: tooltip-paired
         level: should
@@ -89,7 +89,7 @@ sections:
       - level: must
         statement: "Use tone='critical' for destructive actions, with an icon that signals the action, like TrashIcon."
         refines:
-          - to: shared-foundations#destructive-critical-tone
+          - to: color-guidelines#destructive-critical-tone
       - level: should
         statement: IconButton defaults to level='primary', like Button. Set level='tertiary' on toolbar and list row actions. Leave `level` out only on the single most critical action in a group.
       - level: should
@@ -105,10 +105,10 @@ sections:
     tags: [accessibility]
     items:
       - refs:
-          - to: shared-foundations#aria-disabled-keeps-focus
+          - to: accessibility-guidelines#aria-disabled-keeps-focus
             rel: same-as
       - refs:
-          - to: shared-foundations#aria-pressed-toggle
+          - to: accessibility-guidelines#aria-pressed-toggle
             rel: same-as
   - kind: examples
     for: agent

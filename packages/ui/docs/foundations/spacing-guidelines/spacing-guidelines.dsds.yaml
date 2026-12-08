@@ -23,6 +23,9 @@ sections:
     for: all
     framing: how-to-use
     items:
+      - id: inner-spacing-smaller-than-outer
+        level: must
+        statement: Inner spacing within a group must be smaller than the space around it, by at least one step on the scale. Equal inner and outer spacing hides that the container is one group.
       - id: spacing-is-an-integer-scale-token
         level: must
         statement: 'Pass a spacing step as an integer in braces: `padding={2}`, `gap={3}`. A string like `padding="2"` is a TypeScript error.'
@@ -46,9 +49,6 @@ sections:
         statement: Take every gap from the `0`–`9` scale.
       - level: must
         statement: Document every off-scale value as a named exception.
-      - refs:
-          - to: shared-foundations#inner-spacing-smaller-than-outer
-            rel: same-as
       - refs:
           - to: accessibility-guidelines#touch-target-minimum
             rel: same-as
@@ -188,7 +188,7 @@ sections:
           Measured space and perceived space can differ. Icon-to-text alignment is the common case: the eye reads balance, not pixels.
       - title: Responsive values
         body: |-
-          Every spacing prop accepts an array, read mobile-first: `[base, …larger breakpoints]`. The first value applies at every width. Each later value takes over at its breakpoint and holds until a later value replaces it. A shorter array carries its last value to the largest breakpoint. Write `undefined` in a slot to skip a breakpoint and keep the previous value. That holds for spacing props, which take steps. A prop that takes a CSS string or a number, such as `width`, `gridTemplateColumns` or `truncate`, resets at an `undefined` slot instead, so fill every slot up to the last one you set. The Responsive pattern's breakpoint table (`responsive`) lists the breakpoint for each slot.
+          Every spacing prop accepts an array, read mobile-first: `[base, …larger breakpoints]`. The first value applies at every width. Each later value takes over at its breakpoint and holds until a later value replaces it. A shorter array carries its last value to the largest breakpoint. Write `null` in a prop to skip a breakpoint and keep the previous value. That holds for spacing props, which take steps. A prop that takes a CSS string or a number, such as `width`, `gridTemplateColumns` or `truncate`, resets at a `null` array entry instead. Don't use `null` in an array entry. The Responsive pattern's breakpoint table (`responsive`) lists the breakpoint for each prop.
 
           Smaller padding at small breakpoints keeps content reachable. Heavy reduction can push adjacent targets into overlap.
       - title: Grouping

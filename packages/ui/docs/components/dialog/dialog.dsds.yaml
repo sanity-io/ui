@@ -78,7 +78,7 @@ sections:
         tags: [content]
       - tags: [content]
         refs:
-          - to: shared-foundations#destructive-critical-tone
+          - to: color-guidelines#destructive-critical-tone
             rel: same-as
       - level: should
         statement: >-

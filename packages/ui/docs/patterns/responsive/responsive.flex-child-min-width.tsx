@@ -1,5 +1,5 @@
-import { Box, Flex, Heading, IconButton } from '@sanity/ui'
-import { CloseIcon } from '@sanity/icons/Close'
+import {CloseIcon} from '@sanity/icons/Close'
+import {Box, Flex, Heading, IconButton} from '@sanity/ui'
 
 // ✗ Long heading in flex row pushes layout past viewport
 export function Wrong() {
@@ -16,7 +16,9 @@ export function Correct() {
   return (
     <Flex gap={3}>
       <Box flexGrow={1} minWidth="0">
-        <Heading as="h2" truncate={1}>A very long document title that overflows</Heading>
+        <Heading as="h2" truncate={1}>
+          A very long document title that overflows
+        </Heading>
       </Box>
       <Box flexShrink={0}>
         <IconButton icon={CloseIcon} aria-label="Close" />

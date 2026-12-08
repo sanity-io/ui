@@ -8,15 +8,12 @@ metadata:
     - errors
     - messaging
     - copy
-    - accessibility
     - feedback
     - error
     - error message
     - validation
     - field error
-    - tone
     - critical
-    - WCAG
   status:
     status: stable
 sections:
@@ -26,23 +23,33 @@ sections:
     items:
       - id: name-what-failed
         level: must
-        statement: 'Name what failed: the thing, and what went wrong with it. Use plain words, with no error codes or stack traces. Use "Something went wrong" only as a last resort, when you can''t find the cause.'
+        statement: 'Name what failed: the thing, and what went wrong with it. Use plain words, with no error codes or stack traces. Use "Something went wrong" only as a last resort, when the cause is unknown.'
         refines:
           - to: content-guidelines#plain-language
+          - to: content-guidelines#status-message-specificity
       - id: state-next-step
         level: must
-        statement: 'State the next step when the user can act. Example: "The image failed to upload. Try a file under 10 MB." When they cannot act, describe what the system is doing.'
+        statement: 'State the next step when the user can act. Example: "The image failed to upload. Try a file under 10 MB."'
       - level: must
-        statement: 'For errors the user can''t fix, say what the system does. Never invent a step the user can''t take. Name who to contact instead. Example: "This didn''t save. We''re retrying — your work is safe."'
+        statement: 'For errors the user can't fix, say what happened. Never invent a step the user can't take. Name who to contact instead. Example: "This didn't save. We're retrying — your work is safe."'
       - id: field-error-names-field
         level: must
-        statement: Field errors must identify their field. A message that floats free of its input fails WCAG 3.3.1 Error Identification. Place it with its input, and name that field's problem.
+        statement: Field errors must identify their field. A message that floats free of its input is not linked to its input. Place it with its input, and name that field's problem.
+        evidence:
+          - href: https://www.w3.org/WAI/WCAG22/Understanding/error-identification.html
+            role: WCAG 3.3.1 Error Identification (A)
+      - id: error-summary-orients
+        level: should
+        statement: >-
+          In a summary above a form, name how many fields need attention, and link or scroll to the first one. The inline errors already give the detail, so the summary orients the user and doesn't repeat each error.
       - id: error-message-length
         level: should
         statement: Keep messages to two sentences at most. Link to docs or offer a "Details" toggle for longer context.
       - id: dont-blame-the-user
         level: must-not
-        statement: Don't blame the user. Frame errors as states, not faults. Use "This file type is not allowed," not "You sent a bad file."
+        statement: Frame errors as states, not faults. Use "This file type is not allowed," not "You sent a bad file."
+        refines:
+          - to: content-guidelines#voice-kind
   - kind: guidelines
     for: agent
     framing: how-to-use
@@ -50,7 +57,7 @@ sections:
       - level: must
         statement: 'Lead an error message with the state ("**Error:** …") or pair tone="critical" with ErrorOutlineIcon.'
         refines:
-          - to: shared-foundations#tone-paired-with-second-channel
+          - to: accessibility-guidelines#tone-signals-state
   - kind: section
     for: agent
     freeform:

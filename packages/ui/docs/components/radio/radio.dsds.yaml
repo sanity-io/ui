@@ -52,7 +52,7 @@ sections:
           - to: forms#stack-fields-vertically
             rel: same-as
       - refs:
-          - to: shared-foundations#error-state-never-disabled
+          - to: forms#error-state-never-disabled
             rel: same-as
       - level: must-not
         statement: Don't horizontally arrange more than 2 radio options.
@@ -89,9 +89,6 @@ sections:
       - refs:
           - to: forms#label-no-trailing-period
             rel: same-as
-      - refs:
-          - to: forms#label-no-trailing-colon
-            rel: same-as
   - kind: guidelines
     for: all
     title: Accessibility
@@ -99,7 +96,10 @@ sections:
     tags: [accessibility]
     items:
       - level: must
-        statement: The Radio has no name of its own (WCAG 4.1.2). Name it through a linked label element, aria-label or aria-labelledby.
+        statement: The Radio has no name of its own. Name it through a linked label element, aria-label or aria-labelledby.
+        evidence:
+          - href: https://www.w3.org/WAI/WCAG22/Understanding/name-role-value.html
+            role: WCAG 4.1.2 Name, Role, Value (A)
       - refs:
           - to: forms#aria-label-overrides-name
             rel: same-as
@@ -123,6 +123,9 @@ sections:
         ref:
           href: ./radio.example-1.tsx
           rel: source
+uses:
+  - to: visually-hidden
+    note: Uses VisuallyHidden to hide the native input while keeping it focusable.
 alternatives:
   - to: checkbox
     note: multi-select or boolean toggle

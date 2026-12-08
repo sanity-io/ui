@@ -51,10 +51,7 @@ sections:
       - level: should
         statement: Use placeholders that are fully visible within the bounds of the input.
       - refs:
-          - to: shared-foundations#error-state-never-disabled
-            rel: same-as
-      - refs:
-          - to: forms#placeholder-not-a-label
+          - to: forms#error-state-never-disabled
             rel: same-as
       - level: must-not
         statement: Don't use `readOnly` for long text people need to read or copy. A read-only TextArea ignores the pointer and mouse users can't scroll or select its text. Show the text with Text instead.
@@ -79,14 +76,19 @@ sections:
       - refs:
           - to: forms#label-available-to-screen-readers
             rel: same-as
+      - refs:
           - to: forms#programmatic-name-required
             rel: same-as
+      - refs:
           - to: forms#border-contrast
             rel: same-as
+      - refs:
           - to: forms#placeholder-contrast
             rel: same-as
+      - refs:
           - to: forms#error-prop-needs-visible-message
             rel: same-as
+      - refs:
           - to: forms#field-group-name
             rel: same-as
 alternatives:

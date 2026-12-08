@@ -43,20 +43,32 @@ sections:
         statement: One name per concept, everywhere. The same thing has the same name in the UI, the docs, the code, and the Figma library. Synonyms force translation for humans and mislead agents.
       - level: must
         statement: Names are short, plain, and self-describing. No clever names. No acronyms. A name that becomes an acronym has failed.
-      - level: should
-        statement: Manage recurring strings as named content tokens. Cancel, generic errors, and other repeats map one concept to one string in one place — for example `error.required-field`. One source keeps the wording in sync.
+      - id: recurring-strings-one-source
+        level: should
+        statement: Keep each recurring string in one place. Cancel, generic errors, and other repeats map one concept to one string, so every surface shows the same wording. One source keeps the wording in sync.
       - level: should-not
         statement: Avoid names that sound alike. "Tag" and "Tab" sound alike and cause real errors. Fix the names before shipping.
   - kind: guidelines
     for: all
     framing: how-to-use
     items:
+      - id: labels-are-noun-phrases
+        level: must-not
+        statement: >-
+          Don't write a label as a question, an instruction, or a request. The label names the thing, and instructions go in helper text or a placeholder. Write `Delivery address`, not `Your delivery address`, and `Name`, not `What's your name?`
+      - id: no-cancel-back-close-mix
+        level: must-not
+        statement: >-
+          Don't mix Cancel, Back and Close on the same control. Each implies a different result: abandon without saving, return to a previous step, or dismiss with nothing pending.
       - id: start-with-a-verb
         level: must
         statement: Start with a verb. "Publish," not "Publishing." "Upload image," not "Image upload."
       - id: name-the-action
         level: must
-        statement: 'Name the specific action or destination in every label: buttons, links, menu items and accessible names. Generic labels such as "OK", "Submit", "Confirm", "Done", "Yes", "Go", "Click here", "Read more" and "Get started" don''t say what will happen. Out of context they also sound the same, and screen reader users often move through a page by its list of links and buttons (WCAG 2.4.4). Write "Export as CSV", not "Submit"; "Delete 3 items", not "Confirm"; "Read the upload limits", not "Read more".'
+        statement: 'Name the specific action or destination in every label: buttons, links, menu items and accessible names. Generic labels such as "OK", "Submit", "Confirm", "Done", "Yes", "Go", "Click here", "Read more" and "Get started" don''t say what will happen. Out of context they also sound the same, and screen reader users often move through a page by its list of links and buttons. Write "Export as CSV", not "Submit"; "Delete 3 items", not "Confirm"; "Read the upload limits", not "Read more".'
+        evidence:
+          - href: https://www.w3.org/WAI/WCAG22/Understanding/link-purpose-in-context.html
+            role: WCAG 2.4.4 Link Purpose (In Context) (A)
         checks:
           - kind: discriminative
             href: ../../evals/cases.yaml
@@ -78,6 +90,12 @@ sections:
       - id: label-length-by-element
         level: should
         statement: Keep labels within the word limits in the Labels and actions reference below.
+      - id: toolbar-title-names-view
+        level: must
+        statement: Title the Content toolbar with the current view's name, or the app's name when there is no Navigation sidebar. Give titles priority in the available space, and truncate them only as a last resort.
+      - id: empty-state-offers-action
+        level: must
+        statement: Never leave the content area blank. When there is no content, show an empty state that says what is missing and offers one specific action to add it, such as "Create your first document", not "Get started".
   - kind: guidelines
     for: all
     framing: how-to-use
@@ -90,9 +108,9 @@ sections:
       - id: keep-proper-noun-casing
         level: must
         statement: Proper nouns, brand names, and common short forms (CSV, JSON, URL) keep their own casing.
-      - id: no-period-on-fragments
+      - id: no-trailing-punctuation-on-fragments
         level: must
-        statement: No dot at the end of fragments. Button labels, menu items, tooltip fragments, and headings carry no dot. Full sentences in body text and errors follow normal rules.
+        statement: No dot or colon at the end of fragments. Button labels, menu items, form labels, tooltip fragments, and headings carry neither. Full sentences in body text and errors follow normal rules.
       - id: figures-for-counts
         level: must
         statement: Use figures, not words, for counts. "Delete 3 items," not "Delete three items."
@@ -143,6 +161,40 @@ sections:
       - id: shorten-before-truncating
         level: should
         statement: Shorten the text first. The best truncation is no truncation.
+  - kind: guidelines
+    for: all
+    framing: how-to-use
+    title: Status messages
+    items:
+      - id: status-message-specificity
+        level: must
+        statement: 'Name the action and its result. For example: "Document published," not "Success."'
+        refines:
+          - to: content-guidelines#name-the-action
+      - id: status-message-past-tense
+        level: should
+        statement: 'Use past tense for done actions. For example: "Saved," "Published," "Deleted."'
+      - id: status-message-one-sentence
+        level: should
+        statement: Keep status messages to one sentence at most.
+  - kind: guidelines
+    for: all
+    framing: how-to-use
+    title: Voice
+    items:
+      - id: voice-direct
+        level: should
+        statement: Be direct. Write `Name`, not `Could you please tell us your name?`
+      - id: voice-plain
+        level: should
+        statement: Be plain. Write `Must be at least 12 characters`, not `Please ensure your password meets the minimum length requirements.`
+      - id: voice-specific
+        level: should
+        statement: Be specific. Write `Email address must include an @ symbol`, not `Invalid email.`
+      - id: voice-kind
+        level: must-not
+        statement: >-
+          Don't blame the user, and don't apologize on the software's behalf. Say what is true and what to do next. "Sorry, that email looks wrong" is wrong, because the system isn't sorry, it's wrong. "INVALID INPUT" and "You entered this incorrectly" blame the user.
   - kind: section
     for: all
     freeform:
@@ -178,77 +230,6 @@ sections:
           **Names set expectations.** Readers and agents make large assumptions from a name alone. Standard, predictable names give predictable results.
 
           **Meaning carried by one channel is meaning some people miss.** A signal sent through color alone, or hover alone, reaches only the people who can use that channel. A second channel reaches the rest.
-  - kind: section
-    for: all
-    freeform:
-      - title: Content tokens
-        body: |-
-          Naming above sets the rule: manage recurring concepts as named content tokens, one term per concept. This is the catalog — canonical terms for the concepts that drift most in practice, evidenced by a full audit of Sanity Studio's shipped microcopy (see studio-microcopy-audit-2026-08-18.md). Use the canonical term. Everything under "Retire" is a synonym error, not a stylistic choice.
-
-          ### Removing and undoing content
-
-          Six words compete for four distinct operations. Choose by what happens to the data.
-
-          | Concept | Canonical term | Use for | Retire | Example |
-          | --- | --- | --- | --- | --- |
-          | Permanently destroy an object | Delete | A document, comment, task, or release that will not come back. | — | "Delete this document? This can't be undone." |
-          | Abandon unsaved or unpublished edits | Discard | Return to the last saved or published state. The object itself survives. | — | "Discard changes" |
-          | Take an item out of a collection | Remove | The item still exists; only its membership changes. | Take out, exclude | "Remove from release" |
-          | Empty a field's value | Clear | The field stays; its content doesn't. | — | "Clear field" |
-          | Bring back a deleted object or a prior version | Restore | Undo a delete, or return to a version from history. | Revert | "Restore to this revision" |
-
-          Retire "Revert." One audited feature (document revision history) names its own button "Revert to revision," while its tooltip, confirm dialog, disabled state, and success toast all say "Restore" for the identical action. Restore is plainer and already wins 4-to-1 within that single feature — standardize on it everywhere.
-
-          ### Creating and naming new objects
-
-          "Create" and "New" are not synonyms once split by grammatical role:
-
-          | Role | Canonical term | Example |
-          | --- | --- | --- |
-          | Trigger button, menu item (verb-first, per Labels and actions) | Create + noun | "Create document," "Create release" |
-          | Dialog title, empty-state heading (noun phrase) | New + noun | "New document," "New release" |
-
-          Use both, consistently assigned by role. The problem isn't that both words exist — it's a single control disagreeing with its own tooltip and aria-label on which one to use. Every string describing one control must agree.
-
-          ### The docked side panel
-
-          | Concept | Canonical term | Retire |
-          | --- | --- | --- |
-          | A collapsible, docked auxiliary region attached to the main content (comments, tasks, field help) | Panel | Pane, inspector |
-          | The primary, persistent navigation rail | Sidebar | — |
-
-          "Sidebar" and "panel" name different things; keep them that way. "Pane" and "inspector" are retired synonyms for panel.
-
-          ### The modal surface
-
-          | Concept | Canonical term | Retire |
-          | --- | --- | --- |
-          | A focus-trapping overlay that blocks interaction until dismissed | Dialog | Modal |
-          | A non-modal, anchored floating surface that doesn't trap focus | Popover | — |
-
-          "Modal" describes a behavior (focus-trapping), not a component. Use "dialog" for the noun; "modal" only as an adjective if needed ("a modal dialog"). A control that could be described as "popover/dialog" is the bug — every control is one or the other, never both.
-
-          This row covers the generic UI-pattern vocabulary for product copy and code comments. As of @sanity/ui@5.0.0-alpha.7 the Sanity UI component identifier agrees with it: the component shipped as `Modal` in alpha.5 and was renamed to `Dialog` in alpha.7, so the canonical term and the component name are now the same word. Decision D1 in terminology-glossary-2026-08-18.md, which ruled the other way, was made on the opposite premise and is superseded.
-
-          ### Problem severity
-
-          | Concept | Canonical term | Use for | Retire (as a synonym) |
-          | --- | --- | --- | --- |
-          | Something invalid or broken that blocks progress | Error | Validation failures, failed operations | Issue, when it only ever means "error" |
-          | Something that may be a problem but doesn't block progress | Warning | Advisory, non-blocking notices | — |
-          | An aggregate that may include both | Issue | Only for a summary count that can mix errors and warnings — for example, "3 issues found" covering 2 errors and 1 warning | — |
-
-          If a string's own key says error but its value says "issue" — or the reverse — that's a bug, not a style choice.
-
-          ### Document and schema type errors
-
-          Use document type for any user-facing error about a specific document's type. Reserve schema type for developer- or config-level errors — a broken schema definition, not a document instance. Never use bare "type" alone in a title; it reads as an error-checker leak, not a sentence a person wrote.
-
-          ### Needs a product decision, not a copy fix
-
-          One concept family mixes vocabulary because the underlying product concepts may not be fully settled, not because the copy is careless. Flagged here rather than assigned a canonical term:
-
-          - Release scheduling. "Content Release," "Release," "Scheduled Draft," and "Scheduled publish" all appear for what looks like overlapping parts of one feature area. Resolve the taxonomy with the product team before naming it here.
 
   - kind: section
     for: all

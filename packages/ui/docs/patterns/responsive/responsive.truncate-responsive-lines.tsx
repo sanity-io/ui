@@ -1,4 +1,4 @@
-import { Text } from '@sanity/ui'
+import {Text} from '@sanity/ui'
 
 // A title: 1 line on mobile, 2 on tablet, unclamped on desktop
 export function Example() {

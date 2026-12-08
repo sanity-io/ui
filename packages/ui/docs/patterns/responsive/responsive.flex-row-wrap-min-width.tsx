@@ -1,4 +1,4 @@
-import { Box, Button, Flex, Heading } from '@sanity/ui'
+import {Box, Button, Flex, Heading} from '@sanity/ui'
 
 // ✗ minWidth="0" lets the title squash to nothing and overlap the actions
 export function Wrong() {

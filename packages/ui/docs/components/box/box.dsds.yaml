@@ -136,7 +136,10 @@ sections:
           - to: semantics#landmark-requirements
             rel: same-as
       - level: should
-        statement: Box spacing comes from the spacing tokens, which scale with browser zoom. Content inside Box must reflow at 320px viewport width without horizontal scrolling (WCAG 1.4.10 AA).
+        statement: Box spacing comes from the spacing tokens, which scale with browser zoom. Content inside Box must reflow at 320px viewport width without horizontal scrolling.
+        evidence:
+          - href: https://www.w3.org/WAI/WCAG22/Understanding/reflow.html
+            role: WCAG 1.4.10 Reflow (AA)
       - refs:
           - to: shared-foundations#layout-primitive-as-not-behavioral
             rel: same-as
@@ -211,7 +214,7 @@ $extensions:
 
         - **`display` no longer accepts `'flex'` or `'grid'`.** Any `<Box display="flex">` or `<Box display="grid">` silently renders as `display: block`. Replace with `<Flex>` or `<Grid>`.
         - **`flex` prop removed.** `<Box flex={1}>` does nothing. Replace with `<Box flexGrow={1}>`. For the full shorthand, split into `flexGrow`, `flexShrink`, and `flexBasis`.
-        - **`height` named values removed.** `height="fill"` and `height="stretch"` are no longer valid. Use `height="100%"` or `height="100vh"` instead.
+        - **`height` named values removed.** `height="fill"` and `height="stretch"` are no longer valid. Use `height="100%"` or `height="100dvh"` instead.
         - **`sizing` prop removed.** `<Box sizing="border">` does nothing. Use `style={{ boxSizing: 'border-box' }}` if needed.
         - **Grid child props renamed.** `column`, `columnStart`, `columnEnd`, `row`, `rowStart`, `rowEnd` no longer work. Use `gridColumn`, `gridColumnStart`, `gridColumnEnd`, `gridRow`, `gridRowStart`, `gridRowEnd`.
         - **`margin` no longer defaults to `0`.** v3 Box defaulted `margin` to `0`. The new Box has no margin default. If your layout relied on the implicit zero margin, add `margin={0}` directly.

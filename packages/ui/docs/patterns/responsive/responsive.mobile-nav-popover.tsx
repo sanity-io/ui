@@ -1,7 +1,17 @@
-import { useEffect, useState } from 'react'
-import type { ReactNode } from 'react'
-import { Box, Flex, IconButton, Popover } from '@sanity/ui'
-import { MenuIcon } from '@sanity/icons/Menu'
+// How AppShell works on mobile:
+// - DESKTOP_QUERY matches the breakpoint table at index [3], 900px. Below it is tablet and mobile.
+// - useState(matchesDesktop) starts in the right mode, so the first render has no flash of the wrong nav.
+// - The onChange handler closes the Popover when the viewport widens, because the inline nav replaces it.
+// - closeNav calls hidePopover() by id, so picking an item closes the Popover.
+// - Escape and outside clicks close the Popover natively. No Escape handler is needed.
+// - flexBasis 260px and flexShrink 0 keep the sidebar at 260px from 900px up.
+// - tone="neutral" gives the theme-aware background. Do not add a background fallback such as #fff; it breaks dark mode.
+// - {!isDesktop && <Popover>} limits the menu button to mobile and tablet.
+
+import {MenuIcon} from '@sanity/icons/Menu'
+import {Box, Flex, IconButton, Popover} from '@sanity/ui'
+import {useEffect, useState} from 'react'
+import type {ReactNode} from 'react'
 
 const DESKTOP_QUERY = '(min-width: 900px)'
 const NAV_ID = 'app-nav'
@@ -12,7 +22,13 @@ function matchesDesktop() {
 
 const closeNav = () => document.getElementById(NAV_ID)?.hidePopover()
 
-export function AppShell({ nav, children }: { nav: (closeNav: () => void) => ReactNode; children: ReactNode }) {
+export function AppShell({
+  nav,
+  children,
+}: {
+  nav: (closeNav: () => void) => ReactNode
+  children: ReactNode
+}) {
   const [isDesktop, setIsDesktop] = useState(matchesDesktop)
 
   useEffect(() => {
@@ -32,9 +48,16 @@ export function AppShell({ nav, children }: { nav: (closeNav: () => void) => Rea
   )
 
   return (
-    <Flex minHeight="100vh">
+    <Flex minHeight="100dvh">
       {isDesktop && (
-        <Flex flexDirection="column" flexBasis="260px" flexShrink={0} tone="neutral" borderRight overflowY="auto">
+        <Flex
+          flexDirection="column"
+          flexBasis="260px"
+          flexShrink={0}
+          tone="neutral"
+          borderRight
+          overflowY="auto"
+        >
           {navContent}
         </Flex>
       )}

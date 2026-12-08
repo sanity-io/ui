@@ -4,6 +4,7 @@ name: Menu.Button
 description: One action inside a contextual menu. It renders as a menu item with role="menuitem", and it sits inside Menu.Content.
 metadata:
   tags: [menu, item, action, menu-item, menu-button, list-item]
+  group: component.action
   status:
     status: beta
 sections:
@@ -46,7 +47,7 @@ sections:
       - level: must-not
         statement: Don't set `role` on Menu.Button. It sets role="menuitem" itself.
       - level: must-not
-        statement: "Don't pass an icon component to `start` or `end`, as in `start={EditIcon}`. Both are ReactNode slots. Pass an element: `start={<Icon icon={EditIcon} size={1} />}`. This is the same rule as List.ItemButton."
+        statement: "Don't pass an icon component to `start` or `end`, as in `start={EditIcon}`. Both are ReactNode props. Pass an element: `start={<Icon icon={EditIcon} size={1} />}`. This is the same rule as List.ItemButton."
       - level: must-not
         statement: Menu.Button defaults to `density="loose"`. Don't set `density="compact"` on it. The only other value is `regular`, as on List.ItemButton.
   - kind: guidelines
@@ -63,7 +64,9 @@ sections:
         statement: Lead an action label with a verb, such as 'Delete item' or 'Add user'.
 alternatives:
   - to: button
+uses:
   - to: list-item-button
+    note: Menu.Button is built on List.ItemButton and takes its props.
 refs:
   - to: menu-content
     rel: relates-to
@@ -71,9 +74,6 @@ refs:
   - to: menu-submenu
     rel: relates-to
     note: When nested in Menu.Trigger, opens a nested list of Menu.Button items.
-  - to: list-item-button
-    rel: relates-to
-    note: Menu.Button is built on List.ItemButton and takes its props.
 
 source:
   - platform: react

@@ -69,6 +69,9 @@ sections:
     for: agent
     framing: how-to-use
     items:
+      - id: container-inside-scroll-box
+        level: must
+        statement: Do not use `Container` to handle scrolling. Wrap it in a `Box` or `Flex` that manages scroll overflow. inside the scroll `Box`. `Container` only constrains max-width. A parent `Box` should handle `flexGrow` and `overflowY`.
       - level: must
         statement: 'Size Container with size — exactly one of 0 | 1 | 2 | 3 | 4 | 5. Do not size it with width: width takes a raw CSS string, so width={4} means 4px, not a scale step. When you reach for width={n} on Container, you want size={n}.'
       - level: must-not

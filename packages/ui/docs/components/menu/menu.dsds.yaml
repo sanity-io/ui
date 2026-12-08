@@ -6,12 +6,15 @@ description: >-
   Menu has five parts: Menu.Trigger, Menu.Content, Menu.Button, Menu.Submenu and Menu.Divider.
 metadata:
   tags: [menu, contextual, dropdown, overflow, more options, actions, submenu]
+  group: component.action
   status:
     status: beta
 uses:
   - to: menu-content
   - to: menu-button
   - to: menu-submenu
+  - to: popover
+    note: The floating surface Menu is built on.
 sections:
   - kind: guidelines
     for: all
@@ -97,18 +100,6 @@ alternatives:
   - to: select
   - to: list-item-button
 refs:
-  - to: menu-content
-    rel: relates-to
-    note: The list that holds the menu's items.
-  - to: menu-button
-    rel: relates-to
-    note: One action in the menu.
-  - to: menu-submenu
-    rel: relates-to
-    note: A nested menu, opened from one item.
-  - to: popover
-    rel: relates-to
-    note: The floating surface Menu is built on.
   - to: divider
     rel: relates-to
     note: The separator Menu.Divider renders.

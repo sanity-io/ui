@@ -59,10 +59,10 @@ sections:
         statement: >-
           Put the state in the `title` in words. A Toast whose only signal is `tone` gives the state through color alone. Write "Upload failed. The file exceeds the size limit." Don't write "Error" or "Timed out" on its own.
       - refs:
-          - to: shared-foundations#tone-paired-with-second-channel
+          - to: accessibility-guidelines#tone-signals-state
             rel: same-as
       - refs:
-          - to: shared-foundations#tone-signals-state
+          - to: accessibility-guidelines#tone-signals-state
             rel: same-as
   - kind: guidelines
     for: agent
@@ -85,7 +85,7 @@ sections:
         statement: Don't use `tone="suggest"` on a Toast. Toast accepts `default`, `neutral`, `positive`, `caution` and `critical`. For guidance, use `neutral`.
       - level: must-not
         statement: >-
-          Don't put a button, link or other control in a Toast. It renders the title, the description, and the close button, and has no slot for an action.
+          Don't put a button, link or other control in a Toast. It renders the title, the description, and the close button, and has no prop for an action.
       - level: must-not
         statement: >-
           Don't add a second live region for a Toast's message. The Toaster already announces each toast, so a copy in your own live region is read out twice.
@@ -100,6 +100,8 @@ sections:
       - level: must
         statement: >-
           A Toast closes itself after `duration`, which defaults to 5000 ms. Use `duration: Infinity` and `closable` on for a failure the user has to act on, so the message doesn't disappear before they read it.
+        refines:
+          - to: messaging#status-message-timing
       - level: should
         statement: >-
           Set a finite `duration` from the message length: 500 ms per word of the title and description, at least 5000 ms, and at most 10000 ms. A 12-word message stays for 6000 ms. A message that needs more than 10 seconds, about 20 words, is longer than a Toast can hold.
@@ -119,7 +121,10 @@ sections:
           Leave `closable` on, so a user can dismiss a Toast without waiting for its timer.
       - level: should
         statement: >-
-          Keep a Toast on screen long enough to read. The timer pauses while the pointer is over the Toaster or focus is inside it, so a user who reads slowly can keep a Toast open by hovering or focusing it (WCAG 2.2.1). Don't rely on a timer alone when the message needs a reply.
+          Keep a Toast on screen long enough to read. The timer pauses while the pointer is over the Toaster or focus is inside it, so a user who reads slowly can keep a Toast open by hovering or focusing it. Don't rely on a timer alone when the message needs a reply.
+        evidence:
+          - href: https://www.w3.org/WAI/WCAG22/Understanding/timing-adjustable.html
+            role: WCAG 2.2.1 Timing Adjustable (A)
       - level: must
         statement: >-
           Pick the tone for its announcement. `neutral`, `positive` and `default` are announced politely, after the current speech. `caution` and `critical` are announced at once as an alert, so use them only for a warning or failure the user must know about now.
