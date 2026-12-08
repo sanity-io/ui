@@ -58,11 +58,12 @@ import {type ToastProviderProps} from '@sanity/ui'
 const props: ToastProviderProps = {children: null}
   `,
   `
-import {type ToasterProps} from '@sanity/ui'
+// UI-CODEMOD TODO: Consider renaming ToastProviderProps to ToasterProps
+import { type ToasterProps as ToastProviderProps } from '@sanity/ui';
 
-const props: ToasterProps = {children: null}
+const props: ToastProviderProps = {children: null}
   `,
-  'renames ToastProviderProps to ToasterProps',
+  'renames the imported ToastProviderProps to ToasterProps, and keeps the local name',
 )
 
 defineInlineTest(
@@ -454,14 +455,15 @@ type Local = ToastProviderProps
 interface Mine extends ToastProviderProps {}
   `,
   `
-import {type ToasterProps} from '@sanity/ui'
+// UI-CODEMOD TODO: Consider renaming ToastProviderProps to ToasterProps
+import { type ToasterProps as ToastProviderProps } from '@sanity/ui';
 
 const map = {ToastProviderProps: 1}
 const value = map.ToastProviderProps
-type Local = ToasterProps
-interface Mine extends ToasterProps {}
+type Local = ToastProviderProps
+interface Mine extends ToastProviderProps {}
   `,
-  'renames only type references to ToastProviderProps',
+  'does not rename identifiers in the file when it renames ToastProviderProps',
 )
 
 defineInlineTest(
@@ -613,4 +615,67 @@ defineCrossFileTest(
       'index.ts': `export {RootToaster} from './Component.styled'`,
     },
   },
+)
+
+defineInlineTest(
+  transform,
+  {},
+  `
+import {type ToastProviderProps} from '@sanity/ui'
+
+export type {ToastProviderProps}
+export type Wrapped = ToastProviderProps
+  `,
+  `
+// UI-CODEMOD TODO: Consider renaming ToastProviderProps to ToasterProps
+import { type ToasterProps as ToastProviderProps } from '@sanity/ui';
+
+export type {ToastProviderProps}
+export type Wrapped = ToastProviderProps
+  `,
+  'keeps a re-export of ToastProviderProps valid',
+)
+
+defineInlineTest(
+  transform,
+  {},
+  `
+import {type ToastProviderProps} from '@sanity/ui'
+
+type Outer = ToastProviderProps
+function wrap<ToastProviderProps>(props: ToastProviderProps): ToastProviderProps {
+  return props
+}
+  `,
+  `
+// UI-CODEMOD TODO: Consider renaming ToastProviderProps to ToasterProps
+import { type ToasterProps as ToastProviderProps } from '@sanity/ui';
+
+type Outer = ToastProviderProps
+function wrap<ToastProviderProps>(props: ToastProviderProps): ToastProviderProps {
+  return props
+}
+  `,
+  'does not change a type parameter that shadows ToastProviderProps',
+)
+
+defineInlineTest(
+  transform,
+  {fromPackage: '@legacy/ui', toPackage: '@sanity/ui'},
+  `
+// license comment
+import type {ToastProviderProps, ButtonProps} from '@legacy/ui'
+
+const props: ToastProviderProps = {children: null}
+  `,
+  `
+// license comment
+import type { ButtonProps } from '@legacy/ui';
+
+// UI-CODEMOD TODO: Consider renaming ToastProviderProps to ToasterProps
+import type { ToasterProps as ToastProviderProps } from "@sanity/ui";
+
+const props: ToastProviderProps = {children: null}
+  `,
+  'moves ToastProviderProps to toPackage, and puts the TODO on the new import',
 )

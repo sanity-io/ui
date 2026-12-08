@@ -25,6 +25,7 @@ export const TOAST_WARNINGS = {
   provider: 'Please double check the ToastProvider migration below',
   toastElement:
     'Toast is not exported in v5. Show toasts with push() from useToast(), inside a <Toaster>, instead.',
+  providerPropsAlias: 'Consider renaming ToastProviderProps to ToasterProps',
   toastPropsType: 'ToastProps is not exported in v5. Use ToastParams for push() arguments.',
   pushArgument:
     'The push() argument below could not be checked automatically. v5 renames `status` to `tone` (error → critical, warning → caution, success → positive, info → neutral), and `title` and `description` must be strings.',

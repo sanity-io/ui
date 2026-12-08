@@ -123,18 +123,12 @@ function transformPushArgument(j: JSCodeshift, callPath: ASTPath<CallExpression>
   return hasChanges
 }
 
-/** Parents in which an identifier names a type, for example `const p: ToastProviderProps` */
-const TYPE_REFERENCE_PARENTS = new Set([
-  'TSTypeReference',
-  'TSExpressionWithTypeArguments',
-  'TSInterfaceHeritage',
-  'TSClassImplements',
-])
-
 /**
- * Renames the type import `ToastProviderProps` to `ToasterProps`, and its type references in
- * the file. Moves the import to `toPackage` if it is still in `fromPackage`, which happens
- * when the import is aliased (`transformImport` matches local names only).
+ * Renames the type import `ToastProviderProps` to `ToasterProps`. Only the imported name
+ * changes: a local name `ToastProviderProps` stays, as an alias, so that every use of it in
+ * the file stays correct (type references, re-exports, and names that shadow it).
+ * Moves the import to `toPackage` if it is still in `fromPackage`, which happens when the
+ * import is aliased (`transformImport` matches local names only).
  * Returns whether the AST was updated.
  */
 function renameProviderPropsType(
@@ -144,7 +138,6 @@ function renameProviderPropsType(
   toPackage: string,
 ): boolean {
   let hasChanges = false
-  let renameLocal = false
   const packages = new Set([fromPackage, toPackage])
 
   root.find(j.ImportDeclaration).forEach((path) => {
@@ -154,46 +147,64 @@ function renameProviderPropsType(
       return
     }
 
-    const specifiers = path.node.specifiers ?? []
     const moved: ImportSpecifier[] = []
+    let keepsOldName = false
 
-    for (const spec of specifiers) {
+    // Replace each specifier with a new node. recast patches changed parts of an
+    // existing node in place, and in `{ToastProviderProps}` the imported and the local
+    // name share one position, so the alias would be lost.
+    path.node.specifiers = (path.node.specifiers ?? []).map((spec) => {
       if (
         spec.type !== 'ImportSpecifier' ||
         spec.imported.type !== 'Identifier' ||
         spec.imported.name !== 'ToastProviderProps'
       ) {
-        continue
+        return spec
       }
 
-      const isAliased =
-        spec.local?.type === 'Identifier' && spec.local.name !== 'ToastProviderProps'
+      const localName = spec.local?.type === 'Identifier' ? spec.local.name : spec.imported.name
+      const renamed = j.importSpecifier(j.identifier('ToasterProps'), j.identifier(localName))
 
-      spec.imported = j.identifier('ToasterProps')
+      if ('importKind' in spec && spec.importKind) {
+        Object.assign(renamed, {importKind: spec.importKind})
+      }
 
-      if (!isAliased) {
-        spec.local = j.identifier('ToasterProps')
-        renameLocal = true
+      if (localName === 'ToastProviderProps') {
+        keepsOldName = true
       }
 
       if (source === fromPackage && fromPackage !== toPackage) {
-        moved.push(spec)
+        moved.push(renamed)
       }
 
       hasChanges = true
-    }
+      return renamed
+    })
 
     if (moved.length === 0) {
+      if (keepsOldName) {
+        insertTodoWarning(j, path, TOAST_WARNINGS.providerPropsAlias)
+      }
+
       return
     }
 
     // Move the specifiers to an import from toPackage
-    path.node.specifiers = specifiers.filter((spec) => !moved.includes(spec as ImportSpecifier))
+    path.node.specifiers = path.node.specifiers.filter(
+      (spec) => !moved.includes(spec as ImportSpecifier),
+    )
 
     const declaration = j.importDeclaration(moved, j.stringLiteral(toPackage))
 
     if (path.node.importKind === 'type') {
       declaration.importKind = 'type'
+    }
+
+    // The TODO comment goes on the new import, next to the moved specifier
+    if (keepsOldName) {
+      declaration.comments = [
+        j.commentLine(` UI-CODEMOD TODO: ${TOAST_WARNINGS.providerPropsAlias}`, true),
+      ]
     }
 
     path.insertAfter(declaration)
@@ -202,16 +213,6 @@ function renameProviderPropsType(
       j(path).remove()
     }
   })
-
-  // Rename only type references, not object keys, property reads, or other bindings
-  if (renameLocal) {
-    root
-      .find(j.Identifier, {name: 'ToastProviderProps'})
-      .filter((path) => TYPE_REFERENCE_PARENTS.has((path.parentPath as ASTPath).node.type))
-      .forEach((path) => {
-        path.node.name = 'ToasterProps'
-      })
-  }
 
   return hasChanges
 }
