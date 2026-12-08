@@ -26,7 +26,7 @@ sections:
         statement: 'Name what failed: the thing, and what went wrong with it. Use plain words, with no error codes or stack traces. Use "Something went wrong" only as a last resort, when the cause is unknown.'
         refines:
           - to: content-guidelines#plain-language
-          - to: messaging#status-message-specificity
+          - to: content-guidelines#status-message-specificity
       - id: state-next-step
         level: must
         statement: 'State the next step when the user can act. Example: "The image failed to upload. Try a file under 10 MB."'
@@ -54,7 +54,7 @@ sections:
       - level: must
         statement: 'Lead an error message with the state ("**Error:** …") or pair tone="critical" with ErrorOutlineIcon.'
         refines:
-          - to: shared-foundations#tone-paired-with-second-channel
+          - to: accessibility-guidelines#tone-signals-state
   - kind: section
     for: agent
     freeform:

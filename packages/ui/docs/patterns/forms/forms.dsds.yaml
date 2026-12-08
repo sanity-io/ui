@@ -102,6 +102,9 @@ sections:
       - id: aria-labelledby-references-name
         level: must
         statement: "`aria-labelledby` takes another element's `id` and uses that element's text as the control's accessible name, as an alternative to `aria-label`. Use it when the more specific descriptive text already exists elsewhere in the DOM. Checkbox, Radio and Switch forward it directly to the underlying `<input>`."
+      - id: form-aria-label-includes-visible-text
+        level: should
+        statement: When setting `aria-label` on a Checkbox, Radio or Switch, include the visible `label` text inside it. This satisfies WCAG 2.5.3 (Label in Name), so voice-control users can target the control by what they see on screen.
       - id: label-available-to-screen-readers
         level: must
         statement: Give every form field a label that screen readers can reach. Keep the label visible by default. Hide it with VisuallyHidden only where the layout already shows what the field is for, such as a row checkbox in a table.
@@ -129,6 +132,14 @@ sections:
       - id: field-group-name
         level: should
         statement: '**A field inside a group still needs its own name.** A`legend` only names the group. Fields in a group require their own labels, or point at the legend with `aria-labelledby`.'
+      - id: error-state-never-disabled
+        level: must-not
+        statement: Never disable an input that is in an error or critical state. A disabled control cannot receive focus. The user cannot reach the field to correct the problem. Assistive technology skips disabled inputs, which strands the error message without the element it describes. Keep the field enabled and carry the problem through tone, an accessible description, and visible text. When a field must stop accepting input, clear the error state first, or mark it read-only instead.
+      - id: form-aria-label-fallback
+        level: should
+        statement: Use `aria-label` or `aria-labelledby` only when the label content can't be restructured that way — for example, when the descriptive text already exists elsewhere in the DOM. Both attributes forward straight to the underlying `<input>`, but they create a second source of the accessible name that can drift out of sync with the visible label.
+        refines:
+          - to: forms#aria-label-overrides-name
       - id: error-described-in-text
         level: should
         statement: |-

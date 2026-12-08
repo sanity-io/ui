@@ -44,10 +44,10 @@ sections:
     framing: how-to-use
     items:
       - refs:
-          - to: shared-foundations#tone-signals-state
+          - to: accessibility-guidelines#tone-signals-state
             rel: same-as
       - refs:
-          - to: shared-foundations#tone-paired-with-second-channel
+          - to: accessibility-guidelines#tone-signals-state
             rel: same-as
       - id: density-matches-context
         level: should

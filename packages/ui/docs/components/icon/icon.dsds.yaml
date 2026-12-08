@@ -44,10 +44,10 @@ sections:
         checks:
           - kind: manual
       - refs:
-          - to: shared-foundations#tone-signals-state
+          - to: accessibility-guidelines#tone-signals-state
             rel: same-as
       - refs:
-          - to: shared-foundations#tone-paired-with-second-channel
+          - to: accessibility-guidelines#tone-signals-state
             rel: same-as
       - id: icon-size-matches-text-size
         level: should

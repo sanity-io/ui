@@ -23,6 +23,9 @@ sections:
     for: all
     framing: how-to-use
     items:
+      - id: inner-spacing-smaller-than-outer
+        level: must
+        statement: Inner spacing within a group must be smaller than the space around it, by at least one step on the scale. Equal inner and outer spacing hides that the container is one group.
       - id: spacing-is-an-integer-scale-token
         level: must
         statement: 'Pass a spacing step as an integer in braces: `padding={2}`, `gap={3}`. A string like `padding="2"` is a TypeScript error.'
@@ -46,9 +49,6 @@ sections:
         statement: Take every gap from the `0`–`9` scale.
       - level: must
         statement: Document every off-scale value as a named exception.
-      - refs:
-          - to: shared-foundations#inner-spacing-smaller-than-outer
-            rel: same-as
       - refs:
           - to: accessibility-guidelines#touch-target-minimum
             rel: same-as

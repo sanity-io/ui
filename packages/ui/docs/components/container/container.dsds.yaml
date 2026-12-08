@@ -34,6 +34,9 @@ sections:
     for: all
     framing: how-to-use
     items:
+      - id: container-inside-scroll-box
+        level: must
+        statement: Place `Container` inside the scroll `Box`, not around it. `Container` only constrains max-width; the scroll `Box` owns `flexGrow` and `overflowY`. Wrapping the scroll box in a Container caps the scroll region instead of the content.
       - refs:
           - to: getting-started#sizing-is-a-css-string
             rel: same-as

@@ -9,14 +9,9 @@ metadata:
     - dialog
     - status
     - messaging
-    - copy
-    - tone
     - confirm dialog
     - status message
     - toast
-    - aria-live
-    - disabled
-    - WCAG
   status:
     status: stable
 sections:
@@ -31,6 +26,8 @@ sections:
             rel: same-as
       - level: should
         statement: 'Start with a verb for action tooltips. For example: "Edit profile," not "Profile editor."'
+        refines:
+          - to: content-guidelines#start-with-a-verb
       - level: must-not
         statement: Don't restate visible text. If the button says "Delete," the tooltip adds detail, not a repeat.
   - kind: guidelines
@@ -51,21 +48,25 @@ sections:
     framing: how-to-use
     items:
       - id: status-message-specificity
+        refs:
+          - to: content-guidelines#status-message-specificity
+            rel: same-as
+      - refs:
+          - to: accessibility-guidelines#tone-signals-state
+            rel: same-as
+      - refs:
+          - to: accessibility-guidelines#tone-signals-state
+            rel: same-as
+      - id: status-message-timing
         level: must
-        statement: 'Name the action and its result. For example: "Document published," not "Success."'
+        statement: Don't auto-dismiss a status message before a slow reader or magnifier user has seen it. Keep it visible until the user dismisses it, or use a duration long enough to read.
       - refs:
-          - to: shared-foundations#tone-signals-state
-            rel: same-as
-      - refs:
-          - to: shared-foundations#tone-paired-with-second-channel
-            rel: same-as
-      - level: must
-        statement: Status copy must reach screen reader users via a live region (aria-live). Never show status visually only (WCAG 4.1.3). Don't auto-dismiss a result before a slow reader or magnifier user sees it — keep it visible until the user dismisses it, or use a duration long enough to read.
+          - to: accessibility-guidelines#status-live-region
+            rel: relates-to
       - id: status-message-past-tense
-        level: should
-        statement: 'Use past tense for done actions. For example: "Saved," "Published," "Deleted."'
-      - level: should
-        statement: Keep status messages to one sentence at most.
+        refs:
+          - to: content-guidelines#status-message-past-tense
+            rel: same-as
   - kind: section
     for: agent
     freeform:

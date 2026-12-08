@@ -38,7 +38,7 @@ sections:
     framing: how-to-use
     items:
       - refs:
-          - to: shared-foundations#tone-signals-state
+          - to: accessibility-guidelines#tone-signals-state
             rel: same-as
       - id: text-body-start-aligned
         level: should
@@ -81,7 +81,7 @@ sections:
         checks:
           - kind: manual
         refines:
-          - to: shared-foundations#tone-paired-with-second-channel
+          - to: accessibility-guidelines#tone-signals-state
       - id: text-no-emojis
         level: must-not
         statement: Never place an emoji in a Text run, inline or as a bullet, leading or trailing accent. The emoji rule and its reasons are in content guidelines. When a visual symbol is required, use Icon beside the Text.

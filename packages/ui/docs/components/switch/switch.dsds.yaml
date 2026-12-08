@@ -56,7 +56,7 @@ sections:
           - to: forms#stack-fields-vertically
             rel: same-as
       - refs:
-          - to: shared-foundations#error-state-never-disabled
+          - to: forms#error-state-never-disabled
             rel: same-as
       - level: must-not
         statement: Don't pair Switch with a confirm button or action. Toggling a switch should immediately trigger the action.

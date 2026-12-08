@@ -108,7 +108,7 @@ sections:
         statement: 'Don''t use `tone="critical"` without an icon, such as `iconStart={ErrorOutlineIcon}`.'
         tags: [accessibility]
         refines:
-          - to: shared-foundations#tone-paired-with-second-channel
+          - to: accessibility-guidelines#tone-signals-state
   - kind: guidelines
     for: agent
     framing: how-to-use
@@ -149,10 +149,10 @@ sections:
     tags: [accessibility]
     items:
       - refs:
-          - to: shared-foundations#aria-disabled-keeps-focus
+          - to: accessibility-guidelines#aria-disabled-keeps-focus
             rel: same-as
       - refs:
-          - to: shared-foundations#aria-pressed-toggle
+          - to: accessibility-guidelines#aria-pressed-toggle
             rel: same-as
   - kind: guidelines
     for: all

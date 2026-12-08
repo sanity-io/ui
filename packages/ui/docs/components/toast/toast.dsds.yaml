@@ -59,10 +59,10 @@ sections:
         statement: >-
           Put the state in the `title` in words. A Toast whose only signal is `tone` gives the state through color alone. Write "Upload failed. The file exceeds the size limit." Don't write "Error" or "Timed out" on its own.
       - refs:
-          - to: shared-foundations#tone-paired-with-second-channel
+          - to: accessibility-guidelines#tone-signals-state
             rel: same-as
       - refs:
-          - to: shared-foundations#tone-signals-state
+          - to: accessibility-guidelines#tone-signals-state
             rel: same-as
   - kind: guidelines
     for: agent
@@ -100,6 +100,8 @@ sections:
       - level: must
         statement: >-
           A Toast closes itself after `duration`, which defaults to 5000 ms. Use `duration: Infinity` and `closable` on for a failure the user has to act on, so the message doesn't disappear before they read it.
+        refines:
+          - to: messaging#status-message-timing
       - level: should
         statement: >-
           Set a finite `duration` from the message length: 500 ms per word of the title and description, at least 5000 ms, and at most 10000 ms. A 12-word message stays for 6000 ms. A message that needs more than 10 seconds, about 20 words, is longer than a Toast can hold.

@@ -125,7 +125,7 @@ sections:
         level: must
         statement: 'On the `<a>` form, use `aria-disabled` to show a disabled state, because `<a>` has no native `disabled`. When it is set, also stop navigation in `onClick`.'
         refines:
-          - to: shared-foundations#aria-disabled-keeps-focus
+          - to: accessibility-guidelines#aria-disabled-keeps-focus
   - kind: examples
     for: all
     items:

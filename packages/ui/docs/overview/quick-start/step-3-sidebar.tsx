@@ -1,7 +1,17 @@
 import {AddIcon} from '@sanity/icons/Add'
 import {CloseIcon} from '@sanity/icons/Close'
 import {MenuIcon} from '@sanity/icons/Menu'
-import {Box, Button, Flex, Heading, IconButton, Link, SkipToContent, VStack} from '@sanity/ui'
+import {
+  Box,
+  Button,
+  Flex,
+  Heading,
+  IconButton,
+  List,
+  SkipToContent,
+  Tooltip,
+  VStack,
+} from '@sanity/ui'
 // src/App.tsx, after step 3
 import {useState} from 'react'
 
@@ -26,26 +36,28 @@ export default function App() {
                 <Heading as="h2" size={1}>
                   Studio
                 </Heading>
-                <IconButton
-                  level="tertiary"
-                  icon={CloseIcon}
-                  aria-label="Close navigation"
-                  onClick={() => setSidebarOpen(false)}
-                />
+                <Tooltip content="Hide navigation">
+                  <IconButton
+                    level="tertiary"
+                    icon={CloseIcon}
+                    aria-label="Hide navigation"
+                    onClick={() => setSidebarOpen(false)}
+                  />
+                </Tooltip>
               </Flex>
             </Box>
             <Box padding={3}>
-              <VStack gap={3}>
-                <Link href="/documents" underlined={false}>
-                  Documents
-                </Link>
-                <Link href="/authors" underlined={false}>
-                  Authors
-                </Link>
-                <Link href="/settings" underlined={false}>
-                  Settings
-                </Link>
-              </VStack>
+              <List>
+                <List.Item>
+                  <List.ItemButton as="a" href="/documents" text="Documents" />
+                </List.Item>
+                <List.Item>
+                  <List.ItemButton as="a" href="/authors" text="Authors" />
+                </List.Item>
+                <List.Item>
+                  <List.ItemButton as="a" href="/settings" text="Settings" />
+                </List.Item>
+              </List>
             </Box>
           </VStack>
         </Box>
@@ -65,12 +77,14 @@ export default function App() {
           <Flex alignItems="center" justifyContent="space-between" flexWrap="wrap" gap={2}>
             <Flex alignItems="center" gap={3} minWidth="0">
               {!sidebarOpen && (
-                <IconButton
-                  level="tertiary"
-                  icon={MenuIcon}
-                  aria-label="Show navigation"
-                  onClick={() => setSidebarOpen(true)}
-                />
+                <Tooltip content="Show navigation">
+                  <IconButton
+                    level="tertiary"
+                    icon={MenuIcon}
+                    aria-label="Show navigation"
+                    onClick={() => setSidebarOpen(true)}
+                  />
+                </Tooltip>
               )}
               <Heading truncate={1} as="h1">
                 All Documents

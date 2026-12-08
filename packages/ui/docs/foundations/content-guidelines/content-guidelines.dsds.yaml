@@ -90,6 +90,12 @@ sections:
       - id: label-length-by-element
         level: should
         statement: Keep labels within the word limits in the Labels and actions reference below.
+      - id: toolbar-title-names-view
+        level: must
+        statement: Title the Content toolbar with the current view's name, or the app's name when there is no Navigation sidebar. Give titles priority in the available space, and truncate them only as a last resort.
+      - id: empty-state-offers-action
+        level: must
+        statement: Never leave the content area blank. When there is no content, show an empty state that says what is missing and offers one specific action to add it, such as "Create your first document", not "Get started".
   - kind: guidelines
     for: all
     framing: how-to-use
@@ -155,6 +161,22 @@ sections:
       - id: shorten-before-truncating
         level: should
         statement: Shorten the text first. The best truncation is no truncation.
+  - kind: guidelines
+    for: all
+    framing: how-to-use
+    title: Status messages
+    items:
+      - id: status-message-specificity
+        level: must
+        statement: 'Name the action and its result. For example: "Document published," not "Success."'
+        refines:
+          - to: content-guidelines#name-the-action
+      - id: status-message-past-tense
+        level: should
+        statement: 'Use past tense for done actions. For example: "Saved," "Published," "Deleted."'
+      - id: status-message-one-sentence
+        level: should
+        statement: Keep status messages to one sentence at most.
   - kind: guidelines
     for: all
     framing: how-to-use

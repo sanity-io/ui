@@ -86,7 +86,7 @@ sections:
         statement: Do not use `tone` alone to convey a category's meaning — pair it with an icon or make sure the same meaning is stated in the adjacent heading or body text.
 
         refines:
-          - to: shared-foundations#tone-paired-with-second-channel
+          - to: accessibility-guidelines#tone-signals-state
 alternatives:
   - to: text
     note: Body copy, descriptions, and metadata

@@ -29,6 +29,18 @@ sections:
     for: all
     framing: how-to-use
     items:
+      - id: destructive-critical-tone
+        level: must
+        statement: A destructive action should use `tone="critical"`. Destructive means the action removes data — delete, archive, revoke, terminate. All destructive actions should display an icon that reads as destructive and use a verb in the label naming what is lost.
+        checks:
+          - kind: discriminative
+            href: ../../evals/cases.yaml
+            role: classifier
+        refines:
+          - to: button#most-buttons-tertiary
+        $extensions:
+          io.jev:
+            type: boolean
       - level: must
         statement: Design works in grayscale first — hierarchy is established before adding hue.
       - id: second-channel-required
@@ -40,9 +52,6 @@ sections:
         statement: Theming touches only the semantic layer.
       - refs:
           - to: accessibility-guidelines#contrast-minimums
-            rel: same-as
-      - refs:
-          - to: shared-foundations#destructive-critical-tone
             rel: same-as
       - level: should
         statement: The palette is as small as the job allows.

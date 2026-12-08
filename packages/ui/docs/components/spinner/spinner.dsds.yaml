@@ -21,8 +21,6 @@ sections:
         statement: Form submissions or other actions that take a long time.
       - level: should-not
         statement: To fill in placeholder content prior to loading. Use a skeleton placeholder instead.
-        alternatives:
-          - to: loading-states
       - level: should-not
         statement: When progress is known. Use a progress bar pattern instead.
   - kind: guidelines

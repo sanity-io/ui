@@ -41,7 +41,7 @@ sections:
       - level: must
         statement: 'A toned Badge''s `text` leads with the state, such as "Error" or "Warning: expires soon", or the Badge carries an `iconStart` that reinforces it. Text that describes the item instead, such as "Failed" or "Timed out", needs the icon.'
         refines:
-          - to: shared-foundations#tone-paired-with-second-channel
+          - to: accessibility-guidelines#tone-signals-state
       - level: should
         statement: Use `text` as the primary way to add a Badge label. `children` should only be used in rares cases where internal text needs specific styling.
       - refs:
@@ -50,7 +50,7 @@ sections:
       - level: should
         statement: Use tone='neutral' for plain metadata and a semantic tone (positive, suggest, caution, critical) for status.
         refines:
-          - to: shared-foundations#tone-signals-state
+          - to: accessibility-guidelines#tone-signals-state
       - id: badge-density-matches-context
         level: should
         statement: Use `density` to match the layout around the Badge. Set `compact` in a high-density list or table row, or beside size 0 text. Leave it at the default `regular` elsewhere.

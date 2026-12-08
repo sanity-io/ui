@@ -130,7 +130,7 @@ entries:
           - level: must
             statement: Take every value from the scale. The scale is a Fibonacci sequence. Read the value of each step from `docs/tokens/dtcg/json/space.tokens.json`.
           - refs:
-              - to: shared-foundations#inner-spacing-smaller-than-outer
+              - to: spacing-guidelines#inner-spacing-smaller-than-outer
                 rel: same-as
           - level: should
             statement: Prefer the parent's `gap` over a `margin` on each child.

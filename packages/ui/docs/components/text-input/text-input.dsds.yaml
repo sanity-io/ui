@@ -52,7 +52,7 @@ sections:
       - level: should
         statement: Use `density="loose"` in forms with wide spacing. `regular` is the default. Give every field in one form the same density, including any Select beside it.
       - refs:
-          - to: shared-foundations#error-state-never-disabled
+          - to: forms#error-state-never-disabled
             rel: same-as
       - level: must-not
         statement: Don't horizontally stack more than two TextInputs in a row.

@@ -1,6 +1,6 @@
 import {AddIcon} from '@sanity/icons/Add'
 import {MenuIcon} from '@sanity/icons/Menu'
-import {Box, Button, Flex, Heading, IconButton, SkipToContent} from '@sanity/ui'
+import {Box, Button, Flex, Heading, IconButton, SkipToContent, Tooltip} from '@sanity/ui'
 // src/App.tsx, after step 2
 import {useState} from 'react'
 
@@ -40,12 +40,14 @@ export default function App() {
           <Flex alignItems="center" justifyContent="space-between" flexWrap="wrap" gap={2}>
             <Flex alignItems="center" gap={3} minWidth="0">
               {!sidebarOpen && (
-                <IconButton
-                  level="tertiary"
-                  icon={MenuIcon}
-                  aria-label="Show navigation"
-                  onClick={() => setSidebarOpen(true)}
-                />
+                <Tooltip content="Show navigation">
+                  <IconButton
+                    level="tertiary"
+                    icon={MenuIcon}
+                    aria-label="Show navigation"
+                    onClick={() => setSidebarOpen(true)}
+                  />
+                </Tooltip>
               )}
               <Heading truncate={1} as="h1">
                 All Documents
