@@ -4,7 +4,7 @@ import {Button, Flex} from '@sanity/ui'
 export function Wrong() {
   return (
     <Flex gap={2}>
-      <Button text="Submit" tone="primary" />
+      <Button text="Submit" level="primary" />
       <Button text="OK" />
       <Button text="Done" />
     </Flex>
@@ -15,7 +15,7 @@ export function Wrong() {
 export function Correct() {
   return (
     <Flex gap={2}>
-      <Button text="Create project" tone="primary" />
+      <Button text="Create project" level="primary" />
       <Button text="Save changes" />
       <Button text="Send invitation" />
     </Flex>
