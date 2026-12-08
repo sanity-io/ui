@@ -1,5 +1,5 @@
 import {SearchIcon} from '@sanity/icons/Search'
-import {useState} from 'react'
+import {useRef, useState} from 'react'
 import {
   Avatar,
   AvatarStack,
@@ -28,6 +28,8 @@ import {
   Text,
   TextInput,
   ThemeProvider,
+  ToastProvider,
+  useToast,
   Tooltip,
 } from 'ui3'
 import {buildTheme} from 'ui3/theme'
@@ -469,24 +471,58 @@ function SearchInputSection() {
   )
 }
 
+/**
+ * Push cost: one click pushes one new toast. Toasts close after 5 seconds, so quick
+ * clicks also show the cost of a push while other toasts are open.
+ */
+function ToastPushSection() {
+  const toast = useToast()
+  const pushCount = useRef(0)
+
+  const handlePush = () => {
+    pushCount.current += 1
+
+    toast.push({
+      title: `Toast ${pushCount.current}`,
+      description: 'Pushed from the INP test',
+      status: 'success',
+    })
+  }
+
+  return (
+    <Card tone="neutral" padding={4}>
+      <Stack gap={3}>
+        <Text size={1} weight="semibold">
+          12. Toast push
+        </Text>
+        <Text size={1}>One click pushes one toast.</Text>
+        <Button text="Push a toast" onClick={handlePush} />
+      </Stack>
+    </Card>
+  )
+}
+
 function Ui3() {
   return (
     <ThemeProvider theme={theme}>
-      <Stack gap={4}>
-        <Heading>UI 3</Heading>
-        <SingleControlSection />
-        <DialogSection />
-        <SelectAllSection />
-        <ToneToggleSection />
-        <PanelSwapSection />
-        <TooltipMountSection />
-        <PopoverMountSection />
-        <MenuInteractionSection />
-        <BadgeToneToggleSection />
-        <AvatarShuffleSection />
-        <TabSwitchSection />
-        <SearchInputSection />
-      </Stack>
+      <ToastProvider>
+        <Stack gap={4}>
+          <Heading>UI 3</Heading>
+          <SingleControlSection />
+          <DialogSection />
+          <SelectAllSection />
+          <ToneToggleSection />
+          <PanelSwapSection />
+          <TooltipMountSection />
+          <PopoverMountSection />
+          <MenuInteractionSection />
+          <BadgeToneToggleSection />
+          <AvatarShuffleSection />
+          <TabSwitchSection />
+          <SearchInputSection />
+          <ToastPushSection />
+        </Stack>
+      </ToastProvider>
     </ThemeProvider>
   )
 }

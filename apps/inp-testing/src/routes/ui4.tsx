@@ -1,6 +1,6 @@
 import 'ui4/styles.css'
 import {SearchIcon} from '@sanity/icons/Search'
-import {useState} from 'react'
+import {useRef, useState} from 'react'
 import {
   Avatar,
   AvatarStack,
@@ -27,6 +27,7 @@ import {
 import {MenuButton, Menu, MenuItem, MenuDivider, MenuGroup} from 'ui4/menu'
 import {Popover} from 'ui4/popover'
 import {buildTheme} from 'ui4/theme'
+import {ToastProvider, useToast} from 'ui4/toast'
 import {Tooltip} from 'ui4/tooltip'
 
 // Shared test sizes — keep in sync with ui5.tsx so the comparison stays fair.
@@ -466,24 +467,58 @@ function SearchInputSection() {
   )
 }
 
+/**
+ * Push cost: one click pushes one new toast. Toasts close after 5 seconds, so quick
+ * clicks also show the cost of a push while other toasts are open.
+ */
+function ToastPushSection() {
+  const toast = useToast()
+  const pushCount = useRef(0)
+
+  const handlePush = () => {
+    pushCount.current += 1
+
+    toast.push({
+      title: `Toast ${pushCount.current}`,
+      description: 'Pushed from the INP test',
+      status: 'success',
+    })
+  }
+
+  return (
+    <Card tone="neutral" padding={4}>
+      <Stack gap={3}>
+        <Text size={1} weight="semibold">
+          12. Toast push
+        </Text>
+        <Text size={1}>One click pushes one toast.</Text>
+        <Button text="Push a toast" onClick={handlePush} />
+      </Stack>
+    </Card>
+  )
+}
+
 function Ui4() {
   return (
     <ThemeProvider theme={theme}>
-      <Stack gap={4}>
-        <Heading>UI 4</Heading>
-        <SingleControlSection />
-        <DialogSection />
-        <SelectAllSection />
-        <ToneToggleSection />
-        <PanelSwapSection />
-        <TooltipMountSection />
-        <PopoverMountSection />
-        <MenuInteractionSection />
-        <BadgeToneToggleSection />
-        <AvatarShuffleSection />
-        <TabSwitchSection />
-        <SearchInputSection />
-      </Stack>
+      <ToastProvider>
+        <Stack gap={4}>
+          <Heading>UI 4</Heading>
+          <SingleControlSection />
+          <DialogSection />
+          <SelectAllSection />
+          <ToneToggleSection />
+          <PanelSwapSection />
+          <TooltipMountSection />
+          <PopoverMountSection />
+          <MenuInteractionSection />
+          <BadgeToneToggleSection />
+          <AvatarShuffleSection />
+          <TabSwitchSection />
+          <SearchInputSection />
+          <ToastPushSection />
+        </Stack>
+      </ToastProvider>
     </ThemeProvider>
   )
 }
