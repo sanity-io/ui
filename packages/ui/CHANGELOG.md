@@ -1,5 +1,14 @@
 # @sanity/ui
 
+## 5.0.0-alpha.31
+
+### Patch Changes
+
+- d6278fc: broaden icon component icon prop to accept export with forwardRef
+- add9605: reverts the icon components icon props and extends the cssproperties to allow tokens
+- eb869c2: update all tokens, custom properties, and animations to include sui prefix
+- 01cf0d1: Updated docs for Toast, List, and Card
+
 ## 5.0.0-alpha.30
 
 ### Patch Changes
