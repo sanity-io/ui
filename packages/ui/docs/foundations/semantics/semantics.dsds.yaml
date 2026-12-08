@@ -119,7 +119,12 @@ sections:
         statement: Semantics must mirror visuals. Spacing, color, and motion all rely on visual acuity to convey information; none of that reaches assistive technology unless the same information appears in markup. Use semantic HTML, and provide ARIA roles and ARIA properties additively where gaps in HTML semantics exist, to express what the visual layer shows.
       - id: page-has-one-main
         level: must
-        statement: A page has exactly one `<main>` landmark. Render the primary content region with `as="main"`, unless an outer shell already provides one; never nest a second. Without a `<main>`, screen reader users get no skip target and axe reports landmark-one-main.
+        statement: A page has exactly one `<main>` landmark. Render the primary content region with `as="main"`, unless an outer shell already provides one. Without a `<main>`, screen reader users get no skip target.
+        evidence:
+          - href: https://www.w3.org/WAI/ARIA/apg/practices/landmark-regions/
+            role: WAI-ARIA landmark regions
+          - href: https://www.w3.org/WAI/WCAG22/Understanding/bypass-blocks.html
+            role: WCAG 2.4.1 Bypass Blocks (A)
 
   - kind: guidelines
     for: all
