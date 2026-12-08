@@ -1,11 +1,4 @@
-import type {
-  ComponentProps,
-  ComponentType,
-  ForwardRefExoticComponent,
-  ReactElement,
-  RefAttributes,
-  SVGProps,
-} from 'react'
+import type {ComponentProps, ComponentType, ReactElement, SVGProps} from 'react'
 
 import {type MarginProps, marginProps} from '../../props/margin'
 import {type ToneProps, toneProps} from '../../props/tone'
@@ -14,9 +7,7 @@ import {ICON_SIZE, type IconSize} from '../../types/Icon'
 import type {PropDef} from '../../types/PropDef'
 import type {Responsive} from '../../types/Responsive'
 
-export type IconComponent =
-  | ComponentType<SVGProps<SVGSVGElement>>
-  | ForwardRefExoticComponent<Omit<SVGProps<SVGSVGElement>, 'ref'> & RefAttributes<SVGSVGElement>>
+export type IconComponent = ComponentType<Omit<SVGProps<SVGSVGElement>, 'ref'>>
 
 /** @public */
 export interface IconProps
