@@ -1,0 +1,19 @@
+.sui-MenuButton {
+  --sui-menu-color: var(--sui-foreground-high);
+  --sui-menu-color-muted: var(--sui-foreground-low);
+  /* 
+   * MenuButton uses ListItemButton under the hood and can hook into
+   * its variables to set Text and Icon colors
+   */
+  --sui-list-color: var(--sui-menu-color);
+  --sui-list-color-muted: var(--sui-menu-color-muted);
+  color: var(--sui-menu-color);
+}
+
+.sui-MenuButton:hover,
+.sui-MenuButton:focus,
+.sui-MenuButton[aria-expanded="true"] {
+  --sui-background-color: var(--sui-active-background-emphasized);
+  --sui-menu-color: var(--sui-active-foreground-emphasized);
+  --sui-menu-color-muted: var(--sui-active-background-normal);
+}

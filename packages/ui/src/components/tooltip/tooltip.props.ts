@@ -3,13 +3,9 @@ import type {ComponentProps, ReactElement, ReactNode} from 'react'
 import {type PlacementProps, placementProps} from '../../props/placement'
 import type {PropDef} from '../../types/PropDef'
 
-/** @beta */
+/** @public */
 export interface TooltipProps
   extends Omit<ComponentProps<'div'>, 'children' | 'content'>, PlacementProps {
-  /**
-   * Shared anchor identifier.
-   */
-  anchorName?: ReactNode
   /**
    * The trigger element.
    */
@@ -25,9 +21,6 @@ export interface TooltipProps
 }
 
 export const tooltipProps: Record<string, PropDef> = {
-  anchorName: {
-    type: 'string',
-  },
   content: {
     type: 'string',
   },

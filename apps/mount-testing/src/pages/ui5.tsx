@@ -20,8 +20,6 @@ import {
   HStack,
   Icon,
   IconButton,
-  Indicator,
-  IndicatorStack,
   KBD,
   Link,
   List,
@@ -40,6 +38,8 @@ import {
   TooltipGroup,
   VisuallyHidden,
   VStack,
+  Popover,
+  Menu,
 } from '@sanity/ui'
 import {Profiler} from 'react'
 
@@ -272,23 +272,6 @@ export default function Ui5() {
         ))}
       </Profiler>
 
-      <h2>{count} Indicators</h2>
-      <Profiler id="Indicator" onRender={handleOnRender}>
-        {iterator.map((i) => (
-          <Indicator key={i} tone="critical" label="Indicator" />
-        ))}
-      </Profiler>
-
-      <h2>{count} IndicatorStacks</h2>
-      <Profiler id="IndicatorStack" onRender={handleOnRender}>
-        {iterator.map((i) => (
-          <IndicatorStack key={i}>
-            <Indicator tone="critical" label="Critical" />
-            <Indicator tone="positive" label="Positive" />
-          </IndicatorStack>
-        ))}
-      </Profiler>
-
       <h2>{count} Tooltips</h2>
       <Profiler id="Tooltip" onRender={handleOnRender}>
         {iterator.map((i) => (
@@ -408,6 +391,41 @@ export default function Ui5() {
               </Box>
             </Flex>
           </Card>
+        ))}
+      </Profiler>
+
+      <h2>{count} Popover</h2>
+      <Profiler id="Popover" onRender={handleOnRender}>
+        {iterator.map((i) => (
+          <Popover key={i}>
+            <Popover.Trigger>
+              <Button level="tertiary" text="Open Popover" />
+            </Popover.Trigger>
+            <Popover.Content>Popover Content</Popover.Content>
+          </Popover>
+        ))}
+      </Profiler>
+
+      <h2>{count} Menu</h2>
+      <Profiler id="Menu" onRender={handleOnRender}>
+        {iterator.map((i) => (
+          <Menu key={i}>
+            <Menu.Trigger>
+              <Button level="tertiary" text="Open Menu" />
+            </Menu.Trigger>
+            <Menu.Content aria-label="Menu">
+              <Menu.Button text="Item 1" />
+              <Menu.Divider />
+              <Menu.Submenu>
+                <Menu.Trigger>
+                  <Menu.Button text="Open Submenu" />
+                </Menu.Trigger>
+                <Menu.Content aria-label="Submenu">
+                  <Menu.Button text="Submenu Item 1" />
+                </Menu.Content>
+              </Menu.Submenu>
+            </Menu.Content>
+          </Menu>
         ))}
       </Profiler>
     </div>

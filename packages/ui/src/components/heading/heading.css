@@ -1,4 +1,4 @@
 .sui-Heading {
-  --heading-color: var(--foreground-high);
-  color: var(--heading-color);
+  --sui-heading-color: var(--sui-foreground-high);
+  color: var(--sui-heading-color);
 }

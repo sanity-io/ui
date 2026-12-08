@@ -1,4 +1,4 @@
-schemaVersion: '0.23.1'
+schemaVersion: '0.25.0'
 name: Sanity UI
 entries:
   - kind: token
@@ -9,7 +9,6 @@ entries:
       status:
         status: stable
       group: font-weight
-    tokenType: fontWeight
     source:
       href: https://github.com/sanity-labs/design-tokens/blob/v0.0.2-alpha.12/dist/json/fontWeight.tokens.json#regular
   - kind: token
@@ -20,7 +19,6 @@ entries:
       status:
         status: stable
       group: font-weight
-    tokenType: fontWeight
     source:
       href: https://github.com/sanity-labs/design-tokens/blob/v0.0.2-alpha.12/dist/json/fontWeight.tokens.json#medium
   - kind: token
@@ -31,7 +29,6 @@ entries:
       status:
         status: stable
       group: font-weight
-    tokenType: fontWeight
     source:
       href: https://github.com/sanity-labs/design-tokens/blob/v0.0.2-alpha.12/dist/json/fontWeight.tokens.json#semibold
   - kind: token
@@ -42,7 +39,6 @@ entries:
       status:
         status: stable
       group: font-weight
-    tokenType: fontWeight
     source:
       href: https://github.com/sanity-labs/design-tokens/blob/v0.0.2-alpha.12/dist/json/fontWeight.tokens.json#bold
   - kind: entry

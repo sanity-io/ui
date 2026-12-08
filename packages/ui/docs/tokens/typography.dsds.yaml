@@ -1,4 +1,4 @@
-schemaVersion: '0.23.1'
+schemaVersion: '0.25.0'
 name: Sanity UI
 entries:
   - kind: token
@@ -9,7 +9,6 @@ entries:
       status:
         status: stable
       group: typography
-    tokenType: typography
     source:
       href: https://github.com/sanity-labs/design-tokens/blob/v0.0.2-alpha.12/dist/json/typography.tokens.json#body-0
   - kind: token
@@ -20,7 +19,6 @@ entries:
       status:
         status: stable
       group: typography
-    tokenType: typography
     source:
       href: https://github.com/sanity-labs/design-tokens/blob/v0.0.2-alpha.12/dist/json/typography.tokens.json#body-1
   - kind: token
@@ -31,7 +29,6 @@ entries:
       status:
         status: stable
       group: typography
-    tokenType: typography
     source:
       href: https://github.com/sanity-labs/design-tokens/blob/v0.0.2-alpha.12/dist/json/typography.tokens.json#body-2
   - kind: token
@@ -42,7 +39,6 @@ entries:
       status:
         status: stable
       group: typography
-    tokenType: typography
     source:
       href: https://github.com/sanity-labs/design-tokens/blob/v0.0.2-alpha.12/dist/json/typography.tokens.json#body-3
   - kind: token
@@ -53,7 +49,6 @@ entries:
       status:
         status: stable
       group: typography
-    tokenType: typography
     source:
       href: https://github.com/sanity-labs/design-tokens/blob/v0.0.2-alpha.12/dist/json/typography.tokens.json#body-4
   - kind: token
@@ -64,7 +59,6 @@ entries:
       status:
         status: stable
       group: typography
-    tokenType: typography
     source:
       href: https://github.com/sanity-labs/design-tokens/blob/v0.0.2-alpha.12/dist/json/typography.tokens.json#code-0
   - kind: token
@@ -75,7 +69,6 @@ entries:
       status:
         status: stable
       group: typography
-    tokenType: typography
     source:
       href: https://github.com/sanity-labs/design-tokens/blob/v0.0.2-alpha.12/dist/json/typography.tokens.json#code-1
   - kind: token
@@ -86,7 +79,6 @@ entries:
       status:
         status: stable
       group: typography
-    tokenType: typography
     source:
       href: https://github.com/sanity-labs/design-tokens/blob/v0.0.2-alpha.12/dist/json/typography.tokens.json#code-2
   - kind: token
@@ -97,7 +89,6 @@ entries:
       status:
         status: stable
       group: typography
-    tokenType: typography
     source:
       href: https://github.com/sanity-labs/design-tokens/blob/v0.0.2-alpha.12/dist/json/typography.tokens.json#code-3
   - kind: token
@@ -108,7 +99,6 @@ entries:
       status:
         status: stable
       group: typography
-    tokenType: typography
     source:
       href: https://github.com/sanity-labs/design-tokens/blob/v0.0.2-alpha.12/dist/json/typography.tokens.json#code-4
   - kind: token
@@ -119,7 +109,6 @@ entries:
       status:
         status: stable
       group: typography
-    tokenType: typography
     source:
       href: https://github.com/sanity-labs/design-tokens/blob/v0.0.2-alpha.12/dist/json/typography.tokens.json#heading-0
   - kind: token
@@ -130,7 +119,6 @@ entries:
       status:
         status: stable
       group: typography
-    tokenType: typography
     source:
       href: https://github.com/sanity-labs/design-tokens/blob/v0.0.2-alpha.12/dist/json/typography.tokens.json#heading-1
   - kind: token
@@ -141,7 +129,6 @@ entries:
       status:
         status: stable
       group: typography
-    tokenType: typography
     source:
       href: https://github.com/sanity-labs/design-tokens/blob/v0.0.2-alpha.12/dist/json/typography.tokens.json#heading-2
   - kind: token
@@ -152,7 +139,6 @@ entries:
       status:
         status: stable
       group: typography
-    tokenType: typography
     source:
       href: https://github.com/sanity-labs/design-tokens/blob/v0.0.2-alpha.12/dist/json/typography.tokens.json#heading-3
   - kind: token
@@ -163,7 +149,6 @@ entries:
       status:
         status: stable
       group: typography
-    tokenType: typography
     source:
       href: https://github.com/sanity-labs/design-tokens/blob/v0.0.2-alpha.12/dist/json/typography.tokens.json#heading-4
   - kind: token
@@ -174,7 +159,6 @@ entries:
       status:
         status: stable
       group: typography
-    tokenType: typography
     source:
       href: https://github.com/sanity-labs/design-tokens/blob/v0.0.2-alpha.12/dist/json/typography.tokens.json#heading-5
   - kind: token
@@ -185,7 +169,6 @@ entries:
       status:
         status: stable
       group: typography
-    tokenType: typography
     source:
       href: https://github.com/sanity-labs/design-tokens/blob/v0.0.2-alpha.12/dist/json/typography.tokens.json#eyebrow-0
   - kind: token
@@ -196,7 +179,6 @@ entries:
       status:
         status: stable
       group: typography
-    tokenType: typography
     source:
       href: https://github.com/sanity-labs/design-tokens/blob/v0.0.2-alpha.12/dist/json/typography.tokens.json#eyebrow-1
   - kind: token
@@ -207,7 +189,6 @@ entries:
       status:
         status: stable
       group: typography
-    tokenType: typography
     source:
       href: https://github.com/sanity-labs/design-tokens/blob/v0.0.2-alpha.12/dist/json/typography.tokens.json#eyebrow-2
   - kind: token
@@ -218,7 +199,6 @@ entries:
       status:
         status: stable
       group: typography
-    tokenType: typography
     source:
       href: https://github.com/sanity-labs/design-tokens/blob/v0.0.2-alpha.12/dist/json/typography.tokens.json#eyebrow-3
   - kind: token
@@ -229,7 +209,6 @@ entries:
       status:
         status: stable
       group: typography
-    tokenType: typography
     source:
       href: https://github.com/sanity-labs/design-tokens/blob/v0.0.2-alpha.12/dist/json/typography.tokens.json#eyebrow-4
   - kind: token
@@ -240,7 +219,6 @@ entries:
       status:
         status: stable
       group: typography
-    tokenType: typography
     source:
       href: https://github.com/sanity-labs/design-tokens/blob/v0.0.2-alpha.12/dist/json/typography.tokens.json#eyebrow-5
   - kind: entry

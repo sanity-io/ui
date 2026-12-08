@@ -188,14 +188,12 @@ import {Button, Card, Text} from 'ui5' // v5
 
 ### Display
 
-| Component        | What it does                                                                                                         |
-| ---------------- | -------------------------------------------------------------------------------------------------------------------- |
-| `Card`           | Raised surface with background and `tone`. Does not accept padding, margin, or layout props — wrap content in `Box`. |
-| `Divider`        | Horizontal rule between content sections.                                                                            |
-| `Icon`           | Renders a `@sanity/icons` icon component. Always set `aria-label` or `aria-hidden`.                                  |
-| `Indicator`      | Status dot with `tone`.                                                                                              |
-| `IndicatorStack` | Grouped `Indicator` elements.                                                                                        |
-| `Spinner`        | Loading indicator.                                                                                                   |
+| Component | What it does                                                                                                         |
+| --------- | -------------------------------------------------------------------------------------------------------------------- |
+| `Card`    | Raised surface with background and `tone`. Does not accept padding, margin, or layout props — wrap content in `Box`. |
+| `Divider` | Horizontal rule between content sections.                                                                            |
+| `Icon`    | Renders a `@sanity/icons` icon component. Always set `aria-label` or `aria-hidden`.                                  |
+| `Spinner` | Loading indicator.                                                                                                   |
 
 ### Lists
 
@@ -216,10 +214,4 @@ Menu, Dialog, TextInput, Select, Stack, Badge, ThemeProvider, ToastProvider, and
 
 ## Contributing
 
-We welcome feedback and contributions. Start here:
-
-1. **Try the components** and report what breaks, what confuses, or what's missing.
-2. **Read the contribution model** — build a recipe with existing building block components, then propose graduating it.
-3. **Open a PR** following the branch naming and checklist in the developer contribution docs.
-
-During preview, the most useful contribution is using the components and telling us what happens.
+We welcome feedback. Try the components and report what breaks, what confuses, or what's missing. During preview, the most useful contribution is using the components and telling us what happens.

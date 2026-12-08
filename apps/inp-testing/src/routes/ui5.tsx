@@ -12,6 +12,7 @@ import {
   Grid,
   Heading,
   HStack,
+  Menu,
   Popover,
   Radio,
   SearchInput,
@@ -19,10 +20,12 @@ import {
   Tabs,
   Text,
   TextInput,
+  Toaster,
   Tooltip,
+  useToast,
   VStack,
 } from '@sanity/ui'
-import {useState} from 'react'
+import {useRef, useState} from 'react'
 
 // Shared test sizes — keep in sync with ui3.tsx so the comparison stays fair.
 const ROW_COUNT = 200
@@ -252,7 +255,7 @@ function PopoverMountSection() {
         <Text size={1} weight="semibold">
           5. Popover mount ({POPOVER_COUNT} popovers)
         </Text>
-        <Text size={1}>One click mounts or unmounts {TOOLTIP_COUNT} popover-wrapped buttons.</Text>
+        <Text size={1}>One click mounts or unmounts {POPOVER_COUNT} popover-wrapped buttons.</Text>
         <HStack gap={2}>
           <Button
             text={open ? 'Close panel' : 'Open panel'}
@@ -264,14 +267,48 @@ function PopoverMountSection() {
           <div style={scrollAreaStyle}>
             <HStack gap={2}>
               {Array.from({length: POPOVER_COUNT}, (_, index) => (
-                <Popover key={index} content="Popover content">
-                  <Button text="Open Popover" />
+                <Popover key={index}>
+                  <Popover.Trigger>
+                    <Button text="Open Popover" />
+                  </Popover.Trigger>
+                  <Popover.Content>Popover content</Popover.Content>
                 </Popover>
               ))}
             </HStack>
           </div>
         )}
       </VStack>
+    </Card>
+  )
+}
+
+function MenuInteractionSection() {
+  return (
+    <Card density="regular">
+      <Flex gap={3} flexDirection="column" alignItems="flex-start">
+        <Text size={1} weight="semibold">
+          7. Menu interaction
+        </Text>
+        <Text size={1}>Click to open menu.</Text>
+
+        <Menu>
+          <Menu.Trigger>
+            <Button level="tertiary" text="Menu Popover" />
+          </Menu.Trigger>
+          <Menu.Content aria-label="Menu" placement="bottom-start">
+            <Menu.Button text="Item 1" />
+            <Menu.Divider />
+            <Menu.Submenu>
+              <Menu.Trigger>
+                <Menu.Button text="Open Submenu" />
+              </Menu.Trigger>
+              <Menu.Content aria-label="Submenu">
+                <Menu.Button text="Submenu Item 1" />
+              </Menu.Content>
+            </Menu.Submenu>
+          </Menu.Content>
+        </Menu>
+      </Flex>
     </Card>
   )
 }
@@ -283,7 +320,7 @@ function BadgeToneToggleSection() {
     <Card density="regular">
       <VStack gap={3}>
         <Text size={1} weight="semibold">
-          6. Badge tone toggle ({BADGE_COUNT} badges)
+          8. Badge tone toggle ({BADGE_COUNT} badges)
         </Text>
         <Text size={1}>One click restyles all {BADGE_COUNT} badges.</Text>
         <div>
@@ -311,7 +348,7 @@ function AvatarShuffleSection() {
     <Card density="regular">
       <VStack gap={3}>
         <Text size={1} weight="semibold">
-          6. Avatar shuffle ({AVATAR_COUNT} avatar stacks)
+          9. Avatar shuffle ({AVATAR_COUNT} avatar stacks)
         </Text>
         <Text size={1}>One click shuffles all {AVATAR_COUNT} avatars.</Text>
         <div>
@@ -344,7 +381,7 @@ function TabSwitchSection() {
     <Card density="regular">
       <VStack gap={3}>
         <Text size={1} weight="semibold">
-          7. Tab switch
+          10. Tab switch
         </Text>
         <Text size={1}>One click on a tab shows its panel and hides the previous panel.</Text>
         <Tabs value={selected} onValueChange={setSelected}>
@@ -372,7 +409,7 @@ function SearchInputSection() {
     <Card density="regular">
       <VStack gap={3}>
         <Text size={1} weight="semibold">
-          8. Search input
+          11. Search input
         </Text>
         <Text size={1}>Type to update the input. Click the clear button to empty it.</Text>
         <SearchInput
@@ -385,22 +422,57 @@ function SearchInputSection() {
   )
 }
 
+/**
+ * Push cost: one click pushes one new toast. Toasts close after 5 seconds, so quick
+ * clicks also show the cost of a push while other toasts are open.
+ */
+function ToastPushSection() {
+  const toast = useToast()
+  const pushCount = useRef(0)
+
+  const handlePush = () => {
+    pushCount.current += 1
+
+    toast.push({
+      title: `Toast ${pushCount.current}`,
+      description: 'Pushed from the INP test',
+      tone: 'positive',
+    })
+  }
+
+  return (
+    <Card density="regular">
+      <VStack gap={3}>
+        <Text size={1} weight="semibold">
+          12. Toast push
+        </Text>
+        <Text size={1}>One click pushes one toast.</Text>
+        <Button text="Push a toast" onClick={handlePush} />
+      </VStack>
+    </Card>
+  )
+}
+
 function Ui5() {
   return (
-    <VStack gap={4}>
-      <Heading as="h2">UI 5</Heading>
-      <SingleControlSection />
-      <DialogSection />
-      <SelectAllSection />
-      <ToneToggleSection />
-      <PanelSwapSection />
-      <TooltipMountSection />
-      <PopoverMountSection />
-      <BadgeToneToggleSection />
-      <AvatarShuffleSection />
-      <TabSwitchSection />
-      <SearchInputSection />
-    </VStack>
+    <Toaster>
+      <VStack gap={4}>
+        <Heading as="h2">UI 5</Heading>
+        <SingleControlSection />
+        <DialogSection />
+        <SelectAllSection />
+        <ToneToggleSection />
+        <PanelSwapSection />
+        <TooltipMountSection />
+        <PopoverMountSection />
+        <MenuInteractionSection />
+        <BadgeToneToggleSection />
+        <AvatarShuffleSection />
+        <TabSwitchSection />
+        <SearchInputSection />
+        <ToastPushSection />
+      </VStack>
+    </Toaster>
   )
 }
 

@@ -1,5 +1,6 @@
 import {FORM_ELEMENT_DENSITY, type FormElementDensity} from '../types/FormElement'
 import type {PropDef} from '../types/PropDef'
+import type {Responsive} from '../types/Responsive'
 import {paddingProps} from './padding'
 
 /** @public */
@@ -7,7 +8,7 @@ export type FormElementDensityProps = {
   /**
    * Sets padding, gap, and other spacing values on the form element.
    */
-  density?: FormElementDensity
+  density?: Responsive<FormElementDensity>
 }
 
 export const formElementDensityProps: Record<string, PropDef> = {

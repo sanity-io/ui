@@ -24,8 +24,8 @@ Follow these steps in order for any task that writes UI. Every fact you need is 
 
 1. **Read the index.** Read `node_modules/@sanity/ui/llms.txt`. It lists every document in `docs/` and what each one covers.
 2. **Check the project setup.** Run `npx sanity-ui doctor` in the project root. It checks the package, the stylesheet import, and `tsconfig.json`. Set up the files as `references/setup.md` shows.
-3. **Pick components.** Read `docs/overview/component-reference.dsds.yaml` for each component's status. Confirm each export with the export listing in `references/setup.md`. See `references/components.md`.
-4. **Read each component's rules.** Read `docs/components/<id>.dsds.yaml` for every component you will use. Read its guidelines in full. When a component has subcomponents, read each subcomponent's document too.
+3. **Pick components.** Read the status table in `docs/overview/getting-started.dsds.yaml` for each component's status. Confirm each export with the export listing in `references/setup.md`. See `references/components.md`.
+4. **Read each component's rules.** Read `docs/components/<id>/<id>.dsds.yaml` for every component you will use. Read its guidelines in full. When a component has subcomponents, read each subcomponent's document too.
 5. **Write the code.** Follow the rules in the next section. Find an icon by purpose by searching `docs/icons.dsds.yaml`.
 6. **Verify.** Run `npx tsc --noEmit`. Confirm each export with the export listing. Open the page. Test it at 320px width, with the keyboard only, and in dark mode.
 
@@ -81,7 +81,7 @@ Each rule names the failure it prevents. Fuller tables are in the reference file
 ### Imports
 
 - Import each icon from its own path: `import {SearchIcon} from '@sanity/icons/Search'`. The root import passes `tsc` and then fails in the browser.
-- Import `List` alone and use `List.Item`, `List.ItemText`, and `List.ButtonItem`.
+- Import `List` alone and use `List.Item`, `List.ItemButton`, and `List.ItemImage`.
 - Do not import `ThemeProvider` or `studioTheme`. v5 has no theming API. Theming uses CSS custom properties.
 - Do not import `Label`, `Menu`, `Toast`, `Skeleton`, `Autocomplete`, `SegmentedControl`, or `Image`. They are not exported yet.
 
@@ -155,4 +155,4 @@ Read a file when the task touches its topic.
 
 ## Keeping this skill honest
 
-The facts here were checked against `@sanity/ui` 5.0.0-alpha.20 and the documentation corpus. Both change. Run `npx sanity-ui doctor` and the export listing instead of trusting a component list from memory. If the docs and the installed package disagree, report the gap to the user.
+The facts here come from the documentation and codebase—both change frequently. Run `npx sanity-ui doctor` and the export listing instead of trusting a component list from memory. If the docs and the installed package disagree, report the gap to the user.

@@ -13,8 +13,11 @@ import {PLACEMENT} from '../../../../packages/ui/src/types/Placement'
 
 const PerformancePopover = () => {
   return (
-    <Popover content="Popover content">
-      <button>Open Popover</button>
+    <Popover>
+      <Popover.Trigger>
+        <button>Open Popover</button>
+      </Popover.Trigger>
+      <Popover.Content>Popover content</Popover.Content>
     </Popover>
   )
 }
@@ -48,8 +51,14 @@ type Story = StoryObj<typeof Popover>
 export const Default: Story = {
   render: (props) => {
     return (
-      <Popover {...props} content="Popover Content">
-        <Button text="Open Popover" />
+      <Popover {...props}>
+        <Popover.Trigger>
+          <Button text="Open Popover" />
+        </Popover.Trigger>
+
+        <Popover.Content>
+          <Text>Popover Content</Text>
+        </Popover.Content>
       </Popover>
     )
   },
@@ -73,18 +82,18 @@ export const Default: Story = {
 export const FullBleed: Story = {
   render: (props) => {
     return (
-      <Popover
-        {...props}
-        content={
+      <Popover {...props}>
+        <Popover.Trigger>
+          <Button text="Open Popover" />
+        </Popover.Trigger>
+
+        <Popover.Content fullBleed>
           <Box padding={1}>
             <Text size={1} trim>
               Popover Content
             </Text>
           </Box>
-        }
-        fullBleed
-      >
-        <Button text="Open Popover" />
+        </Popover.Content>
       </Popover>
     )
   },
@@ -114,17 +123,18 @@ export const Placements: Story = {
         {PLACEMENT.map((placement) => (
           <div key={placement}>
             {/* The overflow: hidden prevents an axe scrollable-region-focusable false positive */}
-            <Popover
-              {...props}
-              placement={placement}
-              content={`${placement[0].toUpperCase() + placement.slice(1)} Popover Content`}
-              style={{overflow: 'hidden'}}
-            >
-              <Button
-                text={`${placement[0].toUpperCase() + placement.slice(1)} Popover`}
-                density="loose"
-                fullWidth
-              />
+            <Popover {...props}>
+              <Popover.Trigger>
+                <Button
+                  text={`${placement[0].toUpperCase() + placement.slice(1)} Popover`}
+                  density="loose"
+                  fullWidth
+                />
+              </Popover.Trigger>
+
+              <Popover.Content placement={placement} style={{overflow: 'hidden'}}>
+                {`${placement[0].toUpperCase() + placement.slice(1)} Popover Content`}
+              </Popover.Content>
             </Popover>
           </div>
         ))}
@@ -149,8 +159,13 @@ export const Placements: Story = {
 
 export const WithPortal: Story = {
   render: (props) => (
-    <Popover {...props} content="Popover Content" portal>
-      <Button text="Open Popover" />
+    <Popover {...props}>
+      <Popover.Trigger>
+        <Button text="Open Popover" />
+      </Popover.Trigger>
+      <Popover.Content portal>
+        <Text>Popover Content</Text>
+      </Popover.Content>
     </Popover>
   ),
   play: async ({canvas}) => {
@@ -172,42 +187,26 @@ export const WithPortal: Story = {
 
 export const WithTooltip: Story = {
   render: (props) => (
-    <Popover {...props} anchorName="popover-tooltip" content="Popover Content">
-      <Tooltip anchorName="popover-tooltip" content="Tooltip Content">
-        <Button text="Open Tooltip or Popover" />
-      </Tooltip>
+    <Popover {...props}>
+      <Popover.Trigger>
+        <Tooltip content="Tooltip Content">
+          <Button text="Open Tooltip or Popover" />
+        </Tooltip>
+      </Popover.Trigger>
+      <Popover.Content>
+        <Text>Popover Content</Text>
+      </Popover.Content>
     </Popover>
   ),
   play: async ({canvas}) => {
     const trigger = await canvas.findByRole('button', {name: 'Open Tooltip or Popover'})
-    const tooltip = await canvas.findByText('Tooltip Content')
-    const popover = await canvas.findByText('Popover Content')
-
     await userEvent.tab()
-
-    await waitFor(
-      async () => {
-        await expect(tooltip).toBeVisible()
-      },
-      {timeout: 750},
-    )
-
+    const tooltip = await canvas.findByText('Tooltip Content')
+    await waitFor(async () => await expect(tooltip).toBeVisible(), {timeout: 750})
     await userEvent.click(trigger)
-
-    await waitFor(
-      async () => {
-        await expect(tooltip).not.toBeVisible()
-      },
-      {timeout: 250},
-    )
-
-    await waitFor(
-      async () => {
-        await expect(popover).toBeVisible()
-      },
-      {timeout: 500},
-    )
-
+    const popover = await canvas.findByText('Popover Content')
+    await waitFor(async () => await expect(tooltip).not.toBeVisible(), {timeout: 250})
+    await waitFor(async () => await expect(popover).toBeVisible(), {timeout: 500})
     await userEvent.click(trigger)
     trigger.blur()
   },
@@ -216,10 +215,12 @@ export const WithTooltip: Story = {
 export const WithCustomContent: Story = {
   render: (props) => {
     return (
-      <Popover
-        {...props}
-        placement="bottom-start"
-        content={
+      <Popover {...props}>
+        <Popover.Trigger>
+          <Button text="Open Popover" />
+        </Popover.Trigger>
+
+        <Popover.Content placement="bottom-start">
           <Flex flexDirection="column" gap={2} minWidth="150px">
             <Text trim size={1}>
               Title
@@ -228,18 +229,15 @@ export const WithCustomContent: Story = {
               Subtitle
             </Text>
           </Flex>
-        }
-      >
-        <Button text="Open Popover" />
+        </Popover.Content>
       </Popover>
     )
   },
   play: async ({canvas}) => {
     const trigger = await canvas.findByRole('button', {name: 'Open Popover'})
+    await userEvent.click(trigger)
     const title = await canvas.findByText('Title')
     const subtitle = await canvas.findByText('Subtitle')
-
-    await userEvent.click(trigger)
 
     await waitFor(
       async () => {

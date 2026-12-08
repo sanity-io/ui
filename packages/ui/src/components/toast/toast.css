@@ -1,12 +1,33 @@
 .sui-Toast {
-  --background-color: var(--background-low);
-  background-color: var(--background-color);
+  --sui-background-color: var(--sui-background-low);
+  background-color: var(--sui-background-color);
 }
 
 .sui-Toast .sui-IconButton {
-  --background-color: transparent;
+  --sui-background-color: transparent;
 }
 
 .sui-Toast .sui-Text {
-  --color: inherit;
+  color: inherit;
+}
+
+.sui-Toast-Progress {
+  --sui-progress-color: var(--sui-foreground-low);
+  background-color: var(--sui-progress-color);
+  inset: auto 0 0;
+  height: 2px;
+  transform-origin: left;
+  animation: sui-toast-progress var(--sui-toast-duration) linear forwards;
+}
+
+@keyframes sui-toast-progress {
+  to {
+    transform: scaleX(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sui-Toast-Progress {
+    display: none;
+  }
 }

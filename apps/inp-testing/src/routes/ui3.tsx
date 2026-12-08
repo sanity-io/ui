@@ -1,5 +1,5 @@
 import {SearchIcon} from '@sanity/icons/Search'
-import {useState} from 'react'
+import {useRef, useState} from 'react'
 import {
   Avatar,
   AvatarStack,
@@ -13,6 +13,11 @@ import {
   Grid,
   Heading,
   Inline,
+  Menu,
+  MenuButton,
+  MenuDivider,
+  MenuGroup,
+  MenuItem,
   Popover,
   Radio,
   Stack,
@@ -23,6 +28,8 @@ import {
   Text,
   TextInput,
   ThemeProvider,
+  ToastProvider,
+  useToast,
   Tooltip,
 } from 'ui3'
 import {buildTheme} from 'ui3/theme'
@@ -312,6 +319,32 @@ function PopoverMountSection() {
   )
 }
 
+function MenuInteractionSection() {
+  return (
+    <Card tone="neutral" padding={4}>
+      <Flex gap={3} direction="column" align="flex-start">
+        <Text size={1} weight="semibold">
+          6. Menu interaction
+        </Text>
+        <Text size={1}>Click to open menu.</Text>
+        <MenuButton
+          id="menu"
+          button={<Button mode="bleed" text="Open Menu" />}
+          menu={
+            <Menu>
+              <MenuItem text="Item 1" />
+              <MenuDivider />
+              <MenuGroup text="Open Submenu">
+                <MenuItem text="Submenu Item 1" />
+              </MenuGroup>
+            </Menu>
+          }
+        />
+      </Flex>
+    </Card>
+  )
+}
+
 function BadgeToneToggleSection() {
   const [tone, setTone] = useState<'neutral' | 'caution'>('neutral')
 
@@ -319,7 +352,7 @@ function BadgeToneToggleSection() {
     <Card tone="neutral" padding={4}>
       <Stack gap={3}>
         <Text size={1} weight="semibold">
-          6. Badge tone toggle ({BADGE_COUNT} badges)
+          7. Badge tone toggle ({BADGE_COUNT} badges)
         </Text>
         <Text size={1}>One click restyles all {BADGE_COUNT} badges.</Text>
         <Inline>
@@ -349,7 +382,7 @@ function AvatarShuffleSection() {
     <Card tone="neutral" padding={4}>
       <Stack gap={3}>
         <Text size={1} weight="semibold">
-          6. Avatar shuffle ({AVATAR_COUNT} avatar stacks)
+          8. Avatar shuffle ({AVATAR_COUNT} avatar stacks)
         </Text>
         <Text size={1}>One click shuffles all {AVATAR_COUNT} avatars.</Text>
         <Inline>
@@ -382,7 +415,7 @@ function TabSwitchSection() {
     <Card tone="neutral" padding={4}>
       <Stack gap={3}>
         <Text size={1} weight="semibold">
-          7. Tab switch
+          9. Tab switch
         </Text>
         <Text size={1}>One click on a tab shows its panel and hides the previous panel.</Text>
         <div>
@@ -422,7 +455,7 @@ function SearchInputSection() {
     <Card tone="neutral" padding={4}>
       <Stack gap={3}>
         <Text size={1} weight="semibold">
-          8. Search input
+          10. Search input
         </Text>
         <Text size={1}>Type to update the input. Click the clear button to empty it.</Text>
         <TextInput
@@ -438,23 +471,58 @@ function SearchInputSection() {
   )
 }
 
+/**
+ * Push cost: one click pushes one new toast. Toasts close after 5 seconds, so quick
+ * clicks also show the cost of a push while other toasts are open.
+ */
+function ToastPushSection() {
+  const toast = useToast()
+  const pushCount = useRef(0)
+
+  const handlePush = () => {
+    pushCount.current += 1
+
+    toast.push({
+      title: `Toast ${pushCount.current}`,
+      description: 'Pushed from the INP test',
+      status: 'success',
+    })
+  }
+
+  return (
+    <Card tone="neutral" padding={4}>
+      <Stack gap={3}>
+        <Text size={1} weight="semibold">
+          12. Toast push
+        </Text>
+        <Text size={1}>One click pushes one toast.</Text>
+        <Button text="Push a toast" onClick={handlePush} />
+      </Stack>
+    </Card>
+  )
+}
+
 function Ui3() {
   return (
     <ThemeProvider theme={theme}>
-      <Stack gap={4}>
-        <Heading>UI 3</Heading>
-        <SingleControlSection />
-        <DialogSection />
-        <SelectAllSection />
-        <ToneToggleSection />
-        <PanelSwapSection />
-        <TooltipMountSection />
-        <PopoverMountSection />
-        <BadgeToneToggleSection />
-        <AvatarShuffleSection />
-        <TabSwitchSection />
-        <SearchInputSection />
-      </Stack>
+      <ToastProvider>
+        <Stack gap={4}>
+          <Heading>UI 3</Heading>
+          <SingleControlSection />
+          <DialogSection />
+          <SelectAllSection />
+          <ToneToggleSection />
+          <PanelSwapSection />
+          <TooltipMountSection />
+          <PopoverMountSection />
+          <MenuInteractionSection />
+          <BadgeToneToggleSection />
+          <AvatarShuffleSection />
+          <TabSwitchSection />
+          <SearchInputSection />
+          <ToastPushSection />
+        </Stack>
+      </ToastProvider>
     </ThemeProvider>
   )
 }

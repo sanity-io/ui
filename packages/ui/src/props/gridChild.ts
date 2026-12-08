@@ -20,31 +20,31 @@ export const gridChildProps: Record<string, PropDef> = {
   gridColumn: {
     type: 'string',
     className: 'grid-column',
-    variable: '--grid-column',
+    variable: '--sui-grid-column',
   },
   gridColumnStart: {
     type: 'string',
     className: 'grid-column-start',
-    variable: '--grid-column-start',
+    variable: '--sui-grid-column-start',
   },
   gridColumnEnd: {
     type: 'string',
     className: 'grid-column-end',
-    variable: '--grid-column-end',
+    variable: '--sui-grid-column-end',
   },
   gridRow: {
     type: 'string',
     className: 'grid-row',
-    variable: '--grid-row',
+    variable: '--sui-grid-row',
   },
   gridRowStart: {
     type: 'string',
     className: 'grid-row-start',
-    variable: '--grid-row-start',
+    variable: '--sui-grid-row-start',
   },
   gridRowEnd: {
     type: 'string',
     className: 'grid-row-end',
-    variable: '--grid-row-end',
+    variable: '--sui-grid-row-end',
   },
 }

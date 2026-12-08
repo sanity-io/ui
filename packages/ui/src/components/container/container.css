@@ -3,6 +3,6 @@
 }
 
 .sui-Container[class*='sui-tone'] {
-  --container-background: var(--background-low);
-  background-color: var(--container-background);
+  --sui-container-background: var(--sui-background-low);
+  background-color: var(--sui-container-background);
 }

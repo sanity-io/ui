@@ -1,4 +1,4 @@
-schemaVersion: '0.23.1'
+schemaVersion: '0.25.0'
 name: Sanity UI
 entries:
   - kind: token
@@ -394,26 +394,22 @@ entries:
         items:
           - level: must
             statement: >-
-              In custom markup that no component covers, take color from these properties, as
-              `var(--separator-low)` or `var(--foreground-high)`. Each resolves for light and dark
-              mode on its own.
-            checkedBy: manual
+              In custom markup that no component covers, take color from these properties, as `var(--separator-low)` or `var(--foreground-high)`. Each resolves for light and dark mode on its own.
+            checks:
+              - kind: manual
           - level: should
             statement: >-
-              Inside an element with a `tone`, the surface properties follow that tone:
-              `--background-*`, `--foreground-*` and `--separator-*` switch to the tone's ramp.
-              Read them there instead of choosing a tone color by hand.
+              Inside an element with a `tone`, the surface properties follow that tone: `--background-*`, `--foreground-*` and `--separator-*` switch to the tone's ramp. Read them there instead of choosing a tone color by hand.
           - level: must-not
             statement: >-
-              Do not use the names `--card-border-color`, `--card-bg-color`, `--card-fg-color` or
-              `--card-muted-bg-color`, and do not invent names like `--token-color-border`. They do not
-              exist, so the declaration does nothing.
-            checkedBy: manual
+              Do not use the names `--card-border-color`, `--card-bg-color`, `--card-fg-color` or `--card-muted-bg-color`, and do not invent names like `--token-color-border`. They do not exist, so the declaration does nothing.
+            checks:
+              - kind: manual
           - level: must-not
             statement: >-
-              Do not use these properties to restyle a design system component. They let custom markup
-              match the system; a component takes its color from `tone`.
-            checkedBy: manual
+              Do not use these properties to restyle a design system component. They let custom markup match the system; a component takes its color from `tone`.
+            checks:
+              - kind: manual
       - kind: section
         for: all
         freeform:

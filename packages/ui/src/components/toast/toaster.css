@@ -1,0 +1,74 @@
+.sui-Toaster {
+  inset: auto 0 0 auto;
+  max-width: 420px;
+  overflow: visible;
+  background-color: transparent;
+  pointer-events: none;
+}
+
+.sui-Toaster ol {
+  list-style: none;
+}
+
+/* Entrance animations run in two staggered phases:
+ *   1. sui-toast-grow animates the row size from 0 to 1fr + padding
+ *   2. sui-toast-appear animates the Toast in with opacity and scale
+ */
+.sui-Toaster li {
+  display: grid;
+  grid-template-rows: 1fr;
+  padding-block-start: var(--sui-space-3);
+  pointer-events: auto;
+  animation:
+    sui-toast-grow 200ms var(--sui-timing-curve),
+    /* `backwards` keeps the toast hidden during its delay */
+    sui-toast-appear 200ms var(--sui-timing-curve) 100ms backwards;
+}
+
+.sui-Toaster li > .sui-Toast {
+  min-height: 0;
+  overflow: hidden;
+}
+
+.sui-Toaster[data-paused] .sui-Toast-Progress,
+.sui-Toaster li[data-closing] .sui-Toast-Progress {
+  animation-play-state: paused;
+}
+
+/* Exit animations also run in two staggered phases:
+ *   1. sui-toast-fade-out animates the Toast out with opacity and scale
+ *   2. sui-toast-collapse animates the row height back to 0
+ */
+.sui-Toaster li[data-closing] {
+  animation:
+    sui-toast-fade-out 125ms ease-out forwards,
+    sui-toast-collapse 125ms ease-out 60ms forwards;
+}
+
+@keyframes sui-toast-grow {
+  from {
+    grid-template-rows: 0fr;
+    padding-block-start: 0;
+  }
+}
+
+@keyframes sui-toast-appear {
+  from {
+    opacity: 0;
+    transform: translateY(32px) scale(0.75);
+  }
+}
+
+@keyframes sui-toast-fade-out {
+  to {
+    opacity: 0;
+    transform: scale(0.75);
+  }
+}
+
+@keyframes sui-toast-collapse {
+  to {
+    grid-template-rows: 0fr;
+    padding-block-start: 0;
+  }
+}

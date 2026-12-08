@@ -5,7 +5,7 @@
   docCoverage: false
   context:
     docs:
-      - path: ui/guides/installation
+      - path: ui/guides/getting-started
         reason: 'What each silent failure looks like: tooltips never appear where the Interest Invokers API is missing, and Dialog backdrop clicks stop dismissing in Safari while Escape and the close button still work'
   prompt:
     text: |
@@ -52,7 +52,7 @@
   docCoverage: false
   context:
     docs:
-      - path: ui/guides/installation
+      - path: ui/guides/getting-started
         reason: 'Project setup rules (@types/react, @types/react-dom and @vitejs/plugin-react in devDependencies, no styled-components) and the tsconfig that npx @sanity/ui@alpha init writes (jsx react-jsx, moduleResolution bundler, TypeScript 5+)'
   prompt:
     text: |

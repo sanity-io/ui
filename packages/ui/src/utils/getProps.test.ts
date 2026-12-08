@@ -27,13 +27,13 @@ describe('getProps', () => {
   it('generates className and style based on a string', () => {
     const result = getProps({width: '100px'}, layoutProps)
     expect(result.className).toBe('sui-width')
-    expect(result.style).toEqual({'--width': '100px'})
+    expect(result.style).toEqual({'--sui-width': '100px'})
   })
 
   it('merges existing style', () => {
     const result = getProps({width: '100px', style: {display: 'block'}}, layoutProps)
     expect(result.className).toBe('sui-width')
-    expect(result.style).toEqual({'--width': '100px', 'display': 'block'})
+    expect(result.style).toEqual({'--sui-width': '100px', 'display': 'block'})
   })
 
   it('generates className based on a boolean', () => {
@@ -45,7 +45,7 @@ describe('getProps', () => {
   it('generates className based on a number', () => {
     const result = getProps({flexGrow: 1.5}, layoutProps)
     expect(result.className).toBe('sui-flex-grow')
-    expect(result.style).toEqual({'--flex-grow': 1.5})
+    expect(result.style).toEqual({'--sui-flex-grow': 1.5})
   })
 
   it('generates className based on a composite', () => {
@@ -90,9 +90,9 @@ describe('getProps', () => {
     const result = getProps({width: ['100px', '200px', '300px']}, layoutProps)
     expect(result.className).toBe('sui-width sui-width-bp-1 sui-width-bp-2')
     expect(result.style).toEqual({
-      '--width': '100px',
-      '--width-bp-1': '200px',
-      '--width-bp-2': '300px',
+      '--sui-width': '100px',
+      '--sui-width-bp-1': '200px',
+      '--sui-width-bp-2': '300px',
     })
   })
 
@@ -150,8 +150,8 @@ describe('getProps', () => {
     const result = getProps({width: ['100px', undefined, '300px']}, layoutProps)
     expect(result.className).toBe('sui-width sui-width-bp-2')
     expect(result.style).toEqual({
-      '--width': '100px',
-      '--width-bp-2': '300px',
+      '--sui-width': '100px',
+      '--sui-width-bp-2': '300px',
     })
   })
 
@@ -165,8 +165,8 @@ describe('getProps', () => {
     const result = getProps({width: ['100px', null, '300px']}, layoutProps)
     expect(result.className).toBe('sui-width sui-width-bp-2')
     expect(result.style).toEqual({
-      '--width': '100px',
-      '--width-bp-2': '300px',
+      '--sui-width': '100px',
+      '--sui-width-bp-2': '300px',
     })
   })
 
@@ -185,12 +185,12 @@ describe('getProps', () => {
   it('generates className and style based on a conditional', () => {
     const result = getProps({truncate: 3}, typographyProps)
     expect(result.className).toBe('sui-line-clamp')
-    expect(result.style).toEqual({'--line-clamp': 3})
+    expect(result.style).toEqual({'--sui-line-clamp': 3})
   })
 
   it('generates responsive className and style based on a conditional', () => {
     const result = getProps({truncate: [1, 3]}, typographyProps)
     expect(result.className).toBe('sui-text-overflow sui-line-clamp-bp-1')
-    expect(result.style).toEqual({'--line-clamp-bp-1': 3})
+    expect(result.style).toEqual({'--sui-line-clamp-bp-1': 3})
   })
 })

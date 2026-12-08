@@ -1,5 +1,32 @@
 # @sanity/ui
 
+## 5.0.0-alpha.31
+
+### Patch Changes
+
+- d6278fc: broaden icon component icon prop to accept export with forwardRef
+- add9605: reverts the icon components icon props and extends the cssproperties to allow tokens
+- eb869c2: update all tokens, custom properties, and animations to include sui prefix
+- 01cf0d1: Updated docs for Toast, List, and Card
+
+## 5.0.0-alpha.30
+
+### Patch Changes
+
+- 3a394b9: adds Toaster, useToast, and related Toast functionality
+- 0c91870: refactor popover and menu to use trigger and content compound components
+- f1810ff: update docs
+
+## 5.0.0-alpha.29
+
+### Patch Changes
+
+- 80871cd: feat: add density prop to Badge
+- 888f92f: fix: apply tone to Badge icon and text
+- 0d5b46e: add trim prop and flex shrink 0 styling to icon component
+- b2e27e8: delete indicator and indicator stack, add --link-color variable, add text trim to avatar and avatar stack, make form element density responsive, move tooltip from beta to public
+- e7b967c: add menu component and menu.content, menu.button, menu.submenu, and menu.divider subcomponents
+
 ## 5.0.0-alpha.28
 
 ### Patch Changes

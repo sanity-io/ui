@@ -42,7 +42,7 @@ export const dialogProps: Record<string, PropDef> = {
   topAnchor: {
     type: 'string',
     className: 'top-anchor',
-    variable: '--top-anchor',
+    variable: '--sui-top-anchor',
   },
 }
 

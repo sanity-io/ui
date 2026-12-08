@@ -5,17 +5,11 @@ description: Text data or String type.
 metadata:
   status:
     status: stable
+  group: icon
   aliases:
     - Text
     - Characters
     - ABC
-refs:
-  - href: https://github.com/sanity-io/icons/blob/main/packages/icons/src/string.svg
-    rel: source
-$extensions:
-  com.sanity.ui:
-    iconOf: icons
-    described: true
 sections:
   - kind: guidelines
     for: all

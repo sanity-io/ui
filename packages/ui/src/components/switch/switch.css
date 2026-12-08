@@ -1,22 +1,22 @@
 .sui-Switch {
-  --background-color: var(--backdrop);
-  --border-color: var(--separator-high);
+  --sui-background-color: var(--sui-backdrop);
+  --sui-border-color: var(--sui-separator-high);
   /* Switch size stored as custom properties to be used with calc
      for active switch marker's x-axis translation */
-  --width: 25px;
-  --height: 17px;
-  background-color: var(--background-color);
-  border: 1px solid var(--border-color);
-  width: var(--width);
-  height: var(--height);
-  transition: var(--hover-transition);
+  --sui-width: 25px;
+  --sui-height: 17px;
+  background-color: var(--sui-background-color);
+  border: 1px solid var(--sui-border-color);
+  width: var(--sui-width);
+  height: var(--sui-height);
+  transition: var(--sui-hover-transition);
 }
 
 .sui-SwitchInput {
   opacity: 0;
   position: absolute;
   /* Use negative inset for 24x24 pixel hit area */
-  inset: var(--form-element-inset);
+  inset: var(--sui-form-element-inset);
 }
 
 /**
@@ -25,10 +25,10 @@
 .sui-Switch:before {
   content: '';
   display: block;
-  background-color: var(--foreground-high);
+  background-color: var(--sui-foreground-high);
   width: 7px;
   height: 7px;
-  border-radius: var(--radius-round);
+  border-radius: var(--sui-radius-round);
   translate: 50%;
   transition: translate 100ms linear;
 }
@@ -38,15 +38,15 @@
   */
 .sui-Switch:has(.sui-SwitchInput:hover) {
   border-color: light-dark(
-    oklch(from var(--border-color) calc(l - var(--hover-lightness-delta)) c h),
-    oklch(from var(--border-color) calc(l + var(--hover-lightness-delta)) c h)
+    oklch(from var(--sui-border-color) calc(l - var(--sui-hover-lightness-delta)) c h),
+    oklch(from var(--sui-border-color) calc(l + var(--sui-hover-lightness-delta)) c h)
   );
 }
 
 .sui-Switch:has(.sui-SwitchInput:is(:checked):hover) {
   background-color: light-dark(
-    oklch(from var(--background-color) calc(l - var(--hover-lightness-delta)) c h),
-    oklch(from var(--background-color) calc(l + var(--hover-lightness-delta)) c h)
+    oklch(from var(--sui-background-color) calc(l - var(--sui-hover-lightness-delta)) c h),
+    oklch(from var(--sui-background-color) calc(l + var(--sui-hover-lightness-delta)) c h)
   );
 }
 
@@ -54,33 +54,33 @@
   * Focus
   */
 .sui-Switch:has(.sui-SwitchInput:focus-visible) {
-  outline: var(--focus-outline);
-  outline-offset: var(--focus-offset);
+  outline: var(--sui-focus-outline);
+  outline-offset: var(--sui-focus-offset);
 }
 
 /**
   * Checked
   */
 .sui-Switch:has(.sui-SwitchInput:checked) {
-  --background-color: var(--active-background-emphasized);
-  --border-color: transparent;
+  --sui-background-color: var(--sui-active-background-emphasized);
+  --sui-border-color: transparent;
 }
 
 .sui-Switch:has(.sui-SwitchInput:checked):before {
-  background-color: var(--active-foreground-emphasized);
-  translate: calc(var(--width) - 175%);
+  background-color: var(--sui-active-foreground-emphasized);
+  translate: calc(var(--sui-width) - 175%);
 }
 
 /**
   * Disabled
   */
 .sui-Switch:has(.sui-SwitchInput:disabled) {
-  --background-color: var(--inert-background);
-  --border-color: var(--separator-low);
+  --sui-background-color: var(--sui-inert-background);
+  --sui-border-color: var(--sui-separator-low);
 }
 
 .sui-Switch:has(.sui-SwitchInput:disabled):before {
-  background: var(--inert-foreground);
+  background: var(--sui-inert-foreground);
 }
 
 .sui-SwitchInput:disabled {
@@ -91,28 +91,28 @@
   * Disabled and checked
   */
 .sui-Switch:has(.sui-SwitchInput:disabled:checked) {
-  --background-color: var(--inert-foreground);
-  --border-color: transparent;
+  --sui-background-color: var(--sui-inert-foreground);
+  --sui-border-color: transparent;
 }
 
 .sui-Switch:has(.sui-SwitchInput:disabled:checked):before {
-  background-color: var(--inert-background);
+  background-color: var(--sui-inert-background);
 }
 
 /**
   * Error
   */
 .sui-Switch:has(.sui-SwitchInput[aria-invalid="true"]) {
-  --border-color: var(--error-separator);
+  --sui-border-color: var(--sui-error-separator);
 }
 
 .sui-Switch:has(.sui-SwitchInput:not(:checked)[aria-invalid="true"]):before {
-  background-color: var(--error-separator);
+  background-color: var(--sui-error-separator);
 }
 
 /**
   * Error and checked
   */
 .sui-Switch:has(.sui-SwitchInput:checked[aria-invalid="true"]) {
-  --background-color: var(--error-background-emphasized);
+  --sui-background-color: var(--sui-error-background-emphasized);
 }

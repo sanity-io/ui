@@ -1,27 +1,27 @@
 .sui-Tabs [role="tab"] {
-  --background-color: transparent;
-  --foreground-color: var(--foreground-low);
-  --hover-blend-color: var(--foreground-low);
-  background-color: var(--background-color);
-  color: var(--foreground-color);
-  transition: var(--hover-transition);
+  --sui-background-color: transparent;
+  --sui-foreground-color: var(--sui-foreground-low);
+  --sui-hover-blend-color: var(--sui-foreground-low);
+  background-color: var(--sui-background-color);
+  color: var(--sui-foreground-color);
+  transition: var(--sui-hover-transition);
 }
 
 .sui-Tabs [role="tab"] .sui-Icon {
-  color: var(--foreground-color);
+  color: var(--sui-foreground-color);
 }
 
 .sui-Tabs [role="tab"]:hover {
   background: color-mix(
     in srgb,
-    var(--hover-blend-color) 12%,
-    var(--background-color)
+    var(--sui-hover-blend-color) 12%,
+    var(--sui-background-color)
   );
 }
 
 .sui-Tabs [role="tab"]:focus-visible {
-  outline: var(--focus-outline);
-  outline-offset: var(--focus-offset);
+  outline: var(--sui-focus-outline);
+  outline-offset: var(--sui-focus-offset);
 }
 
 .sui-Tabs [role="tab"]:active {
@@ -29,6 +29,6 @@
 }
 
 .sui-Tabs [role="tab"][aria-selected="true"] {
-  --background-color: var(--background-high);
-  --foreground-color: var(--foreground-high);
+  --sui-background-color: var(--sui-background-high);
+  --sui-foreground-color: var(--sui-foreground-high);
 }

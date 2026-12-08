@@ -1,4 +1,4 @@
-schemaVersion: '0.23.1'
+schemaVersion: '0.25.0'
 name: Sanity UI
 entries:
   - kind: token
@@ -9,7 +9,6 @@ entries:
       status:
         status: stable
       group: color
-    tokenType: color
     source:
       href: https://github.com/sanity-labs/design-tokens/blob/v0.0.2-alpha.12/dist/json/color.tokens.json#gray-50
   - kind: token
@@ -20,7 +19,6 @@ entries:
       status:
         status: stable
       group: color
-    tokenType: color
     source:
       href: https://github.com/sanity-labs/design-tokens/blob/v0.0.2-alpha.12/dist/json/color.tokens.json#gray-100
   - kind: token
@@ -31,7 +29,6 @@ entries:
       status:
         status: stable
       group: color
-    tokenType: color
     source:
       href: https://github.com/sanity-labs/design-tokens/blob/v0.0.2-alpha.12/dist/json/color.tokens.json#gray-200
   - kind: token
@@ -42,7 +39,6 @@ entries:
       status:
         status: stable
       group: color
-    tokenType: color
     source:
       href: https://github.com/sanity-labs/design-tokens/blob/v0.0.2-alpha.12/dist/json/color.tokens.json#gray-300
   - kind: token
@@ -53,7 +49,6 @@ entries:
       status:
         status: stable
       group: color
-    tokenType: color
     source:
       href: https://github.com/sanity-labs/design-tokens/blob/v0.0.2-alpha.12/dist/json/color.tokens.json#gray-400
   - kind: token
@@ -64,7 +59,6 @@ entries:
       status:
         status: stable
       group: color
-    tokenType: color
     source:
       href: https://github.com/sanity-labs/design-tokens/blob/v0.0.2-alpha.12/dist/json/color.tokens.json#gray-500
   - kind: token
@@ -75,7 +69,6 @@ entries:
       status:
         status: stable
       group: color
-    tokenType: color
     source:
       href: https://github.com/sanity-labs/design-tokens/blob/v0.0.2-alpha.12/dist/json/color.tokens.json#gray-600
   - kind: token
@@ -86,7 +79,6 @@ entries:
       status:
         status: stable
       group: color
-    tokenType: color
     source:
       href: https://github.com/sanity-labs/design-tokens/blob/v0.0.2-alpha.12/dist/json/color.tokens.json#gray-700
   - kind: token
@@ -97,7 +89,6 @@ entries:
       status:
         status: stable
       group: color
-    tokenType: color
     source:
       href: https://github.com/sanity-labs/design-tokens/blob/v0.0.2-alpha.12/dist/json/color.tokens.json#gray-800
   - kind: token
@@ -108,7 +99,6 @@ entries:
       status:
         status: stable
       group: color
-    tokenType: color
     source:
       href: https://github.com/sanity-labs/design-tokens/blob/v0.0.2-alpha.12/dist/json/color.tokens.json#gray-900
   - kind: token
@@ -119,7 +109,6 @@ entries:
       status:
         status: stable
       group: color
-    tokenType: color
     source:
       href: https://github.com/sanity-labs/design-tokens/blob/v0.0.2-alpha.12/dist/json/color.tokens.json#gray-950
   - kind: token
@@ -130,7 +119,6 @@ entries:
       status:
         status: stable
       group: color
-    tokenType: color
     source:
       href: https://github.com/sanity-labs/design-tokens/blob/v0.0.2-alpha.12/dist/json/color.tokens.json#blue-50
   - kind: token
@@ -141,7 +129,6 @@ entries:
       status:
         status: stable
       group: color
-    tokenType: color
     source:
       href: https://github.com/sanity-labs/design-tokens/blob/v0.0.2-alpha.12/dist/json/color.tokens.json#blue-100
   - kind: token
@@ -152,7 +139,6 @@ entries:
       status:
         status: stable
       group: color
-    tokenType: color
     source:
       href: https://github.com/sanity-labs/design-tokens/blob/v0.0.2-alpha.12/dist/json/color.tokens.json#blue-200
   - kind: token
@@ -163,7 +149,6 @@ entries:
       status:
         status: stable
       group: color
-    tokenType: color
     source:
       href: https://github.com/sanity-labs/design-tokens/blob/v0.0.2-alpha.12/dist/json/color.tokens.json#blue-300
   - kind: token
@@ -174,7 +159,6 @@ entries:
       status:
         status: stable
       group: color
-    tokenType: color
     source:
       href: https://github.com/sanity-labs/design-tokens/blob/v0.0.2-alpha.12/dist/json/color.tokens.json#blue-400
   - kind: token
@@ -185,7 +169,6 @@ entries:
       status:
         status: stable
       group: color
-    tokenType: color
     source:
       href: https://github.com/sanity-labs/design-tokens/blob/v0.0.2-alpha.12/dist/json/color.tokens.json#blue-500
   - kind: token
@@ -196,7 +179,6 @@ entries:
       status:
         status: stable
       group: color
-    tokenType: color
     source:
       href: https://github.com/sanity-labs/design-tokens/blob/v0.0.2-alpha.12/dist/json/color.tokens.json#blue-600
   - kind: token
@@ -207,7 +189,6 @@ entries:
       status:
         status: stable
       group: color
-    tokenType: color
     source:
       href: https://github.com/sanity-labs/design-tokens/blob/v0.0.2-alpha.12/dist/json/color.tokens.json#blue-700
   - kind: token
@@ -218,7 +199,6 @@ entries:
       status:
         status: stable
       group: color
-    tokenType: color
     source:
       href: https://github.com/sanity-labs/design-tokens/blob/v0.0.2-alpha.12/dist/json/color.tokens.json#blue-800
   - kind: token
@@ -229,7 +209,6 @@ entries:
       status:
         status: stable
       group: color
-    tokenType: color
     source:
       href: https://github.com/sanity-labs/design-tokens/blob/v0.0.2-alpha.12/dist/json/color.tokens.json#blue-900
   - kind: token
@@ -240,7 +219,6 @@ entries:
       status:
         status: stable
       group: color
-    tokenType: color
     source:
       href: https://github.com/sanity-labs/design-tokens/blob/v0.0.2-alpha.12/dist/json/color.tokens.json#blue-950
   - kind: token
@@ -251,7 +229,6 @@ entries:
       status:
         status: stable
       group: color
-    tokenType: color
     source:
       href: https://github.com/sanity-labs/design-tokens/blob/v0.0.2-alpha.12/dist/json/color.tokens.json#purple-50
   - kind: token
@@ -262,7 +239,6 @@ entries:
       status:
         status: stable
       group: color
-    tokenType: color
     source:
       href: https://github.com/sanity-labs/design-tokens/blob/v0.0.2-alpha.12/dist/json/color.tokens.json#purple-100
   - kind: token
@@ -273,7 +249,6 @@ entries:
       status:
         status: stable
       group: color
-    tokenType: color
     source:
       href: https://github.com/sanity-labs/design-tokens/blob/v0.0.2-alpha.12/dist/json/color.tokens.json#purple-200
   - kind: token
@@ -284,7 +259,6 @@ entries:
       status:
         status: stable
       group: color
-    tokenType: color
     source:
       href: https://github.com/sanity-labs/design-tokens/blob/v0.0.2-alpha.12/dist/json/color.tokens.json#purple-300
   - kind: token
@@ -295,7 +269,6 @@ entries:
       status:
         status: stable
       group: color
-    tokenType: color
     source:
       href: https://github.com/sanity-labs/design-tokens/blob/v0.0.2-alpha.12/dist/json/color.tokens.json#purple-400
   - kind: token
@@ -306,7 +279,6 @@ entries:
       status:
         status: stable
       group: color
-    tokenType: color
     source:
       href: https://github.com/sanity-labs/design-tokens/blob/v0.0.2-alpha.12/dist/json/color.tokens.json#purple-500
   - kind: token
@@ -317,7 +289,6 @@ entries:
       status:
         status: stable
       group: color
-    tokenType: color
     source:
       href: https://github.com/sanity-labs/design-tokens/blob/v0.0.2-alpha.12/dist/json/color.tokens.json#purple-600
   - kind: token
@@ -328,7 +299,6 @@ entries:
       status:
         status: stable
       group: color
-    tokenType: color
     source:
       href: https://github.com/sanity-labs/design-tokens/blob/v0.0.2-alpha.12/dist/json/color.tokens.json#purple-700
   - kind: token
@@ -339,7 +309,6 @@ entries:
       status:
         status: stable
       group: color
-    tokenType: color
     source:
       href: https://github.com/sanity-labs/design-tokens/blob/v0.0.2-alpha.12/dist/json/color.tokens.json#purple-800
   - kind: token
@@ -350,7 +319,6 @@ entries:
       status:
         status: stable
       group: color
-    tokenType: color
     source:
       href: https://github.com/sanity-labs/design-tokens/blob/v0.0.2-alpha.12/dist/json/color.tokens.json#purple-900
   - kind: token
@@ -361,7 +329,6 @@ entries:
       status:
         status: stable
       group: color
-    tokenType: color
     source:
       href: https://github.com/sanity-labs/design-tokens/blob/v0.0.2-alpha.12/dist/json/color.tokens.json#purple-950
   - kind: token
@@ -372,7 +339,6 @@ entries:
       status:
         status: stable
       group: color
-    tokenType: color
     source:
       href: https://github.com/sanity-labs/design-tokens/blob/v0.0.2-alpha.12/dist/json/color.tokens.json#magenta-50
   - kind: token
@@ -383,7 +349,6 @@ entries:
       status:
         status: stable
       group: color
-    tokenType: color
     source:
       href: https://github.com/sanity-labs/design-tokens/blob/v0.0.2-alpha.12/dist/json/color.tokens.json#magenta-100
   - kind: token
@@ -394,7 +359,6 @@ entries:
       status:
         status: stable
       group: color
-    tokenType: color
     source:
       href: https://github.com/sanity-labs/design-tokens/blob/v0.0.2-alpha.12/dist/json/color.tokens.json#magenta-200
   - kind: token
@@ -405,7 +369,6 @@ entries:
       status:
         status: stable
       group: color
-    tokenType: color
     source:
       href: https://github.com/sanity-labs/design-tokens/blob/v0.0.2-alpha.12/dist/json/color.tokens.json#magenta-300
   - kind: token
@@ -416,7 +379,6 @@ entries:
       status:
         status: stable
       group: color
-    tokenType: color
     source:
       href: https://github.com/sanity-labs/design-tokens/blob/v0.0.2-alpha.12/dist/json/color.tokens.json#magenta-400
   - kind: token
@@ -427,7 +389,6 @@ entries:
       status:
         status: stable
       group: color
-    tokenType: color
     source:
       href: https://github.com/sanity-labs/design-tokens/blob/v0.0.2-alpha.12/dist/json/color.tokens.json#magenta-500
   - kind: token
@@ -438,7 +399,6 @@ entries:
       status:
         status: stable
       group: color
-    tokenType: color
     source:
       href: https://github.com/sanity-labs/design-tokens/blob/v0.0.2-alpha.12/dist/json/color.tokens.json#magenta-600
   - kind: token
@@ -449,7 +409,6 @@ entries:
       status:
         status: stable
       group: color
-    tokenType: color
     source:
       href: https://github.com/sanity-labs/design-tokens/blob/v0.0.2-alpha.12/dist/json/color.tokens.json#magenta-700
   - kind: token
@@ -460,7 +419,6 @@ entries:
       status:
         status: stable
       group: color
-    tokenType: color
     source:
       href: https://github.com/sanity-labs/design-tokens/blob/v0.0.2-alpha.12/dist/json/color.tokens.json#magenta-800
   - kind: token
@@ -471,7 +429,6 @@ entries:
       status:
         status: stable
       group: color
-    tokenType: color
     source:
       href: https://github.com/sanity-labs/design-tokens/blob/v0.0.2-alpha.12/dist/json/color.tokens.json#magenta-900
   - kind: token
@@ -482,7 +439,6 @@ entries:
       status:
         status: stable
       group: color
-    tokenType: color
     source:
       href: https://github.com/sanity-labs/design-tokens/blob/v0.0.2-alpha.12/dist/json/color.tokens.json#magenta-950
   - kind: token
@@ -493,7 +449,6 @@ entries:
       status:
         status: stable
       group: color
-    tokenType: color
     source:
       href: https://github.com/sanity-labs/design-tokens/blob/v0.0.2-alpha.12/dist/json/color.tokens.json#red-50
   - kind: token
@@ -504,7 +459,6 @@ entries:
       status:
         status: stable
       group: color
-    tokenType: color
     source:
       href: https://github.com/sanity-labs/design-tokens/blob/v0.0.2-alpha.12/dist/json/color.tokens.json#red-100
   - kind: token
@@ -515,7 +469,6 @@ entries:
       status:
         status: stable
       group: color
-    tokenType: color
     source:
       href: https://github.com/sanity-labs/design-tokens/blob/v0.0.2-alpha.12/dist/json/color.tokens.json#red-200
   - kind: token
@@ -526,7 +479,6 @@ entries:
       status:
         status: stable
       group: color
-    tokenType: color
     source:
       href: https://github.com/sanity-labs/design-tokens/blob/v0.0.2-alpha.12/dist/json/color.tokens.json#red-300
   - kind: token
@@ -537,7 +489,6 @@ entries:
       status:
         status: stable
       group: color
-    tokenType: color
     source:
       href: https://github.com/sanity-labs/design-tokens/blob/v0.0.2-alpha.12/dist/json/color.tokens.json#red-400
   - kind: token
@@ -548,7 +499,6 @@ entries:
       status:
         status: stable
       group: color
-    tokenType: color
     source:
       href: https://github.com/sanity-labs/design-tokens/blob/v0.0.2-alpha.12/dist/json/color.tokens.json#red-500
   - kind: token
@@ -559,7 +509,6 @@ entries:
       status:
         status: stable
       group: color
-    tokenType: color
     source:
       href: https://github.com/sanity-labs/design-tokens/blob/v0.0.2-alpha.12/dist/json/color.tokens.json#red-600
   - kind: token
@@ -570,7 +519,6 @@ entries:
       status:
         status: stable
       group: color
-    tokenType: color
     source:
       href: https://github.com/sanity-labs/design-tokens/blob/v0.0.2-alpha.12/dist/json/color.tokens.json#red-700
   - kind: token
@@ -581,7 +529,6 @@ entries:
       status:
         status: stable
       group: color
-    tokenType: color
     source:
       href: https://github.com/sanity-labs/design-tokens/blob/v0.0.2-alpha.12/dist/json/color.tokens.json#red-800
   - kind: token
@@ -592,7 +539,6 @@ entries:
       status:
         status: stable
       group: color
-    tokenType: color
     source:
       href: https://github.com/sanity-labs/design-tokens/blob/v0.0.2-alpha.12/dist/json/color.tokens.json#red-900
   - kind: token
@@ -603,7 +549,6 @@ entries:
       status:
         status: stable
       group: color
-    tokenType: color
     source:
       href: https://github.com/sanity-labs/design-tokens/blob/v0.0.2-alpha.12/dist/json/color.tokens.json#red-950
   - kind: token
@@ -614,7 +559,6 @@ entries:
       status:
         status: stable
       group: color
-    tokenType: color
     source:
       href: https://github.com/sanity-labs/design-tokens/blob/v0.0.2-alpha.12/dist/json/color.tokens.json#orange-50
   - kind: token
@@ -625,7 +569,6 @@ entries:
       status:
         status: stable
       group: color
-    tokenType: color
     source:
       href: https://github.com/sanity-labs/design-tokens/blob/v0.0.2-alpha.12/dist/json/color.tokens.json#orange-100
   - kind: token
@@ -636,7 +579,6 @@ entries:
       status:
         status: stable
       group: color
-    tokenType: color
     source:
       href: https://github.com/sanity-labs/design-tokens/blob/v0.0.2-alpha.12/dist/json/color.tokens.json#orange-200
   - kind: token
@@ -647,7 +589,6 @@ entries:
       status:
         status: stable
       group: color
-    tokenType: color
     source:
       href: https://github.com/sanity-labs/design-tokens/blob/v0.0.2-alpha.12/dist/json/color.tokens.json#orange-300
   - kind: token
@@ -658,7 +599,6 @@ entries:
       status:
         status: stable
       group: color
-    tokenType: color
     source:
       href: https://github.com/sanity-labs/design-tokens/blob/v0.0.2-alpha.12/dist/json/color.tokens.json#orange-400
   - kind: token
@@ -669,7 +609,6 @@ entries:
       status:
         status: stable
       group: color
-    tokenType: color
     source:
       href: https://github.com/sanity-labs/design-tokens/blob/v0.0.2-alpha.12/dist/json/color.tokens.json#orange-500
   - kind: token
@@ -680,7 +619,6 @@ entries:
       status:
         status: stable
       group: color
-    tokenType: color
     source:
       href: https://github.com/sanity-labs/design-tokens/blob/v0.0.2-alpha.12/dist/json/color.tokens.json#orange-600
   - kind: token
@@ -691,7 +629,6 @@ entries:
       status:
         status: stable
       group: color
-    tokenType: color
     source:
       href: https://github.com/sanity-labs/design-tokens/blob/v0.0.2-alpha.12/dist/json/color.tokens.json#orange-700
   - kind: token
@@ -702,7 +639,6 @@ entries:
       status:
         status: stable
       group: color
-    tokenType: color
     source:
       href: https://github.com/sanity-labs/design-tokens/blob/v0.0.2-alpha.12/dist/json/color.tokens.json#orange-800
   - kind: token
@@ -713,7 +649,6 @@ entries:
       status:
         status: stable
       group: color
-    tokenType: color
     source:
       href: https://github.com/sanity-labs/design-tokens/blob/v0.0.2-alpha.12/dist/json/color.tokens.json#orange-900
   - kind: token
@@ -724,7 +659,6 @@ entries:
       status:
         status: stable
       group: color
-    tokenType: color
     source:
       href: https://github.com/sanity-labs/design-tokens/blob/v0.0.2-alpha.12/dist/json/color.tokens.json#orange-950
   - kind: token
@@ -735,7 +669,6 @@ entries:
       status:
         status: stable
       group: color
-    tokenType: color
     source:
       href: https://github.com/sanity-labs/design-tokens/blob/v0.0.2-alpha.12/dist/json/color.tokens.json#yellow-50
   - kind: token
@@ -746,7 +679,6 @@ entries:
       status:
         status: stable
       group: color
-    tokenType: color
     source:
       href: https://github.com/sanity-labs/design-tokens/blob/v0.0.2-alpha.12/dist/json/color.tokens.json#yellow-100
   - kind: token
@@ -757,7 +689,6 @@ entries:
       status:
         status: stable
       group: color
-    tokenType: color
     source:
       href: https://github.com/sanity-labs/design-tokens/blob/v0.0.2-alpha.12/dist/json/color.tokens.json#yellow-200
   - kind: token
@@ -768,7 +699,6 @@ entries:
       status:
         status: stable
       group: color
-    tokenType: color
     source:
       href: https://github.com/sanity-labs/design-tokens/blob/v0.0.2-alpha.12/dist/json/color.tokens.json#yellow-300
   - kind: token
@@ -779,7 +709,6 @@ entries:
       status:
         status: stable
       group: color
-    tokenType: color
     source:
       href: https://github.com/sanity-labs/design-tokens/blob/v0.0.2-alpha.12/dist/json/color.tokens.json#yellow-400
   - kind: token
@@ -790,7 +719,6 @@ entries:
       status:
         status: stable
       group: color
-    tokenType: color
     source:
       href: https://github.com/sanity-labs/design-tokens/blob/v0.0.2-alpha.12/dist/json/color.tokens.json#yellow-500
   - kind: token
@@ -801,7 +729,6 @@ entries:
       status:
         status: stable
       group: color
-    tokenType: color
     source:
       href: https://github.com/sanity-labs/design-tokens/blob/v0.0.2-alpha.12/dist/json/color.tokens.json#yellow-600
   - kind: token
@@ -812,7 +739,6 @@ entries:
       status:
         status: stable
       group: color
-    tokenType: color
     source:
       href: https://github.com/sanity-labs/design-tokens/blob/v0.0.2-alpha.12/dist/json/color.tokens.json#yellow-700
   - kind: token
@@ -823,7 +749,6 @@ entries:
       status:
         status: stable
       group: color
-    tokenType: color
     source:
       href: https://github.com/sanity-labs/design-tokens/blob/v0.0.2-alpha.12/dist/json/color.tokens.json#yellow-800
   - kind: token
@@ -834,7 +759,6 @@ entries:
       status:
         status: stable
       group: color
-    tokenType: color
     source:
       href: https://github.com/sanity-labs/design-tokens/blob/v0.0.2-alpha.12/dist/json/color.tokens.json#yellow-900
   - kind: token
@@ -845,7 +769,6 @@ entries:
       status:
         status: stable
       group: color
-    tokenType: color
     source:
       href: https://github.com/sanity-labs/design-tokens/blob/v0.0.2-alpha.12/dist/json/color.tokens.json#yellow-950
   - kind: token
@@ -856,7 +779,6 @@ entries:
       status:
         status: stable
       group: color
-    tokenType: color
     source:
       href: https://github.com/sanity-labs/design-tokens/blob/v0.0.2-alpha.12/dist/json/color.tokens.json#green-50
   - kind: token
@@ -867,7 +789,6 @@ entries:
       status:
         status: stable
       group: color
-    tokenType: color
     source:
       href: https://github.com/sanity-labs/design-tokens/blob/v0.0.2-alpha.12/dist/json/color.tokens.json#green-100
   - kind: token
@@ -878,7 +799,6 @@ entries:
       status:
         status: stable
       group: color
-    tokenType: color
     source:
       href: https://github.com/sanity-labs/design-tokens/blob/v0.0.2-alpha.12/dist/json/color.tokens.json#green-200
   - kind: token
@@ -889,7 +809,6 @@ entries:
       status:
         status: stable
       group: color
-    tokenType: color
     source:
       href: https://github.com/sanity-labs/design-tokens/blob/v0.0.2-alpha.12/dist/json/color.tokens.json#green-300
   - kind: token
@@ -900,7 +819,6 @@ entries:
       status:
         status: stable
       group: color
-    tokenType: color
     source:
       href: https://github.com/sanity-labs/design-tokens/blob/v0.0.2-alpha.12/dist/json/color.tokens.json#green-400
   - kind: token
@@ -911,7 +829,6 @@ entries:
       status:
         status: stable
       group: color
-    tokenType: color
     source:
       href: https://github.com/sanity-labs/design-tokens/blob/v0.0.2-alpha.12/dist/json/color.tokens.json#green-500
   - kind: token
@@ -922,7 +839,6 @@ entries:
       status:
         status: stable
       group: color
-    tokenType: color
     source:
       href: https://github.com/sanity-labs/design-tokens/blob/v0.0.2-alpha.12/dist/json/color.tokens.json#green-600
   - kind: token
@@ -933,7 +849,6 @@ entries:
       status:
         status: stable
       group: color
-    tokenType: color
     source:
       href: https://github.com/sanity-labs/design-tokens/blob/v0.0.2-alpha.12/dist/json/color.tokens.json#green-700
   - kind: token
@@ -944,7 +859,6 @@ entries:
       status:
         status: stable
       group: color
-    tokenType: color
     source:
       href: https://github.com/sanity-labs/design-tokens/blob/v0.0.2-alpha.12/dist/json/color.tokens.json#green-800
   - kind: token
@@ -955,7 +869,6 @@ entries:
       status:
         status: stable
       group: color
-    tokenType: color
     source:
       href: https://github.com/sanity-labs/design-tokens/blob/v0.0.2-alpha.12/dist/json/color.tokens.json#green-900
   - kind: token
@@ -966,7 +879,6 @@ entries:
       status:
         status: stable
       group: color
-    tokenType: color
     source:
       href: https://github.com/sanity-labs/design-tokens/blob/v0.0.2-alpha.12/dist/json/color.tokens.json#green-950
   - kind: token
@@ -977,7 +889,6 @@ entries:
       status:
         status: stable
       group: color
-    tokenType: color
     source:
       href: https://github.com/sanity-labs/design-tokens/blob/v0.0.2-alpha.12/dist/json/color.tokens.json#cyan-50
   - kind: token
@@ -988,7 +899,6 @@ entries:
       status:
         status: stable
       group: color
-    tokenType: color
     source:
       href: https://github.com/sanity-labs/design-tokens/blob/v0.0.2-alpha.12/dist/json/color.tokens.json#cyan-100
   - kind: token
@@ -999,7 +909,6 @@ entries:
       status:
         status: stable
       group: color
-    tokenType: color
     source:
       href: https://github.com/sanity-labs/design-tokens/blob/v0.0.2-alpha.12/dist/json/color.tokens.json#cyan-200
   - kind: token
@@ -1010,7 +919,6 @@ entries:
       status:
         status: stable
       group: color
-    tokenType: color
     source:
       href: https://github.com/sanity-labs/design-tokens/blob/v0.0.2-alpha.12/dist/json/color.tokens.json#cyan-300
   - kind: token
@@ -1021,7 +929,6 @@ entries:
       status:
         status: stable
       group: color
-    tokenType: color
     source:
       href: https://github.com/sanity-labs/design-tokens/blob/v0.0.2-alpha.12/dist/json/color.tokens.json#cyan-400
   - kind: token
@@ -1032,7 +939,6 @@ entries:
       status:
         status: stable
       group: color
-    tokenType: color
     source:
       href: https://github.com/sanity-labs/design-tokens/blob/v0.0.2-alpha.12/dist/json/color.tokens.json#cyan-500
   - kind: token
@@ -1043,7 +949,6 @@ entries:
       status:
         status: stable
       group: color
-    tokenType: color
     source:
       href: https://github.com/sanity-labs/design-tokens/blob/v0.0.2-alpha.12/dist/json/color.tokens.json#cyan-600
   - kind: token
@@ -1054,7 +959,6 @@ entries:
       status:
         status: stable
       group: color
-    tokenType: color
     source:
       href: https://github.com/sanity-labs/design-tokens/blob/v0.0.2-alpha.12/dist/json/color.tokens.json#cyan-700
   - kind: token
@@ -1065,7 +969,6 @@ entries:
       status:
         status: stable
       group: color
-    tokenType: color
     source:
       href: https://github.com/sanity-labs/design-tokens/blob/v0.0.2-alpha.12/dist/json/color.tokens.json#cyan-800
   - kind: token
@@ -1076,7 +979,6 @@ entries:
       status:
         status: stable
       group: color
-    tokenType: color
     source:
       href: https://github.com/sanity-labs/design-tokens/blob/v0.0.2-alpha.12/dist/json/color.tokens.json#cyan-900
   - kind: token
@@ -1087,7 +989,6 @@ entries:
       status:
         status: stable
       group: color
-    tokenType: color
     source:
       href: https://github.com/sanity-labs/design-tokens/blob/v0.0.2-alpha.12/dist/json/color.tokens.json#cyan-950
   - kind: token
@@ -1098,7 +999,6 @@ entries:
       status:
         status: stable
       group: color
-    tokenType: color
     source:
       href: https://github.com/sanity-labs/design-tokens/blob/v0.0.2-alpha.12/dist/json/color.tokens.json#black
   - kind: token
@@ -1109,7 +1009,6 @@ entries:
       status:
         status: stable
       group: color
-    tokenType: color
     source:
       href: https://github.com/sanity-labs/design-tokens/blob/v0.0.2-alpha.12/dist/json/color.tokens.json#white
   - kind: entry

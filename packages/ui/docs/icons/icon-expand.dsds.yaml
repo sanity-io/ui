@@ -5,17 +5,11 @@ description: To enter the interface into a maximized state or mode.
 metadata:
   status:
     status: stable
+  group: icon
   aliases:
     - Maximize
     - Grow
     - Enlarge
-refs:
-  - href: https://github.com/sanity-io/icons/blob/main/packages/icons/src/expand.svg
-    rel: source
-$extensions:
-  com.sanity.ui:
-    iconOf: icons
-    described: true
 sections:
   - kind: guidelines
     for: all
@@ -28,8 +22,6 @@ sections:
         statement: For entering focus mode in the interface
       - level: should-not
         statement: For expanding UI elements. Use ChevronDownIcon instead.
-        alternatives:
-          - to: icon-chevron-down
       - level: should-not
         statement: For making UI elements visible. Use EyeOpenIcon instead.
         alternatives:

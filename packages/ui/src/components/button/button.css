@@ -2,34 +2,35 @@
   * Button defaults
   */
 .sui-Button {
-  --background-color: hsl(from var(--backdrop) h s l / var(--opacity-high));
-  --foreground-color: var(--foreground-high);
-  --hover-blend-color: light-dark(var(--gray-500), var(--gray-300));
-  background: var(--background-color);
-  box-shadow: inset 0 0 0 1px var(--border-color, transparent);
-  color: var(--foreground-color);
+  --sui-background-color: hsl(from var(--sui-backdrop) h s l / var(--sui-opacity-high));
+  --sui-foreground-color: var(--sui-foreground-high);
+  --sui-hover-blend-color: light-dark(var(--sui-gray-500), var(--sui-gray-300));
+  background: var(--sui-background-color);
+  box-shadow: inset 0 0 0 1px var(--sui-border-color, transparent);
+  color: var(--sui-foreground-color);
   text-decoration: none;
-  transition: var(--hover-transition), transform 100ms linear;
+  transition: var(--sui-hover-transition), transform 100ms linear;
   appearance: none;
 }
 
 .sui-Button[aria-pressed="true"],
+.sui-Button[aria-expanded="true"],
 .sui-Button:hover {
   background: color-mix(
     in srgb,
-    var(--hover-blend-color) 25%,
-    var(--background-color)
+    var(--sui-hover-blend-color) 25%,
+    var(--sui-background-color)
   );
   color: color-mix(
     in srgb,
-    var(--foreground-high) 25%,
-    var(--foreground-color)
+    var(--sui-foreground-high) 25%,
+    var(--sui-foreground-color)
   );
 }
 
 .sui-Button:focus-visible {
-  outline: var(--focus-outline);
-  outline-offset: var(--focus-offset);
+  outline: var(--sui-focus-outline);
+  outline-offset: var(--sui-focus-offset);
 }
 
 .sui-Button:active {
@@ -49,50 +50,51 @@
   * Primary
   */
 .sui-button-level-primary {
-  --background-color: var(--background-high-emphasized);
-  --foreground-color: var(--foreground-low-emphasized);
-  --hover-blend-color: light-dark(var(--gray-50), var(--gray-600));
+  --sui-background-color: var(--sui-background-high-emphasized);
+  --sui-foreground-color: var(--sui-foreground-low-emphasized);
+  --sui-hover-blend-color: light-dark(var(--sui-gray-50), var(--sui-gray-600));
 }
 
 .sui-Button.sui-button-level-primary[aria-pressed="true"],
+.sui-Button.sui-button-level-primary[aria-expanded="true"],
 .sui-Button.sui-button-level-primary:hover {
-  color: var(--foreground-low-emphasized);
+  color: var(--sui-foreground-low-emphasized);
 }
 
 /* Primary critical */
 .sui-button-level-primary.sui-tone-critical {
-  --background-color: var(--background-low-emphasized);
-  --hover-blend-color: light-dark(var(--red-50), var(--red-700));
+  --sui-background-color: var(--sui-background-low-emphasized);
+  --sui-hover-blend-color: light-dark(var(--sui-red-50), var(--sui-red-700));
 }
 
 /**
   * Secondary
   */
 .sui-button-level-secondary {
-  --border-color: var(--separator-low)
+  --sui-border-color: var(--sui-separator-low)
 }
 
 /* Secondary critical */
 .sui-button-level-secondary.sui-tone-critical {
-  --background-color: var(--background-low);
-  --foreground-color: var(--foreground-low);
-  --hover-blend-color: light-dark(var(--red-400), var(--red-500));
+  --sui-background-color: var(--sui-background-low);
+  --sui-foreground-color: var(--sui-foreground-low);
+  --sui-hover-blend-color: light-dark(var(--sui-red-400), var(--sui-red-500));
 }
 
 /**
   * Tertiary critical
   */
 .sui-button-level-tertiary.sui-tone-critical {
-  --foreground-color: var(--foreground-low);
-  --hover-blend-color: light-dark(var(--red-400), var(--red-500));
+  --sui-foreground-color: var(--sui-foreground-low);
+  --sui-hover-blend-color: light-dark(var(--sui-red-400), var(--sui-red-500));
 }
 
 /**
   * Disabled
   */
 .sui-Button[class*='sui-tone']:disabled {
-  background-color: var(--inert-background);
-  color: var(--inert-foreground);
-  --border-color: transparent;
+  background-color: var(--sui-inert-background);
+  color: var(--sui-inert-foreground);
+  --sui-border-color: transparent;
   pointer-events: none;
 }

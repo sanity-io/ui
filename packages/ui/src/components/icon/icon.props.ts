@@ -7,13 +7,15 @@ import {ICON_SIZE, type IconSize} from '../../types/Icon'
 import type {PropDef} from '../../types/PropDef'
 import type {Responsive} from '../../types/Responsive'
 
+export type IconComponent = ComponentType<Omit<SVGProps<SVGSVGElement>, 'ref'>>
+
 /** @public */
 export interface IconProps
   extends ComponentProps<'svg'>, Pick<TypographyProps, 'muted'>, MarginProps, ToneProps {
   /**
    * The icon component to render.
    */
-  icon: ComponentType<SVGProps<SVGSVGElement>> | ReactElement<SVGProps<SVGSVGElement>>
+  icon: IconComponent | ReactElement<SVGProps<SVGSVGElement>>
   /**
    * Sets icon size.
    */

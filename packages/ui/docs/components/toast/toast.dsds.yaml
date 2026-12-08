@@ -1,0 +1,189 @@
+kind: component
+id: toast
+name: Toast
+description: Shows brief status messages about completed actions, warnings, or errors. Toasts appear one above another in the corner of the page, and close themselves unless they are told to stay open. There is no Toast component to import. Wrap your application in the Toaster component, and show toasts with useToast().push(). Toast is the name of the message, not an export.
+metadata:
+  tags:
+    - toast
+    - notification
+    - message
+    - feedback
+    - snackbar
+    - published
+    - error
+    - warning
+  status:
+    status: beta
+  group: component.disclosure
+sections:
+  - kind: guidelines
+    for: all
+    framing: when-to-use
+    title: When to use
+    items:
+      - level: should
+        statement: To confirm an action that completed in the background, for example 'Document published'.
+      - level: should
+        statement: To warn about a non-blocking issue. Use `tone="caution"`.
+      - level: should
+        statement: To report a non-critical error from an async task. Use `tone="critical"`.
+      - level: should-not
+        statement: For content or actions that require a user response. Use Dialog instead.
+        alternatives:
+          - to: dialog
+      - level: should-not
+        statement: For inline form errors. Show the error next to the input instead.
+      - level: should-not
+        statement: For successful actions that have perceptible feedback with less than a 3 second delay. Let the UI update provide the implicit feedback.
+      - level: should-not
+        statement: For persistent information. Use a Card with a tone instead.
+        alternatives:
+          - to: card
+  - kind: guidelines
+    for: all
+    framing: how-to-use
+    title: Content
+    items:
+      - level: must
+        statement: >-
+          Use `title` as the primary method of communication. Add a `description` when additional context or supporting text is required.
+      - refs:
+          - to: messaging#status-message-specificity
+            rel: same-as
+      - refs:
+          - to: messaging#status-message-past-tense
+            rel: same-as
+      - level: should
+        statement: Keep the message to one sentence.
+      - level: must
+        statement: >-
+          Put the state in the `title` in words. A Toast whose only signal is `tone` gives the state through color alone. Write "Upload failed. The file exceeds the size limit." Don't write "Error" or "Timed out" on its own.
+      - refs:
+          - to: shared-foundations#tone-paired-with-second-channel
+            rel: same-as
+      - refs:
+          - to: shared-foundations#tone-signals-state
+            rel: same-as
+  - kind: guidelines
+    for: agent
+    framing: how-to-use
+    title: Setup and usage
+    items:
+      - level: must
+        statement: >-
+          Import only `Toaster`, `useToast` and the `ToastTone` type from `@sanity/ui`. `Toast` is not exported, so `import { Toast }` fails. The Toast entry describes the message, and `Toaster` and `useToast` render and push it.
+      - level: must
+        statement: >-
+          Render one `Toaster` near the root of the app so it wraps every component that pushes a toast in it. `useToast()` throws when it is called outside a `Toaster`.
+      - level: must
+        statement: >-
+          Show a Toast with `useToast().push({...})`, which takes the same props as the Toast (`title`, `description`, `tone`, `icon`, `closable`, `duration`, `onClose`) and returns the toast's id. Don't render a `Toast` element yourself. It is internal and not exported.
+      - level: should
+        statement: >-
+          To update a toast that is already showing, call `push` again with its `id`. The update restarts the timer, and the toast moves to the end of the list.
+      - level: must-not
+        statement: Don't use `tone="suggest"` on a Toast. Toast accepts `default`, `neutral`, `positive`, `caution` and `critical`. For guidance, use `neutral`.
+      - level: must-not
+        statement: >-
+          Don't put a button, link or other control in a Toast. It renders the title, the description, and the close button, and has no slot for an action.
+      - level: must-not
+        statement: >-
+          Don't add a second live region for a Toast's message. The Toaster already announces each toast, so a copy in your own live region is read out twice.
+  - kind: guidelines
+    for: all
+    framing: how-to-use
+    title: Dismissal and timing
+    items:
+      - level: must
+        statement: >-
+          For any Toast that contains a critical message or notice, `duration` should be set to `Infinity` with `closable` on to ensure the message does not auto-hide.
+      - level: must
+        statement: >-
+          A Toast closes itself after `duration`, which defaults to 5000 ms. Use `duration: Infinity` and `closable` on for a failure the user has to act on, so the message doesn't disappear before they read it.
+      - level: should
+        statement: >-
+          Set a finite `duration` from the message length: 500 ms per word of the title and description, at least 5000 ms, and at most 10000 ms. A 12-word message stays for 6000 ms. A message that needs more than 10 seconds, about 20 words, is longer than a Toast can hold.
+      - level: should
+        statement: >-
+          Use `onClose` for cleanup, such as clearing a pending state. The Toaster removes the toast itself, so `onClose` doesn't need to. It runs when the user closes the toast and when its duration runs out.
+      - level: must
+        statement: >-
+          Don't show a Toast for every item in a batch. Show one Toast that summarizes the batch, such as '3 items deleted', so the stack doesn't fill the screen.
+  - kind: guidelines
+    for: all
+    title: Accessibility
+    tags: [accessibility]
+    items:
+      - level: should
+        statement: >-
+          Leave `closable` on, so a user can dismiss a Toast without waiting for its timer.
+      - level: should
+        statement: >-
+          Keep a Toast on screen long enough to read. The timer pauses while the pointer is over the Toaster or focus is inside it, so a user who reads slowly can keep a Toast open by hovering or focusing it (WCAG 2.2.1). Don't rely on a timer alone when the message needs a reply.
+      - level: must
+        statement: >-
+          Pick the tone for its announcement. `neutral`, `positive` and `default` are announced politely, after the current speech. `caution` and `critical` are announced at once as an alert, so use them only for a warning or failure the user must know about now.
+      - level: should
+        statement: >-
+          The Toaster doesn't move focus when a toast appears. When a toast closes while its close button has focus, focus returns to the element that had focus before the user entered the Toaster.
+  - kind: guidelines
+    for: agent
+    framing: how-to-use
+    title: Agent checks
+    items:
+      - level: should
+        statement: Use specific past-tense titles, such as '3 items deleted', instead of generic ones, such as 'Success'.
+      - level: must-not
+        statement: >-
+          Using vague titles like 'Success' or 'Error'. Instead: write the action and its result, such as 'Document published' or 'Upload failed. The file exceeds the size limit.'
+      - level: must-not
+        statement: 'Pushing a Toast for every item in a batch. Instead: push one Toast that summarizes the batch.'
+      - level: must-not
+        statement: 'Passing `tone="suggest"`. Toast does not accept it. Instead: use `neutral`.'
+  - kind: examples
+    for: agent
+    items:
+      - title: Confirm a background action
+        description: A Toaster near the root of the app, and a button that pushes a positive toast.
+        ref:
+          href: ./toast.example-1.tsx
+          rel: source
+      - title: Keep a failure open until the user closes it
+        description: 'A critical toast with `duration: Infinity`. It has no timer, and `closable` stays on.'
+        ref:
+          href: ./toast.example-2.tsx
+          rel: source
+alternatives:
+  - to: dialog
+  - to: popover
+  - to: card
+source:
+  - platform: react
+    href: packages/ui/src/components/toast/Toaster.tsx
+  - href: packages/ui/src/components/toast/toast.props.ts
+    note: The props a pushed toast takes
+imports:
+  - platform: react
+    code: import { Toaster, useToast } from '@sanity/ui'
+    package: '@sanity/ui'
+traits:
+  - traitType: variant
+    kind: enum
+    id: tone
+    description: Semantic color of the Toast, and how it is announced. Set it to signal a real state.
+    values:
+      - id: default
+        description: The default. No tone color. Announced politely.
+      - id: neutral
+        description: Gray. For a informational messaging that require more visual weight, such as prompting a person to perform an important update. Announced politely.
+      - id: positive
+        description: For a successful operation that has no noticeable UI update or takes longer than 3 seconds to complete. Announced politely.
+      - id: caution
+        description: For a warning about a non-blocking issue. Announced at once as an alert.
+      - id: critical
+        description: For an error or a failed action. Announced at once as an alert.
+  - traitType: variant
+    kind: boolean
+    id: closable
+    description: >-
+      Adds a close button that calls `onClose` and removes the toast. The close button is labelled `Dismiss: {title}`. On by default.

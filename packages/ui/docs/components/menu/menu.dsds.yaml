@@ -1,0 +1,127 @@
+kind: component
+id: menu
+name: Menu
+description: >-
+  A contextual menu. It opens a list of actions from a trigger the user just pressed.
+  Menu has five parts: Menu.Trigger, Menu.Content, Menu.Button, Menu.Submenu and Menu.Divider.
+metadata:
+  tags: [menu, contextual, dropdown, overflow, more options, actions, submenu]
+  status:
+    status: beta
+uses:
+  - to: menu-content
+  - to: menu-button
+  - to: menu-submenu
+sections:
+  - kind: guidelines
+    for: all
+    framing: when-to-use
+    title: When to use
+    items:
+      - level: should
+        statement: For a contextual menu of actions that opens from a trigger next to the content it acts on, such as a 'more options' button on a row.
+      - level: should
+        statement: For secondary actions on one item, such as Edit, Duplicate and Delete.
+      - level: should
+        statement: For a right-click menu on a surface, such as a file row or a canvas. Use Menu for it, so the menu keeps its menu roles and keyboard behaviour.
+      - level: should-not
+        statement: Outside a contextual menu. For page or sidebar navigation, use List.ItemButton inside a List.
+        alternatives:
+          - to: list-item-button
+      - level: should-not
+        statement: To choose one value that sets a form or view value. Use Select instead.
+        alternatives:
+          - to: select
+      - level: should-not
+        statement: For floating content that isn't a list of actions. Use Popover instead.
+        alternatives:
+          - to: popover
+  - kind: guidelines
+    for: agent
+    framing: when-to-use
+    title: When to use
+    items:
+      - level: must
+        statement: For a right-click menu, open Menu from a trigger element that the app places at the pointer, and open it from the contextmenu handler. Menu has no pointer-position prop, so the trigger is the only way it can anchor to the pointer.
+      - level: must-not
+        statement: Don't use Menu outside a contextual menu. Its items are not a navigation pattern, and its trigger must be the control that opened it.
+  - kind: guidelines
+    for: all
+    framing: how-to-use
+    items:
+      - level: must
+        statement: Put the opener in `Menu.Trigger` and the list of actions in `Menu.Content`. Write `<Menu><Menu.Trigger>…</Menu.Trigger><Menu.Content aria-label="…">…</Menu.Content></Menu>`.
+      - level: must
+        statement: Menu does not close on its own after an item is chosen, and it has no open or close prop. Close it in the item's handler with `hidePopover()` on a ref to `Menu.Content`, or by unmounting the Menu.
+      - level: must
+        statement: Put only Menu.Button, Menu.Submenu and Menu.Divider inside Menu.Content. Any other element breaks the ARIA tree.
+      - level: must-not
+        statement: Don't put a Button, Link or Text directly in Menu.Content. Use Menu.Button for each action, and Button or IconButton inside Menu.Trigger.
+      - level: should
+        statement: Use Menu.Divider to separate groups of actions, such as edit actions from destructive ones.
+      - level: must-not
+        statement: Don't nest Menu.Submenu more than two levels deep.
+  - kind: guidelines
+    for: all
+    framing: how-to-use
+    title: Import
+    items:
+      - level: must
+        statement: Import Menu and use its parts as properties — Menu.Trigger, Menu.Content, Menu.Button, Menu.Submenu and Menu.Divider. Write `import { Menu } from '@sanity/ui'`, then `<Menu.Button>`.
+      - level: must-not
+        statement: Don't import MenuButton, MenuContent, MenuSubmenu, MenuDivider or MenuItem. None of them is an export of @sanity/ui.
+  - kind: guidelines
+    for: agent
+    framing: how-to-use
+    title: Child parts
+    items:
+      - level: must
+        statement: Menu.Trigger wraps the control that opens the menu. Its child must render a `<button>` — typically Button or IconButton. Menu attaches menu keyboard behaviour and `aria-haspopup="menu"` through `Popover.Trigger`.
+      - level: must
+        statement: Menu has subcomponent entries for `menu-content`, `menu-button` and `menu-submenu`. Read each one's entry in `docs/components/` before you write it. Menu.Divider wraps Divider and takes its props except `margin`, so read the `divider` entry for them.
+      - level: must-not
+        statement: Don't write a subcomponent's props from memory or from this entry. This entry does not list them. Each subcomponent entry states which props it takes, and its props table may be empty; the statements in that entry are the source of truth.
+      - level: must-not
+        statement: Don't mirror focus-on-open logic from generic Popover docs. Menu moves focus to the first `menuitem` when it opens from the keyboard, and focuses the menu surface on click-open until the user moves with the arrow keys.
+  - kind: guidelines
+    for: all
+    title: Accessibility
+    tags: [accessibility]
+    items:
+      - level: should
+        statement: Use Menu.Trigger, Menu.Content, Menu.Button and Menu.Submenu together. They set the menu and menuitem roles and the keyboard focus that the pattern needs.
+      - level: should
+        statement: 'Expect this keyboard behaviour without adding any. On the trigger, Enter, Space and ArrowDown open the menu and focus the first item, and ArrowUp opens it and focuses the last. A click opens it and focuses the menu surface, not an item. Inside the menu, ArrowUp and ArrowDown move between items and wrap at the ends, and Home and End jump to the first and last. Items are not in the Tab order. Tab closes the menu, and any menu it is nested in. Escape and an outside click close it through the browser.'
+alternatives:
+  - to: popover
+  - to: select
+  - to: list-item-button
+refs:
+  - to: menu-content
+    rel: relates-to
+    note: The list that holds the menu's items.
+  - to: menu-button
+    rel: relates-to
+    note: One action in the menu.
+  - to: menu-submenu
+    rel: relates-to
+    note: A nested menu, opened from one item.
+  - to: popover
+    rel: relates-to
+    note: The floating surface Menu is built on.
+  - to: divider
+    rel: relates-to
+    note: The separator Menu.Divider renders.
+
+source:
+  - platform: react
+    href: packages/ui/src/components/menu/Menu.tsx
+imports:
+  - platform: react
+    code: import { Menu } from '@sanity/ui'
+    package: '@sanity/ui'
+$extensions:
+  com.sanity.ui:
+    implementationStatus:
+      context: Implementation status. Lets a tool tell a component that is coming from one that does not exist, without parsing the status note.
+      implemented: true
