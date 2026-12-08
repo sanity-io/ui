@@ -227,7 +227,7 @@ traits:
   - traitType: state
     kind: boolean
     id: focused
-    description: 'Design-system focus ring on :focus-visible: outline --focus-outline with offset --focus-offset.'
+    description: 'Displays a focus ring.'
   - traitType: state
     kind: boolean
     id: disabled

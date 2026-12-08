@@ -60,6 +60,9 @@ shared:
           - id: layout-primitive-no-text-styles
             level: should
             statement: Box, Container, Flex and Grid set no text styles. They set no font size, line height, weight or color, and take no inline text styles. Use Text or Heading for text.
+          - id: reset-scoped-to-sui-trees
+            level: should
+            statement: Sanity UI's reset reaches only elements inside a `sui-` class. Box sizing, margins, padding, font family and font smoothing apply inside `sui-` trees and nowhere else, so set them yourself on any element outside one. The `color-scheme` set on `:root` still applies to the whole page.
       - kind: guidelines
         for: agent
         framing: how-to-use

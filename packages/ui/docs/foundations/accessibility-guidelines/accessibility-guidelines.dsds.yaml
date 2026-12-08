@@ -146,13 +146,7 @@ sections:
     items:
       - id: respect-reduced-motion
         level: must
-        statement: Provide a reduced-motion alternative for every non-essential animation. Check `prefers-reduced-motion` and remove movement (translate, scale, rotate) — don't just slow it down. When uncertain whether motion is essential, treat it as non-essential. An instant state change is the safest fallback; a short opacity fade is acceptable where it aids comprehension.
-      - id: reduced-motion-v5-reset
-        level: must
-        statement: "v5's reduced-motion CSS reset stops all animations, including essential ones like Spinner's rotation. Any loading or live state that communicates through movement must also use text or an `aria-live` announcement — motion alone cannot carry the message."
-      - id: reduced-motion-state-distinction
-        level: must
-        statement: Before and after states must stay visually distinct under reduced motion. Pair every animated state change with a persistent change in shape, color, text, icon, or position that remains after the motion ends. Spec the reduced variant next to the full-motion transition.
+        statement: Provide a reduced-motion alternative for every non-essential animation. Check `prefers-reduced-motion` and remove movement (translate, scale, rotate) — don't just slow it down. When uncertain whether motion is essential, treat it as non-essential. An instant state change is the safest fallback; a short opacity fade is acceptable where it aids comprehension. Inside a `sui-` component tree, Sanity UI's reset already stops every animation under reduced motion, including essential ones such as Spinner's rotation. Outside a `sui-` tree, write the alternative yourself.
       - id: pause-looping-motion
         level: must
         statement: No autoplaying or looping motion without a pause or stop control. Continuous, non-interaction motion (carousels, animated backgrounds, looping video) needs an accessible way to stop it. The pause or stop control meets the 24 by 24 CSS px target size.
@@ -163,7 +157,7 @@ sections:
             role: WCAG 2.5.8 Target Size (Minimum) (AA)
       - id: motion-not-only-channel
         level: must-not
-        statement: Motion must not be the only channel for a state change. A state change that rides on movement alone disappears under reduced motion. Pair it with a persistent change in shape, color, text, icon, or position that remains after the motion ends. The change must also reach assistive technology, through a moved focus or an `aria-live` announcement, not motion alone.
+        statement: Motion must not be the only channel for a state change. A state change that rides on movement alone disappears under reduced motion. Pair it with a persistent change in shape, color, text, icon, or position that remains after the motion ends. Spec the reduced variant next to the full-motion transition. The change must also reach assistive technology, through a moved focus or an `aria-live` announcement, not motion alone.
       - id: no-flashing
         level: must-not
         statement: No content flashes more than three times per second. This applies to any rapid change in brightness or color, including pulsing attention cues and loading shimmers (this is a seizure risk, not a preference).
@@ -392,7 +386,7 @@ sections:
     for: all
     items:
       - title: Motion (1 of 2)
-        description: "Reduced motion resolves in v5's global reset, not per component. Under `prefers-reduced-motion: reduce`, the reset shortens every CSS animation and transition to `0.01ms` and limits every animation to one iteration, so component authors get correct behavior for free. That also stops looping animations such as Spinner's rotation. Respect the preference in JS-driven animation as well, since the CSS query does not cover `requestAnimationFrame` or WAAPI work."
+        description: "Inside a `sui-` component tree, Sanity UI's reset applies under `prefers-reduced-motion: reduce`. It shortens every CSS animation and transition to `0.01ms` and limits every animation to one iteration, so component authors get correct behavior for free. That also stops looping animations such as Spinner's rotation. Outside a `sui-` tree, the reset does not apply, so write the rule yourself, as this `.panel` does. Respect the preference in JS-driven animation as well, since the CSS query does not cover `requestAnimationFrame` or WAAPI work."
         ref:
           href: ./accessibility-guidelines.example-1.css
           rel: source

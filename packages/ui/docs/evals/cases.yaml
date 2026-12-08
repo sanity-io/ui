@@ -1240,7 +1240,7 @@ cases:
                 <tbody>
                   {rows.map((r) => (
                     <tr key={r.id}>
-                      <td style={{ padding: 'var(--space-3)', borderTop: '1px solid var(--separator-low)' }}>
+                      <td style={{ padding: 'var(--sui-space-3)', borderTop: '1px solid var(--sui-separator-low)' }}>
                         <Text size={1}>{r.title}</Text>
                       </td>
                     </tr>

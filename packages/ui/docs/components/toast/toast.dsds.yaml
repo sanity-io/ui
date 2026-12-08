@@ -178,15 +178,15 @@ traits:
     description: Semantic color of the Toast, and how it is announced. Set it to signal a real state.
     values:
       - id: default
-        description: The default. No tone color. Announced politely.
+        description: For low-criticality informational messaging, such as informing a person about an optional update. Announced politely.
       - id: neutral
-        description: Gray. For a informational messaging that require more visual weight, such as prompting a person to perform an important update. Announced politely.
+        description: For a informational messaging that requires more visual weight, such as prompting a person to perform an important update. Announced politely.
       - id: positive
         description: For a successful operation that has no noticeable UI update or takes longer than 3 seconds to complete. Announced politely.
       - id: caution
-        description: For a warning about a non-blocking issue. Announced at once as an alert.
+        description: For a warning about a non-blocking issue. Announced instantly as an alert.
       - id: critical
-        description: For an error or a failed action. Announced at once as an alert.
+        description: For an error or a failed action. Announced instantly as an alert.
   - traitType: variant
     kind: boolean
     id: closable

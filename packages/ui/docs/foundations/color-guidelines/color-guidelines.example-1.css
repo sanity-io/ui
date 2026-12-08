@@ -2,4 +2,4 @@
 background: var(--card-bg-color, #fff);
 
 /* ✓ resolves per scheme */
-background: var(--background-high);
+background: var(--sui-background-high);
