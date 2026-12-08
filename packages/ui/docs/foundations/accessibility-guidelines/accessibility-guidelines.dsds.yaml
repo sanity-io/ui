@@ -82,7 +82,7 @@ sections:
           - href: https://www.w3.org/WAI/WCAG22/Understanding/name-role-value.html
             role: WCAG 4.1.2 Name, Role, Value (A)
       - level: must
-        statement: A purely decorative graphic still needs a text alternative. An empty alternative is valid, a missing one is not. Mark decorative avatars, illustrations, and status graphics with `role="presentation"` or `alt=""`.
+        statement: Purely decorative graphics (those which don't add information to the content of a page) should be marked up with empty `alt` attributes (`alt=""`) so that assistive technologies don't announce the image to users. The WAI-ARIA `role="presentation"` attribute can be used instead, but is less reliable than empty `alt` attributes.
         evidence:
           - href: https://www.w3.org/WAI/WCAG22/Understanding/non-text-content.html
             role: WCAG 1.1.1 Non-text Content (A)
