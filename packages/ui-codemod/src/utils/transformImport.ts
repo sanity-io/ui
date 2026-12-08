@@ -47,7 +47,14 @@ export function transformImport(
 
     path.node.specifiers = restSpecs
     const clonedImportSpecifiers = getClonedImportSpecifiers(j, componentSpecs)
-    path.insertAfter(j.importDeclaration(clonedImportSpecifiers, j.stringLiteral(toPackage)))
+    const declaration = j.importDeclaration(clonedImportSpecifiers, j.stringLiteral(toPackage))
+
+    // Keep `import type` when only some specifiers move
+    if (isTypeOnlyImport(node)) {
+      declaration.importKind = 'type'
+    }
+
+    path.insertAfter(declaration)
     hasChanges = true
   })
 
