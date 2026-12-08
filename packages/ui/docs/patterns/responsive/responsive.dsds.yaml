@@ -25,7 +25,7 @@ sections:
         statement: >-
           Tooltip and Popover render in the browser's top layer, so a scrollable or `overflow: hidden` ancestor does not clip them. Set `portal` on Tooltip or on `Popover.Content` only when an ancestor with `transform`, `filter` or `contain` breaks their positioning.
       - level: must
-        statement: Use `minHeight="100vh"` on the outermost layout container, not `height="100vh"`. `height` clips content that is taller than the viewport.
+        statement: Use `minHeight="100dvh"` on the outermost layout container, not `height="100vh"` or `height="100dvh"`. `height` clips content that is taller than the viewport.
       - level: should
         statement: Use `maxWidth` instead of `width` for sidebars, so the element can collapse responsively.
 

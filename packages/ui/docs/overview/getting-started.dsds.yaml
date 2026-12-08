@@ -549,8 +549,8 @@ sections:
           | `style={{ gap: '8px' }}` | `gap={2}` (on Flex or Grid) |
           | `style={{ width: '260px' }}` | `width="260px"` |
           | `style={{ minWidth: '0' }}` | `minWidth="0"` |
-          | `style={{ height: '100vh' }}` | `height="100vh"` |
-          | `style={{ minHeight: '100vh' }}` | `minHeight="100vh"` |
+          | `style={{ height: '100vh' }}` | `height="100dvh"` |
+          | `style={{ minHeight: '100vh' }}` | `minHeight="100dvh"` |
           | `style={{ overflow: 'hidden' }}` | `overflow="hidden"` |
           | `style={{ overflowY: 'auto' }}` | `overflowY="auto"` |
           | `style={{ flexGrow: 1 }}` | `flexGrow={1}` |

@@ -48,7 +48,7 @@ export function AppShell({
   )
 
   return (
-    <Flex minHeight="100vh">
+    <Flex minHeight="100dvh">
       {isDesktop && (
         <Flex
           flexDirection="column"

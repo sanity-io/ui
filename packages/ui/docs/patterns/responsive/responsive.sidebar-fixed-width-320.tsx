@@ -15,7 +15,7 @@ export function Wrong1() {
 // ✗ ALSO FAILS — flexWrap is set, but the wrap never triggers at 375px
 export function Wrong2() {
   return (
-    <Flex flexWrap="wrap" minHeight="100vh">
+    <Flex flexWrap="wrap" minHeight="100dvh">
       <Box width="260px">Sidebar</Box>
       <Box flexGrow={1} minWidth="0">
         Content
@@ -27,7 +27,7 @@ export function Wrong2() {
 // ✓ PASSES — both children claim a full row at narrow widths; sidebar takes 260px from 900px up
 export function Correct() {
   return (
-    <Flex flexWrap="wrap" minHeight="100vh">
+    <Flex flexWrap="wrap" minHeight="100dvh">
       <Box flexBasis={['100%', '100%', '100%', '260px']} flexShrink={0}>
         Sidebar
       </Box>

@@ -214,7 +214,7 @@ $extensions:
 
         - **`display` no longer accepts `'flex'` or `'grid'`.** Any `<Box display="flex">` or `<Box display="grid">` silently renders as `display: block`. Replace with `<Flex>` or `<Grid>`.
         - **`flex` prop removed.** `<Box flex={1}>` does nothing. Replace with `<Box flexGrow={1}>`. For the full shorthand, split into `flexGrow`, `flexShrink`, and `flexBasis`.
-        - **`height` named values removed.** `height="fill"` and `height="stretch"` are no longer valid. Use `height="100%"` or `height="100vh"` instead.
+        - **`height` named values removed.** `height="fill"` and `height="stretch"` are no longer valid. Use `height="100%"` or `height="100dvh"` instead.
         - **`sizing` prop removed.** `<Box sizing="border">` does nothing. Use `style={{ boxSizing: 'border-box' }}` if needed.
         - **Grid child props renamed.** `column`, `columnStart`, `columnEnd`, `row`, `rowStart`, `rowEnd` no longer work. Use `gridColumn`, `gridColumnStart`, `gridColumnEnd`, `gridRow`, `gridRowStart`, `gridRowEnd`.
         - **`margin` no longer defaults to `0`.** v3 Box defaulted `margin` to `0`. The new Box has no margin default. If your layout relied on the implicit zero margin, add `margin={0}` directly.

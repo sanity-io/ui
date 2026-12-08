@@ -8,7 +8,7 @@ export default function App() {
   const [sidebarOpen, setSidebarOpen] = useState(true)
 
   return (
-    <Flex flexWrap="wrap" minHeight="100vh">
+    <Flex flexWrap="wrap" minHeight="100dvh">
       <SkipToContent href="#main-content" label="Skip to content" />
       {sidebarOpen && (
         <Box
