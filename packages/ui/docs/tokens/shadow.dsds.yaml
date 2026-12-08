@@ -10,8 +10,7 @@ entries:
         status: stable
       group: shadow
     source:
-      href: ./dtcg/json/shadow.tokens.json#shadow-0
-    tokenType: shadow
+      href: https://github.com/sanity-labs/design-tokens/blob/v0.0.2-alpha.6/dist/json/shadow.tokens.json#shadow-0
   - kind: token
     id: shadow-1
     name: shadow-1
@@ -21,8 +20,7 @@ entries:
         status: stable
       group: shadow
     source:
-      href: ./dtcg/json/shadow.tokens.json#shadow-1
-    tokenType: shadow
+      href: https://github.com/sanity-labs/design-tokens/blob/v0.0.2-alpha.6/dist/json/shadow.tokens.json#shadow-1
   - kind: token
     id: shadow-2
     name: shadow-2
@@ -32,8 +30,7 @@ entries:
         status: stable
       group: shadow
     source:
-      href: ./dtcg/json/shadow.tokens.json#shadow-2
-    tokenType: shadow
+      href: https://github.com/sanity-labs/design-tokens/blob/v0.0.2-alpha.6/dist/json/shadow.tokens.json#shadow-2
   - kind: token
     id: shadow-3
     name: shadow-3
@@ -43,8 +40,7 @@ entries:
         status: stable
       group: shadow
     source:
-      href: ./dtcg/json/shadow.tokens.json#shadow-3
-    tokenType: shadow
+      href: https://github.com/sanity-labs/design-tokens/blob/v0.0.2-alpha.6/dist/json/shadow.tokens.json#shadow-3
   - kind: token
     id: shadow-4
     name: shadow-4
@@ -54,8 +50,7 @@ entries:
         status: stable
       group: shadow
     source:
-      href: ./dtcg/json/shadow.tokens.json#shadow-4
-    tokenType: shadow
+      href: https://github.com/sanity-labs/design-tokens/blob/v0.0.2-alpha.6/dist/json/shadow.tokens.json#shadow-4
   - kind: token
     id: shadow-5
     name: shadow-5
@@ -65,8 +60,7 @@ entries:
         status: stable
       group: shadow
     source:
-      href: ./dtcg/json/shadow.tokens.json#shadow-5
-    tokenType: shadow
+      href: https://github.com/sanity-labs/design-tokens/blob/v0.0.2-alpha.6/dist/json/shadow.tokens.json#shadow-5
   - kind: entry
     id: shadow
     name: Shadow scale
@@ -120,6 +114,6 @@ entries:
           - title: Intent
             body: Choose a shadow level by the surface's role and stacking order. Pair elevation with a tonal or border difference.
     refs:
-      - href: ./dtcg/json/shadow.tokens.json
+      - href: https://github.com/sanity-labs/design-tokens/blob/v0.0.2-alpha.6/dist/json/shadow.tokens.json
         rel: source
         role: DTCG source

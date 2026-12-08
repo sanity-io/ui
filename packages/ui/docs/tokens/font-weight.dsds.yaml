@@ -10,8 +10,7 @@ entries:
         status: stable
       group: font-weight
     source:
-      href: ./dtcg/json/fontWeight.tokens.json#regular
-    tokenType: fontWeight
+      href: https://github.com/sanity-labs/design-tokens/blob/v0.0.2-alpha.12/dist/json/fontWeight.tokens.json#regular
   - kind: token
     id: medium
     name: medium
@@ -21,8 +20,7 @@ entries:
         status: stable
       group: font-weight
     source:
-      href: ./dtcg/json/fontWeight.tokens.json#medium
-    tokenType: fontWeight
+      href: https://github.com/sanity-labs/design-tokens/blob/v0.0.2-alpha.12/dist/json/fontWeight.tokens.json#medium
   - kind: token
     id: semibold
     name: semibold
@@ -32,8 +30,7 @@ entries:
         status: stable
       group: font-weight
     source:
-      href: ./dtcg/json/fontWeight.tokens.json#semibold
-    tokenType: fontWeight
+      href: https://github.com/sanity-labs/design-tokens/blob/v0.0.2-alpha.12/dist/json/fontWeight.tokens.json#semibold
   - kind: token
     id: bold
     name: bold
@@ -43,8 +40,7 @@ entries:
         status: stable
       group: font-weight
     source:
-      href: ./dtcg/json/fontWeight.tokens.json#bold
-    tokenType: fontWeight
+      href: https://github.com/sanity-labs/design-tokens/blob/v0.0.2-alpha.12/dist/json/fontWeight.tokens.json#bold
   - kind: entry
     id: font-weight
     name: Font weights
@@ -98,6 +94,6 @@ entries:
           - title: Intent
             body: Choose a weight by role. Lean on weight and space for hierarchy before adding a size or color.
     refs:
-      - href: ./dtcg/json/fontWeight.tokens.json
+      - href: https://github.com/sanity-labs/design-tokens/blob/v0.0.2-alpha.12/dist/json/fontWeight.tokens.json
         rel: source
         role: DTCG source

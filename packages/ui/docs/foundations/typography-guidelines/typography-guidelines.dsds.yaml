@@ -213,8 +213,6 @@ sections:
           | `code-0`–`code-4` | `Code` 0–4 | 1.5× |
           | `heading-0`–`heading-5` | `Heading` 0–5 | 1.25× |
           | `eyebrow-0`–`eyebrow-4` | `Eyebrow` 0–4 | 1.15× |
-
-          The values come from `tokens/dtcg/json/typography.tokens.json`.
       - title: Alignment
         body: |-
           Start-align body text by default. Left-aligned text in left-to-right scripts gives the eye a consistent return edge and supports readers with dyslexia.

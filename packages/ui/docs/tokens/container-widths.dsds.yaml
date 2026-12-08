@@ -10,8 +10,7 @@ entries:
         status: stable
       group: container-widths
     source:
-      href: ./dtcg/json/container.tokens.json#container-0
-    tokenType: dimension
+      href: https://github.com/sanity-labs/design-tokens/blob/v0.0.2-alpha.12/dist/json/container.tokens.json#container-0
   - kind: token
     id: container-1
     name: container-1
@@ -21,8 +20,7 @@ entries:
         status: stable
       group: container-widths
     source:
-      href: ./dtcg/json/container.tokens.json#container-1
-    tokenType: dimension
+      href: https://github.com/sanity-labs/design-tokens/blob/v0.0.2-alpha.12/dist/json/container.tokens.json#container-1
   - kind: token
     id: container-2
     name: container-2
@@ -32,8 +30,7 @@ entries:
         status: stable
       group: container-widths
     source:
-      href: ./dtcg/json/container.tokens.json#container-2
-    tokenType: dimension
+      href: https://github.com/sanity-labs/design-tokens/blob/v0.0.2-alpha.12/dist/json/container.tokens.json#container-2
   - kind: token
     id: container-3
     name: container-3
@@ -43,8 +40,7 @@ entries:
         status: stable
       group: container-widths
     source:
-      href: ./dtcg/json/container.tokens.json#container-3
-    tokenType: dimension
+      href: https://github.com/sanity-labs/design-tokens/blob/v0.0.2-alpha.12/dist/json/container.tokens.json#container-3
   - kind: token
     id: container-4
     name: container-4
@@ -54,8 +50,7 @@ entries:
         status: stable
       group: container-widths
     source:
-      href: ./dtcg/json/container.tokens.json#container-4
-    tokenType: dimension
+      href: https://github.com/sanity-labs/design-tokens/blob/v0.0.2-alpha.12/dist/json/container.tokens.json#container-4
   - kind: token
     id: container-5
     name: container-5
@@ -65,8 +60,7 @@ entries:
         status: stable
       group: container-widths
     source:
-      href: ./dtcg/json/container.tokens.json#container-5
-    tokenType: dimension
+      href: https://github.com/sanity-labs/design-tokens/blob/v0.0.2-alpha.12/dist/json/container.tokens.json#container-5
   - kind: entry
     id: container-widths
     name: Container widths
@@ -112,7 +106,7 @@ entries:
               | `4` | `container-4` | Extra-large layouts |
               | `5` | `container-5` | Full-width layouts |
 
-              The widths live in `docs/tokens/dtcg/json/container.tokens.json`.
+              The widths live in `https://github.com/sanity-labs/design-tokens/blob/v0.0.2-alpha.12/dist/json/container.tokens.json`.
 
               These cap the content's width. They are not viewport breakpoints. For viewport breakpoints and the responsive-array syntax, see the Responsive pattern.
           - title: Related
@@ -126,6 +120,6 @@ entries:
           - title: Intent
             body: Cap content width with a Container step. Use `container-1` for readable text columns.
     refs:
-      - href: ./dtcg/json/container.tokens.json
+      - href: https://github.com/sanity-labs/design-tokens/blob/v0.0.2-alpha.12/dist/json/container.tokens.json
         rel: source
         role: DTCG source
