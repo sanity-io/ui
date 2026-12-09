@@ -51,10 +51,11 @@ function ListItem({className, ...rest}: ListItemProps) {
 
 function ListItemButton<T extends ElementType = 'button'>({
   density = 'regular',
+  tone = 'neutral',
   ...props
 }: ListItemButtonProps<T>) {
   const {as, children, className, style, text, subtext, end, start, current, ...rest} = getProps(
-    {density, ...props},
+    {density, tone, ...props},
     listButtonProps,
   )
   const Component = as || 'button'
@@ -64,7 +65,7 @@ function ListItemButton<T extends ElementType = 'button'>({
       as={Component}
       className={clsx(
         listButtonClassName,
-        'sui-width-full sui-display-flex sui-align-items-center sui-radius2',
+        'sui-display-flex sui-align-items-center sui-radius2',
         className,
       )}
       style={style}

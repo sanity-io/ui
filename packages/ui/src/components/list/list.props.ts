@@ -3,7 +3,7 @@ import type {ComponentProps, ReactNode, ElementType} from 'react'
 import {type GapProps, gapProps} from '../../props/gap'
 import {heightProps} from '../../props/height'
 import {paddingProps} from '../../props/padding'
-import {BUTTON_DENSITY, type ButtonDensity} from '../../types/Button'
+import {BUTTON_DENSITY, BUTTON_TONE, type ButtonDensity, type ButtonTone} from '../../types/Button'
 import type {InteractiveAs} from '../../types/Interactive'
 import type {ListTag} from '../../types/List'
 import type {Polymorphic} from '../../types/Polymorphic'
@@ -63,6 +63,10 @@ export type ListItemButtonProps<T extends ElementType = 'button'> = Polymorphic<
      * Text below the title.
      */
     subtext?: ReactNode
+    /**
+     * Sets Button's semantic meaning and related color.
+     */
+    tone?: ButtonTone
   }
 >
 
@@ -111,6 +115,11 @@ export const listButtonProps: Record<string, PropDef> = {
   },
   subtext: {
     type: 'string',
+  },
+  tone: {
+    type: 'union',
+    className: 'tone',
+    values: BUTTON_TONE,
   },
 }
 
