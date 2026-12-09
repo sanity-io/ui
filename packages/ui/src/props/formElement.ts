@@ -6,7 +6,6 @@ import {
 import type {PropDef} from '../types/PropDef'
 import type {Responsive} from '../types/Responsive'
 import {paddingProps} from './padding'
-import {typographyProps} from './typography'
 
 /** @public */
 export type FormElementDensityProps = {
