@@ -96,7 +96,7 @@ export const WithButtons: Story = {
             end={<Icon size={1} icon={EditIcon} />}
             text="Fourth Item Title"
             subtext="Fourth item subtitle"
-            tone="critical"
+            current
           />
         </List.Item>
 
@@ -106,7 +106,7 @@ export const WithButtons: Story = {
             end={<Icon size={1} icon={EditIcon} />}
             text="Fifth Item Title"
             subtext="Fifth item subtitle"
-            current
+            tone="critical"
           />
         </List.Item>
       </List>
