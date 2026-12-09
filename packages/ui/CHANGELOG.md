@@ -1,5 +1,19 @@
 # @sanity/ui
 
+## 5.0.0-alpha.32
+
+### Major Changes
+
+- 2e70b25: Updated documentation to simplify foundational docs
+
+### Patch Changes
+
+- 0a62532: moves license from ISC to MIT
+- cab0a95: enabled discretionary ligatures and stylistic set 2 for Inter
+- 541d040: fix: pick pressed prop for IconButton types
+- 8ba9a67: add tone to list and menu buttons, active styling to menu button
+- 69bc782: shift form element font size with density
+
 ## 5.0.0-alpha.31
 
 ### Patch Changes
