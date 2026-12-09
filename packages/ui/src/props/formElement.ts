@@ -34,7 +34,7 @@ export const formElementDensityProps: Record<string, PropDef> = {
           loose: 2,
         },
       },
-      size: {
+      fontSize: {
         propDef: {
           type: 'union',
           className: 'form-element-text',
