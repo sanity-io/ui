@@ -1,5 +1,11 @@
 # @sanity/ui
 
+## 5.0.0-alpha.33
+
+### Patch Changes
+
+- 6f06b7a: fix docs that don't meet dsds spec
+
 ## 5.0.0-alpha.32
 
 ### Major Changes
