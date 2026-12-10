@@ -261,6 +261,9 @@ refs:
   - href: ./foundations/content-guidelines/content-guidelines.dsds.yaml
     rel: file
     role: Content guidelines
+  - href: ./foundations/elevation-guidelines/elevation-guidelines.dsds.yaml
+    rel: file
+    role: Elevation guidelines
   - href: ./foundations/semantics/semantics.dsds.yaml
     rel: file
     role: Semantics
