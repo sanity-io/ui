@@ -1222,3 +1222,514 @@ entries:
           - react
           - svg
         license: MIT
+refs:
+  - href: ./icons/icon-access-denied.dsds.yaml
+    rel: file
+    role: AccessDeniedIcon
+  - href: ./icons/icon-activity.dsds.yaml
+    rel: file
+    role: ActivityIcon
+  - href: ./icons/icon-add-comment.dsds.yaml
+    rel: file
+    role: AddCommentIcon
+  - href: ./icons/icon-add-document.dsds.yaml
+    rel: file
+    role: AddDocumentIcon
+  - href: ./icons/icon-add-user.dsds.yaml
+    rel: file
+    role: AddUserIcon
+  - href: ./icons/icon-add.dsds.yaml
+    rel: file
+    role: AddIcon
+  - href: ./icons/icon-archive.dsds.yaml
+    rel: file
+    role: ArchiveIcon
+  - href: ./icons/icon-arrow-down.dsds.yaml
+    rel: file
+    role: ArrowDownIcon
+  - href: ./icons/icon-arrow-left.dsds.yaml
+    rel: file
+    role: ArrowLeftIcon
+  - href: ./icons/icon-arrow-right.dsds.yaml
+    rel: file
+    role: ArrowRightIcon
+  - href: ./icons/icon-arrow-top-right.dsds.yaml
+    rel: file
+    role: ArrowTopRightIcon
+  - href: ./icons/icon-arrow-up.dsds.yaml
+    rel: file
+    role: ArrowUpIcon
+  - href: ./icons/icon-bar-chart.dsds.yaml
+    rel: file
+    role: BarChartIcon
+  - href: ./icons/icon-bell.dsds.yaml
+    rel: file
+    role: BellIcon
+  - href: ./icons/icon-bill.dsds.yaml
+    rel: file
+    role: BillIcon
+  - href: ./icons/icon-binary-document.dsds.yaml
+    rel: file
+    role: BinaryDocumentIcon
+  - href: ./icons/icon-block-content.dsds.yaml
+    rel: file
+    role: BlockContentIcon
+  - href: ./icons/icon-block-element.dsds.yaml
+    rel: file
+    role: BlockElementIcon
+  - href: ./icons/icon-blockquote.dsds.yaml
+    rel: file
+    role: BlockquoteIcon
+  - href: ./icons/icon-bold.dsds.yaml
+    rel: file
+    role: BoldIcon
+  - href: ./icons/icon-book.dsds.yaml
+    rel: file
+    role: BookIcon
+  - href: ./icons/icon-bug.dsds.yaml
+    rel: file
+    role: BugIcon
+  - href: ./icons/icon-bulb-outline.dsds.yaml
+    rel: file
+    role: BulbOutlineIcon
+  - href: ./icons/icon-calendar.dsds.yaml
+    rel: file
+    role: CalendarIcon
+  - href: ./icons/icon-chart-upward.dsds.yaml
+    rel: file
+    role: ChartUpwardIcon
+  - href: ./icons/icon-checkmark-circle.dsds.yaml
+    rel: file
+    role: CheckmarkCircleIcon
+  - href: ./icons/icon-checkmark.dsds.yaml
+    rel: file
+    role: CheckmarkIcon
+  - href: ./icons/icon-chevron-down.dsds.yaml
+    rel: file
+    role: ChevronDownIcon
+  - href: ./icons/icon-chevron-left.dsds.yaml
+    rel: file
+    role: ChevronLeftIcon
+  - href: ./icons/icon-chevron-right.dsds.yaml
+    rel: file
+    role: ChevronRightIcon
+  - href: ./icons/icon-chevron-up.dsds.yaml
+    rel: file
+    role: ChevronUpIcon
+  - href: ./icons/icon-circle.dsds.yaml
+    rel: file
+    role: CircleIcon
+  - href: ./icons/icon-clipboard-image.dsds.yaml
+    rel: file
+    role: ClipboardImageIcon
+  - href: ./icons/icon-clipboard.dsds.yaml
+    rel: file
+    role: ClipboardIcon
+  - href: ./icons/icon-clock.dsds.yaml
+    rel: file
+    role: ClockIcon
+  - href: ./icons/icon-close.dsds.yaml
+    rel: file
+    role: CloseIcon
+  - href: ./icons/icon-code-block.dsds.yaml
+    rel: file
+    role: CodeBlockIcon
+  - href: ./icons/icon-code.dsds.yaml
+    rel: file
+    role: CodeIcon
+  - href: ./icons/icon-cog.dsds.yaml
+    rel: file
+    role: CogIcon
+  - href: ./icons/icon-collapse.dsds.yaml
+    rel: file
+    role: CollapseIcon
+  - href: ./icons/icon-color-wheel.dsds.yaml
+    rel: file
+    role: ColorWheelIcon
+  - href: ./icons/icon-comment.dsds.yaml
+    rel: file
+    role: CommentIcon
+  - href: ./icons/icon-compose-sparkles.dsds.yaml
+    rel: file
+    role: ComposeSparklesIcon
+  - href: ./icons/icon-compose.dsds.yaml
+    rel: file
+    role: ComposeIcon
+  - href: ./icons/icon-controls.dsds.yaml
+    rel: file
+    role: ControlsIcon
+  - href: ./icons/icon-copy.dsds.yaml
+    rel: file
+    role: CopyIcon
+  - href: ./icons/icon-crop.dsds.yaml
+    rel: file
+    role: CropIcon
+  - href: ./icons/icon-cube.dsds.yaml
+    rel: file
+    role: CubeIcon
+  - href: ./icons/icon-dashboard.dsds.yaml
+    rel: file
+    role: DashboardIcon
+  - href: ./icons/icon-database.dsds.yaml
+    rel: file
+    role: DatabaseIcon
+  - href: ./icons/icon-desktop.dsds.yaml
+    rel: file
+    role: DesktopIcon
+  - href: ./icons/icon-document-pdf.dsds.yaml
+    rel: file
+    role: DocumentPdfIcon
+  - href: ./icons/icon-document-remove.dsds.yaml
+    rel: file
+    role: DocumentRemoveIcon
+  - href: ./icons/icon-document-sheet.dsds.yaml
+    rel: file
+    role: DocumentSheetIcon
+  - href: ./icons/icon-document-text.dsds.yaml
+    rel: file
+    role: DocumentTextIcon
+  - href: ./icons/icon-document-video.dsds.yaml
+    rel: file
+    role: DocumentVideoIcon
+  - href: ./icons/icon-document-word.dsds.yaml
+    rel: file
+    role: DocumentWordIcon
+  - href: ./icons/icon-document-zip.dsds.yaml
+    rel: file
+    role: DocumentZipIcon
+  - href: ./icons/icon-document.dsds.yaml
+    rel: file
+    role: DocumentIcon
+  - href: ./icons/icon-documents.dsds.yaml
+    rel: file
+    role: DocumentsIcon
+  - href: ./icons/icon-dot.dsds.yaml
+    rel: file
+    role: DotIcon
+  - href: ./icons/icon-double-chevron-down.dsds.yaml
+    rel: file
+    role: DoubleChevronDownIcon
+  - href: ./icons/icon-double-chevron-left.dsds.yaml
+    rel: file
+    role: DoubleChevronLeftIcon
+  - href: ./icons/icon-double-chevron-right.dsds.yaml
+    rel: file
+    role: DoubleChevronRightIcon
+  - href: ./icons/icon-double-chevron-up.dsds.yaml
+    rel: file
+    role: DoubleChevronUpIcon
+  - href: ./icons/icon-download.dsds.yaml
+    rel: file
+    role: DownloadIcon
+  - href: ./icons/icon-drag-handle.dsds.yaml
+    rel: file
+    role: DragHandleIcon
+  - href: ./icons/icon-drop.dsds.yaml
+    rel: file
+    role: DropIcon
+  - href: ./icons/icon-earth-americas.dsds.yaml
+    rel: file
+    role: EarthAmericasIcon
+  - href: ./icons/icon-earth-globe.dsds.yaml
+    rel: file
+    role: EarthGlobeIcon
+  - href: ./icons/icon-edit.dsds.yaml
+    rel: file
+    role: EditIcon
+  - href: ./icons/icon-ellipsis-horizontal.dsds.yaml
+    rel: file
+    role: EllipsisHorizontalIcon
+  - href: ./icons/icon-empty.dsds.yaml
+    rel: file
+    role: EmptyIcon
+  - href: ./icons/icon-envelope.dsds.yaml
+    rel: file
+    role: EnvelopeIcon
+  - href: ./icons/icon-error-outline.dsds.yaml
+    rel: file
+    role: ErrorOutlineIcon
+  - href: ./icons/icon-expand.dsds.yaml
+    rel: file
+    role: ExpandIcon
+  - href: ./icons/icon-eye-closed.dsds.yaml
+    rel: file
+    role: EyeClosedIcon
+  - href: ./icons/icon-eye-open.dsds.yaml
+    rel: file
+    role: EyeOpenIcon
+  - href: ./icons/icon-feedback.dsds.yaml
+    rel: file
+    role: FeedbackIcon
+  - href: ./icons/icon-filter.dsds.yaml
+    rel: file
+    role: FilterIcon
+  - href: ./icons/icon-folder.dsds.yaml
+    rel: file
+    role: FolderIcon
+  - href: ./icons/icon-groq.dsds.yaml
+    rel: file
+    role: GroqIcon
+  - href: ./icons/icon-help-circle.dsds.yaml
+    rel: file
+    role: HelpCircleIcon
+  - href: ./icons/icon-home.dsds.yaml
+    rel: file
+    role: HomeIcon
+  - href: ./icons/icon-image-remove.dsds.yaml
+    rel: file
+    role: ImageRemoveIcon
+  - href: ./icons/icon-image.dsds.yaml
+    rel: file
+    role: ImageIcon
+  - href: ./icons/icon-images.dsds.yaml
+    rel: file
+    role: ImagesIcon
+  - href: ./icons/icon-info-outline.dsds.yaml
+    rel: file
+    role: InfoOutlineIcon
+  - href: ./icons/icon-inline-element.dsds.yaml
+    rel: file
+    role: InlineElementIcon
+  - href: ./icons/icon-insert-above.dsds.yaml
+    rel: file
+    role: InsertAboveIcon
+  - href: ./icons/icon-insert-below.dsds.yaml
+    rel: file
+    role: InsertBelowIcon
+  - href: ./icons/icon-italic.dsds.yaml
+    rel: file
+    role: ItalicIcon
+  - href: ./icons/icon-json.dsds.yaml
+    rel: file
+    role: JsonIcon
+  - href: ./icons/icon-launch.dsds.yaml
+    rel: file
+    role: LaunchIcon
+  - href: ./icons/icon-leave.dsds.yaml
+    rel: file
+    role: LeaveIcon
+  - href: ./icons/icon-link-removed.dsds.yaml
+    rel: file
+    role: LinkRemovedIcon
+  - href: ./icons/icon-link.dsds.yaml
+    rel: file
+    role: LinkIcon
+  - href: ./icons/icon-lock.dsds.yaml
+    rel: file
+    role: LockIcon
+  - href: ./icons/icon-master-detail.dsds.yaml
+    rel: file
+    role: MasterDetailIcon
+  - href: ./icons/icon-menu.dsds.yaml
+    rel: file
+    role: MenuIcon
+  - href: ./icons/icon-mobile-device.dsds.yaml
+    rel: file
+    role: MobileDeviceIcon
+  - href: ./icons/icon-moon.dsds.yaml
+    rel: file
+    role: MoonIcon
+  - href: ./icons/icon-number.dsds.yaml
+    rel: file
+    role: NumberIcon
+  - href: ./icons/icon-olist.dsds.yaml
+    rel: file
+    role: OlistIcon
+  - href: ./icons/icon-overage.dsds.yaml
+    rel: file
+    role: OverageIcon
+  - href: ./icons/icon-package.dsds.yaml
+    rel: file
+    role: PackageIcon
+  - href: ./icons/icon-panel-left.dsds.yaml
+    rel: file
+    role: PanelLeftIcon
+  - href: ./icons/icon-panel-right.dsds.yaml
+    rel: file
+    role: PanelRightIcon
+  - href: ./icons/icon-pause.dsds.yaml
+    rel: file
+    role: PauseIcon
+  - href: ./icons/icon-pin-filled.dsds.yaml
+    rel: file
+    role: PinFilledIcon
+  - href: ./icons/icon-pin.dsds.yaml
+    rel: file
+    role: PinIcon
+  - href: ./icons/icon-play.dsds.yaml
+    rel: file
+    role: PlayIcon
+  - href: ./icons/icon-plug.dsds.yaml
+    rel: file
+    role: PlugIcon
+  - href: ./icons/icon-publish.dsds.yaml
+    rel: file
+    role: PublishIcon
+  - href: ./icons/icon-read-only.dsds.yaml
+    rel: file
+    role: ReadOnlyIcon
+  - href: ./icons/icon-redo.dsds.yaml
+    rel: file
+    role: RedoIcon
+  - href: ./icons/icon-refresh.dsds.yaml
+    rel: file
+    role: RefreshIcon
+  - href: ./icons/icon-remove.dsds.yaml
+    rel: file
+    role: RemoveIcon
+  - href: ./icons/icon-reset.dsds.yaml
+    rel: file
+    role: ResetIcon
+  - href: ./icons/icon-restore.dsds.yaml
+    rel: file
+    role: RestoreIcon
+  - href: ./icons/icon-rocket.dsds.yaml
+    rel: file
+    role: RocketIcon
+  - href: ./icons/icon-schema.dsds.yaml
+    rel: file
+    role: SchemaIcon
+  - href: ./icons/icon-search.dsds.yaml
+    rel: file
+    role: SearchIcon
+  - href: ./icons/icon-select.dsds.yaml
+    rel: file
+    role: SelectIcon
+  - href: ./icons/icon-share.dsds.yaml
+    rel: file
+    role: ShareIcon
+  - href: ./icons/icon-sort.dsds.yaml
+    rel: file
+    role: SortIcon
+  - href: ./icons/icon-sparkle.dsds.yaml
+    rel: file
+    role: SparkleIcon
+  - href: ./icons/icon-sparkles.dsds.yaml
+    rel: file
+    role: SparklesIcon
+  - href: ./icons/icon-spinner.dsds.yaml
+    rel: file
+    role: SpinnerIcon
+  - href: ./icons/icon-split-horizontal.dsds.yaml
+    rel: file
+    role: SplitHorizontalIcon
+  - href: ./icons/icon-split-vertical.dsds.yaml
+    rel: file
+    role: SplitVerticalIcon
+  - href: ./icons/icon-stack-compact.dsds.yaml
+    rel: file
+    role: StackCompactIcon
+  - href: ./icons/icon-stack.dsds.yaml
+    rel: file
+    role: StackIcon
+  - href: ./icons/icon-star-filled.dsds.yaml
+    rel: file
+    role: StarFilledIcon
+  - href: ./icons/icon-star.dsds.yaml
+    rel: file
+    role: StarIcon
+  - href: ./icons/icon-stop.dsds.yaml
+    rel: file
+    role: StopIcon
+  - href: ./icons/icon-strikethrough.dsds.yaml
+    rel: file
+    role: StrikethroughIcon
+  - href: ./icons/icon-string.dsds.yaml
+    rel: file
+    role: StringIcon
+  - href: ./icons/icon-sun.dsds.yaml
+    rel: file
+    role: SunIcon
+  - href: ./icons/icon-sync.dsds.yaml
+    rel: file
+    role: SyncIcon
+  - href: ./icons/icon-tablet-device.dsds.yaml
+    rel: file
+    role: TabletDeviceIcon
+  - href: ./icons/icon-tag.dsds.yaml
+    rel: file
+    role: TagIcon
+  - href: ./icons/icon-tags.dsds.yaml
+    rel: file
+    role: TagsIcon
+  - href: ./icons/icon-task.dsds.yaml
+    rel: file
+    role: TaskIcon
+  - href: ./icons/icon-terminal.dsds.yaml
+    rel: file
+    role: TerminalIcon
+  - href: ./icons/icon-text.dsds.yaml
+    rel: file
+    role: TextIcon
+  - href: ./icons/icon-th-large.dsds.yaml
+    rel: file
+    role: ThLargeIcon
+  - href: ./icons/icon-th-list.dsds.yaml
+    rel: file
+    role: ThListIcon
+  - href: ./icons/icon-thumbs-down.dsds.yaml
+    rel: file
+    role: ThumbsDownIcon
+  - href: ./icons/icon-thumbs-up.dsds.yaml
+    rel: file
+    role: ThumbsUpIcon
+  - href: ./icons/icon-timeline.dsds.yaml
+    rel: file
+    role: TimelineIcon
+  - href: ./icons/icon-toggle-arrow-right.dsds.yaml
+    rel: file
+    role: ToggleArrowRightIcon
+  - href: ./icons/icon-token.dsds.yaml
+    rel: file
+    role: TokenIcon
+  - href: ./icons/icon-transfer.dsds.yaml
+    rel: file
+    role: TransferIcon
+  - href: ./icons/icon-translate.dsds.yaml
+    rel: file
+    role: TranslateIcon
+  - href: ./icons/icon-trash.dsds.yaml
+    rel: file
+    role: TrashIcon
+  - href: ./icons/icon-trend-upward.dsds.yaml
+    rel: file
+    role: TrendUpwardIcon
+  - href: ./icons/icon-ulist.dsds.yaml
+    rel: file
+    role: UlistIcon
+  - href: ./icons/icon-unarchive.dsds.yaml
+    rel: file
+    role: UnarchiveIcon
+  - href: ./icons/icon-underline.dsds.yaml
+    rel: file
+    role: UnderlineIcon
+  - href: ./icons/icon-undo.dsds.yaml
+    rel: file
+    role: UndoIcon
+  - href: ./icons/icon-unknown.dsds.yaml
+    rel: file
+    role: UnknownIcon
+  - href: ./icons/icon-unlink.dsds.yaml
+    rel: file
+    role: UnlinkIcon
+  - href: ./icons/icon-unlock.dsds.yaml
+    rel: file
+    role: UnlockIcon
+  - href: ./icons/icon-unpublish.dsds.yaml
+    rel: file
+    role: UnpublishIcon
+  - href: ./icons/icon-upload.dsds.yaml
+    rel: file
+    role: UploadIcon
+  - href: ./icons/icon-user.dsds.yaml
+    rel: file
+    role: UserIcon
+  - href: ./icons/icon-users.dsds.yaml
+    rel: file
+    role: UsersIcon
+  - href: ./icons/icon-video.dsds.yaml
+    rel: file
+    role: VideoIcon
+  - href: ./icons/icon-warning-outline.dsds.yaml
+    rel: file
+    role: WarningOutlineIcon

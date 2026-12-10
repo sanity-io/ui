@@ -62,7 +62,7 @@ sections:
         statement: Don't auto-dismiss a status message before a slow reader has seen it. Keep it visible until the user dismisses it, or use a duration long enough to read.
       - refs:
           - to: accessibility-guidelines#status-live-region
-            rel: relates-to
+            rel: same-as
       - id: status-message-past-tense
         refs:
           - to: content-guidelines#status-message-past-tense
