@@ -52,7 +52,7 @@ sections:
           - to: content-guidelines#status-message-specificity
             rel: same-as
       - refs:
-          - to: accessibility-guidelines#tone-signals-state
+          - to: color-guidelines#tone-signals-state
             rel: same-as
       - id: status-message-timing
         level: must

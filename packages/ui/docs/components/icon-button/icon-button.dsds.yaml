@@ -48,7 +48,7 @@ sections:
           - to: content-guidelines#name-the-action
           - to: accessibility-guidelines#icon-only-control-needs-name
       - refs:
-          - to: accessibility-guidelines#tone-signals-state
+          - to: color-guidelines#tone-signals-state
             rel: same-as
       - id: tooltip-paired
         level: should

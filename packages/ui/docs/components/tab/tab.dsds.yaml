@@ -21,7 +21,7 @@ sections:
       - level: should-not
         statement: Don't use icon unless it's necessary to communicate the content related to that tab. Tabs.Tab renders icon before label.
       - refs:
-          - to: accessibility-guidelines#tone-signals-state
+          - to: color-guidelines#tone-signals-state
             rel: same-as
   - kind: guidelines
     for: agent

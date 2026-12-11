@@ -48,10 +48,10 @@ sections:
         statement: >-
           Use `title` as the primary method of communication. Add a `description` when additional context or supporting text is required.
       - refs:
-          - to: messaging#status-message-specificity
+          - to: content-guidelines#status-message-specificity
             rel: same-as
       - refs:
-          - to: messaging#status-message-past-tense
+          - to: content-guidelines#status-message-past-tense
             rel: same-as
       - level: should
         statement: Keep the message to one sentence.

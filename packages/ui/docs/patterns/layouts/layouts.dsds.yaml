@@ -92,7 +92,7 @@ sections:
             rel: same-as
       - tags: [content]
         refs:
-          - to: messaging#status-message-specificity
+          - to: content-guidelines#status-message-specificity
             rel: same-as
   - kind: guidelines
     for: all

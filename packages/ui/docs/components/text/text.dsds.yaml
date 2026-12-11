@@ -38,7 +38,7 @@ sections:
     framing: how-to-use
     items:
       - refs:
-          - to: accessibility-guidelines#tone-signals-state
+          - to: color-guidelines#tone-signals-state
             rel: same-as
       - id: text-body-start-aligned
         level: should

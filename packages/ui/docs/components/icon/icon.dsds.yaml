@@ -44,10 +44,7 @@ sections:
         checks:
           - kind: manual
       - refs:
-          - to: accessibility-guidelines#tone-signals-state
-            rel: same-as
-      - refs:
-          - to: accessibility-guidelines#tone-signals-state
+          - to: color-guidelines#tone-signals-state
             rel: same-as
       - id: icon-size-matches-text-size
         level: should
