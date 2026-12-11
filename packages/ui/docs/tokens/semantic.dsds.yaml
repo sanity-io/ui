@@ -4,7 +4,7 @@ entries:
   - kind: token
     id: background-high
     name: background-high
-    description: 'The stronger surface fill. Use for headers, wells and hovered rows in custom markup.'
+    description: 'The stronger surface fill. Use for headers, wells and hovered rows in custom markup. CSS variable `--sui-background-high`.'
     metadata:
       status:
         status: stable
@@ -14,7 +14,7 @@ entries:
   - kind: token
     id: background-high-emphasized
     name: background-high-emphasized
-    description: 'The fill of a strongly emphasized surface. Pair its text with `foreground-high-emphasized`.'
+    description: 'The fill of a strongly emphasized surface. Pair its text with `foreground-high-emphasized`. CSS variable `--sui-background-high-emphasized`.'
     metadata:
       status:
         status: stable
@@ -24,7 +24,7 @@ entries:
   - kind: token
     id: background-low
     name: background-low
-    description: 'The base surface fill, behind page and card content.'
+    description: 'The base surface fill, behind page and card content. CSS variable `--sui-background-low`.'
     metadata:
       status:
         status: stable
@@ -34,7 +34,7 @@ entries:
   - kind: token
     id: background-low-emphasized
     name: background-low-emphasized
-    description: 'The fill of a moderately emphasized surface. Pair its text with `foreground-low-emphasized`.'
+    description: 'The fill of a moderately emphasized surface. Pair its text with `foreground-low-emphasized`. CSS variable `--sui-background-low-emphasized`.'
     metadata:
       status:
         status: stable
@@ -44,7 +44,7 @@ entries:
   - kind: token
     id: separator-high
     name: separator-high
-    description: 'The stronger border color, for dividers that must stand out.'
+    description: 'The stronger border color, for dividers that must stand out. CSS variable `--sui-separator-high`.'
     metadata:
       status:
         status: stable
@@ -54,7 +54,7 @@ entries:
   - kind: token
     id: separator-low
     name: separator-low
-    description: 'The default border and divider color. Use it for borders on custom markup, such as table cells.'
+    description: 'The default border and divider color. Use it for borders on custom markup, such as table cells. CSS variable `--sui-separator-low`.'
     metadata:
       status:
         status: stable
@@ -64,7 +64,7 @@ entries:
   - kind: token
     id: foreground-high
     name: foreground-high
-    description: 'The primary text and icon color.'
+    description: 'The primary text and icon color. CSS variable `--sui-foreground-high`.'
     metadata:
       status:
         status: stable
@@ -74,7 +74,7 @@ entries:
   - kind: token
     id: foreground-high-emphasized
     name: foreground-high-emphasized
-    description: 'Text and icons on a `background-high-emphasized` fill.'
+    description: 'Text and icons on a `background-high-emphasized` fill. CSS variable `--sui-foreground-high-emphasized`.'
     metadata:
       status:
         status: stable
@@ -84,7 +84,7 @@ entries:
   - kind: token
     id: foreground-low
     name: foreground-low
-    description: 'The secondary text and icon color, for muted content.'
+    description: 'The secondary text and icon color, for muted content. CSS variable `--sui-foreground-low`.'
     metadata:
       status:
         status: stable
@@ -94,7 +94,7 @@ entries:
   - kind: token
     id: foreground-low-emphasized
     name: foreground-low-emphasized
-    description: 'Text and icons on a `background-low-emphasized` fill.'
+    description: 'Text and icons on a `background-low-emphasized` fill. CSS variable `--sui-foreground-low-emphasized`.'
     metadata:
       status:
         status: stable
@@ -104,7 +104,7 @@ entries:
   - kind: token
     id: backdrop
     name: backdrop
-    description: 'The page backdrop behind every surface.'
+    description: 'The page backdrop behind every surface. CSS variable `--sui-backdrop`.'
     metadata:
       status:
         status: stable
@@ -114,7 +114,7 @@ entries:
   - kind: token
     id: brand-background
     name: brand-background
-    description: "Sanity's brand color. Use it for brand marks only, never for state or emphasis."
+    description: "Sanity's brand color. Use it for brand marks only, never for state or emphasis. CSS variable `--sui-brand-background`."
     metadata:
       status:
         status: stable
@@ -124,7 +124,7 @@ entries:
   - kind: token
     id: brand-foreground
     name: brand-foreground
-    description: 'Text and marks on the brand color.'
+    description: 'Text and marks on the brand color. CSS variable `--sui-brand-foreground`.'
     metadata:
       status:
         status: stable
@@ -134,7 +134,7 @@ entries:
   - kind: token
     id: placeholder-opacity
     name: placeholder-opacity
-    description: 'The opacity of placeholder text in a field.'
+    description: 'The opacity of placeholder text in a field. CSS variable `--sui-placeholder-opacity`.'
     metadata:
       status:
         status: stable
@@ -144,7 +144,7 @@ entries:
   - kind: token
     id: overlay-opacity
     name: overlay-opacity
-    description: 'The opacity of the dimmed layer behind a modal or overlay.'
+    description: 'The opacity of the dimmed layer behind a modal or overlay. CSS variable `--sui-overlay-opacity`.'
     metadata:
       status:
         status: stable
@@ -154,7 +154,7 @@ entries:
   - kind: token
     id: active-background-normal
     name: active-background-normal
-    description: 'The fill of a selected or current item, such as the active row in a list.'
+    description: 'The fill of a selected or current item, such as the active row in a list. CSS variable `--sui-active-background-normal`.'
     metadata:
       status:
         status: stable
@@ -164,7 +164,7 @@ entries:
   - kind: token
     id: active-foreground-normal
     name: active-foreground-normal
-    description: 'Text and icons on `active-background-normal`.'
+    description: 'Text and icons on `active-background-normal`. CSS variable `--sui-active-foreground-normal`.'
     metadata:
       status:
         status: stable
@@ -174,7 +174,7 @@ entries:
   - kind: token
     id: active-background-emphasized
     name: active-background-emphasized
-    description: 'The strong fill of a selected control.'
+    description: 'The strong fill of a selected control. CSS variable `--sui-active-background-emphasized`.'
     metadata:
       status:
         status: stable
@@ -184,7 +184,7 @@ entries:
   - kind: token
     id: active-foreground-emphasized
     name: active-foreground-emphasized
-    description: 'Text and icons on `active-background-emphasized`.'
+    description: 'Text and icons on `active-background-emphasized`. CSS variable `--sui-active-foreground-emphasized`.'
     metadata:
       status:
         status: stable
@@ -194,7 +194,7 @@ entries:
   - kind: token
     id: error-background-emphasized
     name: error-background-emphasized
-    description: 'The strong fill of an error state.'
+    description: 'The strong fill of an error state. CSS variable `--sui-error-background-emphasized`.'
     metadata:
       status:
         status: stable
@@ -204,7 +204,7 @@ entries:
   - kind: token
     id: error-foreground
     name: error-foreground
-    description: 'The text color of an error message.'
+    description: 'The text color of an error message. CSS variable `--sui-error-foreground`.'
     metadata:
       status:
         status: stable
@@ -214,7 +214,7 @@ entries:
   - kind: token
     id: error-separator
     name: error-separator
-    description: 'The border of a field in an error state.'
+    description: 'The border of a field in an error state. CSS variable `--sui-error-separator`.'
     metadata:
       status:
         status: stable
@@ -224,7 +224,7 @@ entries:
   - kind: token
     id: focus-outline
     name: focus-outline
-    description: 'The focus ring. Apply it to custom interactive markup with `outline`.'
+    description: 'The focus ring. Apply it to custom interactive markup with `outline`. CSS variable `--sui-focus-outline`.'
     metadata:
       status:
         status: stable
@@ -234,7 +234,7 @@ entries:
   - kind: token
     id: focus-offset
     name: focus-offset
-    description: 'The gap between an element and its focus ring, for `outline-offset`.'
+    description: 'The gap between an element and its focus ring, for `outline-offset`. CSS variable `--sui-focus-offset`.'
     metadata:
       status:
         status: stable
@@ -244,7 +244,7 @@ entries:
   - kind: token
     id: hover-lightness-delta
     name: hover-lightness-delta
-    description: 'How far a hovered surface moves in lightness from its resting color.'
+    description: 'How far a hovered surface moves in lightness from its resting color. CSS variable `--sui-hover-lightness-delta`.'
     metadata:
       status:
         status: stable
@@ -254,7 +254,7 @@ entries:
   - kind: token
     id: hover-transition
     name: hover-transition
-    description: 'The transition for color changes on hover.'
+    description: 'The transition for color changes on hover. CSS variable `--sui-hover-transition`.'
     metadata:
       status:
         status: stable
@@ -264,7 +264,7 @@ entries:
   - kind: token
     id: inert-background
     name: inert-background
-    description: 'The fill of a disabled control.'
+    description: 'The fill of a disabled control. CSS variable `--sui-inert-background`.'
     metadata:
       status:
         status: stable
@@ -274,7 +274,7 @@ entries:
   - kind: token
     id: inert-foreground
     name: inert-foreground
-    description: 'The text color of a disabled control.'
+    description: 'The text color of a disabled control. CSS variable `--sui-inert-foreground`.'
     metadata:
       status:
         status: stable
@@ -284,7 +284,7 @@ entries:
   - kind: token
     id: fade-in-transition
     name: fade-in-transition
-    description: 'The transition for elements that fade and scale in, such as popovers.'
+    description: 'The transition for elements that fade and scale in, such as popovers. CSS variable `--sui-fade-in-transition`.'
     metadata:
       status:
         status: stable
@@ -294,7 +294,7 @@ entries:
   - kind: token
     id: opacity-low
     name: opacity-low
-    description: 'The low opacity step. The low separator color is built on it.'
+    description: 'The low opacity step. The low separator color is built on it. CSS variable `--sui-opacity-low`.'
     metadata:
       status:
         status: stable
@@ -304,7 +304,7 @@ entries:
   - kind: token
     id: opacity-mid
     name: opacity-mid
-    description: 'The middle opacity step. Placeholder text and overlays use it.'
+    description: 'The middle opacity step. Placeholder text and overlays use it. CSS variable `--sui-opacity-mid`.'
     metadata:
       status:
         status: stable
@@ -314,7 +314,7 @@ entries:
   - kind: token
     id: opacity-high
     name: opacity-high
-    description: 'The high opacity step, for content that stays nearly solid.'
+    description: 'The high opacity step, for content that stays nearly solid. CSS variable `--sui-opacity-high`.'
     metadata:
       status:
         status: stable
@@ -324,7 +324,7 @@ entries:
   - kind: token
     id: opacity-full
     name: opacity-full
-    description: 'Fully opaque, for resetting an inherited opacity.'
+    description: 'Fully opaque, for resetting an inherited opacity. CSS variable `--sui-opacity-full`.'
     metadata:
       status:
         status: stable
@@ -334,12 +334,12 @@ entries:
   - kind: entry
     id: semantic-tokens
     name: Semantic tokens
-    description: The theme-aware custom properties Sanity UI 5 builds from the palette, for colour, focus, opacity and motion in custom markup.
+    description: The theme-aware custom properties Sanity UI 5 builds from the palette, for color, focus, opacity and motion in custom markup.
     metadata:
       tags:
         [
           color,
-          colour,
+          color,
           semantic,
           css custom property,
           background,
@@ -361,7 +361,7 @@ entries:
         items:
           - level: must
             statement: >-
-              In custom markup that no component covers, take color from these properties, as `var(--separator-low)` or `var(--foreground-high)`. Each resolves for light and dark mode on its own.
+              In custom markup that no component covers, take color from these properties, as `var(--sui-separator-low)` or `var(--sui-foreground-high)`. Each resolves for light and dark mode on its own.
             checks:
               - kind: manual
           - level: should
@@ -391,3 +391,6 @@ entries:
       - href: ./dtcg/json/semantic.tokens.json
         rel: source
         role: DTCG source
+refs:
+  - href: ../foundations/color-guidelines/color-guidelines.dsds.yaml
+    rel: file

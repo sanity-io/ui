@@ -29,13 +29,11 @@ sections:
     title: Principles
     items:
       - level: should
-        statement: Proportional. Hierarchy comes from the ratio between steps, not from raw pixel values. The scale sets the proportions. You choose a step; the rendered size follows.
+        statement: '**Be restrained:** Most pages need three or four roles, not eight. Fewer sizes and fewer weights make hierarchy clearer. Reach for weight and space before adding a new size.'
       - level: should
-        statement: Restrained. Most pages need three or four roles, not eight. Fewer sizes and fewer weights make hierarchy clearer. Reach for weight and space before adding a new size.
+        statement: "**Put meaning before look:** A heading's level marks structure; its size sets appearance. Keep the two apart, and the outline stays correct at any size."
       - level: should
-        statement: Meaning before look. A heading's level marks structure; its size sets appearance. Keep the two apart, and the outline stays correct at any size.
-      - level: should
-        statement: Conventional. Start alignment, sentence case, and a small weight set follow patterns readers already know. Vary only with a clear reason.
+        statement: '**Follow common conventions:** Start alignment, sentence case, and a small weight set follow patterns readers already know. Vary only with a clear reason.'
   - kind: guidelines
     for: all
     framing: how-to-use
@@ -47,7 +45,7 @@ sections:
           - to: semantics#heading-levels-sequential
             rel: same-as
       - level: should
-        statement: Build hierarchy with size and weight before adding color. Design the ranking in grayscale first, then add color as reinforcement.
+        statement: Build hierarchy with size and weight before adding color.
       - level: should-not
         statement: Don't use all-caps for body text or long strings. It harms legibility and breaks rhythm.
       - level: should-not
@@ -64,13 +62,18 @@ sections:
             type: boolean
       - level: must-not
         statement: Don't use icons in place of text for complex or critical content. An icon with no text equivalent is invisible to screen readers.
+        checks:
+          - kind: manual
       - id: don-emoji-text-screen-readers
-        level: must-not
-        statement: Don't use emoji in UI text. Screen readers announce emoji descriptions verbatim, which breaks reading flow. Emoji also render differently across platforms and break typographic consistency.
+        refs:
+          - to: content-guidelines#no-emojis
+            rel: same-as
   - kind: guidelines
     for: all
     title: Applying type in practice
     items:
+      - level: should
+        statement: Choose a scale step instead of a pixel size. The rendered size and line height come from the step's token. Design with the steps, not one multiplier, since the default theme has no single modular ratio.
       - level: should
         statement: 'Focus on visual and semantic hierarchy: use size, weight, and lightness to direct attention effectively, so the structure helps people understand what to focus on.'
       - level: should-not
@@ -83,240 +86,465 @@ sections:
     items:
       - level: must-not
         statement: Never add letter spacing to lowercase text; it breaks word recognition.
-  - kind: section
+        checks:
+          - kind: manual
+  - kind: definitions
     for: all
-    freeform:
-      - title: Overview
-        body: |-
-          Type does two jobs at once. It carries words, and it ranks them before anyone reads. The typography system gives designers and developers a shared scale and a set of components for building ordered interfaces.
-  - kind: section
+    title: Components
+    description: |-
+      The text components cover the roles on a page. Pick the one that matches the job.
+    items:
+      - term: Heading
+        definition: |-
+          Renders `h1` to `h6` elements. Use it for page titles, section headings, and inspector headers. Always set the heading level with `as`.
+        refs:
+          - to: heading
+            rel: relates-to
+            role: Heading
+      - term: Text
+        definition: |-
+          Renders inline elements. Use it for body copy, captions, labels, and all support text.
+        refs:
+          - to: text
+            rel: relates-to
+            role: Text
+      - term: Form label
+        definition: |-
+          `Text` with `as="label"`, which renders as a native `<label>`. Use it for the label in a form field.
+        refs:
+          - to: text
+            rel: relates-to
+            role: Text
+      - term: Code
+        definition: |-
+          Renders inline or block code. Use it for code samples, identifiers, and inline tokens. `Code` does not accept an `align` prop. It inherits block flow.
+        refs:
+          - to: code
+            rel: relates-to
+            role: Code
+  - kind: guidelines
     for: all
-    freeform:
-      - title: Fundamentals
-        body: |-
-          These describe how reading works. The rules in this document follow from them.
-
-          **Letters are recognized, not word shapes.** Legibility and readability solve different problems. Legibility asks if letters are distinct. Readability asks if the text flows.
-
-          **The eye jumps and pauses.** Reading moves in saccades (jumps) and fixations (pauses), with a return sweep at each line end. Erratic spacing or a missing left edge breaks that rhythm and slows reading.
-
-          **Measure governs readability.** Line length controls whether the eye finds the next line. Long lines lose the return sweep. Short lines break rhythm. The workable range spans roughly 45–75 characters.
-
-          **Vertical rhythm aids scanning.** Even line spacing makes a text block feel like a system. It gives the eye a steady cadence.
-
-          **Type ranks content before it is read.** Size, weight, and spacing assign rank at a glance. Hierarchy is the first thing type conveys.
-
-          **Hierarchy lives in lightness, not hue.** Size, weight, and space rank content for every viewer. Hierarchy built on color alone fails in grayscale and for people with low vision.
-  - kind: section
+    framing: how-to-use
+    title: Choosing between Heading and Text
+    items:
+      - level: should
+        statement: Use `Heading` when the text names a section of the page outline.
+      - level: should
+        statement: Use `Text` for body copy and for UI text that is not a heading.
+      - level: should
+        statement: Use `Text` with `as="label"` for the visible name of a TextInput, Select or other input.
+      - level: should
+        statement: Use `Text 1`, not `Heading 0`, for a dense panel's text that does not belong in the outline.
+  - kind: definitions
     for: all
-    freeform:
-      - title: Components
-        body: |-
-          **Heading** renders `h1`–`h6` elements. Use it for page titles, section headings, and inspector headers. Always set the heading level with `as`.
-
-          **Text** renders inline elements. Use it for body copy, captions, labels, and all support text.
-
-          **Form labels** use `Text` with `as="label"`, which renders as a native `<label>`. Use it for the label in a form field.
-
-          **Code** renders inline or block code. Use it for code samples, identifiers, and inline tokens. `Code` does not accept an `align` prop — it inherits block flow.
-      - title: Choosing between Heading and Text
-        body: |-
-          - Use `Heading` when the text names a section of the page outline.
-          - Use `Text` for body copy and for UI text that is not a heading.
-          - Use `Text` with `as="label"` for the visible name of a TextInput, Select or other input.
-          - A dense panel text element that does not belong in the outline is `Text 1`, not `Heading 0`.
-  - kind: section
+    title: Typefaces
+    description: |-
+      Inter is the primary typeface. All content, UI controls, and inputs use it.
+    items:
+      - term: Inter
+        definition: |-
+          The primary typeface. Sanity UI enables three font features on it.
+        refs:
+          - to: sans
+            rel: relates-to
+            role: Sans
+      - term: Disambiguation (`ss02`)
+        definition: |-
+          Renders 0, I, l, and ß in distinct alternate forms.
+      - term: Discretionary ligatures (`dlig`)
+        definition: |-
+          Joins common letter pairs (ff, fi, ft, tt, and others) for smoother reading.
+      - term: Tabular numbers (`tnum`)
+        definition: |-
+          Fixed-width numerals. Use only inside tables.
+      - term: Code typeface
+        definition: |-
+          `Code` uses the operating system's default monospace: SF Mono on macOS, Consolas or Courier New on Windows, Ubuntu Mono on Ubuntu and GNOME, and DejaVu Sans Mono on Fedora and Debian.
+        refs:
+          - to: mono
+            rel: relates-to
+            role: Mono
+  - kind: definitions
     for: all
-    freeform:
-      - title: Typefaces
-        body: |-
-          **Inter** is the primary typeface. All content, UI controls, and inputs use it. Sanity UI enables these font features:
-
-          | Feature | Code | Purpose |
-          | --- | --- | --- |
-          | Disambiguation | `ss02` | Renders 0, I, l, and ß in distinct alternate forms. |
-          | Discretionary ligatures | `dlig` | Joins common letter pairs (ff, fi, ft, tt, and others) for smoother reading. |
-          | Tabular numbers | `tnum` | Fixed-width numerals. Use only inside tables. |
-
-          **Code** uses the operating system's default monospace:
-
-          | OS | Typeface |
-          | --- | --- |
-          | macOS | SF Mono |
-          | Windows | Consolas / Courier New |
-          | Ubuntu / GNOME | Ubuntu Mono |
-          | Fedora / Debian | DejaVu Sans Mono |
-  - kind: section
+    title: Type hierarchy
+    description: |-
+      Map each role to a component, size, and weight. Most pages use three or four of these. The list is the available set, not a checklist. Fewer roles means clearer hierarchy.
+    items:
+      - term: Page title
+        definition: |-
+          `Heading` size `3`, bold.
+        refs:
+          - to: heading-3
+            rel: relates-to
+            role: Heading 3
+          - to: bold
+            rel: relates-to
+            role: Bold
+      - term: Section title
+        definition: |-
+          `Heading` size `2`, bold.
+        refs:
+          - to: heading-2
+            rel: relates-to
+            role: Heading 2
+          - to: bold
+            rel: relates-to
+            role: Bold
+      - term: Sidebar or inspector title
+        definition: |-
+          `Heading` size `1`, semibold.
+        refs:
+          - to: heading-1
+            rel: relates-to
+            role: Heading 1
+          - to: semibold
+            rel: relates-to
+            role: Semibold
+      - term: Dense panel title
+        definition: |-
+          `Heading` size `0`, semibold.
+        refs:
+          - to: heading-0
+            rel: relates-to
+            role: Heading 0
+          - to: semibold
+            rel: relates-to
+            role: Semibold
+      - term: Eyebrow
+        definition: |-
+          Categorizes or contextualizes a title. `Eyebrow`, sized relative to the Heading it sits above, semibold.
+        refs:
+          - to: eyebrow
+            rel: relates-to
+            role: Eyebrow
+          - to: semibold
+            rel: relates-to
+            role: Semibold
+      - term: Body copy
+        definition: |-
+          `Text` size `2`, regular.
+        refs:
+          - to: body-2
+            rel: relates-to
+            role: Body 2
+          - to: regular
+            rel: relates-to
+            role: Regular
+      - term: UI text
+        definition: |-
+          Buttons, menus and tabs. `Text` size `1`, medium.
+        refs:
+          - to: body-1
+            rel: relates-to
+            role: Body 1
+          - to: medium
+            rel: relates-to
+            role: Medium
+      - term: Caption or metadata
+        definition: |-
+          `Text` size `0`, medium.
+        refs:
+          - to: body-0
+            rel: relates-to
+            role: Body 0
+          - to: medium
+            rel: relates-to
+            role: Medium
+      - term: Form label
+        definition: |-
+          `Text` with `as="label"`, size `1`, which renders at body-1. No weight is set.
+        refs:
+          - to: body-1
+            rel: relates-to
+            role: Body 1
+  - kind: guidelines
     for: all
-    freeform:
-      - title: Type hierarchy
-        body: |-
-          Map each role to a component, size, and weight. Most pages use three or four of these. The table is the available set, not a checklist — fewer roles means clearer hierarchy.
-
-          | Role | Component | Size | Weight |
-          | --- | --- | --- | --- |
-          | Page title | `Heading` | `3` | bold |
-          | Section title | `Heading` | `2` | bold |
-          | Sidebar / inspector title | `Heading` | `1` | semibold |
-          | Dense panel title | `Heading` | `0` | semibold |
-          | Categorize or contextualize a title | `Eyebrow` | Size relative to Heading | semibold |
-          | Body copy | `Text` | `2` | regular |
-          | UI text elements (buttons, menus, tabs) | `Text` | `1` | medium |
-          | Captions, metadata | `Text` | `0` | medium |
-          | Form labels | `Text` with `as="label"` | `1` | none |
-
-          Form labels set with `Text` use `size={1}`, which renders at {body-1}.
-
-          Captions and metadata use `Text 0`. Reach for `Text 1` only when the caption sits next to body copy and must hold its own.
-  - kind: section
+    framing: how-to-use
+    title: Type hierarchy rules
+    items:
+      - level: should
+        statement: Set captions and metadata in `Text 0`. Use `Text 1` only when the caption sits next to body copy and must hold its own.
+  - kind: definitions
     for: all
-    freeform:
-      - title: Scale
-        body: The scale is a set of proportions, not hand-set sizes. Choose a step; the rendered size and line height come from its token. The default theme exposes no single clean modular ratio across the steps. Design with the steps, not one multiplier.
-      - title: Heading scale
-        body: |-
-          Sizes `0` through `5`. Each size's line height comes with its token.
-
-          | Size | Token | Common use |
-          | --- | --- | --- |
-          | `0` | {heading-0} | UI chrome — toolbars, sidebars, dense panels |
-          | `1` | {heading-1} | Sub-section titles |
-          | `2` **(default)** | {heading-2} | Standard section headings |
-          | `3` | {heading-3} | Document titles in high-density layouts |
-          | `4` | {heading-4} | Document titles in medium-density layouts |
-          | `5` | {heading-5} | Document titles in low-density layouts |
-      - title: Text scale
-        body: |-
-          Sizes `0` through `4`. Sizes `3` and `4` serve display purposes only — hero and empty-state text, not product chrome. Each size's line height comes with its token.
-
-          | Size | Token | Common use |
-          | --- | --- | --- |
-          | `0` | {body-0} | Fine print, metadata |
-          | `1` | {body-1} | UI labels, buttons, menu items, tabs |
-          | `2` **(default)** | {body-2} | Body copy |
-          | `3` | {body-3} | Display body — intros and lead paragraphs |
-          | `4` | {body-4} | Display body — hero and empty-state text |
-      - title: Eyebrow and Code scale
-        body: '`Code` runs sizes `0` through `4`, defaulting to `2`: {code-0}, {code-1}, {code-2}, {code-3} and {code-4}. `Eyebrow` runs sizes `0` through `4`: {eyebrow-0}, {eyebrow-1}, {eyebrow-2}, {eyebrow-3} and {eyebrow-4}.'
-  - kind: section
+    title: Heading scale
+    description: |-
+      Sizes `0` through `5`. Each size's line height comes with its token.
+    items:
+      - term: Size 0
+        definition: |-
+          UI chrome: toolbars, sidebars and dense panels.
+        refs:
+          - to: heading-0
+            rel: relates-to
+            role: Heading 0
+      - term: Size 1
+        definition: |-
+          Sub-section titles.
+        refs:
+          - to: heading-1
+            rel: relates-to
+            role: Heading 1
+      - term: Size 2 (default)
+        definition: |-
+          Standard section headings.
+        refs:
+          - to: heading-2
+            rel: relates-to
+            role: Heading 2
+      - term: Size 3
+        definition: |-
+          Document titles in high-density layouts.
+        refs:
+          - to: heading-3
+            rel: relates-to
+            role: Heading 3
+      - term: Size 4
+        definition: |-
+          Document titles in medium-density layouts.
+        refs:
+          - to: heading-4
+            rel: relates-to
+            role: Heading 4
+      - term: Size 5
+        definition: |-
+          Document titles in low-density layouts.
+        refs:
+          - to: heading-5
+            rel: relates-to
+            role: Heading 5
+  - kind: definitions
     for: all
-    freeform:
-      - title: Measure
-        body: 'Constrain body text to roughly 45–75 characters per line. Start with `max-inline-size: 66ch`. The `ch` unit approximates character count from the `0` glyph width, so treat 66ch as a target. Check that the rendered line lands in the 45–75 range, above all for `Code` or when the font changes. Outside this range, the return sweep fails and reading slows. Measure delivers more readability gain than any other single factor.'
-      - title: Line height
-        body: |-
-          Body text needs ample line height: 1.5×. This also gives the layout headroom for the WCAG 1.4.12 text-spacing override, where users force 1.5× line height (see Accessibility). Headings and eyebrows use a tighter 1.15× at every size. Longer lines need more leading.
-
-          | Tokens | Components | Line height |
-          | --- | --- | --- |
-          | `body-0`–`body-4` | `Text` 0–4 | 1.5× |
-          | `code-0`–`code-4` | `Code` 0–4 | 1.5× |
-          | `heading-0`–`heading-5` | `Heading` 0–5 | 1.25× |
-          | `eyebrow-0`–`eyebrow-4` | `Eyebrow` 0–4 | 1.15× |
-
-          The values come from `tokens/dtcg/json/typography.tokens.json`.
-      - title: Alignment
-        body: |-
-          Start-align body text by default. Left-aligned text in left-to-right scripts gives the eye a consistent return edge and supports readers with dyslexia.
-
-          Center alignment works for short, standalone strings — empty-state headings and modal titles. Center body copy never.
-
-          End alignment suits numeric content. Numerals align on the right edge, so columns of figures compare at a glance. Use it for numbers in tables.
-
-          Justified text creates uneven word spacing. It breaks the consistent return edge the eye depends on. Avoid it in interfaces.
-
-          Alignment applies to `Heading`, `Text`, and `Eyebrow`. `Code` has no `align` prop.
-  - kind: section
+    title: Text scale
+    description: |-
+      Sizes `0` through `4`. Sizes `3` and `4` serve display purposes only: hero and empty-state text, not product chrome. Each size's line height comes with its token.
+    items:
+      - term: Size 0
+        definition: |-
+          Fine print and metadata.
+        refs:
+          - to: body-0
+            rel: relates-to
+            role: Body 0
+      - term: Size 1
+        definition: |-
+          UI labels, buttons, menu items and tabs.
+        refs:
+          - to: body-1
+            rel: relates-to
+            role: Body 1
+      - term: Size 2 (default)
+        definition: |-
+          Body copy.
+        refs:
+          - to: body-2
+            rel: relates-to
+            role: Body 2
+      - term: Size 3
+        definition: |-
+          Display body: intros and lead paragraphs.
+        refs:
+          - to: body-3
+            rel: relates-to
+            role: Body 3
+      - term: Size 4
+        definition: |-
+          Display body: hero and empty-state text.
+        refs:
+          - to: body-4
+            rel: relates-to
+            role: Body 4
+  - kind: definitions
     for: all
-    freeform:
-      - title: Weight
-        body: |-
-          Weight creates emphasis. Many weights at one level cancel the effect. `FontWeight` holds four values. What each weight is for is in the Font weight entry's table (`font-weight`).
-
-  - kind: section
+    title: Code and Eyebrow scale
+    items:
+      - term: Code
+        definition: |-
+          Sizes `0` through `4`, defaulting to `2`.
+        refs:
+          - to: code-0
+            rel: relates-to
+            role: Code 0
+          - to: code-1
+            rel: relates-to
+            role: Code 1
+          - to: code-2
+            rel: relates-to
+            role: Code 2
+          - to: code-3
+            rel: relates-to
+            role: Code 3
+          - to: code-4
+            rel: relates-to
+            role: Code 4
+      - term: Eyebrow
+        definition: |-
+          Sizes `0` through `4`.
+        refs:
+          - to: eyebrow-0
+            rel: relates-to
+            role: Eyebrow 0
+          - to: eyebrow-1
+            rel: relates-to
+            role: Eyebrow 1
+          - to: eyebrow-2
+            rel: relates-to
+            role: Eyebrow 2
+          - to: eyebrow-3
+            rel: relates-to
+            role: Eyebrow 3
+          - to: eyebrow-4
+            rel: relates-to
+            role: Eyebrow 4
+  - kind: guidelines
     for: all
-    freeform:
-      - title: Typographic conventions
-        body: |-
-          Typography owns how letters and numerals are rendered — small caps, figure style, letter spacing, line breaks. The Content guidelines own which words, casing, and numerals get written. When both touch a string, content decides the characters; typography decides the look.
-
-          **Acronyms and abbreviations.** Whether to use an acronym, and how to capitalize it, is a content decision. The Content guidelines keep short forms like CSV, JSON, and URL in their own casing. For rendering: the default Sanity UI type stack does not expose small caps. Set acronyms in full uppercase with a little letter spacing, which keeps the rhythm. A font with small-cap OpenType features reads better in spaced small caps. Confirm support with the frontend team first.
-
-          **Figures.** Use lining figures (titling numerals) everywhere by default. The Sanity UI default stack does not ship oldstyle figures. If the active font exposes oldstyle (text) figures, use them in body copy. Keep lining figures for tables and all-caps strings, where column alignment matters. This rule is about numeral style. Whether to write a numeral or spell a number out is a content decision. The Content guidelines call for figures over words in counts ("Delete 3 items").
-
-          **Letter spacing.** Add a little letter spacing to the all-caps strings and acronyms that remain. Use them with restraint — see the Don'ts below and the Content guidelines. Add letter spacing to lowercase text never. It breaks word recognition.
-
-          **Numbers and units.** Join a number and its unit with a non-breaking space (`&nbsp;`). This stops the value and unit from splitting across lines: `10 MB`, not `10<br>MB`. This matches the Content guidelines' file-size example ("Try a file under 10 MB").
-
-          Sentence-level format — sentence case, one space between sentences, the Oxford comma — lives in the Content guidelines. This doc defers to it for casing.
-  - kind: section
+    framing: how-to-use
+    title: Measure
+    items:
+      - level: should
+        statement: >-
+          Constrain body text to roughly 45–75 characters per line. Start with `max-inline-size: 66ch`, and check that the rendered line lands in the 45–75 range, above all for `Code` or when the font changes. The `ch` unit approximates character count from the `0` glyph width, so treat 66ch as a target.
+      - level: should
+        statement: >-
+          Measure gives more readability gain than any other single factor. Outside the range, the return sweep fails and reading slows.
+  - kind: definitions
     for: all
-    freeform:
-      - title: Vertical rhythm and the trim prop
-        body: |-
-          A line of text carries space above and below its glyphs that the glyphs themselves don't use — the font's built-in ascender and descender space. That space is what makes multi-line text comfortable to read, but it also makes a text component's box taller than what the eye reads as "the text." Compare that against padding, a `gap`, or a border, and the visible space ends up larger than the spacing scale value says — a `gap` of `3` ({space-3}) next to an untrimmed `Heading` can read closer to {space-4} once the font's leading is added on top.
-
-          `trim` removes that mismatch. Set `trim` on `Heading`, `Text`, `Eyebrow`, or `Code` to collapse the invisible leading above and below the text, so the rendered box hugs the visible glyphs instead of the font's full line-height. The correction is sized per step — larger sizes carry more leading, so they get a larger adjustment:
-
-          | Component | Size | Trim adjustment |
-          | :---- | :---- | :---- |
-          | `Heading` | `0` | −4px |
-          | `Heading` | `1` | −5px |
-          | `Heading` | `2` | −6px |
-          | `Heading` | `3` | −7px |
-          | `Heading` | `4` | −8px |
-          | `Heading` | `5` | −10px |
-          | `Text` / `Code` | `0` | −4px |
-          | `Text` / `Code` | `1` | −5px |
-          | `Text` / `Code` | `2` | −6px |
-          | `Text` / `Code` | `3` | −7px |
-          | `Text` / `Code` | `4` | −8px |
-          | `Eyebrow` | `0` | −2px |
-          | `Eyebrow` | `1` | −2.5px |
-          | `Eyebrow` | `2` | −3px |
-          | `Eyebrow` | `3` | −3.5px |
-          | `Eyebrow` | `4` | −4px |
-          | `Eyebrow` | `5` | −4.5px |
-
-          `Eyebrow` trim values were added in 5.0.0-alpha.20.
-
-          `trim` defaults to off. Turn it on deliberately, not as a habit.
-
-          **When to use it.** Reach for `trim` whenever a text element's spacing needs to line up exactly with something else: a `Heading` or `Text` sitting directly against a Card's padding, a short title or label next to an icon or avatar sharing a baseline or center line, or any place a `gap` value from the spacing scale needs to be the true visual distance to a neighbor.
-
-          **When not to use it.** Leave `trim` off for running text — paragraphs, multi-line body copy, anything meant to read normally. The leading `trim` removes is the same leading that keeps multi-line text comfortable. Default to no `trim`, and reach for it only when a specific alignment problem shows up. See Spacing → Vertical rhythm for how this interacts with the spacing scale.
-
-          **Trim and truncate together.** Setting both `trim` and `truncate` on the same `Heading`, `Text`, or `Eyebrow` works, but the component changes shape to do it — the truncation logic moves to an inner wrapping element, while the outer element carries the trim adjustment. Expect an additional wrapping element in the rendered DOM when both props are set together that isn't there when only one is.
-      - title: Truncation
-        body: '`Heading`, `Text`, and `Eyebrow` accept a `truncate` prop that limits text to a set line count. `truncate={1}` clips to one line with an ellipsis; higher values clamp to that many lines. Use it for metadata and support labels. Use it as a last resort — succinct copy is always better than hidden text. Never apply it to critical actions or nav items.'
-  - kind: section
+    title: Line height
+    description: |-
+      Body text needs ample line height. The 1.5× value also gives the layout headroom for the WCAG 1.4.12 text-spacing override, where users force 1.5× line height. Longer lines need more line height. The values come from `tokens/dtcg/json/typography.tokens.json`.
+    items:
+      - term: Body and Text (1.5×)
+        definition: |-
+          Line height for `Text` sizes `0` to `4`.
+        refs:
+          - to: body-0
+            rel: relates-to
+            role: Body 0
+          - to: body-4
+            rel: relates-to
+            role: Body 4
+      - term: Code (1.5×)
+        definition: |-
+          Line height for `Code` sizes `0` to `4`.
+        refs:
+          - to: code-0
+            rel: relates-to
+            role: Code 0
+          - to: code-4
+            rel: relates-to
+            role: Code 4
+      - term: Heading (1.25×)
+        definition: |-
+          Line height for `Heading` sizes `0` to `5`.
+        refs:
+          - to: heading-0
+            rel: relates-to
+            role: Heading 0
+          - to: heading-5
+            rel: relates-to
+            role: Heading 5
+      - term: Eyebrow (1.15×)
+        definition: |-
+          Line height for `Eyebrow` sizes `0` to `4`. Headings and eyebrows use a tighter line height at every size.
+        refs:
+          - to: eyebrow-0
+            rel: relates-to
+            role: Eyebrow 0
+          - to: eyebrow-4
+            rel: relates-to
+            role: Eyebrow 4
+  - kind: guidelines
     for: all
-    freeform:
-      - title: Related
-        body: |-
-          - **Content guidelines** — casing, acronym use, numerals as words vs. figures, sentence-level format.
-          - **Color guidelines** — contrast, grayscale hierarchy, semantic tone.
-          - **Spacing guidelines** — the spacing scale and vertical rhythm.
-          - **Accessibility** — resize, reflow, text-spacing overrides, contrast, full code.
-  - kind: section
+    framing: how-to-use
+    title: Alignment
+    items:
+      - level: should
+        statement: Start-align body text by default. Left-aligned text in left-to-right scripts gives the eye a consistent return edge and supports readers with dyslexia.
+      - level: should
+        statement: Center short, standalone strings only, such as empty-state headings and modal titles.
+      - level: should
+        statement: Use end alignment for numbers in tables. Numerals align on the right edge, so columns of figures compare at a glance.
+      - level: should-not
+        statement: Don't justify text. It creates uneven word spacing and breaks the return edge the eye depends on.
+      - level: should
+        statement: Apply `align` to `Heading`, `Text` and `Eyebrow`. `Code` has no `align` prop.
+  - kind: definitions
     for: all
-    freeform:
-      - title: Checklist
-        body: |-
-          Before finalizing any text treatment:
-
-          - [ ] Every size comes from the scale?
-          - [ ] Hierarchy uses the fewest sizes, leaning on weight and space first?
-          - [ ] Body measure within 45–75 characters?
-          - [ ] Line height set for this size and measure, aligned to the spacing rhythm?
-          - [ ] Body copy start-aligned?
-          - [ ] Heading levels match the page outline, not the visual size?
-          - [ ] Acronyms checked against the Content guidelines, then rendered in uppercase or letter-spaced?
-          - [ ] Hierarchy holds in grayscale?
-          - [ ] Every text/background pair meets WCAG 2.2 AA contrast, in light and dark (see the Accessibility guidelines)?
-          - [ ] Text resizes to 200% and reflows to 320px (see Accessibility)?
-  - kind: section
-    for: agent
-    freeform:
-      - title: Intent
-        body: Use this guide to apply Sanity UI's type scale and components correctly, enforce heading structure, and uphold readability and accessibility conventions in any interface that renders text.
+    title: Weight
+    description: |-
+      Weight creates emphasis. Many weights at one level cancel the effect. Sanity UI has four weights.
+    items:
+      - term: Regular
+        definition: |-
+          The default weight for body copy.
+        refs:
+          - to: regular
+            rel: relates-to
+            role: Regular
+      - term: Medium
+        definition: |-
+          UI text and metadata.
+        refs:
+          - to: medium
+            rel: relates-to
+            role: Medium
+      - term: Semibold
+        definition: |-
+          Sidebar, inspector and dense panel titles, and eyebrows.
+        refs:
+          - to: semibold
+            rel: relates-to
+            role: Semibold
+      - term: Bold
+        definition: |-
+          Page and section titles.
+        refs:
+          - to: bold
+            rel: relates-to
+            role: Bold
+  - kind: guidelines
+    for: all
+    framing: how-to-use
+    title: Typographic conventions
+    items:
+      - level: should
+        statement: >-
+          Set acronyms in full uppercase with a little letter spacing, which keeps the rhythm. The default Sanity UI type stack has no small caps. A font with small-cap OpenType features reads better in spaced small caps, but confirm support with the frontend team first.
+      - level: should
+        statement: >-
+          Use lining figures everywhere by default. The Sanity UI stack has no oldstyle figures. If the active font has oldstyle figures, use them in body copy, and keep lining figures for tables and all-caps strings.
+      - level: should
+        statement: >-
+          Add a little letter spacing to all-caps strings and acronyms, and use them sparingly.
+      - refs:
+          - to: content-guidelines#figures-for-counts
+            rel: same-as
+      - level: should
+        statement: Sentence-level format, such as sentence case and the Oxford comma, lives in the Content guidelines. This doc defers to it for casing.
+        refs:
+          - to: content-guidelines
+            rel: relates-to
+            role: Content guidelines
+  - kind: guidelines
+    for: all
+    framing: how-to-use
+    title: When to use trim
+    items:
+      - level: should
+        statement: Use `trim` when text sits against something with no leading, such as Card padding, an icon, an avatar, a divider or a bordered edge. Also use it when a short title or label sits next to an icon or avatar on a shared baseline or center line.
+      - level: should
+        statement: Use `trim` when a `gap` value must be the true visual distance to a neighbor.
+      - level: should-not
+        statement: Don't trim running text, such as paragraphs and multi-line body copy. The leading that `trim` removes keeps multi-line text comfortable.
+      - level: should
+        statement: Leave `trim` off by default. Turn it on only when a specific alignment problem shows up.
+  - kind: guidelines
+    for: all
+    framing: how-to-use
+    title: Truncation
+    items:
+      - level: should
+        statement: Use `truncate` for metadata and support labels. `truncate={1}` clips to one line with an ellipsis, and higher values clamp to that many lines.
+      - level: must-not
+        statement: Don't apply `truncate` to critical actions or nav items. Use it as a last resort, since succinct copy is always better than hidden text.
+        checks:
+          - kind: manual

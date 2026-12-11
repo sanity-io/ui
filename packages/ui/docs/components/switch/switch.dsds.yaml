@@ -95,7 +95,7 @@ sections:
       - level: should
         statement: Pair the on state with the positive outcome. ("Show archived items", not "Hide archived items".)
       - refs:
-          - to: forms#label-no-trailing-period
+          - to: content-guidelines#no-trailing-punctuation-on-fragments
             rel: same-as
   - kind: guidelines
     for: all
@@ -168,7 +168,7 @@ traits:
   - traitType: state
     kind: boolean
     id: hasError
-    description: Red track styling and aria-invalid on the input for a validation error.
+    description: Error styling and aria-invalid on the input for a validation error.
 $extensions:
   com.sanity.ui:
     migrationGuide:

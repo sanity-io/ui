@@ -40,7 +40,7 @@ sections:
         statement: Pair with a visible text label explaining what's loading. A spinner alone does not tell the user what is happening.
       - level: must
         statement: >-
-          Carry the loading state in text, not in the rotation. Under reduced motion, v5's global reset stops Spinner's animation after one short iteration, so the spinner renders still. The paired text label, or an `aria-live` announcement, is what tells the user that work is in progress.
+          Carry the loading state in text, not in the rotation. Under reduced motion, Sanity UI's reset (inside `sui-` trees, which Spinner is) stops Spinner's animation after one short iteration, so the spinner renders still. The paired text label, or an `aria-live` announcement, is what tells the user that work is in progress.
       - level: should
         statement: Show the spinner only after a short delay (~200ms) to avoid a flash for operations that complete quickly. If the operation finishes before the delay, skip the spinner.
       - level: should
@@ -58,7 +58,7 @@ sections:
       - level: must-not
         statement: 'Showing a spinner without any text label. Instead: Always pair Spinner with a visible text label or aria-label describing the operation.'
       - level: must-not
-        statement: 'Using a tone or muted prop on Spinner. Instead: Both props were removed in v5. Spinner color is CSS-driven via --foreground-high and --foreground-low. Set tone on the parent container to control color intensity.'
+        statement: 'Using a tone or muted prop on Spinner.'
   - kind: guidelines
     for: all
     title: Accessibility

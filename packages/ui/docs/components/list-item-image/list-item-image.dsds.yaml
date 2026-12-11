@@ -13,7 +13,7 @@ sections:
     framing: how-to-use
     items:
       - level: should
-        statement: Use the --aspect-ratio CSS custom property to change the image aspect ratio from the default square.
+        statement: Use the --sui-aspect-ratio CSS custom property to change the image aspect ratio from the default square.
       - level: must-not
         statement: "Don't override width, height, or max-width with inline styles. The 42px max-width keeps rows visually even."
   - kind: guidelines
@@ -40,7 +40,7 @@ sections:
     items:
       - title: Examples
         description: |-
-          List.ItemImage renders a thumbnail up to 42px wide. It is square unless you set `--aspect-ratio`.
+          List.ItemImage renders a thumbnail up to 42px wide. It is square unless you set `--sui-aspect-ratio`.
 
           On a pressable row, pass List.ItemImage as the `start` of List.ItemButton. On a non-interactive row, put it first among the children of List.Item.
         ref:

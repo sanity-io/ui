@@ -139,7 +139,7 @@ sections:
       - level: should
         statement: Flex provides layout along an axis. It does not add keyboard handling, focus management, or ARIA state. If you render Flex as a semantic element via `as`, you own the behavior that element requires.
       - refs:
-          - to: shared-foundations#layout-primitive-as-not-behavioral
+          - to: accessibility-guidelines#layout-primitive-as-not-behavioral
             rel: same-as
       - refs:
           - to: semantics#dom-order-is-reading-order

@@ -38,7 +38,7 @@ sections:
     framing: how-to-use
     items:
       - refs:
-          - to: accessibility-guidelines#tone-signals-state
+          - to: color-guidelines#tone-signals-state
             rel: same-as
       - id: text-body-start-aligned
         level: should
@@ -77,11 +77,11 @@ sections:
         statement: 'Don''t give Text a non-neutral tone (suggest, positive, caution, critical) unless it leads with the state, as in "**Error:** Upload failed.", or sits beside a matching icon in the same UI region.'
         example:
           title: The prohibited form — tone with no second channel
-          description: '`<Text tone="critical">Upload failed</Text>` with no icon beside it. The words describe what happened but do not name the state, so the colour does the work. To verify, view the region in grayscale and confirm the status still reads without colour. Fix it with a paired icon (InfoOutlineIcon, CheckmarkIcon, WarningOutlineIcon, ErrorOutlineIcon), or lead with the state: "**Error:** Upload failed."'
+          description: '`<Text tone="critical">Upload failed</Text>` with no icon beside it. The words describe what happened but do not name the state, so the color does the work. To verify, view the region in grayscale and confirm the status still reads without color. Fix it with a paired icon (InfoOutlineIcon, CheckmarkIcon, WarningOutlineIcon, ErrorOutlineIcon), or lead with the state: "**Error:** Upload failed."'
         checks:
           - kind: manual
         refines:
-          - to: accessibility-guidelines#tone-signals-state
+          - to: accessibility-guidelines#second-channel-required
       - id: text-no-emojis
         level: must-not
         statement: Never place an emoji in a Text run, inline or as a bullet, leading or trailing accent. The emoji rule and its reasons are in content guidelines. When a visual symbol is required, use Icon beside the Text.
@@ -119,7 +119,7 @@ sections:
     tags: [accessibility]
     items:
       - level: must
-        statement: Text must maintain 4.5:1 contrast against the background for standard text and 3:1 for large text. Take care with `muted` on non-white backgrounds.
+        statement: Meet the contrast minimums for the text. Take care with `muted` on non-white backgrounds.
         evidence:
           - href: https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html
             role: WCAG 1.4.3 Contrast (Minimum) (AA)

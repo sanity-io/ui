@@ -4,7 +4,7 @@ entries:
   - kind: token
     id: gray-50
     name: gray-50
-    description: Gray, step 50.
+    description: Gray, step 50. CSS variable `--sui-gray-50`.
     metadata:
       status:
         status: stable
@@ -15,7 +15,7 @@ entries:
   - kind: token
     id: gray-100
     name: gray-100
-    description: Gray, step 100.
+    description: Gray, step 100. CSS variable `--sui-gray-100`.
     metadata:
       status:
         status: stable
@@ -26,7 +26,7 @@ entries:
   - kind: token
     id: gray-200
     name: gray-200
-    description: Gray, step 200.
+    description: Gray, step 200. CSS variable `--sui-gray-200`.
     metadata:
       status:
         status: stable
@@ -37,7 +37,7 @@ entries:
   - kind: token
     id: gray-300
     name: gray-300
-    description: Gray, step 300.
+    description: Gray, step 300. CSS variable `--sui-gray-300`.
     metadata:
       status:
         status: stable
@@ -48,7 +48,7 @@ entries:
   - kind: token
     id: gray-400
     name: gray-400
-    description: Gray, step 400.
+    description: Gray, step 400. CSS variable `--sui-gray-400`.
     metadata:
       status:
         status: stable
@@ -59,7 +59,7 @@ entries:
   - kind: token
     id: gray-500
     name: gray-500
-    description: Gray, step 500.
+    description: Gray, step 500. CSS variable `--sui-gray-500`.
     metadata:
       status:
         status: stable
@@ -70,7 +70,7 @@ entries:
   - kind: token
     id: gray-600
     name: gray-600
-    description: Gray, step 600.
+    description: Gray, step 600. CSS variable `--sui-gray-600`.
     metadata:
       status:
         status: stable
@@ -81,7 +81,7 @@ entries:
   - kind: token
     id: gray-700
     name: gray-700
-    description: Gray, step 700.
+    description: Gray, step 700. CSS variable `--sui-gray-700`.
     metadata:
       status:
         status: stable
@@ -92,7 +92,7 @@ entries:
   - kind: token
     id: gray-800
     name: gray-800
-    description: Gray, step 800.
+    description: Gray, step 800. CSS variable `--sui-gray-800`.
     metadata:
       status:
         status: stable
@@ -103,7 +103,7 @@ entries:
   - kind: token
     id: gray-900
     name: gray-900
-    description: Gray, step 900.
+    description: Gray, step 900. CSS variable `--sui-gray-900`.
     metadata:
       status:
         status: stable
@@ -114,7 +114,7 @@ entries:
   - kind: token
     id: gray-950
     name: gray-950
-    description: Gray, step 950.
+    description: Gray, step 950. CSS variable `--sui-gray-950`.
     metadata:
       status:
         status: stable
@@ -125,7 +125,7 @@ entries:
   - kind: token
     id: blue-50
     name: blue-50
-    description: Blue, step 50.
+    description: Blue, step 50. CSS variable `--sui-blue-50`.
     metadata:
       status:
         status: stable
@@ -136,7 +136,7 @@ entries:
   - kind: token
     id: blue-100
     name: blue-100
-    description: Blue, step 100.
+    description: Blue, step 100. CSS variable `--sui-blue-100`.
     metadata:
       status:
         status: stable
@@ -147,7 +147,7 @@ entries:
   - kind: token
     id: blue-200
     name: blue-200
-    description: Blue, step 200.
+    description: Blue, step 200. CSS variable `--sui-blue-200`.
     metadata:
       status:
         status: stable
@@ -158,7 +158,7 @@ entries:
   - kind: token
     id: blue-300
     name: blue-300
-    description: Blue, step 300.
+    description: Blue, step 300. CSS variable `--sui-blue-300`.
     metadata:
       status:
         status: stable
@@ -169,7 +169,7 @@ entries:
   - kind: token
     id: blue-400
     name: blue-400
-    description: Blue, step 400.
+    description: Blue, step 400. CSS variable `--sui-blue-400`.
     metadata:
       status:
         status: stable
@@ -180,7 +180,7 @@ entries:
   - kind: token
     id: blue-500
     name: blue-500
-    description: Blue, step 500.
+    description: Blue, step 500. CSS variable `--sui-blue-500`.
     metadata:
       status:
         status: stable
@@ -191,7 +191,7 @@ entries:
   - kind: token
     id: blue-600
     name: blue-600
-    description: Blue, step 600.
+    description: Blue, step 600. CSS variable `--sui-blue-600`.
     metadata:
       status:
         status: stable
@@ -202,7 +202,7 @@ entries:
   - kind: token
     id: blue-700
     name: blue-700
-    description: Blue, step 700.
+    description: Blue, step 700. CSS variable `--sui-blue-700`.
     metadata:
       status:
         status: stable
@@ -213,7 +213,7 @@ entries:
   - kind: token
     id: blue-800
     name: blue-800
-    description: Blue, step 800.
+    description: Blue, step 800. CSS variable `--sui-blue-800`.
     metadata:
       status:
         status: stable
@@ -224,7 +224,7 @@ entries:
   - kind: token
     id: blue-900
     name: blue-900
-    description: Blue, step 900.
+    description: Blue, step 900. CSS variable `--sui-blue-900`.
     metadata:
       status:
         status: stable
@@ -235,7 +235,7 @@ entries:
   - kind: token
     id: blue-950
     name: blue-950
-    description: Blue, step 950.
+    description: Blue, step 950. CSS variable `--sui-blue-950`.
     metadata:
       status:
         status: stable
@@ -246,7 +246,7 @@ entries:
   - kind: token
     id: purple-50
     name: purple-50
-    description: Purple, step 50.
+    description: Purple, step 50. CSS variable `--sui-purple-50`.
     metadata:
       status:
         status: stable
@@ -257,7 +257,7 @@ entries:
   - kind: token
     id: purple-100
     name: purple-100
-    description: Purple, step 100.
+    description: Purple, step 100. CSS variable `--sui-purple-100`.
     metadata:
       status:
         status: stable
@@ -268,7 +268,7 @@ entries:
   - kind: token
     id: purple-200
     name: purple-200
-    description: Purple, step 200.
+    description: Purple, step 200. CSS variable `--sui-purple-200`.
     metadata:
       status:
         status: stable
@@ -279,7 +279,7 @@ entries:
   - kind: token
     id: purple-300
     name: purple-300
-    description: Purple, step 300.
+    description: Purple, step 300. CSS variable `--sui-purple-300`.
     metadata:
       status:
         status: stable
@@ -290,7 +290,7 @@ entries:
   - kind: token
     id: purple-400
     name: purple-400
-    description: Purple, step 400.
+    description: Purple, step 400. CSS variable `--sui-purple-400`.
     metadata:
       status:
         status: stable
@@ -301,7 +301,7 @@ entries:
   - kind: token
     id: purple-500
     name: purple-500
-    description: Purple, step 500.
+    description: Purple, step 500. CSS variable `--sui-purple-500`.
     metadata:
       status:
         status: stable
@@ -312,7 +312,7 @@ entries:
   - kind: token
     id: purple-600
     name: purple-600
-    description: Purple, step 600.
+    description: Purple, step 600. CSS variable `--sui-purple-600`.
     metadata:
       status:
         status: stable
@@ -323,7 +323,7 @@ entries:
   - kind: token
     id: purple-700
     name: purple-700
-    description: Purple, step 700.
+    description: Purple, step 700. CSS variable `--sui-purple-700`.
     metadata:
       status:
         status: stable
@@ -334,7 +334,7 @@ entries:
   - kind: token
     id: purple-800
     name: purple-800
-    description: Purple, step 800.
+    description: Purple, step 800. CSS variable `--sui-purple-800`.
     metadata:
       status:
         status: stable
@@ -345,7 +345,7 @@ entries:
   - kind: token
     id: purple-900
     name: purple-900
-    description: Purple, step 900.
+    description: Purple, step 900. CSS variable `--sui-purple-900`.
     metadata:
       status:
         status: stable
@@ -356,7 +356,7 @@ entries:
   - kind: token
     id: purple-950
     name: purple-950
-    description: Purple, step 950.
+    description: Purple, step 950. CSS variable `--sui-purple-950`.
     metadata:
       status:
         status: stable
@@ -367,7 +367,7 @@ entries:
   - kind: token
     id: magenta-50
     name: magenta-50
-    description: Magenta, step 50.
+    description: Magenta, step 50. CSS variable `--sui-magenta-50`.
     metadata:
       status:
         status: stable
@@ -378,7 +378,7 @@ entries:
   - kind: token
     id: magenta-100
     name: magenta-100
-    description: Magenta, step 100.
+    description: Magenta, step 100. CSS variable `--sui-magenta-100`.
     metadata:
       status:
         status: stable
@@ -389,7 +389,7 @@ entries:
   - kind: token
     id: magenta-200
     name: magenta-200
-    description: Magenta, step 200.
+    description: Magenta, step 200. CSS variable `--sui-magenta-200`.
     metadata:
       status:
         status: stable
@@ -400,7 +400,7 @@ entries:
   - kind: token
     id: magenta-300
     name: magenta-300
-    description: Magenta, step 300.
+    description: Magenta, step 300. CSS variable `--sui-magenta-300`.
     metadata:
       status:
         status: stable
@@ -411,7 +411,7 @@ entries:
   - kind: token
     id: magenta-400
     name: magenta-400
-    description: Magenta, step 400.
+    description: Magenta, step 400. CSS variable `--sui-magenta-400`.
     metadata:
       status:
         status: stable
@@ -422,7 +422,7 @@ entries:
   - kind: token
     id: magenta-500
     name: magenta-500
-    description: Magenta, step 500.
+    description: Magenta, step 500. CSS variable `--sui-magenta-500`.
     metadata:
       status:
         status: stable
@@ -433,7 +433,7 @@ entries:
   - kind: token
     id: magenta-600
     name: magenta-600
-    description: Magenta, step 600.
+    description: Magenta, step 600. CSS variable `--sui-magenta-600`.
     metadata:
       status:
         status: stable
@@ -444,7 +444,7 @@ entries:
   - kind: token
     id: magenta-700
     name: magenta-700
-    description: Magenta, step 700.
+    description: Magenta, step 700. CSS variable `--sui-magenta-700`.
     metadata:
       status:
         status: stable
@@ -455,7 +455,7 @@ entries:
   - kind: token
     id: magenta-800
     name: magenta-800
-    description: Magenta, step 800.
+    description: Magenta, step 800. CSS variable `--sui-magenta-800`.
     metadata:
       status:
         status: stable
@@ -466,7 +466,7 @@ entries:
   - kind: token
     id: magenta-900
     name: magenta-900
-    description: Magenta, step 900.
+    description: Magenta, step 900. CSS variable `--sui-magenta-900`.
     metadata:
       status:
         status: stable
@@ -477,7 +477,7 @@ entries:
   - kind: token
     id: magenta-950
     name: magenta-950
-    description: Magenta, step 950.
+    description: Magenta, step 950. CSS variable `--sui-magenta-950`.
     metadata:
       status:
         status: stable
@@ -488,7 +488,7 @@ entries:
   - kind: token
     id: red-50
     name: red-50
-    description: Red, step 50.
+    description: Red, step 50. CSS variable `--sui-red-50`.
     metadata:
       status:
         status: stable
@@ -499,7 +499,7 @@ entries:
   - kind: token
     id: red-100
     name: red-100
-    description: Red, step 100.
+    description: Red, step 100. CSS variable `--sui-red-100`.
     metadata:
       status:
         status: stable
@@ -510,7 +510,7 @@ entries:
   - kind: token
     id: red-200
     name: red-200
-    description: Red, step 200.
+    description: Red, step 200. CSS variable `--sui-red-200`.
     metadata:
       status:
         status: stable
@@ -521,7 +521,7 @@ entries:
   - kind: token
     id: red-300
     name: red-300
-    description: Red, step 300.
+    description: Red, step 300. CSS variable `--sui-red-300`.
     metadata:
       status:
         status: stable
@@ -532,7 +532,7 @@ entries:
   - kind: token
     id: red-400
     name: red-400
-    description: Red, step 400.
+    description: Red, step 400. CSS variable `--sui-red-400`.
     metadata:
       status:
         status: stable
@@ -543,7 +543,7 @@ entries:
   - kind: token
     id: red-500
     name: red-500
-    description: Red, step 500.
+    description: Red, step 500. CSS variable `--sui-red-500`.
     metadata:
       status:
         status: stable
@@ -554,7 +554,7 @@ entries:
   - kind: token
     id: red-600
     name: red-600
-    description: Red, step 600.
+    description: Red, step 600. CSS variable `--sui-red-600`.
     metadata:
       status:
         status: stable
@@ -565,7 +565,7 @@ entries:
   - kind: token
     id: red-700
     name: red-700
-    description: Red, step 700.
+    description: Red, step 700. CSS variable `--sui-red-700`.
     metadata:
       status:
         status: stable
@@ -576,7 +576,7 @@ entries:
   - kind: token
     id: red-800
     name: red-800
-    description: Red, step 800.
+    description: Red, step 800. CSS variable `--sui-red-800`.
     metadata:
       status:
         status: stable
@@ -587,7 +587,7 @@ entries:
   - kind: token
     id: red-900
     name: red-900
-    description: Red, step 900.
+    description: Red, step 900. CSS variable `--sui-red-900`.
     metadata:
       status:
         status: stable
@@ -598,7 +598,7 @@ entries:
   - kind: token
     id: red-950
     name: red-950
-    description: Red, step 950.
+    description: Red, step 950. CSS variable `--sui-red-950`.
     metadata:
       status:
         status: stable
@@ -609,7 +609,7 @@ entries:
   - kind: token
     id: orange-50
     name: orange-50
-    description: Orange, step 50.
+    description: Orange, step 50. CSS variable `--sui-orange-50`.
     metadata:
       status:
         status: stable
@@ -620,7 +620,7 @@ entries:
   - kind: token
     id: orange-100
     name: orange-100
-    description: Orange, step 100.
+    description: Orange, step 100. CSS variable `--sui-orange-100`.
     metadata:
       status:
         status: stable
@@ -631,7 +631,7 @@ entries:
   - kind: token
     id: orange-200
     name: orange-200
-    description: Orange, step 200.
+    description: Orange, step 200. CSS variable `--sui-orange-200`.
     metadata:
       status:
         status: stable
@@ -642,7 +642,7 @@ entries:
   - kind: token
     id: orange-300
     name: orange-300
-    description: Orange, step 300.
+    description: Orange, step 300. CSS variable `--sui-orange-300`.
     metadata:
       status:
         status: stable
@@ -653,7 +653,7 @@ entries:
   - kind: token
     id: orange-400
     name: orange-400
-    description: Orange, step 400.
+    description: Orange, step 400. CSS variable `--sui-orange-400`.
     metadata:
       status:
         status: stable
@@ -664,7 +664,7 @@ entries:
   - kind: token
     id: orange-500
     name: orange-500
-    description: Orange, step 500.
+    description: Orange, step 500. CSS variable `--sui-orange-500`.
     metadata:
       status:
         status: stable
@@ -675,7 +675,7 @@ entries:
   - kind: token
     id: orange-600
     name: orange-600
-    description: Orange, step 600.
+    description: Orange, step 600. CSS variable `--sui-orange-600`.
     metadata:
       status:
         status: stable
@@ -686,7 +686,7 @@ entries:
   - kind: token
     id: orange-700
     name: orange-700
-    description: Orange, step 700.
+    description: Orange, step 700. CSS variable `--sui-orange-700`.
     metadata:
       status:
         status: stable
@@ -697,7 +697,7 @@ entries:
   - kind: token
     id: orange-800
     name: orange-800
-    description: Orange, step 800.
+    description: Orange, step 800. CSS variable `--sui-orange-800`.
     metadata:
       status:
         status: stable
@@ -708,7 +708,7 @@ entries:
   - kind: token
     id: orange-900
     name: orange-900
-    description: Orange, step 900.
+    description: Orange, step 900. CSS variable `--sui-orange-900`.
     metadata:
       status:
         status: stable
@@ -719,7 +719,7 @@ entries:
   - kind: token
     id: orange-950
     name: orange-950
-    description: Orange, step 950.
+    description: Orange, step 950. CSS variable `--sui-orange-950`.
     metadata:
       status:
         status: stable
@@ -730,7 +730,7 @@ entries:
   - kind: token
     id: yellow-50
     name: yellow-50
-    description: Yellow, step 50.
+    description: Yellow, step 50. CSS variable `--sui-yellow-50`.
     metadata:
       status:
         status: stable
@@ -741,7 +741,7 @@ entries:
   - kind: token
     id: yellow-100
     name: yellow-100
-    description: Yellow, step 100.
+    description: Yellow, step 100. CSS variable `--sui-yellow-100`.
     metadata:
       status:
         status: stable
@@ -752,7 +752,7 @@ entries:
   - kind: token
     id: yellow-200
     name: yellow-200
-    description: Yellow, step 200.
+    description: Yellow, step 200. CSS variable `--sui-yellow-200`.
     metadata:
       status:
         status: stable
@@ -763,7 +763,7 @@ entries:
   - kind: token
     id: yellow-300
     name: yellow-300
-    description: Yellow, step 300.
+    description: Yellow, step 300. CSS variable `--sui-yellow-300`.
     metadata:
       status:
         status: stable
@@ -774,7 +774,7 @@ entries:
   - kind: token
     id: yellow-400
     name: yellow-400
-    description: Yellow, step 400.
+    description: Yellow, step 400. CSS variable `--sui-yellow-400`.
     metadata:
       status:
         status: stable
@@ -785,7 +785,7 @@ entries:
   - kind: token
     id: yellow-500
     name: yellow-500
-    description: Yellow, step 500.
+    description: Yellow, step 500. CSS variable `--sui-yellow-500`.
     metadata:
       status:
         status: stable
@@ -796,7 +796,7 @@ entries:
   - kind: token
     id: yellow-600
     name: yellow-600
-    description: Yellow, step 600.
+    description: Yellow, step 600. CSS variable `--sui-yellow-600`.
     metadata:
       status:
         status: stable
@@ -807,7 +807,7 @@ entries:
   - kind: token
     id: yellow-700
     name: yellow-700
-    description: Yellow, step 700.
+    description: Yellow, step 700. CSS variable `--sui-yellow-700`.
     metadata:
       status:
         status: stable
@@ -818,7 +818,7 @@ entries:
   - kind: token
     id: yellow-800
     name: yellow-800
-    description: Yellow, step 800.
+    description: Yellow, step 800. CSS variable `--sui-yellow-800`.
     metadata:
       status:
         status: stable
@@ -829,7 +829,7 @@ entries:
   - kind: token
     id: yellow-900
     name: yellow-900
-    description: Yellow, step 900.
+    description: Yellow, step 900. CSS variable `--sui-yellow-900`.
     metadata:
       status:
         status: stable
@@ -840,7 +840,7 @@ entries:
   - kind: token
     id: yellow-950
     name: yellow-950
-    description: Yellow, step 950.
+    description: Yellow, step 950. CSS variable `--sui-yellow-950`.
     metadata:
       status:
         status: stable
@@ -851,7 +851,7 @@ entries:
   - kind: token
     id: green-50
     name: green-50
-    description: Green, step 50.
+    description: Green, step 50. CSS variable `--sui-green-50`.
     metadata:
       status:
         status: stable
@@ -862,7 +862,7 @@ entries:
   - kind: token
     id: green-100
     name: green-100
-    description: Green, step 100.
+    description: Green, step 100. CSS variable `--sui-green-100`.
     metadata:
       status:
         status: stable
@@ -873,7 +873,7 @@ entries:
   - kind: token
     id: green-200
     name: green-200
-    description: Green, step 200.
+    description: Green, step 200. CSS variable `--sui-green-200`.
     metadata:
       status:
         status: stable
@@ -884,7 +884,7 @@ entries:
   - kind: token
     id: green-300
     name: green-300
-    description: Green, step 300.
+    description: Green, step 300. CSS variable `--sui-green-300`.
     metadata:
       status:
         status: stable
@@ -895,7 +895,7 @@ entries:
   - kind: token
     id: green-400
     name: green-400
-    description: Green, step 400.
+    description: Green, step 400. CSS variable `--sui-green-400`.
     metadata:
       status:
         status: stable
@@ -906,7 +906,7 @@ entries:
   - kind: token
     id: green-500
     name: green-500
-    description: Green, step 500.
+    description: Green, step 500. CSS variable `--sui-green-500`.
     metadata:
       status:
         status: stable
@@ -917,7 +917,7 @@ entries:
   - kind: token
     id: green-600
     name: green-600
-    description: Green, step 600.
+    description: Green, step 600. CSS variable `--sui-green-600`.
     metadata:
       status:
         status: stable
@@ -928,7 +928,7 @@ entries:
   - kind: token
     id: green-700
     name: green-700
-    description: Green, step 700.
+    description: Green, step 700. CSS variable `--sui-green-700`.
     metadata:
       status:
         status: stable
@@ -939,7 +939,7 @@ entries:
   - kind: token
     id: green-800
     name: green-800
-    description: Green, step 800.
+    description: Green, step 800. CSS variable `--sui-green-800`.
     metadata:
       status:
         status: stable
@@ -950,7 +950,7 @@ entries:
   - kind: token
     id: green-900
     name: green-900
-    description: Green, step 900.
+    description: Green, step 900. CSS variable `--sui-green-900`.
     metadata:
       status:
         status: stable
@@ -961,7 +961,7 @@ entries:
   - kind: token
     id: green-950
     name: green-950
-    description: Green, step 950.
+    description: Green, step 950. CSS variable `--sui-green-950`.
     metadata:
       status:
         status: stable
@@ -972,7 +972,7 @@ entries:
   - kind: token
     id: cyan-50
     name: cyan-50
-    description: Cyan, step 50.
+    description: Cyan, step 50. CSS variable `--sui-cyan-50`.
     metadata:
       status:
         status: stable
@@ -983,7 +983,7 @@ entries:
   - kind: token
     id: cyan-100
     name: cyan-100
-    description: Cyan, step 100.
+    description: Cyan, step 100. CSS variable `--sui-cyan-100`.
     metadata:
       status:
         status: stable
@@ -994,7 +994,7 @@ entries:
   - kind: token
     id: cyan-200
     name: cyan-200
-    description: Cyan, step 200.
+    description: Cyan, step 200. CSS variable `--sui-cyan-200`.
     metadata:
       status:
         status: stable
@@ -1005,7 +1005,7 @@ entries:
   - kind: token
     id: cyan-300
     name: cyan-300
-    description: Cyan, step 300.
+    description: Cyan, step 300. CSS variable `--sui-cyan-300`.
     metadata:
       status:
         status: stable
@@ -1016,7 +1016,7 @@ entries:
   - kind: token
     id: cyan-400
     name: cyan-400
-    description: Cyan, step 400.
+    description: Cyan, step 400. CSS variable `--sui-cyan-400`.
     metadata:
       status:
         status: stable
@@ -1027,7 +1027,7 @@ entries:
   - kind: token
     id: cyan-500
     name: cyan-500
-    description: Cyan, step 500.
+    description: Cyan, step 500. CSS variable `--sui-cyan-500`.
     metadata:
       status:
         status: stable
@@ -1038,7 +1038,7 @@ entries:
   - kind: token
     id: cyan-600
     name: cyan-600
-    description: Cyan, step 600.
+    description: Cyan, step 600. CSS variable `--sui-cyan-600`.
     metadata:
       status:
         status: stable
@@ -1049,7 +1049,7 @@ entries:
   - kind: token
     id: cyan-700
     name: cyan-700
-    description: Cyan, step 700.
+    description: Cyan, step 700. CSS variable `--sui-cyan-700`.
     metadata:
       status:
         status: stable
@@ -1060,7 +1060,7 @@ entries:
   - kind: token
     id: cyan-800
     name: cyan-800
-    description: Cyan, step 800.
+    description: Cyan, step 800. CSS variable `--sui-cyan-800`.
     metadata:
       status:
         status: stable
@@ -1071,7 +1071,7 @@ entries:
   - kind: token
     id: cyan-900
     name: cyan-900
-    description: Cyan, step 900.
+    description: Cyan, step 900. CSS variable `--sui-cyan-900`.
     metadata:
       status:
         status: stable
@@ -1082,7 +1082,7 @@ entries:
   - kind: token
     id: cyan-950
     name: cyan-950
-    description: Cyan, step 950.
+    description: Cyan, step 950. CSS variable `--sui-cyan-950`.
     metadata:
       status:
         status: stable
@@ -1093,7 +1093,7 @@ entries:
   - kind: token
     id: black
     name: black
-    description: Black, the darkest base color.
+    description: Black, the darkest base color. CSS variable `--sui-black`.
     metadata:
       status:
         status: stable
@@ -1104,7 +1104,7 @@ entries:
   - kind: token
     id: white
     name: white
-    description: White, the lightest base color.
+    description: White, the lightest base color. CSS variable `--sui-white`.
     metadata:
       status:
         status: stable
@@ -1120,7 +1120,7 @@ entries:
       tags:
         [
           color,
-          colour,
+          color,
           palette,
           base,
           hue,
@@ -1156,3 +1156,6 @@ entries:
       - href: ./dtcg/json/color.tokens.json
         rel: source
         role: DTCG source
+refs:
+  - href: ../foundations/color-guidelines/color-guidelines.dsds.yaml
+    rel: file

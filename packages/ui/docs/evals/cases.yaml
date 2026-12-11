@@ -609,12 +609,12 @@ cases:
         }
 
   # ── color-alone → second-channel-required ────────────────────────────────
-  # Meaning carried by one channel only. The status dot is colour and nothing
+  # Meaning carried by one channel only. The status dot is color and nothing
   # else, so it breaks both rules. Tone plus descriptive text is the pairing
   # rule's concern alone: the broad rule accepts any visible text, so those
   # cases are labelled for tone-paired-with-second-channel only.
   - kind: violates
-    guidelines: ['second-channel-required', 'tone-paired-with-second-channel']
+    guidelines: ['second-channel-required']
     code:
       - |
         import { Icon } from '@sanity/ui-v5'
@@ -642,7 +642,7 @@ cases:
           return <Text tone="critical">Timed out</Text>
         }
   - kind: conforms
-    guidelines: ['second-channel-required', 'tone-paired-with-second-channel']
+    guidelines: ['second-channel-required']
     code:
       - |
         import { Flex, Icon, Text } from '@sanity/ui-v5'
@@ -1240,7 +1240,7 @@ cases:
                 <tbody>
                   {rows.map((r) => (
                     <tr key={r.id}>
-                      <td style={{ padding: 'var(--space-3)', borderTop: '1px solid var(--separator-low)' }}>
+                      <td style={{ padding: 'var(--sui-space-3)', borderTop: '1px solid var(--sui-separator-low)' }}>
                         <Text size={1}>{r.title}</Text>
                       </td>
                     </tr>

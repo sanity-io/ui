@@ -67,7 +67,7 @@ sections:
             rel: same-as
       - level: should
         statement: >-
-          Use tone for status. Card accepts neutral, positive, caution, critical and suggest. Button accepts only neutral and critical, and critical is for a destructive action only.
+          Use tone for status, not decoration. Each component's trait lists the values it accepts.
         tags: [visual-design]
   - kind: guidelines
     for: all
@@ -92,7 +92,7 @@ sections:
             rel: same-as
       - tags: [content]
         refs:
-          - to: messaging#status-message-specificity
+          - to: content-guidelines#status-message-specificity
             rel: same-as
   - kind: guidelines
     for: all
@@ -162,18 +162,17 @@ sections:
           href: ../../overview/quick-start/step-3-sidebar.tsx
           rel: source
 
-  - kind: definitions
-    for: all
-    title: Sidebar visibility states
-    items:
-      - id: sidebar-visible
-        term: Sidebar visible
-        definition: >-
-          The sidebar (Navigation or Inspection) is shown. Its toggle IconButton reflects the pressed state via `aria-pressed={true}` (for the Inspection sidebar toggle) or shows a close icon (for the Navigation sidebar toggle). The aria-label and tooltip read "Hide [sidebar name]."
-      - id: sidebar-hidden
-        term: Sidebar hidden
-        definition: >-
-          The sidebar (Navigation or Inspection) is hidden and its contents are removed from the tab order. Its toggle IconButton shows a menu/hamburger icon (Navigation) or an inspector/panel icon (Inspection). The aria-label and tooltip read "Show [sidebar name]."
+traits:
+  - traitType: state
+    kind: boolean
+    id: sidebar-visible
+    name: Sidebar visible
+    description: The sidebar (Navigation or Inspection) is shown. Its toggle IconButton reflects the pressed state via `aria-pressed={true}` (for the Inspection sidebar toggle) or shows a close icon (for the Navigation sidebar toggle). The aria-label and tooltip read "Hide [sidebar name]."
+  - traitType: state
+    kind: boolean
+    id: sidebar-hidden
+    name: Sidebar hidden
+    description: The sidebar (Navigation or Inspection) is hidden and its contents are removed from the tab order. Its toggle IconButton shows a menu/hamburger icon (Navigation) or an inspector/panel icon (Inspection). The aria-label and tooltip read "Show [sidebar name]."
 uses:
   - to: button
     note: Required part.
