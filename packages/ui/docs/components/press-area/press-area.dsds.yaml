@@ -98,7 +98,7 @@ sections:
             role: WCAG 2.1.1 Keyboard (A)
       - id: don-remove-focus-ring-outline
         level: must-not
-        statement: "Don't remove the focus ring with outline: none or override it with inline styles — the offset and color are tuned for system contrast."
+        statement: "Don't remove the focus ring with outline: none or override it with inline styles — the offset and look are tuned for system contrast."
         evidence:
           - href: https://www.w3.org/WAI/WCAG22/Understanding/focus-visible.html
             role: WCAG 2.4.7 Focus Visible (AA)

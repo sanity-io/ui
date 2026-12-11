@@ -122,7 +122,7 @@ sections:
       - level: must-not
         statement: "Box has no `backgroundColor` prop. Do not pass `style={{backgroundColor: '...'}}`. For semantic surface colors use `tone` on Box or on a wrapping Card."
       - level: must-not
-        statement: "Box has no `borderColor` prop. The `borderTop`, `borderRight`, `borderBottom`, `borderLeft`, and `border` boolean props apply the design-system border token in the current tone color — they do not accept a custom color value. Do not add `style={{borderColor: '...'}}`. For colored borders, use `tone` on a parent Card instead."
+        statement: "Box has no `borderColor` prop. The `borderTop`, `borderRight`, `borderBottom`, `borderLeft`, and `border` boolean props apply the design-system border style and do not accept a custom color value. Do not add `style={{borderColor: '...'}}`. For colored borders, use `tone` on a parent Card instead."
       - level: must-not
         statement: Box has no `textAlign` prop. To align text, use the `align` prop on `Text` or `Heading` directly.
       - level: must-not

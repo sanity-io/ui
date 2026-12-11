@@ -31,7 +31,7 @@ sections:
     items:
       - id: destructive-critical-tone
         level: must
-        statement: A destructive action should use `tone="critical"`. Destructive means the action removes data — delete, revoke, terminate. All destructive actions should display an icon that reads as destructive and use a verb in the label naming what is lost.
+        statement: Use `tone="critical"` for destructive actions (such as deleting, revoking, or terminating data). All destructive actions should display an icon that reinforces the meaning.
         checks:
           - kind: discriminative
             href: ../../evals/cases.yaml
@@ -41,20 +41,17 @@ sections:
         $extensions:
           io.jev:
             type: boolean
-      - level: must
-        statement: Design in grayscale first. Establish hierarchy before adding hue. An interface that relies on color to work does won't support people with low vision.
       - id: second-channel-required
-        level: must
-        statement: 'Every color signal is backed by a second channel: text, icon, shape, or position.'
-      - level: must
-        statement: Components use semantic tokens.
-      - level: must
-        statement: Theming touches only the semantic layer.
+        refs:
+          - to: accessibility-guidelines#second-channel-required
+            rel: same-as
       - refs:
           - to: accessibility-guidelines#contrast-minimums
             rel: same-as
       - level: should
-        statement: The palette is as small as the job allows.
+        statement: Use as few colors as possible to design a component or feature. Utilize negative space and writing to communicate and direct.
+      - level: should
+        statement: Design in grayscale first. Establish hierarchy before adding hue. An interface that relies on color doesn't support people with low vision.
   - kind: guidelines
     for: agent
     framing: how-to-use
@@ -62,13 +59,14 @@ sections:
       - level: must
         statement: Use semantic tokens when composing UI.
       - level: must
-        statement: 'Use semantic CSS custom properties when composing custom components. For example, write `border: 1px solid var(--sui-separator-low)`.'
+        statement: 'Use semantic values for CSS custom properties when composing custom components. For example, write `border: 1px solid var(--sui-separator-low)`.'
       - level: must
-        statement: "Set the standard CSS `color-scheme` property to force light or dark. Write `:root { color-scheme: dark }`. Sanity UI 5 has no theme provider and no `scheme` prop. The stylesheet ships `color-scheme: light dark`. An app follows the reader's system setting until you override it."
-      - level: should
+        statement: "Use CSS' `color-scheme` property to force light or dark. Write `:root { color-scheme: dark }`. An app follows the reader's system setting until you override it."
+      - level: must
+        statement: 'Check that a token exists before implementing For example, `--card-bg-color`, `--card-border-color` or `--card-fg-color` do not exist.'
+      - id: tone-over-custom-property
+        level: should
         statement: Prefer a `tone` prop over a CSS custom property when one exists. Tone remaps the same variables across the whole subtree. The surface, its text and its separators then stay in step.
-      - level: must-not
-        statement: 'Do not use tokens that are assumed. Check that a token exists before implementing For example, `--card-bg-color`, `--card-border-color` or `--card-fg-color` do not exist.'
       - level: must-not
         statement: Do not hard-code a hex value for a surface, separator or text color. Use the closest semantic token. As a last resort, base tokens with light-dark() can be used
       - level: must-not
@@ -93,7 +91,7 @@ sections:
     for: all
     title: Base color tokens
     description: |-
-      The full palette lives here, every option, one step per token. Base colors have no inherent meaning, so compose with the semantic tokens instead.
+      Base colors have no inherent meaning, so compose with the semantic tokens instead.
     items:
       - term: Gray
         definition: |-
@@ -174,21 +172,33 @@ sections:
     items:
       - term: Normal emphasis
         definition: |-
-          The default emphasis level. Backgrounds have subtle contrast with the backdrop. Foreground content has strong contrast with both backdrop and backgrounds. Use for most surfaces and elements. Its background is `--sui-background-low`, and its text and icons use `--sui-foreground-high`.
+          The default emphasis level. Use for most surfaces and elements. Elements that contain content use `--sui-background-low`, or `--sui-background-high`. Content like text and icons use `--sui-foreground-low`, `--sui-foreground-high`.
         refs:
           - to: background-low
             rel: relates-to
             role: Background low
+          - to: background-high
+            rel: relates-to
+            role: Background high
+          - to: foreground-low
+            rel: relates-to
+            role: Foreground high
           - to: foreground-high
             rel: relates-to
             role: Foreground high
       - term: Emphasized
         definition: |-
-          When an element needs high visual contrast from other content. Emphasized elements rely on the background for visual separation with the backdrop. Use for high-emphasis, core actions you want the user to take. Its background is `--sui-background-high-emphasized`, and its text and icons are `--sui-foreground-high-emphasized`.
+          For elements that need high visual contrast from other content. Use for high-emphasis, core actions you want the user to take.
         refs:
+          - to: background-low-emphasized
+            rel: relates-to
+            role: Background low emphasized
           - to: background-high-emphasized
             rel: relates-to
             role: Background high emphasized
+          - to: foreground-low-emphasized
+            rel: relates-to
+            role: Foreground high emphasized
           - to: foreground-high-emphasized
             rel: relates-to
             role: Foreground high emphasized
@@ -285,8 +295,7 @@ sections:
             role: Active foreground emphasized
       - term: error
         definition: |-
-          The strong fill, text and border of an error state, such as an invalid field and its message.
-
+          Used to communicate critical errors that require user input. Functional errors, failures, or validation issues.
         refs:
           - to: error-background-emphasized
             rel: relates-to
@@ -305,7 +314,7 @@ sections:
     items:
       - term: inert
         definition: |-
-          The look of an element that is not interactive, such as a disabled control or a read-only field. The inert background is a 12.5% gray tint that works in both modes. The inert text is a muted gray.
+          The look of an element that is not interactive, such as a disabled control or a read-only field.
         refs:
           - to: inert-background
             rel: relates-to
@@ -315,8 +324,7 @@ sections:
             role: Inert foreground
       - term: focus
         definition: |-
-          The focus ring on an element with keyboard focus. It is a 2px blue halo, offset from the element, and it stays visible in both modes.
-
+          The focus ring on an element with keyboard focus.
         refs:
           - to: focus-outline
             rel: relates-to
@@ -326,8 +334,16 @@ sections:
     framing: how-to-use
     title: When to use each tone, emphasis and variant
     items:
-      - level: should
-        statement: 'Use `neutral` when no state or meaning applies. It is the default tone. Three emphasized elements cancel each other out, so keep the rest neutral.'
+      - id: tone-signals-state
+        level: must
+        statement: 'Use `tone` only to signal a state: `positive` for success, `caution` for a warning, `critical` for an error or a destructive action, and `suggest` for guidance or a soft nudge. When no state applies, use `neutral`, the default tone. Never apply a tone for decoration.'
+        checks:
+          - kind: discriminative
+            href: ../../evals/cases.yaml
+            role: classifier
+        $extensions:
+          io.jev:
+            type: boolean
       - level: should
         statement: 'Use `suggest` for educational moments, promotions and soft nudges.'
       - level: should
@@ -340,16 +356,14 @@ sections:
         statement: 'Use normal emphasis for most surfaces and elements.'
       - level: should
         statement: 'Use emphasized for high-emphasis, core actions you want the user to take. Emphasized elements separate from the backdrop through the background.'
-      - level: should
-        statement: 'Use emphasized sparingly. One emphasized button stands out. Three are noise.'
       - level: must-not
         statement: "Don't use brand for state or emphasis."
       - level: should
         statement: 'Use brand only for Sanity brand moments and brand marks.'
       - level: should
-        statement: 'Use active for a selected or current item, such as the current row in a list. Use the emphasized form for on states, such as checked checkboxes, radios and switches. Use the normal form for lower-emphasis selection.'
+        statement: 'Use active for a selected or current item, such as the current row in a list. Use emphasized where the state is of high importance, like form elements set to selected. Use the normal form for lower-emphasis selection.'
       - level: should
-        statement: 'Use error for an error state: a strong fill on the element, text for error messages, and an error border on a field.'
+        statement: 'Use error for an errors, failures, or a broken flow that requires input.'
   - kind: examples
     for: all
     items:

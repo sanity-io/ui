@@ -71,7 +71,6 @@ sections:
       - title: Escape, click-outside, and an explicit Cancel/close control all resolve to the same close behavior.
       - title: The confirm button is disabled, not styled to look disabled, while an async impact check is pending.
       - title: The confirm button's label meets the Button content rule for confirm labels. It names the action and, when known, its scale, not a bare "Confirm."
-      - title: Destructive confirms use `tone="critical"` on the confirm button, not color alone, and `level="primary"` — the confirm action is not visually demoted for being destructive.
   - kind: section
     for: all
     freeform:
@@ -125,7 +124,7 @@ traits:
         description: Use for a small, local action — one row's delete button, an inline discard. Anchored beside the trigger that opened it, does not trap focus, and the rest of the page stays interactive. Body content is one line of consequence text.
         examples:
           - title: Popover + Button composing an inline confirm
-            description: Popover and Button compose the whole thing. Anchor the popover to the row's own trigger element, and default its tone to critical for destructive confirms.
+            description: Popover and Button compose the whole thing. Anchor the popover to the row's own trigger element.
             ref:
               href: ./confirmation-dialogs.example-2.tsx
               rel: source

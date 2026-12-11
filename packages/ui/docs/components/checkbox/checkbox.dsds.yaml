@@ -170,7 +170,7 @@ traits:
   - traitType: state
     kind: boolean
     id: hasError
-    description: Red mark styling and aria-invalid on the input for a validation error.
+    description: Error styling and aria-invalid on the input for a validation error.
 $extensions:
   com.sanity.ui:
     migrationGuide:

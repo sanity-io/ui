@@ -81,7 +81,7 @@ sections:
         checks:
           - kind: manual
         refines:
-          - to: accessibility-guidelines#tone-signals-state
+          - to: accessibility-guidelines#second-channel-required
       - id: text-no-emojis
         level: must-not
         statement: Never place an emoji in a Text run, inline or as a bullet, leading or trailing accent. The emoji rule and its reasons are in content guidelines. When a visual symbol is required, use Icon beside the Text.
@@ -119,7 +119,7 @@ sections:
     tags: [accessibility]
     items:
       - level: must
-        statement: Text must maintain 4.5:1 contrast against the background for standard text and 3:1 for large text. Take care with `muted` on non-white backgrounds.
+        statement: Meet the contrast minimums for the text. Take care with `muted` on non-white backgrounds.
         evidence:
           - href: https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html
             role: WCAG 1.4.3 Contrast (Minimum) (AA)

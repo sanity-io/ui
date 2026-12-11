@@ -47,7 +47,7 @@ shared:
         items:
           - id: wcag-22-aa-baseline
             level: must
-            statement: WCAG 2.2 AA is a hard requirement for all work. Keyboard nav, screen reader support, and touch targets are required from the start — not added after.
+            statement: WCAG 2.2 AA is a hard requirement for all work. Keyboard nav, screen reader support, and touch targets are required from the start.
           - id: every-choice-has-a-job
             level: should
             statement: Every design choice should have a job. Color communicates status. Motion marks a state change. Icons support recognition. Elevation signals layering. If a choice has no named job, leave it out.

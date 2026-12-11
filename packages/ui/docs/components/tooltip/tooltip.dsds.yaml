@@ -25,9 +25,6 @@ sections:
           - to: popover
       - level: should-not
         statement: When you are restating text that is already visible on the screen.
-      - refs:
-          - to: tooltip#no-tooltip-on-disabled
-            rel: same-as
       - id: tooltip-interactive-only
         level: must-not
         statement: Never use Tooltip on a non-interactive element — text, a Badge, a status dot, an Avatar, a bare Icon, or a Box or Card. Its trigger must be a button, a link, or a PressArea. Either put the information in visible text or wrap the non-interactive element in a PressArea.
@@ -53,8 +50,8 @@ sections:
         alternatives:
           - to: popover
       - id: no-tooltip-on-disabled
-        level: must-not
-        statement: A disabled or loading control does not trigger a Tooltip, because keyboard users cannot reach it. If the Tooltip must show on a disabled element, wrap that element in a PressArea and put the Tooltip on the PressArea.
+        level: must
+        statement: There is no `disabled` prop. When the trigger is disabled or loading, render it without the Tooltip wrapper.
         refines:
           - to: accessibility-guidelines#disabled-control-no-tooltip
   - kind: guidelines
@@ -74,16 +71,11 @@ sections:
         statement: The child must render an element that accepts interestfor — in practice a button or an anchor with href. Button and IconButton both work; a Box, Text, or bare Icon does not.
       - level: must
         statement: The label prop is called content. There is no text prop. Do not use `title` instead — it compiles, but it renders the browser's own tooltip, not this one.
-      - level: must
-        statement: There is no disabled prop. To suppress a tooltip conditionally, render the trigger with or without the Tooltip wrapper.
       - level: should
         statement: Set portal only when an ancestor clips or misplaces the label.
       - id: nest-inside-popover-trigger
         level: may
         statement: Nest a Tooltip inside `Popover.Trigger` to attach both to one trigger. This is the canonical rule for sharing a trigger between a Tooltip and a Popover.
-      - refs:
-          - to: tooltip#no-tooltip-on-disabled
-            rel: same-as
       - level: must-not
         statement: 'Using Tooltip for critical task information. Instead: Show necessary information inline — users should not be required to hover to find it.'
   - kind: section

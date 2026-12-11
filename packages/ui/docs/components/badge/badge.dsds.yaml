@@ -41,16 +41,12 @@ sections:
       - level: must
         statement: 'A toned Badge''s `text` leads with the state, such as "Error" or "Warning: expires soon", or the Badge carries an `iconStart` that reinforces it. Text that describes the item instead, such as "Failed" or "Timed out", needs the icon.'
         refines:
-          - to: accessibility-guidelines#tone-signals-state
+          - to: accessibility-guidelines#second-channel-required
       - level: should
         statement: Use `text` as the primary way to add a Badge label. `children` should only be used in rares cases where internal text needs specific styling.
       - refs:
           - to: content-guidelines#label-length-by-element
             rel: same-as
-      - level: should
-        statement: Use tone='neutral' for plain metadata and a semantic tone (positive, suggest, caution, critical) for status.
-        refines:
-          - to: accessibility-guidelines#tone-signals-state
       - id: badge-density-matches-context
         level: should
         statement: Use `density` to match the layout around the Badge. Set `compact` in a high-density list or table row, or beside size 0 text. Leave it at the default `regular` elsewhere.
@@ -111,18 +107,18 @@ traits:
   - traitType: variant
     kind: enum
     id: tone
-    description: Semantic color of the badge. The `text` label and a component passed to `iconStart` take the same tone.
+    description: Semantic tone of the badge. The `text` label and a component passed to `iconStart` take the same tone. Use `neutral` for plain metadata, and a semantic tone (`positive`, `suggest`, `caution`, `critical`) for status.
     values:
       - id: neutral
-        description: Gray. Default. No semantic meaning.
+        description: Default. No semantic meaning.
       - id: positive
-        description: Green. Success, published, healthy.
+        description: Success, published, healthy.
       - id: suggest
-        description: Purple. Educational moments, promotions, soft nudges.
+        description: Educational moments, promotions, soft nudges.
       - id: caution
-        description: Yellow/amber. Needs attention, in review.
+        description: Needs attention, in review.
       - id: critical
-        description: Red. Error, failed, rejected, deprecated.
+        description: Error, failed, rejected, deprecated.
   - traitType: variant
     kind: enum
     id: density

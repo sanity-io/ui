@@ -50,9 +50,6 @@ sections:
       - refs:
           - to: accessibility-guidelines#tone-signals-state
             rel: same-as
-      - refs:
-          - to: accessibility-guidelines#tone-signals-state
-            rel: same-as
       - id: tooltip-paired
         level: should
         statement: Pair each IconButton with a Tooltip so its label is visible on hover and keyboard focus.
@@ -67,8 +64,6 @@ sections:
           description: Remove or skip rendering the Tooltip when the button is disabled. Add a nearby status message or info icon to explain why the action is blocked.
         checks:
           - kind: manual
-        refines:
-          - to: accessibility-guidelines#disabled-control-no-tooltip
         refs:
           - to: tooltip#no-tooltip-on-disabled
             rel: same-as
@@ -87,9 +82,9 @@ sections:
       - level: must
         statement: '`icon` and `aria-label` are both required. Omitting either causes a TypeScript error.'
       - level: must
-        statement: "Use tone='critical' for destructive actions, with an icon that signals the action, like TrashIcon."
-        refines:
+        refs:
           - to: color-guidelines#destructive-critical-tone
+            rel: same-as
       - level: should
         statement: IconButton defaults to level='primary', like Button. Set level='tertiary' on toolbar and list row actions. Leave `level` out only on the single most critical action in a group.
       - level: should
@@ -124,8 +119,6 @@ sections:
       - title: Tooltip pairing
         description: |-
           Always wrap IconButton in a Tooltip so the label is visible on hover and keyboard focus.
-
-          Don't place a Tooltip on a disabled or loading IconButton. See Tooltip for the rule.
         ref:
           href: ./icon-button.example-2.tsx
           rel: source
@@ -157,12 +150,12 @@ traits:
   - traitType: variant
     kind: enum
     id: tone
-    description: Semantic color of the button.
+    description: Semantic tone of the button.
     values:
       - id: neutral
-        description: Neutral gray for general toolbar and list actions.
+        description: For general toolbar and list actions.
       - id: critical
-        description: Red for destructive or unsafe actions. Always pair with an icon that signals a destructive action, like TrashIcon.
+        description: For destructive or unsafe actions. Always pair with an icon that signals a destructive action, like TrashIcon.
   - traitType: variant
     kind: enum
     id: density

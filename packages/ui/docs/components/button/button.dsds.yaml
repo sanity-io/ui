@@ -91,11 +91,14 @@ sections:
       - level: should
         statement: Use iconStart in Button for visual emphasis. Only when it doesn't hurt scannability. Keep icon/text button pairing to one button per group.
       - level: must-not
-        statement: '**Disabled strategy.** Never place a tooltip on a disabled button. The `disabled` prop uses HTML `disabled`, which removes it from the tab order, so keyboard users cannot reach the tooltip. When users need to find a disabled control, use `aria-disabled="true"` instead to keep it focusable while blocking action. `loading={true}` also sets `aria-disabled`, so a loading button stays focusable.'
+        statement: "**Disabled strategy.** Don't place a tooltip on a disabled or loading button. `disabled` sets HTML `disabled`, so keyboard users cannot reach the tooltip. `loading` sets `aria-disabled` and `aria-busy`, so a loading button stays focusable."
         evidence:
           - href: https://www.w3.org/WAI/WCAG22/Understanding/keyboard.html
             role: WCAG 2.1.1 Keyboard (A)
         tags: [accessibility]
+        refs:
+          - to: accessibility-guidelines#aria-disabled-keeps-focus
+            rel: relates-to
         refines:
           - to: accessibility-guidelines#disabled-control-no-tooltip
       - id: text-label-required
@@ -113,15 +116,13 @@ sections:
         statement: 'Don''t use `tone="critical"` without an icon, such as `iconStart={ErrorOutlineIcon}`.'
         tags: [accessibility]
         refines:
-          - to: accessibility-guidelines#tone-signals-state
+          - to: color-guidelines#destructive-critical-tone
   - kind: guidelines
     for: agent
     framing: how-to-use
     items:
       - level: must-not
         statement: Do not use `mode` in Button—it's not a valid prop. `level` is the equivalent v5 prop. Refer to the `level` prop for what values it accepts.
-      - level: must-not
-        statement: Do not use `primary` for the `tone` prop. `primary` is now a value in v5's `level` prop.
   - kind: guidelines
     for: agent
     framing: how-to-use
@@ -242,12 +243,12 @@ traits:
   - traitType: variant
     kind: enum
     id: tone
-    description: Semantic color of the button.
+    description: Semantic tone of the button.
     values:
       - id: neutral
-        description: Neutral gray for general actions within the product.
+        description: For general actions within the product.
       - id: critical
-        description: Red for destructive or unsafe actions. Pair with iconStart={ErrorOutlineIcon} to show meaning to people with color vision differences.
+        description: For destructive or unsafe actions. Pair with iconStart={ErrorOutlineIcon}.
   - traitType: variant
     kind: enum
     id: type
@@ -277,4 +278,4 @@ $extensions:
     migrationGuide:
       context: 'Migration guide for this component, covering the codemod and the changes it cannot make. Held as an extension because it is temporary: migration tooling and porting agents read it, and it should be dropped when Sanity UI 3 support ends.'
       guidance: |-
-        Button's prop API has changed. The `mode` prop is replaced by `level` with new values, icon props are renamed, the `selected` prop is removed, and tone values are reduced. `styled-components` is no longer used, so custom extensions like `styled(Button)` will not work.
+        Button's prop API has changed. The `mode` prop is replaced by `level` with new values, icon props are renamed, the `selected` prop is removed, and tone values are reduced. `primary` is now a `level` value, not a `tone` value. `styled-components` is no longer used, so custom extensions like `styled(Button)` will not work.

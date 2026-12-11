@@ -108,7 +108,7 @@ traits:
   - traitType: state
     kind: boolean
     id: hovered
-    description: The border shifts one lightness step — darker in light mode, lighter in dark mode. In the error state it shifts from the error border.
+    description: The border changes slightly on hover, in both light and dark mode.
   - traitType: state
     kind: boolean
     id: focused
@@ -116,15 +116,15 @@ traits:
   - traitType: state
     kind: boolean
     id: disabled
-    description: 'Inert background and a low separator border, with the text in the inert foreground color. `pointer-events: none` makes the field unclickable.'
+    description: 'The field has the disabled look. `pointer-events: none` makes the field unclickable.'
   - traitType: state
     kind: boolean
     id: read-only
-    description: 'Set with `readOnly`. Same inert background and low border as `disabled`, but the text keeps its normal color. `pointer-events: none` stops the mouse from scrolling or selecting the text. The field can still take keyboard focus.'
+    description: 'Set with `readOnly`. Looks like `disabled`, but the text keeps its normal look. `pointer-events: none` stops the mouse from scrolling or selecting the text. The field can still take keyboard focus.'
   - traitType: state
     kind: boolean
     id: error
-    description: Set with the `hasError` prop, which adds `aria-invalid="true"` to the textarea. The error styling keys off that attribute. The border turns the error separator color and the text the error foreground color. It carries no message — supply that yourself.
+    description: Set with the `hasError` prop, which adds `aria-invalid="true"` to the textarea. The error styling keys off that attribute. It carries no message — supply that yourself.
   - traitType: variant
     kind: enum
     id: density

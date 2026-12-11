@@ -67,7 +67,7 @@ sections:
             rel: same-as
       - level: should
         statement: >-
-          Use tone for status. Card accepts neutral, positive, caution, critical and suggest. Button accepts only neutral and critical, and critical is for a destructive action only.
+          Use tone for status, not decoration. Each component's trait lists the values it accepts.
         tags: [visual-design]
   - kind: guidelines
     for: all
@@ -162,6 +162,7 @@ sections:
           href: ../../overview/quick-start/step-3-sidebar.tsx
           rel: source
 
+traits:
   - traitType: state
     kind: boolean
     id: sidebar-visible
