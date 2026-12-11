@@ -410,7 +410,7 @@ sections:
     for: all
     title: Line height
     description: |-
-      Body text needs ample line height. The 1.5× value also gives the layout headroom for the WCAG 1.4.12 text-spacing override, where users force 1.5× line height. Longer lines need more leading. The values come from `tokens/dtcg/json/typography.tokens.json`.
+      Body text needs ample line height. The 1.5× value also gives the layout headroom for the WCAG 1.4.12 text-spacing override, where users force 1.5× line height. Longer lines need more line height. The values come from `tokens/dtcg/json/typography.tokens.json`.
     items:
       - term: Body and Text (1.5×)
         definition: |-
