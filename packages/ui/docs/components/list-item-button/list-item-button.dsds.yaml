@@ -114,6 +114,15 @@ traits:
     description: Marks the row as the current item. Sets aria-current="true", which the component styles as the active row.
   - traitType: variant
     kind: enum
+    id: tone
+    description: Semantic meaning and related color of the row. Set it only when the row's action changes something, such as deleting.
+    values:
+      - id: neutral
+        description: Default. The row has no special meaning.
+      - id: critical
+        description: For a row performing a destructive action. Pair it with an icon.
+  - traitType: variant
+    kind: enum
     id: density
     description: Composite prop setting horizontal padding, gap and minimum height together. Set it on the row, rather than padding or height. Two values only, and there is no compact. Card and Badge have one, List.ItemButton does not, and density="compact" is a TypeScript error.
     values:
