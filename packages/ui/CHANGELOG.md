@@ -1,5 +1,11 @@
 # @sanity/ui
 
+## 5.0.0-alpha.34
+
+### Patch Changes
+
+- 9e153fe: Docs updates to foundational guidelines
+
 ## 5.0.0-alpha.33
 
 ### Patch Changes
