@@ -334,12 +334,12 @@ entries:
   - kind: entry
     id: semantic-tokens
     name: Semantic tokens
-    description: The theme-aware custom properties Sanity UI 5 builds from the palette, for colour, focus, opacity and motion in custom markup.
+    description: The theme-aware custom properties Sanity UI 5 builds from the palette, for color, focus, opacity and motion in custom markup.
     metadata:
       tags:
         [
           color,
-          colour,
+          color,
           semantic,
           css custom property,
           background,

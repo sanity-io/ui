@@ -609,7 +609,7 @@ cases:
         }
 
   # ── color-alone → second-channel-required ────────────────────────────────
-  # Meaning carried by one channel only. The status dot is colour and nothing
+  # Meaning carried by one channel only. The status dot is color and nothing
   # else, so it breaks both rules. Tone plus descriptive text is the pairing
   # rule's concern alone: the broad rule accepts any visible text, so those
   # cases are labelled for tone-paired-with-second-channel only.

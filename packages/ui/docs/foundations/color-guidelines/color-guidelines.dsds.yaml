@@ -61,7 +61,7 @@ sections:
       - level: must
         statement: 'Use semantic values for CSS custom properties when composing custom components. For example, write `border: 1px solid var(--sui-separator-low)`.'
       - level: must
-        statement: "Use CSS' `color-scheme` property to force light or dark. Write `:root { color-scheme: dark }`. An app follows the reader's system setting until you override it."
+        statement: "Use CSS' `color-scheme` property to force light or dark. Set it on `:root` for the whole app, or on any other selector to change an element, such as `.panel { color-scheme: dark }`. Sanity UI follows the reader's system setting until you override it."
       - level: must
         statement: 'Check that a token exists before implementing For example, `--card-bg-color`, `--card-border-color` or `--card-fg-color` do not exist.'
       - id: tone-over-custom-property
@@ -399,11 +399,9 @@ sections:
           rel: source
       - title: Light and dark (3 of 3)
         description: |-
-          For a user-facing toggle, write that property from React. Nothing else is
-          needed — every component re-resolves its colors from the same variables:
+          For a user-facing toggle, write that property from React. Nothing else is needed — every component re-resolves its colors from the same variables:
 
-          `color-scheme` also applies to a subtree. A single panel can be inverted
-          without touching the rest of the page.
+          `color-scheme` also applies to a subtree. A single panel can be inverted without touching the rest of the page.
 
           `Card` has no `scheme` prop.
         ref:

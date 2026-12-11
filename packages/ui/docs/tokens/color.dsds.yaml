@@ -1120,7 +1120,7 @@ entries:
       tags:
         [
           color,
-          colour,
+          color,
           palette,
           base,
           hue,

@@ -80,7 +80,7 @@ sections:
             href: ./accessibility-guidelines.icon-only-button.tsx
             rel: source
       - level: must
-        statement: 'When an icon shows a number, label the icon with what the number counts, such as "comments". Put the number in the control's name too: "3 comments", not "Open comments".'
+        statement: 'When an icon shows a number, label the icon with what the number counts, such as "comments". Put the number in the control''s name too: "3 comments", not "Open comments".'
         evidence:
           - href: https://www.w3.org/WAI/WCAG22/Understanding/non-text-content.html
             role: WCAG 1.1.1 Non-text Content (A)
