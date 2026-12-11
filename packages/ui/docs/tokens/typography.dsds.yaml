@@ -314,3 +314,6 @@ entries:
       - href: ./dtcg/json/typography.tokens.json
         rel: source
         role: DTCG source
+refs:
+  - href: ../foundations/semantics/semantics.dsds.yaml
+    rel: file

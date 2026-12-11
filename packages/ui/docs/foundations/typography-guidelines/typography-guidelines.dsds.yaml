@@ -62,6 +62,8 @@ sections:
             type: boolean
       - level: must-not
         statement: Don't use icons in place of text for complex or critical content. An icon with no text equivalent is invisible to screen readers.
+        checks:
+          - kind: manual
       - id: don-emoji-text-screen-readers
         refs:
           - to: content-guidelines#no-emojis
@@ -84,6 +86,8 @@ sections:
     items:
       - level: must-not
         statement: Never add letter spacing to lowercase text; it breaks word recognition.
+        checks:
+          - kind: manual
   - kind: definitions
     for: all
     title: Components
@@ -514,7 +518,9 @@ sections:
       - refs:
           - to: content-guidelines#figures-for-counts
             rel: same-as
-      - refs:
+      - level: should
+        statement: Sentence-level format, such as sentence case and the Oxford comma, lives in the Content guidelines. This doc defers to it for casing.
+        refs:
           - to: content-guidelines
             rel: relates-to
             role: Content guidelines

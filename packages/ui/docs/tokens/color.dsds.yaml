@@ -1156,3 +1156,6 @@ entries:
       - href: ./dtcg/json/color.tokens.json
         rel: source
         role: DTCG source
+refs:
+  - href: ../foundations/color-guidelines/color-guidelines.dsds.yaml
+    rel: file
