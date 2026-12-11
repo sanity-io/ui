@@ -133,37 +133,37 @@ sections:
         definition: |-
           Default. No special state or meaning. Gray.
         refs:
-          - to: semantic-tokens
+          - to: color-palette
             rel: relates-to
-            role: Semantic tokens
+            role: Color palette
       - term: suggest
         definition: |-
           Educational moments, promotions, soft nudges. Purple.
         refs:
-          - to: semantic-tokens
+          - to: color-palette
             rel: relates-to
-            role: Semantic tokens
+            role: Color palette
       - term: positive
         definition: |-
           Success, correctness, completion. Green.
         refs:
-          - to: semantic-tokens
+          - to: color-palette
             rel: relates-to
-            role: Semantic tokens
+            role: Color palette
       - term: caution
         definition: |-
           Non-critical failure, impending issue, incompleteness. Yellow.
         refs:
-          - to: semantic-tokens
+          - to: color-palette
             rel: relates-to
-            role: Semantic tokens
+            role: Color palette
       - term: critical
         definition: |-
           Failure, destructive operations, termination. Red.
         refs:
-          - to: semantic-tokens
+          - to: color-palette
             rel: relates-to
-            role: Semantic tokens
+            role: Color palette
   - kind: definitions
     for: all
     title: Emphasis
@@ -367,13 +367,24 @@ sections:
   - kind: examples
     for: all
     items:
+      - title: Semantic custom properties (1 of 2)
+        description: |-
+          Read a semantic token, not a fixed color. The first rule pins the light value in both schemes. The second resolves per scheme.
+        ref:
+          href: ./color-guidelines.example-1.css
+          rel: source
+      - title: Semantic custom properties (2 of 2)
+        description: |-
+          Set `tone` on the element, and let its children use the semantic tokens. The card's surface, text and separators then change together.
+        ref:
+          href: ./color-guidelines.example-1.tsx
+          rel: source
       - title: Light and dark (1 of 3)
         description: |-
-          Sanity UI 5 has no theme provider, and no `scheme` prop. Colour scheme is
-          plain CSS.
+          Sanity UI 5 has no theme provider, and no `scheme` prop. Color scheme is plain CSS.
 
           The stylesheet sets `color-scheme: light dark` on `:root`, and every
-          semantic colour is declared with the CSS `light-dark()` function:
+          semantic color is declared with the CSS `light-dark()` function:
         ref:
           href: ./color-guidelines.example-2.css
           rel: source
@@ -389,7 +400,7 @@ sections:
       - title: Light and dark (3 of 3)
         description: |-
           For a user-facing toggle, write that property from React. Nothing else is
-          needed — every component re-resolves its colours from the same variables:
+          needed — every component re-resolves its colors from the same variables:
 
           `color-scheme` also applies to a subtree. A single panel can be inverted
           without touching the rest of the page.
