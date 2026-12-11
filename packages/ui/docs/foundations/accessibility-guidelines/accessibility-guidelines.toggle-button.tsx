@@ -1,4 +1,4 @@
-import {ChevronDownIcon} from '@sanity/icons'
+import {ChevronDownIcon} from '@sanity/icons/ChevronDown'
 import {Box, Button, Text} from '@sanity/ui'
 import {useState} from 'react'
 
