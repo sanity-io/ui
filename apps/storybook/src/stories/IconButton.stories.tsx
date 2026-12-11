@@ -7,11 +7,13 @@ import {WarningOutlineIcon} from '@sanity/icons/WarningOutline'
 import type {Meta, StoryObj} from '@storybook/react-vite'
 import {expect} from 'storybook/test'
 
+import {buttonProps} from '../../../../packages/ui/src/components/button/button.props'
 import {HStack} from '../../../../packages/ui/src/components/h-stack/HStack'
 import {IconButton} from '../../../../packages/ui/src/components/icon-button/IconButton'
 import {iconButtonProps} from '../../../../packages/ui/src/components/icon-button/iconButton.props'
 import {VStack} from '../../../../packages/ui/src/components/v-stack/VStack'
 import {BUTTON_DENSITY, BUTTON_LEVEL, BUTTON_TONE} from '../../../../packages/ui/src/types/Button'
+import type {PropDef} from '../../../../packages/ui/src/types/PropDef'
 import {getArgTypes} from '../utils/getArgTypes'
 
 const ICON_OPTIONS = {
@@ -24,7 +26,14 @@ const ICON_OPTIONS = {
 }
 
 const argTypes = {
-  ...getArgTypes(iconButtonProps),
+  ...getArgTypes({
+    density: buttonProps['density'] as PropDef,
+    level: buttonProps['level'] as PropDef,
+    loading: buttonProps['loading'] as PropDef,
+    pressed: {type: 'boolean'},
+    tone: buttonProps['tone'] as PropDef,
+    ...iconButtonProps,
+  }),
   icon: {
     options: Object.keys(ICON_OPTIONS),
     control: {type: 'select'} as const,
