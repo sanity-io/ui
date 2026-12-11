@@ -79,7 +79,7 @@ sections:
             rel: same-as
       - id: box-no-as-button
         level: must-not
-        statement: 'No Box element in the codebase should have as=''button'' or as="button" set. Use the Button component instead.'
+        statement: 'No Box element in the codebase should have as="button" set. Use the Button component instead.'
         refines:
           - to: accessibility-guidelines#layout-primitive-as-not-behavioral
         example:
