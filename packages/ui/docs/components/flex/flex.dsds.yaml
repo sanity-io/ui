@@ -30,25 +30,25 @@ sections:
     title: When to use
     items:
       - level: should
-        statement: To stack items vertically or horizontally. Flex defaults to horizontal.
+        statement: To stack items vertically or horizontally for . Flex defaults to horizontal.
       - level: should
         statement: 'To control alignment: center children, space them apart, or push one to the end.'
       - level: should
         statement: To create responsive layouts that change direction at breakpoints.
       - level: should-not
-        statement: To stack items in a simple vertical column with even spacing — use VStack instead.
+        statement: To stack items in a simple vertical column with even spacing. Use VStack instead.
         alternatives:
           - to: v-stack
       - level: should-not
-        statement: To group a few items in a horizontal row with even spacing — use HStack instead.
+        statement: To group a few items in a horizontal row with even spacing. Use HStack instead.
         alternatives:
           - to: h-stack
       - level: should-not
-        statement: To create a two-axis grid — use Grid instead.
+        statement: To create a two-axis grid. Use Grid instead.
         alternatives:
           - to: grid
       - level: should-not
-        statement: To wrap a single child with spacing or visual styling — use Box instead.
+        statement: To wrap a single child with spacing or visual styling. Use Box instead.
         alternatives:
           - to: box
   - kind: guidelines
@@ -60,10 +60,13 @@ sections:
             rel: same-as
       - id: flex-start-alignment-default
         level: should
-        statement: Bias toward start-aligned content over center alignment for most interface elements. By default, children of a Flex container should use start alignment (alignItems='flex-start' or justifyContent='flex-start') unless center alignment is deliberately required by the design.
+        statement: Use start-aligned content over center alignment for most interface elements. A Flex container should use start alignment (alignItems='flex-start' or justifyContent='flex-start') unless center alignment is deliberately required by the design.
         example:
           title: How to satisfy this
-          description: 'Inspect the rendered layout and confirm that text, icons, and controls are left- or top-aligned by default. Check that center alignment is only applied where the design explicitly calls for it (for example, a dialog button row, a centered hero).'
+          description: Content is start-aligned. Only the button row is centered, as a dialog's design asks.
+          ref:
+            href: ./flex.start-alignment.tsx
+            rel: source
         checks:
           - kind: manual
       - id: flex-wrap-uses-gap
@@ -71,7 +74,10 @@ sections:
         statement: Pair flexWrap='wrap' with the gap prop, not margin on child elements, to prevent item clipping in variable-count rows.
         example:
           title: How to satisfy this
-          description: Inspect the Flex element in the source and confirm it carries a gap prop alongside flexWrap='wrap'. Verify that child elements do not carry margin-top, margin-left, or equivalent shorthand values intended to create inter-item spacing.
+          description: The Flex pairs `flexWrap="wrap"` with `gap`. The children carry no margin.
+          ref:
+            href: ./flex.wrap-with-gap.tsx
+            rel: source
         checks:
           - kind: manual
       - tags: [content]
@@ -83,7 +89,10 @@ sections:
         statement: Flex elements carry no `style` attribute for anything a Flex prop or a dedicated component already provides.
         example:
           title: How to satisfy this
-          description: Review the JSX source and confirm the Flex element has no style={…} attribute. Where layout or visual adjustments are needed, use Flex props (gap, alignItems, etc.) or replace Flex with the appropriate component (Box, Card, etc.).
+          description: Layout comes from Flex props. There is no `style` attribute.
+          ref:
+            href: ./flex.no-inline-styles.tsx
+            rel: source
         checks:
           - kind: discriminative
             href: ../../evals/cases.yaml
@@ -97,10 +106,13 @@ sections:
             rel: same-as
       - id: flex-no-onclick
         level: must-not
-        statement: 'Flex carries no `onClick` handler; it is a layout element, not an interactive one. Use Button for interactive surfaces.'
+        statement: 'Flex carries no `onClick` handler; it is a layout element, not an interactive one. Wrap the Flex in a PressArea to make the whole container clickable. Use Button for a labeled action.'
         example:
           title: How to satisfy this
-          description: Inspect the JSX source and confirm no onClick prop is present on any Flex element. If a clickable surface is needed, wrap the content in a Button component instead.
+          description: The Flex carries no `onClick`. A PressArea around it makes the whole container clickable.
+          ref:
+            href: ./flex.clickable-container.tsx
+            rel: source
         checks:
           - kind: discriminative
             href: ../../evals/cases.yaml
@@ -112,15 +124,11 @@ sections:
     for: agent
     framing: how-to-use
     items:
-      - level: should
-        statement: Use VStack or HStack for common vertical/horizontal layouts; reserve Flex for cases needing custom alignment or wrapping.
       - level: must-not
         statement: >-
-          Do not use `align` or `justify` as prop names. Use `alignItems` and `justifyContent`. Other names silently do nothing — no error, no effect.
+          Do not use `align` or `justify` as prop names. Use `alignItems` and `justifyContent`.
       - level: must-not
         statement: Do not use `direction` or `wrap` as prop names. Use `flexDirection` and `flexWrap`.
-      - level: must-not
-        statement: 'Applying flex styles via inline styles on Box. Instead: Use the Flex component.'
 
   - kind: guidelines
     for: all
@@ -139,7 +147,7 @@ sections:
       - level: should
         statement: Flex provides layout along an axis. It does not add keyboard handling, focus management, or ARIA state. If you render Flex as a semantic element via `as`, you own the behavior that element requires.
       - refs:
-          - to: shared-foundations#layout-primitive-as-not-behavioral
+          - to: accessibility-guidelines#layout-primitive-as-not-behavioral
             rel: same-as
       - refs:
           - to: semantics#dom-order-is-reading-order
@@ -150,7 +158,7 @@ sections:
       - title: Responsive array breakpoints
         description: Set `flexDirection` and `gap` per breakpoint. The array rules are in the Responsive pattern (`responsive`).
         ref:
-          href: ./flex.example-1.tsx
+          href: ./flex.responsive-breakpoints.tsx
           rel: source
 
 alternatives:

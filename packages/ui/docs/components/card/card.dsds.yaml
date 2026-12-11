@@ -54,15 +54,21 @@ sections:
         statement: Use density to match the surrounding layout density, so the Card's density prop matches the density used by adjacent or sibling components in the same layout region.
         example:
           title: How to satisfy this
-          description: Set density='compact' when the card appears inside a high-density list or table. Set density='loose' when the card is a featured or standalone element in a low-density layout. Leave density at the default 'regular' when the surrounding layout uses standard spacing.
+          description: Compact density in a dense list, loose density for a featured card, and the default for standard spacing.
+          ref:
+            href: ./card.density-by-context.tsx
+            rel: source
         checks:
           - kind: manual
       - id: card-wrapped-for-layout
         level: should
-        statement: Wrap Card in Box or Flex to control layout sizing — Card handles appearance, the wrapper handles position — so layout sizing props like width, height, flexGrow, overflow, and position are applied to that Box or Flex wrapper, not directly to Card.
+        statement: Wrap Card in Box or Flex to control layout sizing. Card handles appearance, the wrapper handles position. Apply layout sizing props like width, height, flexGrow, overflow, and position to a Box or Flex wrapper.
         example:
           title: How to satisfy this
-          description: Inspect the component tree and confirm that sizing or positioning props appear on a Box or Flex element that is the direct parent of Card. Confirm that the Card element itself carries only density, tone, margin, and as props.
+          description: A Box sets the width. The Card carries no layout props.
+          ref:
+            href: ./card.layout-wrapper.tsx
+            rel: source
         checks:
           - kind: manual
       - refs:
@@ -73,7 +79,10 @@ sections:
         statement: Don't nest cards — no Card element should render as a direct or indirect descendant of another Card element. Use Box, Flex, or VStack for internal layout within a card.
         example:
           title: How to satisfy this
-          description: Inspect the rendered component tree and confirm there is no Card inside another Card. Use Box, Flex, or VStack for all internal layout structure within a Card.
+          description: A VStack lays out the content inside a single Card. No Card sits inside another.
+          ref:
+            href: ./card.no-nested-cards.tsx
+            rel: source
         checks:
           - kind: manual
       - id: no-onclick-on-card
@@ -81,7 +90,10 @@ sections:
         statement: Card carries no `onClick` or other interaction handler; interactive behaviour lives on a Button or PressArea instead.
         example:
           title: How to satisfy this
-          description: Inspect the component tree and confirm that Card has no onClick, onKeyDown, onPointerDown, or similar event handler props. Use Button for actions where keyboard accessibility and focus management are required.
+          description: The Card has no handlers. A PressArea around it makes the whole surface pressable.
+          ref:
+            href: ./card.pressable-card.tsx
+            rel: source
         checks:
           - kind: discriminative
             href: ../../evals/cases.yaml
@@ -94,7 +106,10 @@ sections:
         statement: 'Card elements carry no `style` attribute setting padding or border-radius. Card has no `padding` or `radius` props; spacing comes from `density`.'
         example:
           title: How to satisfy this
-          description: Inspect the Card element's props in the component tree and confirm no style prop is present with padding or border-radius values. Use the density prop to control padding and border-radius through the design token scale.
+          description: '`density` sets padding and border-radius. There is no `style` attribute.'
+          ref:
+            href: ./card.no-inline-spacing.tsx
+            rel: source
         checks:
           - kind: discriminative
             href: ../../evals/cases.yaml
@@ -147,18 +162,18 @@ sections:
   - kind: examples
     for: agent
     items:
-      - title: Adding internal padding (1 of 2)
+      - title: Set padding with density
         description: Set spacing with `density`, as described in `density-sets-spacing`.
         ref:
-          href: ./card.example-1.tsx
+          href: ./card.density-sets-spacing.tsx
           rel: source
-      - title: Adding internal padding (2 of 2)
+      - title: Don't re-space a Card another way
         description: |-
           Don't add an inner `Box` to change Card's padding. See `density-sets-spacing`.
 
           The same applies to every other layout prop. See the no-layout-props rule in the guidelines above.
         ref:
-          href: ./card.example-2.tsx
+          href: ./card.no-padding-overrides.tsx
           rel: source
 alternatives:
   - to: box

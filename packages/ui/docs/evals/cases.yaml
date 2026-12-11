@@ -79,7 +79,7 @@ cases:
       - |
         import { Flex, PressArea, Text } from '@sanity/ui-v5'
         export function Toolbar({ onSelect }) {
-          return <PressArea onClick={onSelect}><Flex gap={2}><Text>Filter</Text></Flex>
+          return <PressArea onClick={onSelect}><Flex gap={2}><Text>Filter</Text></Flex></PressArea>
         }
   - kind: violates
     guidelines: ['spacing-is-an-integer-scale-token']
