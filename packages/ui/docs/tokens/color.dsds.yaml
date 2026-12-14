@@ -1118,22 +1118,7 @@ entries:
     description: The base color palette that the semantic color layer is built from.
     metadata:
       tags:
-        [
-          color,
-          color,
-          palette,
-          base,
-          hue,
-          gray,
-          blue,
-          red,
-          green,
-          yellow,
-          orange,
-          purple,
-          magenta,
-          cyan,
-        ]
+        [color, palette, base, hue, gray, blue, red, green, yellow, orange, purple, magenta, cyan]
       status:
         status: stable
       group: color
