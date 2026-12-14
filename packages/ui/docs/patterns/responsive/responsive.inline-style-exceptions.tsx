@@ -1,5 +1,4 @@
 import {Box, Grid} from '@sanity/ui'
-import type {CSSProperties} from 'react'
 
 // Acceptable — no prop for arbitrary string-based grid template
 export function Correct1() {
@@ -13,5 +12,5 @@ export function Correct2() {
 
 // Acceptable — CSS custom property override for a specific instance
 export function Correct3() {
-  return <Box style={{'--border-color': 'var(--blue-500)'} as CSSProperties} />
+  return <Box style={{'--sui-border-color': 'var(--sui-blue-500)'}} />
 }

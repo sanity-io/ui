@@ -52,17 +52,11 @@ sections:
           - to: content-guidelines#status-message-specificity
             rel: same-as
       - refs:
-          - to: accessibility-guidelines#tone-signals-state
-            rel: same-as
-      - refs:
-          - to: accessibility-guidelines#tone-signals-state
+          - to: color-guidelines#tone-signals-state
             rel: same-as
       - id: status-message-timing
         level: must
         statement: Don't auto-dismiss a status message before a slow reader has seen it. Keep it visible until the user dismisses it, or use a duration long enough to read.
-      - refs:
-          - to: accessibility-guidelines#status-live-region
-            rel: same-as
       - id: status-message-past-tense
         refs:
           - to: content-guidelines#status-message-past-tense

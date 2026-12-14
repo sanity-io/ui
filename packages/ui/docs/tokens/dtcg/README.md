@@ -19,7 +19,7 @@ This is the highest version published on npm, and the version `packages/ui/packa
 
 ## The semantic file
 
-Two files do not come from the design-tokens repo. `json/semantic.tokens.json` and `css/semantic.css` hold the semantic layer: `--background-low`, `--separator-low` and the rest. Sanity UI 5 defines that layer in its CSS. The `build-semantic.mjs` script makes both files from that CSS.
+Two files do not come from the design-tokens repo. `json/semantic.tokens.json` and `css/semantic.css` hold the semantic layer: `--sui-background-low`, `--sui-separator-low` and the rest. Sanity UI 5 defines that layer in its CSS. The `build-semantic.mjs` script makes both files from that CSS.
 
 Each light value points at a palette token. The dark value and the tone value sit in `$extensions`. The semantic files were last patched by hand, not by the script. The script is not in this repo, so the `active-*`, `focus-outline` and `inert-*` values were copied from `packages/ui/src/css/tokens/semantic.css` at 5.0.0-alpha.27. Those tokens are now gray, not blue. Rerun the script when Sanity UI changes version, and check that its output matches these values:
 

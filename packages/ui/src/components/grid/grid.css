@@ -1,8 +1,3 @@
-.sui-Grid {
-  min-width: 0;
-  min-height: 0;
-}
-
 .sui-Grid[class*='sui-tone'] {
   --sui-grid-background: var(--sui-background-low);
   background-color: var(--sui-grid-background);

@@ -1,7 +1,3 @@
-.sui-Container {
-  width: 100%;
-}
-
 .sui-Container[class*='sui-tone'] {
   --sui-container-background: var(--sui-background-low);
   background-color: var(--sui-container-background);

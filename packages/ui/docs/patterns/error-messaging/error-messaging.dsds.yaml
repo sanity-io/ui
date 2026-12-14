@@ -31,8 +31,7 @@ sections:
         level: must
         statement: 'State the next step when the user can act. Example: "The image failed to upload. Try a file under 10 MB."'
       - level: must
-        statement: >-
-          For errors the user can't fix, say what happened. Never invent a step the user can't take. Name who to contact instead. Example: "This didn't save. We're retrying — your work is safe."
+        statement: 'For errors the user can''t fix, say what happened. Never invent a step the user can''t take. Name who to contact instead. Example: "This didn''t save. We''re retrying — your work is safe."'
       - id: field-error-names-field
         level: must
         statement: Field errors must identify their field. A message that floats free of its input is not linked to its input. Place it with its input, and name that field's problem.
@@ -58,7 +57,7 @@ sections:
       - level: must
         statement: 'Lead an error message with the state ("**Error:** …") or pair tone="critical" with ErrorOutlineIcon.'
         refines:
-          - to: accessibility-guidelines#tone-signals-state
+          - to: accessibility-guidelines#second-channel-required
   - kind: section
     for: agent
     freeform:

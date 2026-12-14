@@ -93,7 +93,7 @@ sections:
       - level: should
         statement: Take Grid gap values from the spacing scale. Do not use fixed `px` values for gap where a step exists — a fixed value drifts from the scale when the token values change.
       - refs:
-          - to: shared-foundations#layout-primitive-as-not-behavioral
+          - to: accessibility-guidelines#layout-primitive-as-not-behavioral
             rel: same-as
   - kind: examples
     for: agent

@@ -88,7 +88,7 @@ sections:
       - level: should
         statement: '**Layout only.** Container provides width constraint and centering. It does not add keyboard handling, focus management, or ARIA state. If you render Container as a semantic element via `as`, you own the behavior that element requires.'
       - refs:
-          - to: shared-foundations#layout-primitive-as-not-behavioral
+          - to: accessibility-guidelines#layout-primitive-as-not-behavioral
             rel: same-as
 alternatives:
   - to: box

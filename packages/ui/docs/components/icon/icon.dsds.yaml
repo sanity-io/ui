@@ -44,10 +44,7 @@ sections:
         checks:
           - kind: manual
       - refs:
-          - to: accessibility-guidelines#tone-signals-state
-            rel: same-as
-      - refs:
-          - to: accessibility-guidelines#tone-signals-state
+          - to: color-guidelines#tone-signals-state
             rel: same-as
       - id: icon-size-matches-text-size
         level: should
@@ -80,7 +77,7 @@ sections:
       - level: must-not
         statement: Don't set fontSize via inline styles — use the size prop.
       - refs:
-          - to: shared-foundations#icon-not-sole-content-of-control
+          - to: accessibility-guidelines#icon-not-sole-content-of-control
             rel: same-as
   - kind: guidelines
     for: agent

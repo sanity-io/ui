@@ -14,12 +14,15 @@ sections:
     items:
       - level: must
         statement: When `tone` is not set to neutral, use the `icon` prop to visually reinforce the state of a tab.
+        refines:
+          - to: accessibility-guidelines#second-channel-required
       - level: should
         statement: Keep tab labels short, 1 to 3 words.
       - level: should-not
         statement: Don't use icon unless it's necessary to communicate the content related to that tab. Tabs.Tab renders icon before label.
-      - level: must-not
-        statement: Don't use tone for decorative purposes. tone must only communicate an important state related to the content it reveals.
+      - refs:
+          - to: color-guidelines#tone-signals-state
+            rel: same-as
   - kind: guidelines
     for: agent
     framing: how-to-use

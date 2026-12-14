@@ -477,7 +477,9 @@ sections:
           Pass sizing props as CSS strings, including zero: `width`, `height`, `minWidth`, `maxWidth`, `minHeight`, `maxHeight`, `flexBasis` and `gridTemplateColumns`. Pass `flexGrow` and `flexShrink` as numbers, never booleans. Write `<Flex flexGrow={1} minHeight="0">`.
       - level: must
         statement: >-
-          Pass `tone` as a token key, never a CSS color: `<Badge tone="critical">`. On Button, use only `neutral` or `critical`, and use `critical` only for a destructive action.
+          Pass `tone` as a token key, never a CSS color: `<Badge tone="critical">`.
+        refines:
+          - to: color-guidelines#tone-over-custom-property
         refs:
           - to: semantic-tokens
             rel: relates-to

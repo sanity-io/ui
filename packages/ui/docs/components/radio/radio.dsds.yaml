@@ -87,7 +87,7 @@ sections:
       - level: should
         statement: All labels in a group should follow the same grammatical pattern ("Send weekly", "Send daily", "Send hourly" — not "Send weekly", "Daily digest", "Send hourly notifications").
       - refs:
-          - to: forms#label-no-trailing-period
+          - to: content-guidelines#no-trailing-punctuation-on-fragments
             rel: same-as
   - kind: guidelines
     for: all

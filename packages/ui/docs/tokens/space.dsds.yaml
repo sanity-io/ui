@@ -183,3 +183,6 @@ entries:
       - href: ./dtcg/json/space.tokens.json
         rel: source
         role: DTCG source
+refs:
+  - href: ../foundations/spacing-guidelines/spacing-guidelines.dsds.yaml
+    rel: file

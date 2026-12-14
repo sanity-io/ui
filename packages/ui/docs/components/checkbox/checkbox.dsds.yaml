@@ -91,7 +91,7 @@ sections:
       - level: should
         statement: Pair the checked state with the positive action ("Send me weekly digests", not "Don't send me weekly digests").
       - refs:
-          - to: forms#label-no-trailing-period
+          - to: content-guidelines#no-trailing-punctuation-on-fragments
             rel: same-as
   - kind: guidelines
     for: all
@@ -170,7 +170,7 @@ traits:
   - traitType: state
     kind: boolean
     id: hasError
-    description: Red mark styling and aria-invalid on the input for a validation error.
+    description: Error styling and aria-invalid on the input for a validation error.
 $extensions:
   com.sanity.ui:
     migrationGuide:

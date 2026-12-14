@@ -184,7 +184,7 @@ sections:
           - to: error-messaging#error-summary-orients
             rel: same-as
       - refs:
-          - to: messaging#status-message-specificity
+          - to: content-guidelines#status-message-specificity
             rel: same-as
           - to: content-guidelines#no-exclamation-marks
             rel: same-as
@@ -198,9 +198,6 @@ sections:
     framing: how-to-use
     title: Label copy
     items:
-      - refs:
-          - to: content-guidelines#labels-are-noun-phrases
-            rel: same-as
       - refs:
           - to: content-guidelines#labels-are-noun-phrases
             rel: same-as

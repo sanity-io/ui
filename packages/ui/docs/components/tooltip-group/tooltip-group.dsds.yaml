@@ -49,17 +49,10 @@ sections:
           Once one tooltip in the group is visible, the rest show at once.
 
           When the mouse leaves the group or focus moves outside it, the group resets.
-
-          Once one tooltip in the group is visible, the rest show at once.
-
-          When the mouse leaves the group or focus moves outside it, the group resets.
         ref:
           href: ./tooltip-group.example-1.tsx
           rel: source
 
-uses:
-  - to: tooltip
-    note: The floating label that TooltipGroup coordinates
 source:
   - platform: react
     href: packages/ui/src/components/tooltip-group/TooltipGroup.tsx

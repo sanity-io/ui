@@ -38,6 +38,11 @@ sections:
         statement: If some items in a group have icons, give every item in that group an icon, so the labels align.
       - level: must-not
         statement: Don't put a Button, Link or other interactive element inside Menu.Button. The item is already the press target.
+      - refs:
+          - to: color-guidelines#destructive-critical-tone
+            rel: same-as
+      - level: should
+        statement: Place a critical Menu.Button after a Menu.Divider, so destructive actions form their own group, apart from edit actions.
   - kind: guidelines
     for: agent
     framing: how-to-use
@@ -62,6 +67,17 @@ sections:
         statement: Keep labels to 1 to 3 words, and make each label distinct within its menu.
       - level: should
         statement: Lead an action label with a verb, such as 'Delete item' or 'Add user'.
+traits:
+  - traitType: variant
+    kind: enum
+    id: tone
+    description: Semantic meaning of the menu item. Use `critical` only for a destructive action.
+    values:
+      - id: neutral
+        description: Default. The item has no special meaning.
+      - id: critical
+        description: For destructive actions, such as Delete or Remove.
+
 alternatives:
   - to: button
 uses:

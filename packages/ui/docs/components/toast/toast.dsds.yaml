@@ -48,22 +48,18 @@ sections:
         statement: >-
           Use `title` as the primary method of communication. Add a `description` when additional context or supporting text is required.
       - refs:
-          - to: messaging#status-message-specificity
+          - to: content-guidelines#status-message-specificity
             rel: same-as
       - refs:
-          - to: messaging#status-message-past-tense
+          - to: content-guidelines#status-message-past-tense
             rel: same-as
       - level: should
         statement: Keep the message to one sentence.
       - level: must
         statement: >-
           Put the state in the `title` in words. A Toast whose only signal is `tone` gives the state through color alone. Write "Upload failed. The file exceeds the size limit." Don't write "Error" or "Timed out" on its own.
-      - refs:
-          - to: accessibility-guidelines#tone-signals-state
-            rel: same-as
-      - refs:
-          - to: accessibility-guidelines#tone-signals-state
-            rel: same-as
+        refines:
+          - to: accessibility-guidelines#second-channel-required
   - kind: guidelines
     for: agent
     framing: how-to-use
@@ -81,8 +77,6 @@ sections:
       - level: should
         statement: >-
           To update a toast that is already showing, call `push` again with its `id`. The update restarts the timer, and the toast moves to the end of the list.
-      - level: must-not
-        statement: Don't use `tone="suggest"` on a Toast. Toast accepts `default`, `neutral`, `positive`, `caution` and `critical`. For guidance, use `neutral`.
       - level: must-not
         statement: >-
           Don't put a button, link or other control in a Toast. It renders the title, the description, and the close button, and has no prop for an action.
@@ -128,6 +122,8 @@ sections:
       - level: must
         statement: >-
           Pick the tone for its announcement. `neutral`, `positive` and `default` are announced politely, after the current speech. `caution` and `critical` are announced at once as an alert, so use them only for a warning or failure the user must know about now.
+        refines:
+          - to: accessibility-guidelines#tone-sets-announcement-urgency
       - level: should
         statement: >-
           The Toaster doesn't move focus when a toast appears. When a toast closes while its close button has focus, focus returns to the element that had focus before the user entered the Toaster.
@@ -143,8 +139,6 @@ sections:
           Using vague titles like 'Success' or 'Error'. Instead: write the action and its result, such as 'Document published' or 'Upload failed. The file exceeds the size limit.'
       - level: must-not
         statement: 'Pushing a Toast for every item in a batch. Instead: push one Toast that summarizes the batch.'
-      - level: must-not
-        statement: 'Passing `tone="suggest"`. Toast does not accept it. Instead: use `neutral`.'
   - kind: examples
     for: agent
     items:
@@ -175,18 +169,18 @@ traits:
   - traitType: variant
     kind: enum
     id: tone
-    description: Semantic color of the Toast, and how it is announced. Set it to signal a real state.
+    description: Semantic tone of the Toast, and how it is announced. Set it to signal a real state. Accepts `default`, `neutral`, `positive`, `caution` and `critical`. Use `neutral` for guidance.
     values:
       - id: default
-        description: The default. No tone color. Announced politely.
+        description: For low-criticality informational messaging, such as informing a person about an optional update. Announced politely.
       - id: neutral
-        description: Gray. For a informational messaging that require more visual weight, such as prompting a person to perform an important update. Announced politely.
+        description: For a informational messaging that requires more visual weight, such as prompting a person to perform an important update. Announced politely.
       - id: positive
         description: For a successful operation that has no noticeable UI update or takes longer than 3 seconds to complete. Announced politely.
       - id: caution
-        description: For a warning about a non-blocking issue. Announced at once as an alert.
+        description: For a warning about a non-blocking issue. Announced instantly as an alert.
       - id: critical
-        description: For an error or a failed action. Announced at once as an alert.
+        description: For an error or a failed action. Announced instantly as an alert.
   - traitType: variant
     kind: boolean
     id: closable

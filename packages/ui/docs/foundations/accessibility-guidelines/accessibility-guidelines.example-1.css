@@ -2,6 +2,7 @@
   transition: transform 200ms ease-out;
 }
 
+/* Outside a sui- tree, Sanity UI's reset does not apply. Set the rule here. */
 @media (prefers-reduced-motion: reduce) {
   .panel {
     /* 0.01ms, not 0ms, so transitionend still fires and JS awaiting it doesn't hang */

@@ -162,7 +162,7 @@ traits:
   - traitType: state
     kind: boolean
     id: hovered
-    description: The border shifts one lightness step — darker in light mode, lighter in dark mode. In the error state it shifts from the error border.
+    description: The border changes slightly on hover, in both light and dark mode.
   - traitType: state
     kind: boolean
     id: focused
@@ -170,11 +170,11 @@ traits:
   - traitType: state
     kind: boolean
     id: disabled
-    description: 'Inert background and a low separator border, with the text in the inert foreground color and the picker icon greyed to match. `pointer-events: none`, so the field is not focusable, not clickable, and leaves the tab order.'
+    description: 'The field has the disabled look, with the picker icon muted to match. `pointer-events: none`, so the field is not focusable, not clickable, and leaves the tab order.'
   - traitType: state
     kind: boolean
     id: error
-    description: Set with the `hasError` prop. The border turns the error separator color, the text turns the error foreground color, and the select gains `aria-invalid="true"`. It carries no message — supply that yourself.
+    description: Set with the `hasError` prop. The field takes the error look, and the select gains `aria-invalid="true"`. It carries no message — supply that yourself.
 $extensions:
   com.sanity.ui:
     migrationGuide:

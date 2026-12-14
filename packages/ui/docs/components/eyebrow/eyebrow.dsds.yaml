@@ -76,7 +76,7 @@ sections:
     tags: [accessibility]
     items:
       - level: must
-        statement: Eyebrow text must maintain 4.5:1 contrast against the background for standard text and 3:1 for large text. Check contrast again with `muted` set, since it lowers the color level.
+        statement: Meet the contrast minimums for the eyebrow text. Check contrast again with `muted` set, since it lowers the color level.
         evidence:
           - href: https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html
             role: WCAG 1.4.3 Contrast (Minimum) (AA)
@@ -85,11 +85,9 @@ sections:
       - level: should
         statement: An eyebrow is visually distinct but carries no heading semantics of its own — it does not create a new heading level or landmark. Don't rely on it to convey document structure; the Heading it precedes still needs the correct `as` level.
       - id: eyebrow-tone-needs-second-channel
-        level: must-not
-        statement: Do not use `tone` alone to convey a category's meaning — pair it with an icon or make sure the same meaning is stated in the adjacent heading or body text.
-
-        refines:
-          - to: accessibility-guidelines#tone-signals-state
+        refs:
+          - to: accessibility-guidelines#second-channel-required
+            rel: same-as
 alternatives:
   - to: text
     note: Body copy, descriptions, and metadata
