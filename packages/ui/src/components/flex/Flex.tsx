@@ -8,8 +8,16 @@ import {type FlexProps, flexProps} from './flex.props'
 const flexClassName = suffixClassName('sui-Flex')
 
 /** @public */
-export function Flex<T extends ElementType = 'div'>({display = 'flex', ...props}: FlexProps<T>) {
-  const {as, children, className, style, ...rest} = getProps({display, ...props}, flexProps)
+export function Flex<T extends ElementType = 'div'>({
+  display = 'flex',
+  minHeight = '0',
+  minWidth = '0',
+  ...props
+}: FlexProps<T>) {
+  const {as, children, className, style, ...rest} = getProps(
+    {display, minHeight, minWidth, ...props},
+    flexProps,
+  )
   const Component = as || 'div'
 
   return (

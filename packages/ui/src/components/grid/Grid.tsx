@@ -8,8 +8,16 @@ import {type GridProps, gridProps} from './grid.props'
 const gridClassName = suffixClassName('sui-Grid')
 
 /** @public */
-export function Grid<T extends ElementType = 'div'>({display = 'grid', ...props}: GridProps<T>) {
-  const {as, children, className, style, ...rest} = getProps({display, ...props}, gridProps)
+export function Grid<T extends ElementType = 'div'>({
+  display = 'grid',
+  minHeight = '0',
+  minWidth = '0',
+  ...props
+}: GridProps<T>) {
+  const {as, children, className, style, ...rest} = getProps(
+    {display, minHeight, minWidth, ...props},
+    gridProps,
+  )
   const Component = as || 'div'
 
   return (
