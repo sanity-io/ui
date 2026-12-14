@@ -11,10 +11,11 @@ const containerClassName = suffixClassName('sui-Container')
 export function Container<T extends ElementType = 'div'>({
   marginX = 'auto',
   size = 2,
+  width = '100%',
   ...props
 }: ContainerProps<T>) {
   const {as, children, className, style, ...rest} = getProps(
-    {marginX, size, ...props},
+    {marginX, size, width, ...props},
     containerProps,
   )
   const Component = as || 'div'
