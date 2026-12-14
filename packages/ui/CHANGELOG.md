@@ -1,5 +1,13 @@
 # @sanity/ui
 
+## 5.0.0-alpha.34
+
+### Patch Changes
+
+- 9e153fe: Docs updates to foundational guidelines
+- c13cb18: set min-width and min-height with default props instead of css in box, flex, and grid, set width with default prop in container
+- 928b069: update tooltip-group, color, and semantic token docs to meet dsds spec
+
 ## 5.0.0-alpha.33
 
 ### Patch Changes
