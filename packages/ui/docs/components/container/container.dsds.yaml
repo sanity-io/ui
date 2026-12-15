@@ -86,7 +86,7 @@ sections:
           - to: semantics#landmark-requirements
             rel: same-as
       - refs:
-          - to: shared-foundations#layout-primitive-no-behavior
+          - to: accessibility-guidelines#layout-primitive-no-behavior
             rel: same-as
       - refs:
           - to: accessibility-guidelines#layout-primitive-as-not-behavioral

@@ -214,6 +214,9 @@ sections:
       - id: layout-primitive-as-not-behavioral
         level: must-not
         statement: Do not use `as` to render `<button>`, `<dialog>`, `<select>`, `<details>`, `<summary>`, or `<fieldset>` on a layout primitive. Box, Container, Flex and Grid do not fulfil the keyboard, focus, or ARIA contracts those elements require. Use the matching Sanity UI component instead.
+      - id: layout-primitive-no-behavior
+        level: should
+        statement: Box, Container, Flex and Grid are layout only. They add no keyboard handling, focus management, or ARIA role or state, and no onClick. If you render one as a semantic element with `as`, you own the behavior that element requires.
   - kind: guidelines
     for: all
     framing: how-to-use

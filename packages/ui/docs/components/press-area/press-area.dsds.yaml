@@ -25,9 +25,10 @@ sections:
             href: ./press-area.type-button-in-form.tsx
             rel: source
       - level: should-not
-        statement: "Don't use for standard labeled actions like 'Save', 'Cancel', or 'Publish', and for icon-only toolbar buttons. Use Button instead."
+        statement: "Don't use for standard labeled actions like 'Save', 'Cancel', or 'Publish'. Use Button instead. For an icon-only control, use IconButton with `aria-label` on it."
         alternatives:
           - to: button
+          - to: icon-button
       - level: should-not
         statement: Don't use for a clickable text link inside a paragraph. Use Link instead.
         alternatives:

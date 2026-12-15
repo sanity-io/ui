@@ -104,7 +104,7 @@ sections:
         level: must-not
         statement: 'Flex carries no `onClick` handler; it is a layout element, not an interactive one. Wrap the Flex in a PressArea to make the whole container clickable.'
         refines:
-          - to: shared-foundations#layout-primitive-no-behavior
+          - to: accessibility-guidelines#layout-primitive-no-behavior
         example:
           title: A PressArea makes the Flex container clickable
           ref:
@@ -139,7 +139,7 @@ sections:
           - to: responsive#responsive-array-null-css
             rel: same-as
       - refs:
-          - to: shared-foundations#layout-primitive-no-behavior
+          - to: accessibility-guidelines#layout-primitive-no-behavior
             rel: same-as
       - refs:
           - to: accessibility-guidelines#layout-primitive-as-not-behavioral
