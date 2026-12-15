@@ -14,7 +14,6 @@ import type {Framework} from './types.js'
 export const NEXT_POLYFILLS_FILE = 'sanity-ui-polyfills.tsx'
 export const NEXT_POLYFILLS_COMPONENT = 'SanityUiPolyfills'
 
-const POLYFILLS_IMPORT_LINE = `import '${POLYFILLS_SPECIFIER}'`
 const ASTRO_POLYFILLS_SCRIPT = `<script>\n  import '${POLYFILLS_SPECIFIER}'\n</script>\n`
 
 export interface PolyfillsWireResult extends WireResult {

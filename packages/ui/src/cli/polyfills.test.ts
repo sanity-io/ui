@@ -7,7 +7,6 @@ import {afterEach, beforeEach, describe, expect, it} from 'vitest'
 import {
   hasPolyfillsInAstroClientScript,
   hasPolyfillsInAstroFrontmatter,
-  inspectPolyfillsEffective,
   isPolyfillsImportEffective,
   NEXT_POLYFILLS_FILE,
   wirePolyfills,
