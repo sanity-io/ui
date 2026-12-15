@@ -30,7 +30,7 @@ Requires React 19.2+ and Node >=20.19 <22 || >=22.12.
 npx @sanity/ui@alpha init
 ```
 
-`init` detects your framework and package manager, checks your React and Node versions, then installs the package along with `@sanity/icons`, adds the polyfills and stylesheet imports to your entry file (polyfills above the stylesheet), reconciles `tsconfig.json`, and writes a `sanity-ui.json`. It prints a plan and asks before changing anything.
+`init` detects your framework and package manager, checks your React and Node versions, then installs the package along with `@sanity/icons`, adds the polyfills and stylesheet imports to your entry file, reconciles `tsconfig.json`, and writes a `sanity-ui.json`. It prints a plan and asks before changing anything.
 
 `@sanity/icons` is a dependency of this package, so your package manager installs it either way. `init` also adds it to your own `package.json` because you import icons directly to pass to components, and under pnpm an import that isn't declared in your project doesn't resolve.
 
@@ -98,7 +98,7 @@ Run `doctor` at any time to verify an install and get a one-line fix for anythin
 npx @sanity/ui@alpha doctor
 ```
 
-It checks that the package and `@sanity/icons` are installed, the polyfills and stylesheet are imported (polyfills above the stylesheet in the entry file), the stylesheet resolves on disk, `tsconfig.json` has the options the components need, and your React and Node versions are supported.
+It checks that the package and `@sanity/icons` are installed, the polyfills and stylesheet are imported, the stylesheet resolves on disk, `tsconfig.json` has the options the components need, and your React and Node versions are supported.
 
 ## For apps using Sanity UI v3
 
