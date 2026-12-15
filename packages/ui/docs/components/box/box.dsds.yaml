@@ -30,10 +30,6 @@ sections:
           - to: v-stack
           - to: h-stack
       - level: should-not
-        statement: 'When you want `display: flex`. Use Flex instead.'
-        alternatives:
-          - to: flex
-      - level: should-not
         statement: As a way to display children in a grid layout. Use Grid instead.
         alternatives:
           - to: grid

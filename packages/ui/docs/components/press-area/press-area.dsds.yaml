@@ -95,15 +95,15 @@ sections:
     tags: [accessibility]
     items:
       - level: must
-        statement: Give every PressArea an accessible name. Visible child text serves as the name; for purely visual content (icon-only press, captionless avatar) provide an aria-label that describes the action.
+        statement: Give every PressArea an accessible name. Visible child text serves as the name. For purely visual content, such as a captionless Avatar, set an aria-label that describes the action.
         example:
-          title: Name an icon-only PressArea with aria-label
+          title: Name a captionless Avatar PressArea with aria-label
           ref:
-            href: ./press-area.icon-only-aria-label.tsx
+            href: ./press-area.avatar-aria-label.tsx
             rel: source
       - id: aria-label
         level: must
-        statement: "Set `aria-label` on a PressArea whose children are purely visual (an icon-only press, an avatar with no caption). Describe the action — 'Open recipe details' — not the layout."
+        statement: "Set `aria-label` on a PressArea whose children are purely visual (a captionless Avatar). Describe the action — 'Open recipe details' — not the layout."
         refines:
           - to: content-guidelines#name-the-action
       - id: aria-current

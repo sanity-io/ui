@@ -1,10 +1,10 @@
 import {Eyebrow, Heading, VStack} from '@sanity/ui'
 
 // ✗ <Eyebrow> alone, with no Heading that it categorizes
-// ✓ the Eyebrow sits directly above its Heading, in a VStack with a small gap
+// ✓ the Eyebrow sits directly above its Heading, in an hgroup with a small gap
 export function Example() {
   return (
-    <VStack gap={2}>
+    <VStack as="hgroup" gap={2}>
       <Eyebrow>Case study</Eyebrow>
       <Heading as="h2" size={3}>
         How we redesigned the checkout

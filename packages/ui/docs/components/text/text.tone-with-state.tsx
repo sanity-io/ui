@@ -1,7 +1,7 @@
 import {ErrorOutlineIcon} from '@sanity/icons/ErrorOutline'
 import {Flex, Icon, Text} from '@sanity/ui'
 
-// ✗ <Text tone="critical">Upload failed</Text> with no second channel
+// ✗ <Text tone="critical">Upload failed</Text> with no second visual signal to reinforce state
 // ✓ the state in words, or a matching icon beside the text
 export function Example() {
   return (

@@ -48,14 +48,16 @@ sections:
           - kind: manual
       - id: eyebrow-paired-with-heading
         level: should
-        statement: Place each Eyebrow directly above the Heading it categorizes, inside a shared stack with a small gap (`gap={1}` or `gap={2}` in a VStack).
+        statement: Place each Eyebrow directly above the Heading it categorizes, inside a VStack rendered as an hgroup, with a small gap (`gap={1}` or `gap={2}`).
         example:
-          title: Place the Eyebrow directly above its Heading
+          title: Place the Eyebrow directly above its Heading in an hgroup
           ref:
             href: ./eyebrow.paired-with-heading.tsx
             rel: source
         checks:
           - kind: manual
+        refines:
+          - to: semantics#eyebrow-heading-in-hgroup
       - level: should
         statement: Keep Eyebrow text to one to three words, with no trailing punctuation.
         refines:
