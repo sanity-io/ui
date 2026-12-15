@@ -30,11 +30,21 @@ function isNextPolyfillsWrapperPath(relPath: string): boolean {
   return /sanity-ui-polyfills\.[jt]sx$/i.test(relPath)
 }
 
+function isPrologueComment(line: string): boolean {
+  const trimmed = line.trim()
+  return (
+    trimmed === '' ||
+    trimmed.startsWith('//') ||
+    /^\/\*[\s\S]*\*\/$/.test(trimmed) ||
+    trimmed.startsWith('*')
+  )
+}
+
 function hasUseClientDirective(content: string): boolean {
   const lines = content.split('\n')
   for (const line of lines) {
+    if (isPrologueComment(line)) continue
     const trimmed = line.trim()
-    if (trimmed === '') continue
     if (/^['"]use client['"];?$/.test(trimmed)) return true
     if (/^['"]use (server|strict)['"];?$/.test(trimmed)) return false
     break
@@ -176,7 +186,10 @@ export function isPolyfillsImportEffective(
   if (!hasPolyfillsImport(content)) return false
 
   if (isNextPolyfillsWrapperPath(relPath)) {
-    return false
+    if (!hasUseClientDirective(content) || !hasPolyfillsImport(content)) return false
+    // In Next App Router, a standalone wrapper only counts when the root layout mounts it.
+    if (framework === 'next-app') return false
+    return true
   }
 
   if (relPath.endsWith('.astro')) {

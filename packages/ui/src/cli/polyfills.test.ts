@@ -143,11 +143,17 @@ describe('inspectPolyfillsEffective', () => {
     expect(isPolyfillsImportEffective('src/layouts/Layout.astro', content, 'astro')).toBe(false)
   })
 
-  it('accepts imports in a use client module', () => {
+  it('treats a client wrapper as effective outside Next App Router', () => {
     const content = `'use client'\nimport '@sanity/ui/polyfills'\n`
+    expect(isPolyfillsImportEffective('src/sanity-ui-polyfills.tsx', content, 'vite')).toBe(true)
     expect(isPolyfillsImportEffective('app/sanity-ui-polyfills.tsx', content, 'next-app')).toBe(
       false,
     )
+  })
+
+  it('accepts use client after a leading comment', () => {
+    const content = `// @ts-nocheck\n'use client'\nimport '@sanity/ui/polyfills'\n`
+    expect(isPolyfillsImportEffective('app/providers.tsx', content, 'next-app')).toBe(true)
   })
 
   it('prefers a client import when a server-only import is found first', () => {
