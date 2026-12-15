@@ -113,7 +113,7 @@ alternatives:
   - to: tooltip
     note: Use when the floating content is a short, non-interactive label. To share one trigger with a Popover, see Tooltip.
   - to: menu
-    note: Use when the floating content is a list of contextual actions with menu keyboard behaviour
+    note: Use when the floating content is a list of contextual actions with menu keyboard behavior
 refs:
   - to: card
     rel: relates-to

@@ -70,24 +70,23 @@ sections:
           - kind: discriminative
             href: ../../evals/cases.yaml
             role: classifier
-        $extensions:
-          io.jev:
-            type: boolean
         example:
           title: Icon-only buttons
           description: Name the action in `aria-label`. The visible icon needs no text.
           ref:
             href: ./accessibility-guidelines.icon-only-button.tsx
             rel: source
-      - level: must
+      - id: icon-number-names-count
+        level: must
         statement: 'When an icon shows a number, label the icon with what the number counts, such as "comments". Put the number in the control''s name too: "3 comments", not "Open comments".'
         evidence:
           - href: https://www.w3.org/WAI/WCAG22/Understanding/non-text-content.html
             role: WCAG 1.1.1 Non-text Content (A)
           - href: https://www.w3.org/WAI/WCAG22/Understanding/name-role-value.html
             role: WCAG 4.1.2 Name, Role, Value (A)
-      - level: must
-        statement: Decorative graphics (those which don't add information to the content of a page) should be marked up with empty `alt` attributes (`alt=""`) so that assistive technologies don't announce the image to users.
+      - id: decorative-graphics-hidden
+        level: must
+        statement: Hide decorative graphics and decorative icons from assistive technology. Those that add no information to the page are hidden. Images get empty `alt` attributes (`alt=""`), and icons get `aria-hidden="true"`.
         evidence:
           - href: https://www.w3.org/WAI/WCAG22/Understanding/non-text-content.html
             role: WCAG 1.1.1 Non-text Content (A)
@@ -98,9 +97,6 @@ sections:
           - kind: discriminative
             href: ../../evals/cases.yaml
             role: classifier
-        $extensions:
-          io.jev:
-            type: boolean
         evidence:
           - href: https://www.w3.org/WAI/WCAG22/Understanding/name-role-value.html
             role: WCAG 4.1.2 Name, Role, Value (A)
@@ -161,7 +157,8 @@ sections:
       - refs:
           - to: semantics#back-groups-with-markup
             rel: same-as
-      - level: must
+      - id: layout-reflows-at-320px
+        level: must
         statement: Layouts must reflow at a 320px-equivalent viewport. Content must reflow without two-dimensional scrolling at a 320 CSS px viewport. This matches 1280px at 400% zoom. Reflow must keep all information and function. Reduce large spacing values with responsive arrays. Content that needs two-dimensional layout, such as a large data table, is exempt.
         evidence:
           - href: https://www.w3.org/WAI/WCAG22/Understanding/reflow.html
@@ -396,7 +393,8 @@ sections:
           - href: https://www.w3.org/WAI/WCAG22/Understanding/non-text-content.html
             rel: relates-to
             role: WCAG 1.1.1 Non-text Content (A)
-      - title: Back status indicators with a shape and text
+      - id: status-not-color-alone
+        title: Back status indicators with a shape and text
         description: A status indicator, such as a colored dot, is backed by a shape or icon difference and a text alternative.
         refs:
           - href: https://www.w3.org/WAI/WCAG22/Understanding/use-of-color.html

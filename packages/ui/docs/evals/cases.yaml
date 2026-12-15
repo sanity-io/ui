@@ -176,19 +176,6 @@ cases:
         return <Button ref={buttonRef} text="Save" onClick={onSave} />
       }
   - kind: violates
-    guidelines: ['press-area-renders-native-element']
-    code: |
-      export function Tile({ onOpen, label }) {
-        return <div role="button" tabIndex={0} onClick={onOpen}>{label}</div>
-      }
-  - kind: conforms
-    guidelines: ['press-area-renders-native-element']
-    code: |
-      import { PressArea, Text } from '@sanity/ui-v5'
-      export function Tile({ onOpen, label }) {
-        return <PressArea onClick={onOpen}><Text>{label}</Text></PressArea>
-      }
-  - kind: violates
     guidelines: ['card-no-layout-props']
     code:
       - |

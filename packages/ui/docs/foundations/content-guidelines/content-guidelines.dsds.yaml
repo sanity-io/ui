@@ -20,9 +20,6 @@ sections:
           - kind: discriminative
             href: ../../evals/cases.yaml
             role: classifier
-        $extensions:
-          io.jev:
-            type: boolean
       - id: no-emojis
         level: must-not
         statement: Never use emojis in UI text, headings, labels, or a visual symbol, except as a user's own reaction. Screen readers announce each emoji by its description, which breaks reading flow, and emojis render differently on every platform. Use Icon when a visual symbol is needed.
@@ -30,9 +27,9 @@ sections:
           - kind: discriminative
             href: ../../evals/cases.yaml
             role: classifier
-        $extensions:
-          io.jev:
-            type: boolean
+      - id: symbols-not-sentences
+        level: should-not
+        statement: Don't combine icons or emojis so they look like a sentence. Symbols aren't grammar, and screen readers announce each one separately.
   - kind: guidelines
     for: all
     framing: how-to-use
@@ -71,9 +68,6 @@ sections:
           - kind: discriminative
             href: ../../evals/cases.yaml
             role: classifier
-        $extensions:
-          io.jev:
-            type: boolean
       - id: overflow-labels-stand-alone
         level: must
         statement: Overflow menu labels must stand alone. No icon or tooltip in overflow menus. The label has to be self-sufficient.
@@ -108,7 +102,10 @@ sections:
         statement: Use proper nouns, brand names, and common short forms (CSV, JSON, URL) keep their own casing.
       - id: no-trailing-punctuation-on-fragments
         level: must
-        statement: Don't add a period or colon at the end of fragments. Button labels, menu items, form labels, tooltip fragments, and headings carry neither. Full sentences in body text and errors follow normal rules.
+        statement: Don't add a period or colon at the end of fragments. Button labels, menu items, form labels, tooltip fragments, and headings carry neither. The one exception is adding a question mark when the fragment is a question. Full sentences in body text and errors follow normal rules.
+      - id: fragments-vs-sentences
+        level: must
+        statement: Write labels, titles, headings, menu items and tooltips as fragments. Write body text, helper text, errors and status messages as full sentences. Don't write a fragment where the user needs a full sentence to act, such as an error that says only "Invalid email".
       - id: figures-for-counts
         level: must
         statement: 'Use numeric characters, not words, for counts. "Delete 3 items," not "Delete three items." Join a number and its unit with a non-breaking space (`&nbsp;`), so they don''t split across lines: "10 MB," not "10<br>MB."'

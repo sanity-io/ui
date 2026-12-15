@@ -17,18 +17,33 @@ sections:
         statement: For icon-only buttons
       - level: should
         statement: In toolbars where space is limited.
+        example:
+          title: Set tertiary level on toolbar actions
+          ref:
+            href: ./icon-button.toolbar-level.tsx
+            rel: source
       - level: should
         statement: In button groups with many actions where labels would clutter the layout.
       - level: should
-        statement: As action triggers in list rows — such as edit, delete, or more options.
+        statement: As action triggers in list rows (such as edit, delete, or more options).
       - level: should-not
-        statement: When users may not know the icon. Use Button with iconStart and text instead.
+        statement: When users may not know the icon. Use Button instead.
         alternatives:
           - to: button
+        example:
+          title: Use Button when the icon may not be known
+          ref:
+            href: ./icon-button.unknown-icon-use-button.tsx
+            rel: source
       - level: must-not
         statement: In dialogs or confirmation prompts. Use Button with a visible label.
         alternatives:
           - to: button
+        example:
+          title: Use Button with a visible label in dialogs
+          ref:
+            href: ./icon-button.dialog-uses-button.tsx
+            rel: source
   - kind: guidelines
     for: all
     framing: how-to-use
@@ -37,8 +52,10 @@ sections:
         level: must
         statement: "Every IconButton needs an `aria-label`. It is the button's only accessible name. Describe the action, not the icon: 'Delete document', not 'Trash'."
         example:
-          title: How to satisfy this
-          description: Pass aria-label directly on the IconButton element. Describe the action — use 'Delete document', not 'Trash'.
+          title: Name the action, not the icon
+          ref:
+            href: ./icon-button.aria-label-names-action.tsx
+            rel: source
         checks:
           - kind: programmatic
             href: eslint:sanity-ui/require-icon-button-aria-label
@@ -54,14 +71,18 @@ sections:
         level: should
         statement: Pair each IconButton with a Tooltip so its label is visible on hover and keyboard focus.
         example:
-          title: How to satisfy this
-          description: Wrap IconButton with Tooltip and set the tooltip content to match the aria-label.
+          title: Wrap IconButton in a Tooltip
+          ref:
+            href: ./icon-button.tooltip-paired.tsx
+            rel: source
         checks:
           - kind: manual
       - id: no-tooltip-on-disabled
         example:
-          title: How to satisfy this
-          description: Remove or skip rendering the Tooltip when the button is disabled. Add a nearby status message or info icon to explain why the action is blocked.
+          title: Skip the Tooltip when the button is disabled
+          ref:
+            href: ./icon-button.no-tooltip-when-disabled.tsx
+            rel: source
         checks:
           - kind: manual
         refs:
@@ -71,8 +92,10 @@ sections:
         level: must-not
         statement: Don't use IconButton in dialogs or decision prompts — use Button with a visible label instead.
         example:
-          title: How to satisfy this
-          description: Use Button with text prop for confirm and cancel actions in dialogs.
+          title: Use Button with a visible label in dialogs
+          ref:
+            href: ./icon-button.dialog-uses-button.tsx
+            rel: source
         checks:
           - kind: manual
   - kind: guidelines
@@ -80,19 +103,44 @@ sections:
     framing: how-to-use
     items:
       - level: must
-        statement: '`icon` and `aria-label` are both required. Omitting either causes a TypeScript error.'
+        statement: 'Provide values for `icon` and `aria-label` props. Both are required.'
+        example:
+          title: Pass both icon and aria-label
+          ref:
+            href: ./icon-button.required-props.tsx
+            rel: source
       - level: must
         refs:
           - to: color-guidelines#destructive-critical-tone
             rel: same-as
       - level: should
-        statement: IconButton defaults to level='primary', like Button. Set level='tertiary' on toolbar and list row actions. Leave `level` out only on the single most critical action in a group.
+        statement: IconButton defaults to level='primary'. Set level='tertiary' on toolbar and list row actions. Leave `level` out only on the single most critical action in a group.
+        example:
+          title: Set tertiary level on toolbar actions
+          ref:
+            href: ./icon-button.toolbar-level.tsx
+            rel: source
       - level: should
-        statement: Pass `ref` straight to IconButton when you need the rendered element — to move focus to it, or to anchor a Popover to its trigger. It reaches the underlying element; there is no wrapper to add and no forwardRef to wait for.
+        statement: Pass `ref` straight to IconButton when you need the rendered element to move focus to it, or to anchor a Popover to its trigger.
+        example:
+          title: Pass a ref to move focus to an IconButton
+          ref:
+            href: ./icon-button.ref-for-focus.tsx
+            rel: source
       - level: must-not
         statement: IconButton does not accept Box layout props. Wrap in Box to control sizing or position.
+        example:
+          title: Wrap IconButton in Box to control layout
+          ref:
+            href: ./icon-button.box-for-layout.tsx
+            rel: source
       - level: must-not
-        statement: 'Do not hand-write a native `<button>` to get a `ref` or an attribute the prop table does not list. Standard DOM attributes and event handlers — `ref`, `id`, `title`, `tabIndex`, `data-*`, `aria-*`, `onKeyDown` — pass through to the rendered element, so a stripped-down native button is never the way to reach one.'
+        statement: "Don't hand-write a native `<button>` to get a standard prop, such as `ref`, `id`, `title`, `data-*`, `aria-*` or an event handler. IconButton passes these through to its button."
+        example:
+          title: Pass ref and attributes through IconButton
+          ref:
+            href: ./icon-button.native-passthrough.tsx
+            rel: source
   - kind: guidelines
     for: all
     title: Accessibility
@@ -108,19 +156,13 @@ sections:
   - kind: examples
     for: agent
     items:
-      - title: Required props
-        description: |-
-          Both `icon` and `aria-label` are required — omitting either causes a TypeScript error.
-
-          `aria-label` is the only accessible name. Screen readers read it aloud. Describe the action, not the icon: `aria-label="Delete document"`, not `aria-label="Trash"`.
+      - title: Pass both icon and aria-label
         ref:
-          href: ./icon-button.example-1.tsx
+          href: ./icon-button.required-props.tsx
           rel: source
-      - title: Tooltip pairing
-        description: |-
-          Always wrap IconButton in a Tooltip so the label is visible on hover and keyboard focus.
+      - title: Wrap IconButton in a Tooltip
         ref:
-          href: ./icon-button.example-2.tsx
+          href: ./icon-button.tooltip-paired.tsx
           rel: source
 
 uses:
