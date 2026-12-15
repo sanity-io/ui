@@ -1,7 +1,7 @@
 import {Badge, Flex, Text} from '@sanity/ui'
 
 // ✗ a regular Badge beside size 0 text, where the badge label is larger than the text beside it
-// ✓ compact beside size 0 text, so the label and the text sit at the same size
+// ✓ a compact Badge beside size 0 text, so the label and the text sit at the same size
 export function Example() {
   return (
     <Flex alignItems="center" gap={2}>
