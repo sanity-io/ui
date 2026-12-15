@@ -1,13 +1,12 @@
 import {existsSync, readFileSync, writeFileSync} from 'node:fs'
 import {dirname, join, relative} from 'node:path'
 
+import {moduleHasUseClient} from './modulePrologue.js'
 import {
   collectPolyfillsImportFiles,
   hasPolyfillsImport,
   injectImportIntoModule,
   inspectPolyfills,
-  isNextLineDirectiveComment,
-  isSkippableFilePrologueComment,
   POLYFILLS_SPECIFIER,
   type StylesheetInfo,
   type WireResult,
@@ -30,24 +29,6 @@ export function nextPolyfillsWrapperFilename(entry: string): string {
 
 function isNextPolyfillsWrapperPath(relPath: string): boolean {
   return /sanity-ui-polyfills\.[jt]sx$/i.test(relPath)
-}
-
-function hasUseClientDirective(content: string): boolean {
-  const lines = content.split('\n')
-  for (const line of lines) {
-    const trimmed = line.trim()
-    if (
-      trimmed === '' ||
-      isSkippableFilePrologueComment(line) ||
-      isNextLineDirectiveComment(line)
-    ) {
-      continue
-    }
-    if (/^['"]use client['"];?$/.test(trimmed)) return true
-    if (/^['"]use (server|strict)['"];?$/.test(trimmed)) return false
-    break
-  }
-  return false
 }
 
 function astroFrontmatter(content: string): string | null {
@@ -168,7 +149,7 @@ function isNextMountedWrapperEffective(
   const wrapperPath = nextPolyfillsWrapperPath(cwd, entry)
   if (!existsSync(wrapperPath)) return null
   const wrapper = readFileSync(wrapperPath, 'utf8')
-  if (!hasUseClientDirective(wrapper) || !hasPolyfillsImport(wrapper)) return null
+  if (!moduleHasUseClient(wrapper) || !hasPolyfillsImport(wrapper)) return null
   return relative(cwd, wrapperPath)
 }
 
@@ -184,7 +165,7 @@ export function isPolyfillsImportEffective(
   if (!hasPolyfillsImport(content)) return false
 
   if (isNextPolyfillsWrapperPath(relPath)) {
-    if (!hasUseClientDirective(content) || !hasPolyfillsImport(content)) return false
+    if (!moduleHasUseClient(content) || !hasPolyfillsImport(content)) return false
     // In Next App Router, a standalone wrapper only counts when the root layout mounts it.
     if (framework === 'next-app') return false
     return true
@@ -195,11 +176,11 @@ export function isPolyfillsImportEffective(
   }
 
   if (isNextAppRootLayout(relPath, framework)) {
-    if (hasUseClientDirective(content)) return true
+    if (moduleHasUseClient(content)) return true
     return usesNextPolyfillsWrapper(content)
   }
 
-  if (hasUseClientDirective(content)) return true
+  if (moduleHasUseClient(content)) return true
 
   return framework !== 'next-app'
 }
@@ -253,7 +234,7 @@ function ensureNextPolyfillsWrapper(cwd: string, entry: string, dryRun: boolean)
     return true
   }
   const existing = readFileSync(wrapperFile, 'utf8')
-  if (!hasUseClientDirective(existing) || !hasPolyfillsImport(existing)) {
+  if (!moduleHasUseClient(existing) || !hasPolyfillsImport(existing)) {
     if (!dryRun) writeFileSync(wrapperFile, source)
     return true
   }
@@ -291,7 +272,7 @@ export function wirePolyfills(
   if (
     framework === 'next-app' &&
     isNextAppRootLayout(entry, framework) &&
-    !hasUseClientDirective(content)
+    !moduleHasUseClient(content)
   ) {
     const wrapperFile = nextPolyfillsWrapperPath(cwd, entry)
     const wrapperRel = relative(cwd, wrapperFile)

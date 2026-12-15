@@ -1,6 +1,8 @@
 import {existsSync, readdirSync, readFileSync, statSync, writeFileSync} from 'node:fs'
 import {dirname, join, relative} from 'node:path'
 
+import {analyzeModulePrologue} from './modulePrologue.js'
+
 export const STYLES_SPECIFIER = '@sanity/ui/styles.css'
 export const POLYFILLS_SPECIFIER = '@sanity/ui/polyfills'
 const STYLES_IMPORT_LINE = `import '${STYLES_SPECIFIER}'`
@@ -191,58 +193,6 @@ export function polyfillsPrecedeStyles(content: string): boolean | null {
   return poly.index <= styles.index
 }
 
-function isDirective(line: string): boolean {
-  const trimmed = line.trim()
-  return /^['"]use (client|server|strict)['"];?$/.test(trimmed)
-}
-
-const NEXT_LINE_COMMENT =
-  /eslint-disable-(next-)?line|@ts-(expect-error|ignore)|prettier-ignore|istanbul ignore next/i
-
-export function isNextLineDirectiveComment(line: string): boolean {
-  const trimmed = line.trim()
-  return trimmed.startsWith('//') && NEXT_LINE_COMMENT.test(trimmed)
-}
-
-/** File-level comments only — not next-line eslint/ts/prettier directives. */
-export function isSkippableFilePrologueComment(line: string): boolean {
-  const trimmed = line.trim()
-  if (trimmed.startsWith('//')) {
-    if (NEXT_LINE_COMMENT.test(trimmed)) return false
-    return true
-  }
-  return /^\/\*[\s\S]*\*\/$/.test(trimmed) || trimmed.startsWith('*')
-}
-
-function nextNonemptyLine(lines: string[], start: number): number | null {
-  for (let i = start; i < lines.length; i++) {
-    if ((lines[i] ?? '').trim() !== '') return i
-  }
-  return null
-}
-
-/** Index to insert before when the module has no import block yet. */
-function prologueInsertIndex(lines: string[]): number {
-  let i = 0
-  while (i < lines.length) {
-    const line = lines[i] ?? ''
-    if (isDirective(line) || line.trim() === '' || isSkippableFilePrologueComment(line)) {
-      i++
-      continue
-    }
-    if (isNextLineDirectiveComment(line)) {
-      const next = nextNonemptyLine(lines, i + 1)
-      if (next !== null && isDirective(lines[next] ?? '')) {
-        i++
-        continue
-      }
-      break
-    }
-    break
-  }
-  return i
-}
-
 function isImportLine(line: string): boolean {
   return /^\s*import\b/.test(line)
 }
@@ -265,7 +215,7 @@ function lineImportsSpecifier(line: string, specifier: string): boolean {
 /** Inserts an import into a JS/TS module after any leading directive + import block. */
 export function injectImportIntoModule(content: string, importLine: string): string {
   const lines = content.split('\n')
-  const insertAt = prologueInsertIndex(lines)
+  const insertAt = analyzeModulePrologue(content).insertBeforeIndex
 
   // Track the last line that closes an import statement so a multiline import
   // (`import {\n  a,\n} from 'x'`) is treated as a single unit and we insert
