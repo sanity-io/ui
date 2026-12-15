@@ -2,7 +2,9 @@ import {existsSync, readFileSync, writeFileSync} from 'node:fs'
 import {dirname, join, relative} from 'node:path'
 
 import {
+  collectPolyfillsImportFiles,
   hasPolyfillsImport,
+  injectImportIntoModule,
   inspectPolyfills,
   POLYFILLS_SPECIFIER,
   type StylesheetInfo,
@@ -11,17 +13,33 @@ import {
 } from './styles.js'
 import type {Framework} from './types.js'
 
-export const NEXT_POLYFILLS_FILE = 'sanity-ui-polyfills.tsx'
 export const NEXT_POLYFILLS_COMPONENT = 'SanityUiPolyfills'
 
 const ASTRO_POLYFILLS_SCRIPT = `<script>\n  import '${POLYFILLS_SPECIFIER}'\n</script>\n`
+const NEXT_WRAPPER_BASENAME = 'sanity-ui-polyfills'
 
 export interface PolyfillsWireResult extends WireResult {
   wrapperFile?: string
 }
 
+export function nextPolyfillsWrapperFilename(entry: string): string {
+  return /\.jsx?$/i.test(entry) ? `${NEXT_WRAPPER_BASENAME}.jsx` : `${NEXT_WRAPPER_BASENAME}.tsx`
+}
+
+function isNextPolyfillsWrapperPath(relPath: string): boolean {
+  return /sanity-ui-polyfills\.[jt]sx$/i.test(relPath)
+}
+
 function hasUseClientDirective(content: string): boolean {
-  return /^\s*['"]use client['"];?\s*$/m.test(content)
+  const lines = content.split('\n')
+  for (const line of lines) {
+    const trimmed = line.trim()
+    if (trimmed === '') continue
+    if (/^['"]use client['"];?$/.test(trimmed)) return true
+    if (/^['"]use (server|strict)['"];?$/.test(trimmed)) return false
+    break
+  }
+  return false
 }
 
 function astroFrontmatter(content: string): string | null {
@@ -36,13 +54,30 @@ export function hasPolyfillsInAstroFrontmatter(content: string): boolean {
   return fm ? hasPolyfillsImport(fm) : false
 }
 
-export function hasPolyfillsInAstroClientScript(content: string): boolean {
+function isBundledAstroScriptOpenTag(openTag: string): boolean {
+  if (/is:inline/i.test(openTag)) return false
+  if (/\bsrc\s*=/i.test(openTag)) return false
+  if (/\btype\s*=/i.test(openTag)) return false
+  if (/\bdefer\b/i.test(openTag)) return false
+  return true
+}
+
+function astroPolyfillsSearchRegion(content: string): string {
+  if (!content.startsWith('---')) return content
   const end = content.indexOf('\n---', 3)
-  if (end === -1) return false
-  const rest = content.slice(end + 4)
-  return /<script[^>]*>[\s\S]*?import\s+['"]@sanity\/ui\/polyfills['"][\s\S]*?<\/script>/i.test(
-    rest,
-  )
+  return end === -1 ? content : content.slice(end + 4)
+}
+
+export function hasPolyfillsInAstroClientScript(content: string): boolean {
+  const region = astroPolyfillsSearchRegion(content)
+  const scripts = region.matchAll(/<script([^>]*)>([\s\S]*?)<\/script>/gi)
+  for (const match of scripts) {
+    const openTag = match[1] ?? ''
+    const body = match[2] ?? ''
+    if (!isBundledAstroScriptOpenTag(openTag)) continue
+    if (/import\s+['"]@sanity\/ui\/polyfills['"]/.test(body)) return true
+  }
+  return false
 }
 
 function usesNextPolyfillsWrapper(content: string): boolean {
@@ -53,7 +88,7 @@ function usesNextPolyfillsWrapper(content: string): boolean {
 }
 
 function nextPolyfillsWrapperPath(cwd: string, entry: string): string {
-  return join(cwd, dirname(entry), NEXT_POLYFILLS_FILE)
+  return join(cwd, dirname(entry), nextPolyfillsWrapperFilename(entry))
 }
 
 function nextPolyfillsWrapperSource(): string {
@@ -75,10 +110,10 @@ function stripBarePolyfillsImport(content: string): string {
 }
 
 function injectNextPolyfillsWrapperUsage(content: string): string {
-  const importLine = `import {${NEXT_POLYFILLS_COMPONENT}} from './sanity-ui-polyfills'`
+  const importLine = `import {${NEXT_POLYFILLS_COMPONENT}} from './${NEXT_WRAPPER_BASENAME}'`
   let next = stripBarePolyfillsImport(content)
   if (!new RegExp(String.raw`import\s+\{\s*${NEXT_POLYFILLS_COMPONENT}\s*\}`).test(next)) {
-    next = injectImportLine(next, importLine)
+    next = injectImportIntoModule(next, importLine)
   }
   if (!/<SanityUiPolyfills\s*\/>/.test(next)) {
     if (/<body[^>]*>/.test(next)) {
@@ -88,25 +123,6 @@ function injectNextPolyfillsWrapperUsage(content: string): string {
     }
   }
   return next
-}
-
-function injectImportLine(content: string, importLine: string): string {
-  const lines = content.split('\n')
-  let insertAt = 0
-  while (insertAt < lines.length) {
-    const line = lines[insertAt] ?? ''
-    if (/^['"]use (client|server)['"];?$/.test(line.trim()) || line.trim() === '') insertAt++
-    else break
-  }
-  let lastImport = -1
-  for (let i = insertAt; i < lines.length; i++) {
-    const line = lines[i] ?? ''
-    if (/^\s*import\b/.test(line)) lastImport = i
-    else if (line.trim() !== '' && lastImport !== -1) break
-  }
-  const at = lastImport === -1 ? insertAt : lastImport + 1
-  lines.splice(at, 0, importLine)
-  return lines.join('\n')
 }
 
 function stripPolyfillsFromAstroFrontmatter(content: string): string {
@@ -125,14 +141,27 @@ function injectAstroPolyfillsScript(content: string): string {
   if (hasPolyfillsInAstroClientScript(next)) return next
   const end = next.indexOf('\n---', 3)
   if (end === -1) {
-    return `---\n---\n${ASTRO_POLYFILLS_SCRIPT}${next}`
+    return `${ASTRO_POLYFILLS_SCRIPT}${next}`
   }
   const insertAt = end + 4
   return `${next.slice(0, insertAt)}\n${ASTRO_POLYFILLS_SCRIPT}${next.slice(insertAt)}`
 }
 
 function isNextAppRootLayout(entry: string, framework: Framework): boolean {
-  return framework === 'next-app' && /(?:^|\/)app\/layout\.[jt]sx?$/.test(entry)
+  return framework === 'next-app' && /(?:^|\/)app\/layout\.[jt]sx?$/i.test(entry)
+}
+
+function isNextMountedWrapperEffective(
+  cwd: string,
+  entry: string,
+  layoutContent: string,
+): string | null {
+  if (!usesNextPolyfillsWrapper(layoutContent)) return null
+  const wrapperPath = nextPolyfillsWrapperPath(cwd, entry)
+  if (!existsSync(wrapperPath)) return null
+  const wrapper = readFileSync(wrapperPath, 'utf8')
+  if (!hasUseClientDirective(wrapper) || !hasPolyfillsImport(wrapper)) return null
+  return relative(cwd, wrapperPath)
 }
 
 /**
@@ -146,18 +175,17 @@ export function isPolyfillsImportEffective(
 ): boolean {
   if (!hasPolyfillsImport(content)) return false
 
+  if (isNextPolyfillsWrapperPath(relPath)) {
+    return false
+  }
+
   if (relPath.endsWith('.astro')) {
     return hasPolyfillsInAstroClientScript(content)
   }
 
   if (isNextAppRootLayout(relPath, framework)) {
     if (hasUseClientDirective(content)) return true
-    if (usesNextPolyfillsWrapper(content)) return true
-    return false
-  }
-
-  if (framework === 'next-app' && relPath.endsWith(NEXT_POLYFILLS_FILE)) {
-    return hasUseClientDirective(content)
+    return usesNextPolyfillsWrapper(content)
   }
 
   if (hasUseClientDirective(content)) return true
@@ -171,35 +199,54 @@ export function inspectPolyfillsEffective(
   framework: Framework,
 ): StylesheetInfo & {effective: boolean} {
   const wired = inspectPolyfills(cwd, entry)
-  if (!wired.imported) return {...wired, effective: false}
-
-  const rel = wired.importedIn ?? entry
-  const file = join(cwd, rel)
-  try {
-    const content = readFileSync(file, 'utf8')
-    if (isPolyfillsImportEffective(rel, content, framework)) {
-      return {...wired, effective: true}
-    }
-  } catch {
-    return {...wired, effective: false}
+  const locations = collectPolyfillsImportFiles(cwd, entry)
+  if (locations.length === 0) {
+    return {...wired, imported: false, effective: false}
   }
 
-  if (framework === 'next-app' && isNextAppRootLayout(entry, framework)) {
-    const layoutPath = join(cwd, entry)
+  let effectiveIn: string | undefined
+  for (const rel of locations) {
     try {
-      const layout = readFileSync(layoutPath, 'utf8')
-      if (usesNextPolyfillsWrapper(layout)) {
-        const wrapper = nextPolyfillsWrapperPath(cwd, entry)
-        if (existsSync(wrapper) && hasPolyfillsImport(readFileSync(wrapper, 'utf8'))) {
-          return {...wired, effective: true, importedIn: relative(cwd, wrapper)}
-        }
+      const content = readFileSync(join(cwd, rel), 'utf8')
+      if (isPolyfillsImportEffective(rel, content, framework)) {
+        effectiveIn = rel
+        break
       }
+    } catch {
+      // try next location
+    }
+  }
+
+  if (!effectiveIn && framework === 'next-app' && isNextAppRootLayout(entry, framework)) {
+    try {
+      const layout = readFileSync(join(cwd, entry), 'utf8')
+      effectiveIn = isNextMountedWrapperEffective(cwd, entry, layout) ?? undefined
     } catch {
       // fall through
     }
   }
 
-  return {...wired, effective: false}
+  return {
+    ...wired,
+    imported: true,
+    importedIn: effectiveIn ?? locations[0],
+    effective: Boolean(effectiveIn),
+  }
+}
+
+function ensureNextPolyfillsWrapper(cwd: string, entry: string, dryRun: boolean): boolean {
+  const wrapperFile = nextPolyfillsWrapperPath(cwd, entry)
+  const source = nextPolyfillsWrapperSource()
+  if (!existsSync(wrapperFile)) {
+    if (!dryRun) writeFileSync(wrapperFile, source)
+    return true
+  }
+  const existing = readFileSync(wrapperFile, 'utf8')
+  if (!hasUseClientDirective(existing) || !hasPolyfillsImport(existing)) {
+    if (!dryRun) writeFileSync(wrapperFile, source)
+    return true
+  }
+  return false
 }
 
 export function wirePolyfills(
@@ -237,26 +284,17 @@ export function wirePolyfills(
   ) {
     const wrapperFile = nextPolyfillsWrapperPath(cwd, entry)
     const wrapperRel = relative(cwd, wrapperFile)
-    let wrote = false
-
-    if (!existsSync(wrapperFile)) {
-      if (!dryRun) writeFileSync(wrapperFile, nextPolyfillsWrapperSource())
-      wrote = true
-    } else if (!hasPolyfillsImport(readFileSync(wrapperFile, 'utf8'))) {
-      if (!dryRun) writeFileSync(wrapperFile, nextPolyfillsWrapperSource())
-      wrote = true
-    }
-
+    const wrapperWrote = ensureNextPolyfillsWrapper(cwd, entry, dryRun)
     const nextLayout = injectNextPolyfillsWrapperUsage(content)
-    if (!dryRun && nextLayout !== content) writeFileSync(file, nextLayout)
-    wrote = wrote || nextLayout !== content
+    const layoutWrote = nextLayout !== content
+    if (!dryRun && layoutWrote) writeFileSync(file, nextLayout)
 
     return {
       entry,
       file,
       missing: false,
       imported: true,
-      wrote: !dryRun && wrote,
+      wrote: !dryRun && (wrapperWrote || layoutWrote),
       wrapperFile: wrapperRel,
     }
   }

@@ -7,8 +7,9 @@ import {afterEach, beforeEach, describe, expect, it} from 'vitest'
 import {
   hasPolyfillsInAstroClientScript,
   hasPolyfillsInAstroFrontmatter,
+  inspectPolyfillsEffective,
   isPolyfillsImportEffective,
-  NEXT_POLYFILLS_FILE,
+  nextPolyfillsWrapperFilename,
   wirePolyfills,
 } from './polyfills.js'
 import {wirePolyfillsImport} from './styles.js'
@@ -55,6 +56,7 @@ describe('wirePolyfills next-app', () => {
   }
 
   it('creates a client wrapper and mounts it in a server layout', () => {
+    const wrapperName = nextPolyfillsWrapperFilename('app/layout.tsx')
     write(
       'app/layout.tsx',
       `import '@sanity/ui/styles.css'\n\nexport default function RootLayout({children}: {children: React.ReactNode}) {\n  return (\n    <html>\n      <body>{children}</body>\n    </html>\n  )\n}\n`,
@@ -65,13 +67,30 @@ describe('wirePolyfills next-app', () => {
       {dryRun: false},
     )
     expect(result.wrote).toBe(true)
-    expect(existsSync(join(dir, 'app', NEXT_POLYFILLS_FILE))).toBe(true)
+    expect(existsSync(join(dir, 'app', wrapperName))).toBe(true)
     const layout = readFileSync(join(dir, 'app/layout.tsx'), 'utf8')
     expect(layout).not.toMatch(/^\s*import\s+['"]@sanity\/ui\/polyfills['"]/m)
     expect(layout).toContain('<SanityUiPolyfills />')
-    const wrapper = readFileSync(join(dir, 'app', NEXT_POLYFILLS_FILE), 'utf8')
+    const wrapper = readFileSync(join(dir, 'app', wrapperName), 'utf8')
     expect(wrapper).toContain(`'use client'`)
     expect(wrapper).toContain(`import '@sanity/ui/polyfills'`)
+  })
+
+  it('uses a JSX wrapper for javascript layouts', () => {
+    write('app/layout.jsx', `export default function RootLayout({children}) { return children }\n`)
+    wirePolyfills(dir, {framework: 'next-app', entry: 'app/layout.jsx', exists: true})
+    expect(existsSync(join(dir, 'app', 'sanity-ui-polyfills.jsx'))).toBe(true)
+  })
+
+  it('does not split a multiline import when mounting the wrapper', () => {
+    write(
+      'app/layout.tsx',
+      `import {\n  Metadata,\n} from 'next'\n\nexport default function RootLayout() { return null }\n`,
+    )
+    wirePolyfills(dir, {framework: 'next-app', entry: 'app/layout.tsx', exists: true})
+    const layout = readFileSync(join(dir, 'app/layout.tsx'), 'utf8')
+    expect(layout).toContain(`} from 'next'\nimport {SanityUiPolyfills}`)
+    expect(layout).not.toMatch(/import \{\nimport \{SanityUiPolyfills\}/)
   })
 })
 
@@ -98,9 +117,27 @@ describe('wirePolyfills astro', () => {
     expect(hasPolyfillsInAstroClientScript(content)).toBe(true)
     expect(content).toContain(`import '@sanity/ui/styles.css'`)
   })
+
+  it('detects a bundled script without frontmatter', () => {
+    const content = `<script>\n  import '@sanity/ui/polyfills'\n</script>\n<p>hi</p>\n`
+    expect(hasPolyfillsInAstroClientScript(content)).toBe(true)
+  })
+
+  it('ignores inline astro scripts', () => {
+    const content = `---\n---\n<script is:inline>\n  import '@sanity/ui/polyfills'\n</script>\n`
+    expect(hasPolyfillsInAstroClientScript(content)).toBe(false)
+  })
 })
 
 describe('inspectPolyfillsEffective', () => {
+  let dir: string
+  beforeEach(() => {
+    dir = mkdtempSync(join(tmpdir(), 'sui-polyfills-inspect-'))
+  })
+  afterEach(() => {
+    rmSync(dir, {recursive: true, force: true})
+  })
+
   it('rejects astro frontmatter-only imports', () => {
     const content = `---\nimport '@sanity/ui/polyfills'\n---\n`
     expect(isPolyfillsImportEffective('src/layouts/Layout.astro', content, 'astro')).toBe(false)
@@ -109,7 +146,36 @@ describe('inspectPolyfillsEffective', () => {
   it('accepts imports in a use client module', () => {
     const content = `'use client'\nimport '@sanity/ui/polyfills'\n`
     expect(isPolyfillsImportEffective('app/sanity-ui-polyfills.tsx', content, 'next-app')).toBe(
-      true,
+      false,
     )
+  })
+
+  it('prefers a client import when a server-only import is found first', () => {
+    mkdirSync(join(dir, 'app'), {recursive: true})
+    writeFileSync(
+      join(dir, 'app/layout.tsx'),
+      `import '@sanity/ui/polyfills'\nimport {SanityUiPolyfills} from './sanity-ui-polyfills'\n<body><SanityUiPolyfills /></body>\n`,
+    )
+    writeFileSync(
+      join(dir, 'app/sanity-ui-polyfills.tsx'),
+      `'use client'\nimport '@sanity/ui/polyfills'\nexport function SanityUiPolyfills() { return null }\n`,
+    )
+    const result = inspectPolyfillsEffective(dir, 'app/layout.tsx', 'next-app')
+    expect(result.effective).toBe(true)
+  })
+
+  it('does not treat an unmounted wrapper as effective', () => {
+    mkdirSync(join(dir, 'app'), {recursive: true})
+    writeFileSync(
+      join(dir, 'app/layout.tsx'),
+      `export default function RootLayout() { return null }\n`,
+    )
+    writeFileSync(
+      join(dir, 'app/sanity-ui-polyfills.tsx'),
+      `'use client'\nimport '@sanity/ui/polyfills'\nexport function SanityUiPolyfills() { return null }\n`,
+    )
+    const result = inspectPolyfillsEffective(dir, 'app/layout.tsx', 'next-app')
+    expect(result.imported).toBe(true)
+    expect(result.effective).toBe(false)
   })
 })

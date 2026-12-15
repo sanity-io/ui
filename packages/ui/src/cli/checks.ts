@@ -175,7 +175,7 @@ export function collectChecks(cwd: string): CheckReport {
     }),
   )
 
-  if (polyfills.imported && stylesheet.imported) {
+  if (polyfills.imported && stylesheet.imported && detected.framework !== 'astro') {
     const entryFile = join(cwd, detected.entry)
     let orderOk: boolean | null = null
     if (existsSync(entryFile)) {

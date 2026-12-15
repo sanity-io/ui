@@ -7,7 +7,11 @@ import {detect, LEGACY_COEXISTENCE_HINT, PACKAGE_NAME} from './detect.js'
 import {printChecks} from './doctor.js'
 import {installCommand, resolveInstallSpecs, resolveTypeSpecs, runInstall} from './install.js'
 import {color, confirm, fail, heading, info, step, success, warn} from './log.js'
-import {inspectPolyfillsEffective, NEXT_POLYFILLS_FILE, wirePolyfills} from './polyfills.js'
+import {
+  inspectPolyfillsEffective,
+  nextPolyfillsWrapperFilename,
+  wirePolyfills,
+} from './polyfills.js'
 import {inspectStylesheet, POLYFILLS_SPECIFIER, STYLES_SPECIFIER, wireStylesheet} from './styles.js'
 import type {StylesheetInfo} from './styles.js'
 import {inspectTsconfig, reconcileTsconfig} from './tsconfig.js'
@@ -93,7 +97,9 @@ function printPlan(cwd: string, detected: Detected, plan: Plan): void {
     step(`Polyfills: wired for the client in ${plan.polyfills.importedIn ?? detected.entry}`)
   } else if (plan.polyfills.exists) {
     if (detected.framework === 'next-app') {
-      step(`Polyfills: create ${color.bold(NEXT_POLYFILLS_FILE)} and mount it in ${detected.entry}`)
+      step(
+        `Polyfills: create ${color.bold(nextPolyfillsWrapperFilename(detected.entry))} and mount it in ${detected.entry}`,
+      )
     } else if (detected.framework === 'astro') {
       step(`Polyfills: add a client ${color.bold('<script>')} import in ${detected.entry}`)
     } else {

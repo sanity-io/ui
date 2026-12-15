@@ -65,12 +65,12 @@ function fileHasImport(file: string, hasImport: HasImport): boolean {
   }
 }
 
-/** Bounded recursive walk that returns the first source file with the import. */
-function findImportInDir(
+function walkSourceFiles(
   root: string,
   budget: {count: number},
-  hasImport: HasImport,
-): string | null {
+  visit: (file: string) => void,
+  shouldStop?: () => boolean,
+): void {
   const stack = [root]
   while (stack.length > 0 && budget.count < MAX_FILES) {
     const dir = stack.pop()
@@ -88,11 +88,57 @@ function findImportInDir(
       } else if (SOURCE_EXT.test(entry.name)) {
         budget.count++
         if (budget.count > MAX_FILES) break
-        if (fileHasImport(full, hasImport)) return full
+        visit(full)
+        if (shouldStop?.()) return
       }
     }
   }
-  return null
+}
+
+/** Bounded recursive walk that returns the first source file with the import. */
+function findImportInDir(
+  root: string,
+  budget: {count: number},
+  hasImport: HasImport,
+): string | null {
+  let found: string | null = null
+  walkSourceFiles(
+    root,
+    budget,
+    (file) => {
+      if (fileHasImport(file, hasImport)) found = file
+    },
+    () => found !== null,
+  )
+  return found
+}
+
+/** Every scanned source file that contains the import (entry file included when present). */
+export function collectPolyfillsImportFiles(cwd: string, entry: string): string[] {
+  const found: string[] = []
+  const file = join(cwd, entry)
+  if (existsSync(file) && fileHasImport(file, hasPolyfillsImport)) {
+    found.push(entry)
+  }
+
+  const budget = {count: 0}
+  const roots = new Set([dirname(entry), ...SOURCE_ROOTS].map((r) => join(cwd, r)))
+  for (const root of Array.from(roots)) {
+    if (!existsSync(root)) continue
+    try {
+      if (!statSync(root).isDirectory()) continue
+    } catch {
+      continue
+    }
+    walkSourceFiles(root, budget, (full) => {
+      if (fileHasImport(full, hasPolyfillsImport)) {
+        const rel = relative(cwd, full)
+        if (!found.includes(rel)) found.push(rel)
+      }
+    })
+  }
+
+  return found
 }
 
 /**
@@ -170,7 +216,7 @@ function lineImportsSpecifier(line: string, specifier: string): boolean {
 }
 
 /** Inserts an import into a JS/TS module after any leading directive + import block. */
-function injectIntoModule(content: string, importLine: string): string {
+export function injectImportIntoModule(content: string, importLine: string): string {
   const lines = content.split('\n')
   let insertAt = 0
 
@@ -242,7 +288,7 @@ function injectPackageImport(
   }
   return entry.endsWith('.astro')
     ? injectIntoAstro(content, importLine)
-    : injectIntoModule(content, importLine)
+    : injectImportIntoModule(content, importLine)
 }
 
 function wirePackageImport(
