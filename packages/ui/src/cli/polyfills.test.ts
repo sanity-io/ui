@@ -82,6 +82,16 @@ describe('wirePolyfills next-app', () => {
     expect(existsSync(join(dir, 'app', 'sanity-ui-polyfills.jsx'))).toBe(true)
   })
 
+  it('inserts polyfills after use client when the layout is a client module', () => {
+    write(
+      'app/layout.tsx',
+      `// @ts-nocheck\n'use client'\n\nexport default function RootLayout() { return null }\n`,
+    )
+    wirePolyfills(dir, {framework: 'next-app', entry: 'app/layout.tsx', exists: true})
+    const layout = readFileSync(join(dir, 'app/layout.tsx'), 'utf8')
+    expect(layout.indexOf(`'use client'`)).toBeLessThan(layout.indexOf(`@sanity/ui/polyfills`))
+  })
+
   it('does not split a multiline import when mounting the wrapper', () => {
     write(
       'app/layout.tsx',

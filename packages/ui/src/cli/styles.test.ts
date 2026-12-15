@@ -99,6 +99,16 @@ describe('wireStylesheet', () => {
     expect(lines.includes(`import '@sanity/ui/styles.css'`)).toBe(true)
   })
 
+  it('inserts after use client when a comment precedes the directive', () => {
+    write(
+      'app/layout.tsx',
+      `// @ts-nocheck\n'use client'\n\nexport default function Layout() { return null }\n`,
+    )
+    wireStylesheet(dir, 'app/layout.tsx')
+    const layout = readFileSync(join(dir, 'app/layout.tsx'), 'utf8')
+    expect(layout.indexOf(`'use client'`)).toBeLessThan(layout.indexOf(`@sanity/ui/styles.css`))
+  })
+
   it('injects into astro frontmatter', () => {
     write('src/layouts/Layout.astro', `---\nconst {title} = Astro.props\n---\n<html></html>\n`)
     wireStylesheet(dir, 'src/layouts/Layout.astro')

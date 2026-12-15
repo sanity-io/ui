@@ -196,6 +196,11 @@ function isDirective(line: string): boolean {
   return /^['"]use (client|server|strict)['"];?$/.test(trimmed)
 }
 
+function isPrologueComment(line: string): boolean {
+  const trimmed = line.trim()
+  return trimmed.startsWith('//') || /^\/\*[\s\S]*\*\/$/.test(trimmed) || trimmed.startsWith('*')
+}
+
 function isImportLine(line: string): boolean {
   return /^\s*import\b/.test(line)
 }
@@ -222,7 +227,7 @@ export function injectImportIntoModule(content: string, importLine: string): str
 
   while (insertAt < lines.length) {
     const line = lines[insertAt] ?? ''
-    if (isDirective(line) || line.trim() === '') insertAt++
+    if (isDirective(line) || line.trim() === '' || isPrologueComment(line)) insertAt++
     else break
   }
 
