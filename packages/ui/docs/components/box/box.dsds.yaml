@@ -59,7 +59,7 @@ sections:
             rel: same-as
       - id: box-styling-props
         level: must-not
-        statement: Don't set a style through the style prop when Box has a prop for it, such as tone, padding, width, height, or radius. Use the Box prop.
+        statement: Don't set a style through the style prop when Box has a prop for it, such as tone, padding, width, height, or radius. Use the Box’s props.
         example:
           title: Set Box styles with props, not inline style
           ref:
