@@ -1,4 +1,4 @@
-import { Flex } from '@sanity/ui'
+import {Flex} from '@sanity/ui'
 
 // Column on mobile → row at 600px
 export function Example() {

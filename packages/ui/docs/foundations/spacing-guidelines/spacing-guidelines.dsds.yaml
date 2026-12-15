@@ -33,9 +33,6 @@ sections:
           - kind: discriminative
             href: ../../evals/cases.yaml
             role: classifier
-        $extensions:
-          io.jev:
-            type: boolean
       - level: must
         statement: Pass `padding` only to Box, Container, Flex, and Grid.
       - level: must

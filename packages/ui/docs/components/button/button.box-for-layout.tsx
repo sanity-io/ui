@@ -1,0 +1,13 @@
+import {Box, Button, Flex} from '@sanity/ui'
+
+// ✗ <Button text="Save" flexGrow={1} />, because Button takes no Box layout props
+// ✓ wrap Button in a Box, and set the layout on the Box
+export function Example({onSave}: {onSave: () => void}) {
+  return (
+    <Flex>
+      <Box flexGrow={1}>
+        <Button fullWidth text="Save" onClick={onSave} />
+      </Box>
+    </Flex>
+  )
+}

@@ -57,9 +57,6 @@ sections:
           - kind: discriminative
             href: ../../evals/cases.yaml
             role: classifier
-        $extensions:
-          io.jev:
-            type: boolean
       - level: must-not
         statement: Don't use icons in place of text for complex or critical content. An icon with no text equivalent is invisible to screen readers.
         checks:

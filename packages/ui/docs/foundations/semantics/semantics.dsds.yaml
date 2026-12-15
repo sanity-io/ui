@@ -60,6 +60,14 @@ sections:
           description: Run `document.querySelectorAll('h1').length` in the browser console on the rendered page. The result is 1.
         checks:
           - kind: manual
+      - id: eyebrow-heading-in-hgroup
+        level: should
+        statement: 'Wrap each Eyebrow and the Heading it introduces in an hgroup, using `<VStack as="hgroup">`.'
+        example:
+          title: How to satisfy this
+          description: Inspect the rendered DOM and confirm the Eyebrow and its Heading share one hgroup element, with no other element between them.
+        checks:
+          - kind: manual
       - id: heading-levels-sequential
         level: must
         statement: Don't skip heading levels. Each heading is at most one level deeper than the heading before it. An `h2` follows an `h1`, and an `h3` follows an `h2`. Screen reader users navigate by level, and a gap breaks their map of the page.

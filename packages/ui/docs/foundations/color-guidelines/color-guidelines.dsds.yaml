@@ -38,9 +38,6 @@ sections:
             role: classifier
         refines:
           - to: button#most-buttons-tertiary
-        $extensions:
-          io.jev:
-            type: boolean
       - id: second-channel-required
         refs:
           - to: accessibility-guidelines#second-channel-required
@@ -341,9 +338,6 @@ sections:
           - kind: discriminative
             href: ../../evals/cases.yaml
             role: classifier
-        $extensions:
-          io.jev:
-            type: boolean
       - level: should
         statement: 'Use `suggest` for educational moments, promotions and soft nudges.'
       - level: should
@@ -377,7 +371,7 @@ sections:
         description: |-
           Set `tone` on the element, and let its children use the semantic tokens. The card's surface, text and separators then change together.
         ref:
-          href: ./color-guidelines.example-1.tsx
+          href: ./color-guidelines.semantic-tokens-in-card.tsx
           rel: source
       - title: Light and dark (1 of 3)
         description: |-

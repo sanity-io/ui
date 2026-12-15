@@ -38,12 +38,12 @@ sections:
       - level: must-not
         statement: Use Checkbox without an accessible name. A nameless checkbox is announced as an unlabeled checkbox.
       - level: must
-        statement: In table and list rows, name each Checkbox with aria-labelledby pointing at the cell that names the row. Use aria-label for a header checkbox such as select all, which has no visible text beside it.
+        statement: In list rows, name each Checkbox with aria-labelledby pointing at the cell that names the row. Use aria-label for a header checkbox such as select all, which has no visible text beside it.
         example:
           title: Row selection with aria-labelledby
-          description: Select-all and per-row checkboxes in a table. Each row checkbox points at its name cell.
+          description: Select-all and per-row checkboxes in a list. Each row checkbox points at its name text.
           ref:
-            href: ./checkbox.example-2.tsx
+            href: ./checkbox.row-selection.tsx
             rel: source
       - refs:
           - to: forms#pair-checked-with-onchange

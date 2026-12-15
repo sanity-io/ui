@@ -37,7 +37,7 @@ sections:
       - level: must
         statement: 'The title names the action and the thing. For example: "Delete ''About us'' page?" Not "Are you sure?"'
       - refs:
-          - to: button#confirm-button-names-action
+          - to: content-guidelines#name-the-action
             rel: same-as
       - level: must
         statement: The cancel button says "Cancel."
