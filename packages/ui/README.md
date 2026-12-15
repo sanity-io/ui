@@ -53,6 +53,8 @@ import '@sanity/ui/polyfills'
 import '@sanity/ui/styles.css'
 ```
 
+Polyfills are client-side side effects. In **Next.js App Router**, import them from a `'use client'` module and render that component from your root layout — `init` scaffolds `sanity-ui-polyfills.tsx` for you. In **Astro**, keep the stylesheet in frontmatter and put `import '@sanity/ui/polyfills'` in a bundled `<script>` block after the frontmatter.
+
 ### Usage
 
 ```tsx

@@ -280,7 +280,7 @@ function wirePackageImport(
   return {entry, file, missing: false, imported: true, wrote: !dryRun}
 }
 
-export function wirePolyfills(cwd: string, entry: string, {dryRun = false} = {}): WireResult {
+export function wirePolyfillsImport(cwd: string, entry: string, {dryRun = false} = {}): WireResult {
   return wirePackageImport(cwd, entry, {
     dryRun,
     importLine: POLYFILLS_IMPORT_LINE,

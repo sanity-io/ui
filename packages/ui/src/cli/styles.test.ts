@@ -10,7 +10,6 @@ import {
   inspectPolyfills,
   inspectStylesheet,
   polyfillsPrecedeStyles,
-  wirePolyfills,
   wireStylesheet,
 } from './styles.js'
 
@@ -121,40 +120,6 @@ describe('wireStylesheet', () => {
   it('reports a missing entry instead of throwing', () => {
     const result = wireStylesheet(dir, 'src/main.tsx')
     expect(result.missing).toBe(true)
-  })
-})
-
-describe('wirePolyfills', () => {
-  let dir: string
-  beforeEach(() => {
-    dir = mkdtempSync(join(tmpdir(), 'sui-polyfills-'))
-  })
-  afterEach(() => {
-    rmSync(dir, {recursive: true, force: true})
-  })
-
-  function write(rel: string, content: string): string {
-    const full = join(dir, rel)
-    mkdirSync(join(full, '..'), {recursive: true})
-    writeFileSync(full, content)
-    return full
-  }
-
-  it('inserts above an existing stylesheet import', () => {
-    write(
-      'src/main.tsx',
-      `import App from './App'\nimport '@sanity/ui/styles.css'\n\ncreateRoot()\n`,
-    )
-    wirePolyfills(dir, 'src/main.tsx')
-    const content = readFileSync(join(dir, 'src/main.tsx'), 'utf8')
-    expect(content).toContain(`import '@sanity/ui/polyfills'\nimport '@sanity/ui/styles.css'`)
-  })
-
-  it('inserts after the leading import block when stylesheet is absent', () => {
-    write('src/main.tsx', `import App from './App'\n\ncreateRoot()\n`)
-    wirePolyfills(dir, 'src/main.tsx')
-    const lines = readFileSync(join(dir, 'src/main.tsx'), 'utf8').split('\n')
-    expect(lines[1]).toBe(`import '@sanity/ui/polyfills'`)
   })
 })
 
