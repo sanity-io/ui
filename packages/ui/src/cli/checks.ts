@@ -10,7 +10,13 @@ import {
   PACKAGE_NAME,
   readInstalledPackageVersion,
 } from './detect.js'
-import {inspectStylesheet, STYLES_SPECIFIER} from './styles.js'
+import {
+  inspectPolyfills,
+  inspectStylesheet,
+  polyfillsPrecedeStyles,
+  POLYFILLS_SPECIFIER,
+  STYLES_SPECIFIER,
+} from './styles.js'
 import {inspectTsconfig} from './tsconfig.js'
 import type {Check, CheckStatus, Detected} from './types.js'
 import {meetsNode, meetsReact, NODE_REQUIREMENT, REACT_MIN} from './versions.js'
@@ -117,6 +123,19 @@ export function collectChecks(cwd: string): CheckReport {
     }),
   )
 
+  const polyfills = inspectPolyfills(cwd, detected.entry)
+  checks.push(
+    check('polyfills-wired', polyfills.imported, {
+      title: 'Polyfills imported',
+      detail: polyfills.imported
+        ? `imported in ${polyfills.importedIn ?? detected.entry}`
+        : polyfills.exists
+          ? `missing from ${detected.entry}`
+          : `entry file ${detected.entry} not found`,
+      fix: `Add \`import '${POLYFILLS_SPECIFIER}'\` above the stylesheet import in ${detected.entry}`,
+    }),
+  )
+
   const stylesheet = inspectStylesheet(cwd, detected.entry)
   checks.push(
     check('stylesheet-wired', stylesheet.imported, {
@@ -129,6 +148,28 @@ export function collectChecks(cwd: string): CheckReport {
       fix: `Add \`import '${STYLES_SPECIFIER}'\` to ${detected.entry}`,
     }),
   )
+
+  if (polyfills.imported && stylesheet.imported) {
+    const entryFile = join(cwd, detected.entry)
+    let orderOk: boolean | null = null
+    if (existsSync(entryFile)) {
+      try {
+        orderOk = polyfillsPrecedeStyles(readFileSync(entryFile, 'utf8'))
+      } catch {
+        orderOk = null
+      }
+    }
+    if (orderOk === false) {
+      checks.push(
+        check('polyfills-order', false, {
+          title: 'Polyfills import order',
+          status: 'warn',
+          detail: `polyfills must appear above ${STYLES_SPECIFIER} in ${detected.entry}`,
+          fix: `Move \`import '${POLYFILLS_SPECIFIER}'\` above \`import '${STYLES_SPECIFIER}'\``,
+        }),
+      )
+    }
+  }
 
   if (detected.typescript) {
     const tsconfig = inspectTsconfig(cwd)
@@ -181,7 +222,7 @@ export function collectChecks(cwd: string): CheckReport {
 /** The subset `init` verifies on exit, plus the render probe. */
 export function verifyAfterInit(cwd: string): Check[] {
   const {checks, stylesheetPath} = collectChecks(cwd)
-  const ids = new Set(['stylesheet-resolves', 'stylesheet-wired', 'tsconfig'])
+  const ids = new Set(['stylesheet-resolves', 'polyfills-wired', 'stylesheet-wired', 'tsconfig'])
   const subset = checks.filter((c) => ids.has(c.id))
 
   const probeOk = stylesheetPath ? stylesheetHasComponentStyles(stylesheetPath) : false

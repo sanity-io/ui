@@ -2,15 +2,21 @@ import {existsSync, readdirSync, readFileSync, statSync, writeFileSync} from 'no
 import {dirname, join, relative} from 'node:path'
 
 export const STYLES_SPECIFIER = '@sanity/ui/styles.css'
-const IMPORT_LINE = `import '${STYLES_SPECIFIER}'`
-// Match a real import/require of the stylesheet, not a bare mention. A
-// commented-out or string occurrence of the path must not count as "wired",
-// or doctor/init would report success when the import isn't active.
-const SPEC = String.raw`@sanity/ui/styles\.css`
-const PRESENT = new RegExp(
-  String.raw`(?:^|\n)\s*import\s+(?:[^\n'"]*\bfrom\s+)?['"]${SPEC}['"]` +
-    String.raw`|\brequire\(\s*['"]${SPEC}['"]\s*\)`,
-)
+export const POLYFILLS_SPECIFIER = '@sanity/ui/polyfills'
+const STYLES_IMPORT_LINE = `import '${STYLES_SPECIFIER}'`
+const POLYFILLS_IMPORT_LINE = `import '${POLYFILLS_SPECIFIER}'`
+
+/** Match a real import/require of a package subpath, not a bare mention. */
+function importPresentRegex(specifier: string): RegExp {
+  const spec = specifier.replace(/[.*+?^${}()|[\]\\]/g, String.raw`\$&`)
+  return new RegExp(
+    String.raw`(?:^|\n)\s*import\s+(?:[^\n'"]*\bfrom\s+)?['"]${spec}['"]` +
+      String.raw`|\brequire\(\s*['"]${spec}['"]\s*\)`,
+  )
+}
+
+const STYLES_PRESENT = importPresentRegex(STYLES_SPECIFIER)
+const POLYFILLS_PRESENT = importPresentRegex(POLYFILLS_SPECIFIER)
 const SOURCE_EXT = /\.[jt]sx?$|\.astro$/
 const SKIP_DIRS = new Set([
   'node_modules',
@@ -42,19 +48,29 @@ export interface WireResult {
 }
 
 export function hasStylesImport(content: string): boolean {
-  return PRESENT.test(content)
+  return STYLES_PRESENT.test(content)
 }
 
-function fileImports(file: string): boolean {
+export function hasPolyfillsImport(content: string): boolean {
+  return POLYFILLS_PRESENT.test(content)
+}
+
+type HasImport = (content: string) => boolean
+
+function fileHasImport(file: string, hasImport: HasImport): boolean {
   try {
-    return hasStylesImport(readFileSync(file, 'utf8'))
+    return hasImport(readFileSync(file, 'utf8'))
   } catch {
     return false
   }
 }
 
-/** Bounded recursive walk that returns the first source file importing the stylesheet. */
-function findImportInDir(root: string, budget: {count: number}): string | null {
+/** Bounded recursive walk that returns the first source file with the import. */
+function findImportInDir(
+  root: string,
+  budget: {count: number},
+  hasImport: HasImport,
+): string | null {
   const stack = [root]
   while (stack.length > 0 && budget.count < MAX_FILES) {
     const dir = stack.pop()
@@ -72,7 +88,7 @@ function findImportInDir(root: string, budget: {count: number}): string | null {
       } else if (SOURCE_EXT.test(entry.name)) {
         budget.count++
         if (budget.count > MAX_FILES) break
-        if (fileImports(full)) return full
+        if (fileHasImport(full, hasImport)) return full
       }
     }
   }
@@ -85,10 +101,10 @@ function findImportInDir(root: string, budget: {count: number}): string | null {
  * source roots (bounded) before reporting it missing. That catches imports
  * placed in App.tsx, a route file, or a layout component.
  */
-export function inspectStylesheet(cwd: string, entry: string): StylesheetInfo {
+function inspectPackageImport(cwd: string, entry: string, hasImport: HasImport): StylesheetInfo {
   const file = join(cwd, entry)
   const exists = existsSync(file)
-  if (exists && fileImports(file)) return {entry, file, exists, imported: true}
+  if (exists && fileHasImport(file, hasImport)) return {entry, file, exists, imported: true}
 
   const budget = {count: 0}
   const roots = new Set([dirname(entry), ...SOURCE_ROOTS].map((r) => join(cwd, r)))
@@ -99,7 +115,7 @@ export function inspectStylesheet(cwd: string, entry: string): StylesheetInfo {
     } catch {
       continue
     }
-    const found = findImportInDir(root, budget)
+    const found = findImportInDir(root, budget, hasImport)
     if (found)
       return {
         entry,
@@ -111,6 +127,22 @@ export function inspectStylesheet(cwd: string, entry: string): StylesheetInfo {
   }
 
   return {entry, file, exists, imported: false}
+}
+
+export function inspectStylesheet(cwd: string, entry: string): StylesheetInfo {
+  return inspectPackageImport(cwd, entry, hasStylesImport)
+}
+
+export function inspectPolyfills(cwd: string, entry: string): StylesheetInfo {
+  return inspectPackageImport(cwd, entry, hasPolyfillsImport)
+}
+
+/** True when both imports exist in the file and polyfills appears above the stylesheet. */
+export function polyfillsPrecedeStyles(content: string): boolean | null {
+  const poly = POLYFILLS_PRESENT.exec(content)
+  const styles = STYLES_PRESENT.exec(content)
+  if (!poly || !styles) return null
+  return poly.index <= styles.index
 }
 
 function isDirective(line: string): boolean {
@@ -132,8 +164,13 @@ function importStatementEnds(line: string): boolean {
   return /\bfrom\s*['"][^'"]+['"];?\s*$/.test(t) || /^import\s+['"][^'"]+['"];?\s*$/.test(t)
 }
 
-/** Inserts the import into a JS/TS module after any leading directive + import block. */
-function injectIntoModule(content: string): string {
+function lineImportsSpecifier(line: string, specifier: string): boolean {
+  const escaped = specifier.replace(/[.*+?^${}()|[\]\\]/g, String.raw`\$&`)
+  return new RegExp(String.raw`^\s*import\s+(?:[^\n'"]*\bfrom\s+)?['"]${escaped}['"]`).test(line)
+}
+
+/** Inserts an import into a JS/TS module after any leading directive + import block. */
+function injectIntoModule(content: string, importLine: string): string {
   const lines = content.split('\n')
   let insertAt = 0
 
@@ -166,29 +203,68 @@ function injectIntoModule(content: string): string {
   }
 
   const at = lastImport === -1 ? insertAt : lastImport + 1
-  lines.splice(at, 0, IMPORT_LINE)
+  lines.splice(at, 0, importLine)
   return lines.join('\n')
 }
 
-/** Inserts the import inside an Astro frontmatter fence, creating one if absent. */
-function injectIntoAstro(content: string): string {
+function injectBeforeStylesImport(content: string, importLine: string): string | null {
+  const lines = content.split('\n')
+  const stylesLine = lines.findIndex((line) => lineImportsSpecifier(line, STYLES_SPECIFIER))
+  if (stylesLine === -1) return null
+  lines.splice(stylesLine, 0, importLine)
+  return lines.join('\n')
+}
+
+/** Inserts an import inside an Astro frontmatter fence, creating one if absent. */
+function injectIntoAstro(content: string, importLine: string): string {
   if (content.startsWith('---')) {
     const end = content.indexOf('\n---', 3)
     if (end !== -1) {
+      const beforeStyles = injectBeforeStylesImport(content.slice(0, end), importLine)
+      if (beforeStyles !== null) return `${beforeStyles}${content.slice(end)}`
       const head = content.slice(0, end)
       const tail = content.slice(end)
-      return `${head}\n${IMPORT_LINE}${tail}`
+      return `${head}\n${importLine}${tail}`
     }
   }
-  return `---\n${IMPORT_LINE}\n---\n${content}`
+  return `---\n${importLine}\n---\n${content}`
 }
 
-export function wireStylesheet(cwd: string, entry: string, {dryRun = false} = {}): WireResult {
+function injectPackageImport(
+  content: string,
+  entry: string,
+  importLine: string,
+  beforeStyles = false,
+): string {
+  if (beforeStyles) {
+    const before = injectBeforeStylesImport(content, importLine)
+    if (before !== null) return before
+  }
+  return entry.endsWith('.astro')
+    ? injectIntoAstro(content, importLine)
+    : injectIntoModule(content, importLine)
+}
+
+function wirePackageImport(
+  cwd: string,
+  entry: string,
+  {
+    dryRun = false,
+    importLine,
+    hasImport,
+    insertBeforeStyles = false,
+  }: {
+    dryRun?: boolean
+    importLine: string
+    hasImport: HasImport
+    insertBeforeStyles?: boolean
+  },
+): WireResult {
   const file = join(cwd, entry)
   if (!existsSync(file)) return {entry, file, missing: true, imported: false, wrote: false}
 
   const content = readFileSync(file, 'utf8')
-  if (hasStylesImport(content)) {
+  if (hasImport(content)) {
     return {
       entry,
       file,
@@ -199,7 +275,24 @@ export function wireStylesheet(cwd: string, entry: string, {dryRun = false} = {}
     }
   }
 
-  const next = entry.endsWith('.astro') ? injectIntoAstro(content) : injectIntoModule(content)
+  const next = injectPackageImport(content, entry, importLine, insertBeforeStyles)
   if (!dryRun) writeFileSync(file, next)
   return {entry, file, missing: false, imported: true, wrote: !dryRun}
+}
+
+export function wirePolyfills(cwd: string, entry: string, {dryRun = false} = {}): WireResult {
+  return wirePackageImport(cwd, entry, {
+    dryRun,
+    importLine: POLYFILLS_IMPORT_LINE,
+    hasImport: hasPolyfillsImport,
+    insertBeforeStyles: true,
+  })
+}
+
+export function wireStylesheet(cwd: string, entry: string, {dryRun = false} = {}): WireResult {
+  return wirePackageImport(cwd, entry, {
+    dryRun,
+    importLine: STYLES_IMPORT_LINE,
+    hasImport: hasStylesImport,
+  })
 }

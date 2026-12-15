@@ -7,7 +7,14 @@ import {detect, LEGACY_COEXISTENCE_HINT, PACKAGE_NAME} from './detect.js'
 import {printChecks} from './doctor.js'
 import {installCommand, resolveInstallSpecs, resolveTypeSpecs, runInstall} from './install.js'
 import {color, confirm, fail, heading, info, step, success, warn} from './log.js'
-import {inspectStylesheet, STYLES_SPECIFIER, wireStylesheet} from './styles.js'
+import {
+  inspectPolyfills,
+  inspectStylesheet,
+  POLYFILLS_SPECIFIER,
+  STYLES_SPECIFIER,
+  wirePolyfills,
+  wireStylesheet,
+} from './styles.js'
 import type {StylesheetInfo} from './styles.js'
 import {inspectTsconfig, reconcileTsconfig} from './tsconfig.js'
 import type {TsconfigInspection} from './tsconfig.js'
@@ -18,6 +25,7 @@ interface Plan {
   specs: string[]
   typeSpecs: string[]
   install: string
+  polyfills: StylesheetInfo
   stylesheet: StylesheetInfo
   tsconfig: TsconfigInspection | null
 }
@@ -64,10 +72,18 @@ function buildPlan(cwd: string, detected: Detected): Plan {
   const {command, args} = installCommand(detected.packageManager, specs)
   const reactMajor = parseReactMajor(detected.react.version)
   const typeSpecs = detected.typescript ? resolveTypeSpecs(cwd, {reactMajor}) : []
+  const polyfills = inspectPolyfills(cwd, detected.entry)
   const stylesheet = inspectStylesheet(cwd, detected.entry)
   const tsconfig = detected.typescript ? inspectTsconfig(cwd) : null
 
-  return {specs, typeSpecs, install: `${command} ${args.join(' ')}`, stylesheet, tsconfig}
+  return {
+    specs,
+    typeSpecs,
+    install: `${command} ${args.join(' ')}`,
+    polyfills,
+    stylesheet,
+    tsconfig,
+  }
 }
 
 function printPlan(cwd: string, detected: Detected, plan: Plan): void {
@@ -77,6 +93,16 @@ function printPlan(cwd: string, detected: Detected, plan: Plan): void {
 
   if (plan.typeSpecs.length > 0) {
     step(`Dev types: ${color.bold(plan.typeSpecs.join(' '))}`)
+  }
+
+  if (plan.polyfills.imported) {
+    step(`Polyfills: already imported in ${plan.polyfills.importedIn ?? detected.entry}`)
+  } else if (plan.polyfills.exists) {
+    step(
+      `Polyfills: add ${color.bold(`import '${POLYFILLS_SPECIFIER}'`)} above the stylesheet in ${detected.entry}`,
+    )
+  } else {
+    step(`Polyfills: entry ${detected.entry} not found, will skip (add the import manually)`)
   }
 
   if (plan.stylesheet.imported) {
@@ -185,6 +211,17 @@ export async function runInit(options: CliOptions): Promise<number> {
     const typeInstall = runInstall(cwd, detected.packageManager, plan.typeSpecs, {dev: true})
     if (typeInstall.ok) success('Type definitions installed.')
     else warn(`Could not install ${plan.typeSpecs.join(' ')}. Add them manually.`)
+  }
+
+  if (plan.polyfills.exists && !plan.polyfills.imported) {
+    const wired = wirePolyfills(cwd, detected.entry, {dryRun: false})
+    if (wired.wrote) success(`Imported polyfills in ${detected.entry}.`)
+  } else if (plan.polyfills.imported) {
+    success('Polyfills already imported.')
+  } else {
+    warn(
+      `Could not find ${detected.entry}. Add \`import '${POLYFILLS_SPECIFIER}'\` above the stylesheet manually.`,
+    )
   }
 
   if (plan.stylesheet.exists && !plan.stylesheet.imported) {
