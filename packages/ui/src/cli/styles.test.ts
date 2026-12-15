@@ -118,6 +118,17 @@ describe('wireStylesheet', () => {
     expect(lines[2]).toBe(`console.log('boot')`)
   })
 
+  it('inserts after use client when a next-line comment precedes the directive', () => {
+    write(
+      'app/layout.tsx',
+      `// @ts-expect-error missing types in preview\n'use client'\n\nexport default function Layout() { return null }\n`,
+    )
+    wireStylesheet(dir, 'app/layout.tsx')
+    const layout = readFileSync(join(dir, 'app/layout.tsx'), 'utf8')
+    expect(layout.indexOf(`'use client'`)).toBeLessThan(layout.indexOf(`@sanity/ui/styles.css`))
+    expect(layout).toContain(`// @ts-expect-error missing types in preview`)
+  })
+
   it('injects into astro frontmatter', () => {
     write('src/layouts/Layout.astro', `---\nconst {title} = Astro.props\n---\n<html></html>\n`)
     wireStylesheet(dir, 'src/layouts/Layout.astro')

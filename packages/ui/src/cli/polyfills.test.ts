@@ -166,6 +166,17 @@ describe('inspectPolyfillsEffective', () => {
     expect(isPolyfillsImportEffective('app/providers.tsx', content, 'next-app')).toBe(true)
   })
 
+  it('detects use client after a next-line comment', () => {
+    const content = `// eslint-disable-next-line import/no-unassigned-import\n'use client'\n`
+    expect(
+      isPolyfillsImportEffective(
+        'app/layout.tsx',
+        `${content}\nimport '@sanity/ui/polyfills'\n`,
+        'next-app',
+      ),
+    ).toBe(true)
+  })
+
   it('prefers a client import when a server-only import is found first', () => {
     mkdirSync(join(dir, 'app'), {recursive: true})
     writeFileSync(

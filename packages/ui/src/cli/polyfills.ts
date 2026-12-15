@@ -6,6 +6,7 @@ import {
   hasPolyfillsImport,
   injectImportIntoModule,
   inspectPolyfills,
+  isNextLineDirectiveComment,
   isSkippableFilePrologueComment,
   POLYFILLS_SPECIFIER,
   type StylesheetInfo,
@@ -35,7 +36,13 @@ function hasUseClientDirective(content: string): boolean {
   const lines = content.split('\n')
   for (const line of lines) {
     const trimmed = line.trim()
-    if (trimmed === '' || isSkippableFilePrologueComment(line)) continue
+    if (
+      trimmed === '' ||
+      isSkippableFilePrologueComment(line) ||
+      isNextLineDirectiveComment(line)
+    ) {
+      continue
+    }
     if (/^['"]use client['"];?$/.test(trimmed)) return true
     if (/^['"]use (server|strict)['"];?$/.test(trimmed)) return false
     break
