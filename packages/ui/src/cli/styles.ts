@@ -196,9 +196,20 @@ function isDirective(line: string): boolean {
   return /^['"]use (client|server|strict)['"];?$/.test(trimmed)
 }
 
-function isPrologueComment(line: string): boolean {
+/** File-level comments only — not next-line eslint/ts/prettier directives. */
+export function isSkippableFilePrologueComment(line: string): boolean {
   const trimmed = line.trim()
-  return trimmed.startsWith('//') || /^\/\*[\s\S]*\*\/$/.test(trimmed) || trimmed.startsWith('*')
+  if (trimmed.startsWith('//')) {
+    if (
+      /eslint-disable-(next-)?line|@ts-(expect-error|ignore)|prettier-ignore|istanbul ignore next/i.test(
+        trimmed,
+      )
+    ) {
+      return false
+    }
+    return true
+  }
+  return /^\/\*[\s\S]*\*\/$/.test(trimmed) || trimmed.startsWith('*')
 }
 
 function isImportLine(line: string): boolean {
@@ -227,7 +238,7 @@ export function injectImportIntoModule(content: string, importLine: string): str
 
   while (insertAt < lines.length) {
     const line = lines[insertAt] ?? ''
-    if (isDirective(line) || line.trim() === '' || isPrologueComment(line)) insertAt++
+    if (isDirective(line) || line.trim() === '' || isSkippableFilePrologueComment(line)) insertAt++
     else break
   }
 

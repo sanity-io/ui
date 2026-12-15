@@ -109,6 +109,15 @@ describe('wireStylesheet', () => {
     expect(layout.indexOf(`'use client'`)).toBeLessThan(layout.indexOf(`@sanity/ui/styles.css`))
   })
 
+  it('keeps a next-line directive above the statement it applies to', () => {
+    write('src/main.tsx', `// eslint-disable-next-line no-console\nconsole.log('boot')\n`)
+    wireStylesheet(dir, 'src/main.tsx')
+    const lines = readFileSync(join(dir, 'src/main.tsx'), 'utf8').split('\n')
+    expect(lines[0]).toBe(`import '@sanity/ui/styles.css'`)
+    expect(lines[1]).toBe(`// eslint-disable-next-line no-console`)
+    expect(lines[2]).toBe(`console.log('boot')`)
+  })
+
   it('injects into astro frontmatter', () => {
     write('src/layouts/Layout.astro', `---\nconst {title} = Astro.props\n---\n<html></html>\n`)
     wireStylesheet(dir, 'src/layouts/Layout.astro')
