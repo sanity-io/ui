@@ -1,6 +1,6 @@
-import { Badge, List } from '@sanity/ui'
+import {Badge, List} from '@sanity/ui'
 
-<List>
+;<List>
   {documents.map((doc) => (
     <List.Item key={doc.id}>
       <List.ItemButton

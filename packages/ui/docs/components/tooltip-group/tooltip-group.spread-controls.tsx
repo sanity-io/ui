@@ -1,7 +1,7 @@
-import {IconButton, Tooltip, TooltipGroup} from '@sanity/ui'
+import {CloseIcon} from '@sanity/icons/Close'
 import {EditIcon} from '@sanity/icons/Edit'
 import {TrashIcon} from '@sanity/icons/Trash'
-import {CloseIcon} from '@sanity/icons/Close'
+import {IconButton, Tooltip, TooltipGroup} from '@sanity/ui'
 
 // ✗ one group around controls spread across the page. A group is for a row the
 // user scans across, not for controls in separate parts of the page.

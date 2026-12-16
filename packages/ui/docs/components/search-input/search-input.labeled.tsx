@@ -1,6 +1,6 @@
 import {SearchInput} from '@sanity/ui'
 
-<SearchInput
+;<SearchInput
   aria-label="Search documents"
   placeholder="Search documents"
   value={query}

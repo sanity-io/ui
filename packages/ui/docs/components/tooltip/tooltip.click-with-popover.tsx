@@ -1,5 +1,5 @@
-import {Button, Popover, Text, Tooltip} from '@sanity/ui'
 import {ChevronDownIcon} from '@sanity/icons/ChevronDown'
+import {Button, Popover, Text, Tooltip} from '@sanity/ui'
 
 // Clicking the trigger hides the tooltip and keeps it hidden until the pointer leaves, so
 // the tooltip does not cover the Popover that the click opens.

@@ -1,5 +1,9 @@
 /* ✗ pins the color to the light value in both schemes */
-background: var(--card-bg-color, #fff);
+.card {
+  background: var(--card-bg-color, #fff);
+}
 
 /* ✓ resolves per scheme */
-background: var(--sui-background-high);
+.card {
+  background: var(--sui-background-high);
+}

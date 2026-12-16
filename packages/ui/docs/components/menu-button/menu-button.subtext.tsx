@@ -6,7 +6,11 @@ export function Example({onRestore}: {onRestore: () => void}) {
   return (
     <>
       <Menu.Button text="Rename" />
-      <Menu.Button text="Restore version" subtext="Replaces the current draft" onClick={onRestore} />
+      <Menu.Button
+        text="Restore version"
+        subtext="Replaces the current draft"
+        onClick={onRestore}
+      />
     </>
   )
 }

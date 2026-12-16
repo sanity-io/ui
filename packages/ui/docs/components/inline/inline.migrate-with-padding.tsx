@@ -1,4 +1,4 @@
-import { Badge, Box, HStack, Inline } from '@sanity/ui'
+import {Badge, Box, HStack, Inline} from '@sanity/ui'
 
 // Before
 export function Before() {

@@ -1,6 +1,6 @@
-import { Select } from '@sanity/ui'
+import {Select} from '@sanity/ui'
 
-<Select
+;<Select
   aria-label="Choose a region"
   value={region}
   onChange={(e) => setRegion(e.currentTarget.value)}

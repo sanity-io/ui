@@ -1,5 +1,5 @@
-import { Button } from '@sanity/ui'
-import { useEffect, useState } from 'react'
+import {Button} from '@sanity/ui'
+import {useEffect, useState} from 'react'
 
 export function SchemeToggle() {
   const [scheme, setScheme] = useState<'light' | 'dark'>('light')

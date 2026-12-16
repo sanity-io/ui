@@ -1,4 +1,4 @@
-import { Grid } from '@sanity/ui'
+import {Grid} from '@sanity/ui'
 
 // 1 col → 2 col at 600px → 3 col at 1200px
 export function Example() {

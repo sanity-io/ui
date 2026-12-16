@@ -1,9 +1,9 @@
-import { TooltipGroup, Tooltip, IconButton } from '@sanity/ui'
-import { TrashIcon } from '@sanity/icons/Trash'
-import { EditIcon } from '@sanity/icons/Edit'
-import { CopyIcon } from '@sanity/icons/Copy'
+import {CopyIcon} from '@sanity/icons/Copy'
+import {EditIcon} from '@sanity/icons/Edit'
+import {TrashIcon} from '@sanity/icons/Trash'
+import {TooltipGroup, Tooltip, IconButton} from '@sanity/ui'
 
-<TooltipGroup>
+;<TooltipGroup>
   <Tooltip content="Delete">
     <IconButton icon={TrashIcon} aria-label="Delete" level="tertiary" />
   </Tooltip>

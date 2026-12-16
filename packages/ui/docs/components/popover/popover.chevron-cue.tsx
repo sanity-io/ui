@@ -1,5 +1,5 @@
-import {Button, Popover, Text} from '@sanity/ui'
 import {ChevronDownIcon} from '@sanity/icons/ChevronDown'
+import {Button, Popover, Text} from '@sanity/ui'
 
 // ✗ <Button text="Filter results" /> gives no sign that it opens a Popover
 // ✓ an end-aligned ChevronDownIcon shows the trigger opens a panel

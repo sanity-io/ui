@@ -1,6 +1,6 @@
-import { Flex, List, Text } from '@sanity/ui'
+import {Flex, List, Text} from '@sanity/ui'
 
-<List>
+;<List>
   <List.Item>
     <Flex alignItems="center" gap={3}>
       <List.ItemImage src="/thumb.jpg" alt="Document thumbnail" />

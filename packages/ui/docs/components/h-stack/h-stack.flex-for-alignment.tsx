@@ -1,4 +1,4 @@
-import { Button, Flex, Text } from '@sanity/ui'
+import {Button, Flex, Text} from '@sanity/ui'
 
 export function Example() {
   return (

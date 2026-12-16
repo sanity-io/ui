@@ -1,4 +1,4 @@
-import { Heading, Text, VStack } from '@sanity/ui'
+import {Heading, Text, VStack} from '@sanity/ui'
 
 // correct — gap is the only spacing control
 export function Correct() {

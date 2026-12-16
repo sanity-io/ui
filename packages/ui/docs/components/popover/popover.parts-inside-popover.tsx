@@ -1,5 +1,5 @@
-import {Button, Popover, Text} from '@sanity/ui'
 import {ChevronDownIcon} from '@sanity/icons/ChevronDown'
+import {Button, Popover, Text} from '@sanity/ui'
 
 // ✗ <Popover.Content> outside a <Popover> throws an error that names the part
 // ✓ Popover.Trigger and Popover.Content both sit inside one Popover

@@ -1,5 +1,5 @@
-import {IconButton, Tooltip} from '@sanity/ui'
 import {EditIcon} from '@sanity/icons/Edit'
+import {IconButton, Tooltip} from '@sanity/ui'
 
 // ✗ "Profile editor" names the thing, not the action
 // ✓ "Edit profile" starts with a verb and says what the button does

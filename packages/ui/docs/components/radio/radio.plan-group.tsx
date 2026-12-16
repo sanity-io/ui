@@ -1,6 +1,6 @@
-import { Flex, Radio, Text, VStack } from '@sanity/ui'
+import {Flex, Radio, Text, VStack} from '@sanity/ui'
 
-<VStack gap={2}>
+;<VStack gap={2}>
   {plans.map((plan) => (
     <Flex key={plan.id} alignItems="center" gap={2}>
       <Radio
@@ -10,7 +10,9 @@ import { Flex, Radio, Text, VStack } from '@sanity/ui'
         checked={selectedPlan === plan.id}
         onChange={(e) => setSelectedPlan(e.currentTarget.value)}
       />
-      <Text as="label" htmlFor={`plan-${plan.id}`}>{plan.label}</Text>
+      <Text as="label" htmlFor={`plan-${plan.id}`}>
+        {plan.label}
+      </Text>
     </Flex>
   ))}
 </VStack>

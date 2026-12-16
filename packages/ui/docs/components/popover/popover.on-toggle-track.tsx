@@ -1,5 +1,5 @@
-import {Button, Popover, Text} from '@sanity/ui'
 import {ChevronDownIcon} from '@sanity/icons/ChevronDown'
+import {Button, Popover, Text} from '@sanity/ui'
 import type {ToggleEvent} from 'react'
 
 // ✗ mirroring the open state in React state, which Popover does not support

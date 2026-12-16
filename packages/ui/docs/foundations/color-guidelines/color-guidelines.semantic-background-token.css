@@ -1,1 +1,3 @@
---sui-background-high: light-dark(var(--sui-gray-100), var(--sui-gray-900));
+:root {
+  --sui-background-high: light-dark(var(--sui-gray-100), var(--sui-gray-900));
+}

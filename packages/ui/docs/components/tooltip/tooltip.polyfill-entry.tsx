@@ -2,6 +2,7 @@
 // fail without them.
 import {createRoot} from 'react-dom/client'
 import '@sanity/ui/polyfills'
+
 import '@sanity/ui/styles.css'
 import App from './App'
 

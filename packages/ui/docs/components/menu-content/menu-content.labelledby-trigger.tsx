@@ -1,5 +1,5 @@
-import {Button, Menu} from '@sanity/ui'
 import {ChevronDownIcon} from '@sanity/icons/ChevronDown'
+import {Button, Menu} from '@sanity/ui'
 
 // ✗ a Menu.Content with no name, which leaves the list unlabelled
 // ✓ aria-labelledby points at the trigger's own text, so the list takes its name from it

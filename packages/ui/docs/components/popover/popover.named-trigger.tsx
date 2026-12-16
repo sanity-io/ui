@@ -1,5 +1,5 @@
-import {Button, Popover, Text} from '@sanity/ui'
 import {ChevronDownIcon} from '@sanity/icons/ChevronDown'
+import {Button, Popover, Text} from '@sanity/ui'
 
 // ✗ <Button iconEnd={ChevronDownIcon} /> with no text announces as an unnamed button
 // ✓ the text names what the Popover reveals

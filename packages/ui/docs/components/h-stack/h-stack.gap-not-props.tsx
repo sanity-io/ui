@@ -1,4 +1,4 @@
-import { Button, HStack } from '@sanity/ui'
+import {Button, HStack} from '@sanity/ui'
 
 // correct — gap is the only spacing control
 export function Correct() {
