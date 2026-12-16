@@ -2,7 +2,7 @@ import {Popover, Box, VStack, Text, Button, Flex} from '@sanity/ui'
 import {type ReactNode, useEffect, useRef} from 'react'
 
 // Focuses the first button, Cancel, each time the panel opens. A destructive
-// confirm should start on the safe action. See popover-1.tsx for why this uses an
+// confirm should start on the safe action. See popover.focus-first-control.tsx for why this uses an
 // effect instead of autoFocus.
 function FocusOnOpen({children}: {children: ReactNode}) {
   const ref = useRef<HTMLDivElement>(null)

@@ -1,7 +1,7 @@
 import {Button, Popover, Text, TextInput, VStack} from '@sanity/ui'
 import {type ToggleEvent, useRef, useState} from 'react'
 
-// Focuses the first control inside the panel each time it opens. See popover.example-1.tsx
+// Focuses the first control inside the panel each time it opens. See popover.focus-first-control.tsx
 // for why this uses the toggle event, not autoFocus or an effect.
 function focusFirstControl(event: ToggleEvent<HTMLDivElement>) {
   if (event.newState !== 'open') return

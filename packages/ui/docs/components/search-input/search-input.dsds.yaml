@@ -63,7 +63,7 @@ sections:
 
           The clear button does not need its own handler. Clearing the field runs `onChange` with an empty value.
         ref:
-          href: ./search-input.example-1.tsx
+          href: ./search-input.labeled.tsx
           rel: source
 refs:
   - to: text-input

@@ -131,7 +131,7 @@ sections:
       - title: Example — commit on toggle
         description: Use `checked` and `onChange` to control the switch from React state. A Switch commits on `onChange`. The `id` and `htmlFor` pair gives the switch its name. Use `aria-label` instead when the text can't be rendered visibly.
         ref:
-          href: ./switch.example-1.tsx
+          href: ./switch.notifications.tsx
           rel: source
 uses:
   - to: visually-hidden

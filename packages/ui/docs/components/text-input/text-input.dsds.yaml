@@ -101,7 +101,7 @@ sections:
       - title: Form-field pairing (canonical example)
         description: The canonical form-field pairing. A `Text` with `as="label"` links to the input via `htmlFor` that matches the input's `id`; the label text is passed as children.
         ref:
-          href: ./text-input.example-1.tsx
+          href: ./text-input.labeled-email.tsx
           rel: source
 alternatives:
   - to: text-area

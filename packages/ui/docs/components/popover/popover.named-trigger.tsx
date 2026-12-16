@@ -1,0 +1,17 @@
+import {Button, Popover, Text} from '@sanity/ui'
+import {ChevronDownIcon} from '@sanity/icons/ChevronDown'
+
+// ✗ <Button iconEnd={ChevronDownIcon} /> with no text announces as an unnamed button
+// ✓ the text names what the Popover reveals
+export function Example() {
+  return (
+    <Popover>
+      <Popover.Trigger>
+        <Button text="Filter results" iconEnd={ChevronDownIcon} />
+      </Popover.Trigger>
+      <Popover.Content>
+        <Text size={1}>Filter by status, author and date.</Text>
+      </Popover.Content>
+    </Popover>
+  )
+}

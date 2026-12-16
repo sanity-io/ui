@@ -161,7 +161,7 @@ sections:
     items:
       - title: Basic example
         ref:
-          href: ./dialog.example-1.tsx
+          href: ./dialog.publish-page.tsx
           rel: source
   - kind: section
     for: agent

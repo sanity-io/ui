@@ -145,12 +145,12 @@ sections:
       - title: Confirm a background action
         description: A Toaster near the root of the app, and a button that pushes a positive toast.
         ref:
-          href: ./toast.example-1.tsx
+          href: ./toast.publish-success.tsx
           rel: source
       - title: Keep a failure open until the user closes it
         description: 'A critical toast with `duration: Infinity`. It has no timer, and `closable` stays on.'
         ref:
-          href: ./toast.example-2.tsx
+          href: ./toast.persistent-error.tsx
           rel: source
 alternatives:
   - to: dialog
