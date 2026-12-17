@@ -44,7 +44,7 @@ npx @sanity/ui@alpha init
 pnpm add @sanity/ui@alpha
 ```
 
-Using npm or yarn? Use `npm add` or `yarn add` instead. (`init` above picks the right one for you.)
+Using npm or yarn? Use `npm install` or `yarn add` instead. (`init` above picks the right one for you.)
 
 Then import the stylesheet at your app entry point. Without it, components render as unstyled HTML.
 

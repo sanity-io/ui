@@ -1,24 +1,22 @@
 kind: sanity.guide
 id: example-project
-name: Example started
-description: Everything needed to start with Sanity UI 5. Use this guide to check component status and exports, set up a React project for Sanity UI 5, write props correctly, and scaffold a three-region admin layout that follows the accessibility, heading hierarchy and responsive reflow patterns.
+name: Example project
+description: >-
+  This tutorial walks through building a three-region admin interface with Sanity UI: a sidebar, a toolbar, and a content list, the same layout used in Sanity Studio. It follows documented accessibility, heading hierarchy, and responsive reflow patterns.
 metadata:
   tags:
-    - getting-started
-    - installation
-    - install
-    - setup
+    - tutorial
+    - example
     - react
-    - styles.css
-    - peer dependency
-    - ERESOLVE
-    - legacy-peer-deps
-    - tsconfig
-    - doctor
-    - package.json
-    - vite
     - typescript
-    - polyfills
+    - vite
+    - layout
+    - app shell
+    - sidebar
+    - navigation
+    - props
+    - accessibility
+    - responsive
   status:
     status: stable
 sections:
@@ -33,7 +31,7 @@ sections:
           Verify a component's export before you write against it: run `node -e "console.log(Object.keys(require('@sanity/ui')))"` in the project. The installed package wins over this guide. Import a compound component, such as `List`, alone, and reach its parts with dot access: `<List.Item>`, `<List.ItemButton>`.
       - level: must
         statement: >-
-          Check a component's status before you write code against it. Don't import a component whose status is unavailable, because the import fails the build.
+          Check each component's status before you write against it. Read **Component status** and **Before you import components** in the [getting started](dsds:getting-started) guide.
       - level: must
         statement: >-
           Compose existing components. Don't write your own version of one.
@@ -69,390 +67,84 @@ sections:
         $extensions:
           io.jev:
             type: boolean
-  - kind: definitions
-    for: all
-    title: Component status
-    description: Each component's status in Sanity UI 5 is set by its own document. The list below links to each one.
-    items:
-      - term: stable
-        definition: Exported from `@sanity/ui` 5 and ready to build with.
-      - term: beta
-        definition: Exported from `@sanity/ui` 5 and ready to build with. Its API may still change before 5.0.
-      - term: deprecated
-        definition: Still exported, but do not use it in new code. Its doc names the replacement.
-      - term: experimental
-        definition: Exported, but marked `@alpha` in the source. Its API can change without notice. Check it before you rely on it.
-  - kind: definitions
-    for: agent
-    title: Components
-    items:
-      - refs:
-          - to: box
-            rel: relates-to
-            role: stable
-      - refs:
-          - to: flex
-            rel: relates-to
-            role: stable
-      - refs:
-          - to: grid
-            rel: relates-to
-            role: stable
-      - refs:
-          - to: container
-            rel: relates-to
-            role: stable
-      - refs:
-          - to: v-stack
-            rel: relates-to
-            role: stable
-      - refs:
-          - to: h-stack
-            rel: relates-to
-            role: stable
-      - refs:
-          - to: inline
-            rel: relates-to
-            role: deprecated
-            note: '**Deprecated**: use HStack instead'
-      - refs:
-          - to: visually-hidden
-            rel: relates-to
-            role: stable
-      - refs:
-          - to: card
-            rel: relates-to
-            role: stable
-      - refs:
-          - to: divider
-            rel: relates-to
-            role: stable
-      - refs:
-          - to: list
-            rel: relates-to
-            role: beta
-      - refs:
-          - to: avatar-stack
-            rel: relates-to
-            role: beta
-      - refs:
-          - to: button
-            rel: relates-to
-            role: beta
-      - refs:
-          - to: press-area
-            rel: relates-to
-            role: beta
-      - refs:
-          - to: icon-button
-            rel: relates-to
-            role: beta
-      - refs:
-          - to: text
-            rel: relates-to
-            role: stable
-      - refs:
-          - to: heading
-            rel: relates-to
-            role: stable
-      - refs:
-          - to: code
-            rel: relates-to
-            role: stable
-      - refs:
-          - to: icon
-            rel: relates-to
-            role: stable
-      - refs:
-          - to: eyebrow
-            rel: relates-to
-            role: beta
-      - refs:
-          - to: kbd
-            rel: relates-to
-            role: experimental
-      - refs:
-          - to: hotkeys
-            rel: relates-to
-            role: experimental
-      - refs:
-          - to: badge
-            rel: relates-to
-            role: beta
-      - refs:
-          - to: avatar
-            rel: relates-to
-            role: beta
-      - refs:
-          - to: avatar-counter
-            rel: relates-to
-            role: beta
-      - refs:
-          - to: tooltip
-            rel: relates-to
-            role: beta
-      - refs:
-          - to: tooltip-group
-            rel: relates-to
-            role: beta
-      - refs:
-          - to: dialog
-            rel: relates-to
-            role: beta
-      - refs:
-          - to: popover
-            rel: relates-to
-            role: beta
-      - refs:
-          - to: toast
-            rel: relates-to
-            role: beta
-      - refs:
-          - to: menu
-            rel: relates-to
-            role: beta
-      - refs:
-          - to: link
-            rel: relates-to
-            role: beta
-      - refs:
-          - to: skip-to-content
-            rel: relates-to
-            role: beta
-      - refs:
-          - to: tabs
-            rel: relates-to
-            role: beta
-      - refs:
-          - to: checkbox
-            rel: relates-to
-            role: beta
-      - refs:
-          - to: radio
-            rel: relates-to
-            role: beta
-      - refs:
-          - to: switch
-            rel: relates-to
-            role: beta
-      - refs:
-          - to: text-input
-            rel: relates-to
-            role: beta
-      - refs:
-          - to: search-input
-            rel: relates-to
-            role: beta
-      - refs:
-          - to: text-area
-            rel: relates-to
-            role: beta
-      - refs:
-          - to: select
-            rel: relates-to
-            role: beta
-      - refs:
-          - to: spinner
-            rel: relates-to
-            role: beta
   # ------------------------------------------------------------------- Setup
-  - kind: guidelines
-    for: agent
-    framing: how-to-use
-    title: Versions and packages
-    items:
-      - level: must
-        statement: >-
-          Use React 19.2 or later with `@sanity/ui` v5. For a React 18 project, add npm overrides or use `--legacy-peer-deps`.
-      - level: must
-        statement: >-
-          Install `@sanity/ui@alpha`, or the exact v5 version that a task, team or lockfile names. Don't install a bare `@sanity/ui`, because its `latest` tag is the pre-v5 line.
-      - level: must
-        statement: >-
-          Install `@sanity/icons` without a dist-tag, or with the exact version you were given. Its `latest` tag is already the v5 line (5.2.1 and later).
-      - level: should
-        statement: >-
-          Add `@sanity/icons` to your own `package.json` only when your app code imports icons directly. It installs on its own as a dependency of `@sanity/ui`.
-      - level: should
-        statement: >-
-          Run `npx @sanity/ui@alpha doctor` before you inspect the entry file or `tsconfig.json` by hand. It checks the stylesheet import, the tsconfig options, the install state and the React and Node versions in one pass.
-      - level: should
-        statement: >-
-          For React 18 projects, add overrides to `package.json` before you run install: `{ "overrides": { "react": "^19.2", "react-dom": "^19.2" } }`. Use `--legacy-peer-deps` as a fallback if overrides are not an option.
-      - level: must
-        statement: >-
-          After an in-place upgrade of `@sanity/ui`, stop the dev server, delete `node_modules/.sanity/vite`, and start the server again. Otherwise Vite serves the old pre-bundle, which lacks v5 exports such as `Eyebrow`.
-      - level: should
-        statement: >-
-          In a monorepo, check the package manager and entry file that `init` and `doctor` report before you run their commands. They read the lockfile and the entry file only in the directory they run in. If they differ from your project, use your project's package manager, and add `import '@sanity/ui/styles.css'` to the entry file the app loads first.
-      - level: should-not
-        statement: >-
-          Don't add `react-refractor` to `package.json`. It installs as a dependency of `@sanity/ui`.
-      - level: must-not
-        statement: Do not add `styled-components` or a theme provider. Version 5 uses neither.
-      - id: install-alpha-not-ui-poc
-        level: must-not
-        statement: Do not install `@sanity-labs/ui-poc`. It was the internal name of Sanity UI 5 before the merge into `@sanity/ui`. Install `@sanity/ui@alpha`.
-  - kind: guidelines
-    for: agent
-    framing: how-to-use
-    title: Project files
-    items:
-      - level: must
-        statement: >-
-          Add `@types/react` and `@types/react-dom` to `devDependencies`. Without them, every file reports `TS7016`, and components such as Switch, Radio and Card look broken.
-      - level: must
-        statement: >-
-          Add `@vitejs/plugin-react` to `devDependencies` in a Vite project. Without it, the dev server fails to start with `ERR_MODULE_NOT_FOUND`.
-  - kind: guidelines
-    for: agent
-    framing: how-to-use
-    title: TypeScript configuration
-    items:
-      - level: must
-        statement: >-
-          For a new project, run `npx @sanity/ui@alpha init`. If it can't run, write `tsconfig.json` as shown in `project-files/tsconfig.json.example`. For an existing `tsconfig.json`, add only the required options, and don't replace the file.
-      - level: must
-        statement: >-
-          Keep `"jsx": "react-jsx"` in `compilerOptions`. Without it, every component fails with `TS17004`. `doctor` checks this option.
-      - level: must
-        statement: >-
-          Use TypeScript 5 or later, with `"moduleResolution": "bundler"`. `"node"` and `"classic"` cannot resolve Sanity UI's types. `doctor` checks this option.
-      - level: should
-        statement: >-
-          Keep `"app"` in `include`, even with no `app` folder. The CLI writes it, so the same config fits projects that keep their sources in `app/`.
-      - level: must-not
-        statement: >-
-          Don't add `compilerOptions` keys beyond the ones shown. An unknown key fails the build with `TS5023`.
-      - level: must-not
-        statement: >-
-          Type-check with `tsc --noEmit`, never a bare `tsc`. A bare `tsc` writes `.js` files beside your sources, and Vite loads those instead of the `.tsx` files.
-      - level: must-not
-        statement: >-
-          Don't change `tsconfig.json` to fix a build error. Fix the source under `src/`. The one exception is a required option that `doctor` reports: add only that option, and leave the rest of the file alone.
-  - kind: section
-    for: all
-    title: Project files to start from
-    freeform:
-      - title: Starter files for a new Vite project
-        body: |-
-          For a new Vite project, start from these three files. Replace `alpha` and `^5.2.1` with the exact versions you were given, if any. `init` does not create `package.json` or `vite.config.ts`. It writes `tsconfig.json` only when the file is missing.
-        examples:
-          - title: package.json
-            ref:
-              href: ./project-files/package.json.example
-              rel: source
-              role: JSON
-          - title: vite.config.ts
-            ref:
-              href: ./project-files/vite.config.ts.example
-              rel: source
-              role: TypeScript
-          - title: tsconfig.json
-            ref:
-              href: ./project-files/tsconfig.json.example
-              rel: source
-              role: JSON
-  - kind: section
-    for: all
-    title: What you will build
-    freeform:
-      - title: Overview
-        body: |-
-          This tutorial walks through building a three-region admin interface with Sanity UI. You will create a sidebar, a toolbar and a content list, the same layout used in Sanity Studio.
   - kind: steps
     for: all
     ordered: true
     title: Set up and build the app
     items:
-      - title: 'Step 1: Install'
+      - title: 'Create Vite app'
         description: |-
-          Run the setup CLI. This tool handles all the setup and configuration for you. It prints the plan and asks before writing anything.
+          Set up a new React app with TypeScript using Vite:
 
           ```shell
-          npx @sanity/ui@alpha init
+          pnpm create vite my-app --template react-ts
           ```
 
-          `init` is for new apps only. If the app already has a pre-v5 `@sanity/ui`, it stops with exit code 1.
-
-          To install by hand, install React 19.2 first, then Sanity UI and the icons. Pin the `alpha` tag, because `latest` is the pre-v5 line:
+          Follow the prompts to create your app.
+      - title: 'Add Sanity UI'
+        description: |-
+          Navigate into your new app's directory and run `init`:
 
           ```shell
-          npm install react@^19.2 react-dom@^19.2
-          npm install @sanity/ui@alpha @sanity/icons
+          cd my-app && npx @sanity/ui@alpha init
           ```
 
-          Commit the lockfile, and use `npm ci` to install from it. The lockfile keeps the exact version `alpha` resolved to, so every machine gets the same one.
-
-          Afterwards, run `npx @sanity/ui@alpha doctor` to check packages, stylesheet import, `tsconfig.json`, and React/Node versions. In a monorepo, check the package manager and entry file it reports before you act on them. v5 has no `styled-components` dependency and no theme provider, so skip both.
-      - title: 'Step 2: Set up the entry point'
+          Remove Vite's `index.css` from the `main.tsx` file.
+      - title: 'Create the app shell'
         description: |-
-          Import the polyfills and the stylesheet in the entry file. Import `@sanity/ui/polyfills` on the line above the stylesheet. Tooltip and Dialog fail without it. Import `@sanity/ui/styles.css` before your own global CSS. Without it, components render unstyled. Your CSS overrides the global reset, which sits in the `sui.global` cascade layer. Component styles are not layered, so where specificity is equal, the later import wins. Sanity UI 5 has no `ThemeProvider` to wrap the app with.
+          Replace the default `App.tsx` with the code below.
 
-          ```js
-          import { createRoot } from 'react-dom/client'
-          import '@sanity/ui/polyfills'
-          import '@sanity/ui/styles.css'
-          import App from './App'
+          Use `Flex` to fill the viewport and `Box` to create side-by-side sidebar and main areas. Responsive arrays stack the content on narrow screens and `SkipToContent` allows keyboard-only or assistive-tech users to jump straight to the content.
 
-          createRoot(document.getElementById('root')!).render(<App />)
-          ```
-      - title: 'Step 3: Create the outer shell'
-        description: |-
-          A `Flex` fills the viewport, with the sidebar and the main area side by side. `SkipToContent` comes first, so the first Tab press reveals it. Use `Box as="nav"` for the sidebar and `Flex as="main"` for the content area. `flexWrap="wrap"` stacks the sidebar above the content on narrow screens, and `minWidth="0"` stops content from widening the layout.
-
-          Watch for: the layout rules in **Accessibility and structure**, and sizing as a CSS string in **Key props concepts**.
+          **Key concepts:** [Layout guidelines](dsds:layouts), [Accessibility guidelines](dsds:accessibility-guidelines), [Responsive patterns](dsds:responsive) 
         examples:
           - title: src/App.tsx after step 3
             ref:
               href: ./quick-start/step-1-app.tsx
               rel: source
               role: React
-      - title: 'Step 4: Add the toolbar'
+      - title: 'Build the toolbar'
         description: |-
-          The toolbar holds the page title and an action button. Give the title `as="h1"` and `truncate={1}`. Give an icon-only button an `aria-label`. The toolbar wraps on mobile, so every `Flex` with two or more children needs `flexWrap="wrap"`.
+          The toolbar holds the page title, action button, and sidebar open control. Use `trim` and `truncate={1}` to adjust `Heading` sizing. The action button shifts from `Button` to `IconButton` with `aria-label` on narrow screens. The sidebar's open is an `IconButton` with `aria-label` and `Tooltip`.
+
+          **Key concepts:** [Typography guidelines](dsds:typography-guidelines), [Accessibility guidelines](dsds:accessibility-guidelines), [Responsive patterns](dsds:responsive) 
         examples:
           - title: src/App.tsx after step 4
             ref:
               href: ./quick-start/step-2-toolbar.tsx
               rel: source
               role: React
-      - title: 'Step 5: Build the sidebar'
+      - title: 'Build the sidebar'
         description: |-
-          The sidebar is a `VStack` with the navigation links and a close button. `VStack` takes only `gap` and `as`. Use `underlined={false}` on `Link` to remove the underline from nav links.
+          The sidebar needs its own `IconButton` close control along with navigation using `List`.
+
+          **Key concepts:** [Navigation patterns](dsds:navigation), [Accessibility guidelines](dsds:accessibility-guidelines)
         examples:
           - title: src/App.tsx after step 5
             ref:
               href: ./quick-start/step-3-sidebar.tsx
               rel: source
               role: React
-      - title: 'Step 6: Add document cards'
+      - title: 'Add document cards'
         description: |-
-          A scrollable `Box` holds a `Container size={2}`, which caps the list's width and centers it. The `Box` handles scrolling, and the `Container` handles only max-width, so keep it inside the `Box`. Each card title is `as="h2"`, because the page title is the `h1`. Each card is wrapped in `PressArea as="a"`, which makes the whole card one link to its document. Keep the padding and styling on the `Card`, not on `PressArea`.
+          A scrollable `Box` holds a `Container` which caps the width at default size and centers itself. A `VStack` lays out the `Card`s wrapped in `PressArea as="a"` to make the entire card a link. The card titles are `as="h2"`, because the page title is the `h1`.
 
-          Watch for: `Card` takes `density` and no layout props, and its layout goes on a wrapping `Box`. The heading order rules are in **Accessibility and structure**.
+          **Key concepts:** [Layout guidelines](dsds:layouts), [Spacing guidelines](dsds:spacing-guidelines)
         examples:
           - title: src/App.tsx after step 6
             ref:
               href: ./quick-start/step-4-document-cards.tsx
               rel: source
               role: React
-      - title: 'Step 7: Set the page language'
-        description: |-
-          In `index.html`, set `lang="en"` on the `<html>` element. Screen readers use it to choose a pronunciation. This is WCAG 3.1.1 (A).
-        examples:
-          - title: index.html after step 7
-            ref:
-              href: ./quick-start/step-5-index.html
-              rel: source
-              role: HTML
       - title: Run it
         description: |-
           ```shell
-          npm run dev
+          pnpm dev
           ```
 
-          Open `http://localhost:5173`. You should see the sidebar on the left and the document list on the right.
+          Open `http://localhost:5173`. You should see an admin screen with a sidebar on the left and document list on the right.
+
   - kind: guidelines
     for: all
     framing: how-to-use

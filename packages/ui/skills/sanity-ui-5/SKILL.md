@@ -24,7 +24,7 @@ Follow these steps in order for any task that writes UI. Every fact you need is 
 
 1. **Read the index.** Read `node_modules/@sanity/ui/llms.txt`. It lists every document in `docs/` and what each one covers.
 2. **Check the project setup.** Run `npx sanity-ui doctor` in the project root. It checks the package, the stylesheet import, and `tsconfig.json`. Set up the files as `references/setup.md` shows.
-3. **Pick components.** Read the status table in `docs/overview/getting-started.dsds.yaml` for each component's status. Confirm each export with the export listing in `references/setup.md`. See `references/components.md`.
+3. **Pick components.** Read `references/components.md` for the status table, components that are not exported yet, and job-based choices. For what each status label means, read **Component status** in `docs/overview/getting-started.dsds.yaml`. Confirm each export with the listing in `references/setup.md`, and read `metadata.status` on each `docs/components/<id>/<id>.dsds.yaml` you plan to use.
 4. **Read each component's rules.** Read `docs/components/<id>/<id>.dsds.yaml` for every component you will use. Read its guidelines in full. When a component has subcomponents, read each subcomponent's document too.
 5. **Write the code.** Follow the rules in the next section. Find an icon by purpose by searching `docs/icons.dsds.yaml`.
 6. **Verify.** Run `npx tsc --noEmit`. Confirm each export with the export listing. Open the page. Test it at 320px width, with the keyboard only, and in dark mode.

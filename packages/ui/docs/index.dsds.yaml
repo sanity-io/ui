@@ -251,6 +251,9 @@ refs:
   - href: ./overview/getting-started.dsds.yaml
     rel: file
     role: Getting started
+  - href: ./overview/example-project.dsds.yaml
+    rel: file
+    role: Example project
   - href: ./patterns/confirmation-dialogs/confirmation-dialogs.dsds.yaml
     rel: file
     role: Confirmation & action dialogs

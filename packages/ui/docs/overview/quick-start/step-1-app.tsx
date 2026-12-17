@@ -1,43 +1,42 @@
+// src/App.tsx — The shell
 import {Box, Flex, Heading, SkipToContent} from '@sanity/ui'
-// src/App.tsx, after step 1
 import {useState} from 'react'
 
 export default function App() {
   const [sidebarOpen] = useState(true)
 
   return (
-    <Flex flexWrap="wrap" minHeight="100dvh">
-      <SkipToContent href="#main-content" label="Skip to content" />
+    <Flex width="100%" minHeight="100dvh" flexDirection={['column', 'column', 'column', 'row']}>
+      <SkipToContent href="#main-content" label="Skip to main content" />
+
       {sidebarOpen && (
         <Box
-          as="nav"
-          aria-label="Main navigation"
+          as="aside"
           borderRight={[false, false, false, true]}
+          borderBottom={[true, true, true, false]}
           flexBasis={['100%', '100%', '100%', '260px']}
           flexShrink={0}
         >
-          <Box padding={3}>
+          <Flex paddingY={3} paddingX={4}>
             <Heading as="h2" size={1}>
               Studio
             </Heading>
-          </Box>
+          </Flex>
         </Box>
       )}
 
-      <Flex
+      <Box
         as="main"
         id="main-content"
         tabIndex={-1}
         flexBasis={['100%', '100%', '100%', '0']}
-        flexDirection="column"
         flexGrow={1}
-        minWidth="0"
         overflow="hidden"
       >
-        <Box padding={3} borderBottom>
+        <Flex paddingY={3} paddingX={4} borderBottom>
           <Heading as="h1">All Documents</Heading>
-        </Box>
-      </Flex>
+        </Flex>
+      </Box>
     </Flex>
   )
 }
