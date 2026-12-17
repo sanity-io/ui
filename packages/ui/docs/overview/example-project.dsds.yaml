@@ -54,9 +54,6 @@ sections:
         statement: "Use the least that does the job. Each foundation provides a constrained set: a spacing scale, a tone family, motion tokens, and elevation levels. The set exists so you don't invent. One emphasized element draws attention; three cancel each other out."
         refines:
           - to: shared-foundations#constrained-tokens
-      - id: define-state-model-first
-        level: should
-        statement: Define the complete state model before any visual design. Name every state, every transition, and every copy prop. A spec is not done until all keyboard behaviors are defined, all states are verifiable, and all ARIA properties are assigned.
       - id: prefer-component-over-native
         level: should
         statement: 'Use Sanity UI components before native elements that have a direct equivalent: `Box` (or `VStack`/`HStack`/`Flex`/`Grid`) instead of `div`, `Text` instead of `p` or `span`, `Heading` instead of `h1`–`h6`, `Button` instead of `button`, `Link` instead of `a`, `List` instead of `ul`/`ol`, `Divider` instead of `hr`.'
@@ -67,6 +64,12 @@ sections:
         $extensions:
           io.jev:
             type: boolean
+      - level: must
+        statement: >-
+          Use the prop the component provides, even when it is coarser than the control you had in mind. Card's spacing is `density` (`compact`, `regular` or `loose`). Card has no `padding`, `gap` or `radius` prop.
+      - level: should-not
+        statement: >-
+          Don't wrap a component in a Box only to add spacing the component withholds. That wrapper is an override one level out.
   # ------------------------------------------------------------------- Setup
   - kind: steps
     for: all
@@ -170,7 +173,7 @@ sections:
       - id: shell-height-for-internal-scroll
         level: must
         statement: >-
-          For this viewport-locked app shell, use `height="100dvh"` on the root `Flex`, not `minHeight="100dvh"`. A minimum height lets the shell grow with the list and prevents the inner `overflowY="auto"` region from scrolling. When the whole page scrolls instead, use `minHeight="100dvh"` on the outer shell.
+          Lock this app shell to the viewport: `height="100dvh"` on the root `Flex`, with `overflow="hidden"` on content container and `flexGrow={1}` plus `overflowY="auto"` on the scroll region inside it.
         refs:
           - to: responsive
             rel: relates-to
@@ -184,16 +187,19 @@ sections:
         refs:
           - to: semantic-tokens
             rel: relates-to
-      - refs:
+      - level: must
+        statement: >-
+          Pass responsive props as a breakpoint array with one value per breakpoint, narrow to wide — for example `flexDirection={['column', 'column', 'column', 'row']}`, `flexBasis={['100%', '100%', '100%', '260px']}`, and `display={['flex', 'none']}`. The breakpoint table and array rules are in **Responsive arrays** in the [responsive](dsds:responsive) pattern.
+        refs:
           - to: responsive#responsive-array-shape
             rel: same-as
       - level: must
         statement: >-
           Use CSS property names for layout: `flexDirection`, `alignItems`, `justifyContent` and `flexWrap` on `Flex`, and `gridTemplateColumns` on `Grid`. Don't use `direction`, `align`, `justify`, `wrap` or `columns`, and don't pass the flex props to `Box`.
       - id: no-layout-props-actions
-        level: must-not
+        level: must
         statement: >-
-          Put layout, spacing and sizing props on a wrapping `Box`, not on `Button` or `IconButton`. `Text` and `Heading` accept only the margin props: `margin`, `marginX`, `marginY` and the side props.
+          Use `Box` or `Flex` wrappers for layout and spacing around components. Typographic components accept margin props; for components like `Button` and `IconButton`, margin and other layout props are not valid.
         checks:
           - kind: discriminative
             href: ../evals/cases.yaml
@@ -204,7 +210,7 @@ sections:
       - id: prop-before-inline-style
         level: should
         statement: >-
-          Any CSS with a component-prop equivalent is passed as that prop, not inside a `style` object. `style` is for values with no prop path — a transform, a gradient, an aspect ratio, a CSS custom property. A native element with no Sanity UI equivalent, such as `<table>`, `<td>` or `<fieldset>`, has no props at all. `style` on it is correct.
+          Prefer component props over `style`. Use `style` for values with no prop path — a transform, a gradient, an aspect ratio, a CSS custom property.
         checks:
           - kind: discriminative
             href: ../evals/cases.yaml
@@ -212,30 +218,6 @@ sections:
         $extensions:
           io.jev:
             type: boolean
-  - kind: guidelines
-    for: agent
-    framing: how-to-use
-    title: Work within the system's opinions
-    items:
-      - level: must
-        statement: >-
-          Use the prop the component provides, even when it is coarser than the control you had in mind. Card's spacing is `density` (`compact`, `regular` or `loose`). Card has no `padding`, `gap` or `radius` prop.
-      - level: must
-        statement: >-
-          Treat a missing knob as a decision. Pick the nearest value the system offers, and move on.
-      - level: must
-        statement: >-
-          Build the brief from the components the system provides, and match its content and structure. Don't reproduce a visual treatment the system doesn't offer.
-      - level: should-not
-        statement: >-
-          Don't wrap a component in a Box only to add spacing the component withholds. That wrapper is an override one level out.
-      - level: must-not
-        statement: >-
-          Don't restyle a design system component with `style={{ … }}` or a `className`.
-      - level: must-not
-        statement: >-
-          Don't override a component's color, spacing or radius through CSS custom properties. Use custom properties only in custom markup, to match the system.
-
   - kind: guidelines
     for: agent
     framing: how-to-use
@@ -264,46 +246,50 @@ sections:
           | `style={{ fontSize: '24px' }}` on an icon | Wrap in `<Text as="span" size={3}>` |
           | `style={{ borderRadius: '4px' }}` | `radius={2}` on Box or use Card `density` |
           | `style={{ background: 'var(--card-bg)' }}` on Box | Use a Card ancestor or `tone` on Box |
-      - id: inline-style-only-without-prop
-        level: should
-        statement: 'Use an inline style only for a value with no prop or token equivalent, such as an arbitrary `gridTemplateColumns` string, a `transform` offset, or a CSS custom property override.'
   - kind: steps
     for: all
     ordered: false
     title: Recommended reading, foundations
     items:
       - title: Layout
-        description: Which layout component to use, and which one adds a visual surface.
+        description: |-
+          [Layout guidelines](dsds:layouts) — which layout component to use, and which one adds a visual surface.
         refs:
           - to: layouts
             rel: relates-to
       - title: Spacing
-        description: How to choose a spacing step.
+        description: |-
+          [Spacing guidelines](dsds:spacing-guidelines) — how to choose a spacing step.
         refs:
           - to: spacing-guidelines
             rel: relates-to
       - title: Typography
-        description: The type scale and heading hierarchy.
+        description: |-
+          [Typography guidelines](dsds:typography-guidelines) — the type scale and heading hierarchy.
         refs:
           - to: typography-guidelines
             rel: relates-to
       - title: Color
-        description: Tones and the semantic color tokens.
+        description: |-
+          [Color guidelines](dsds:color-guidelines) — tones and the semantic color tokens.
         refs:
           - to: color-guidelines
             rel: relates-to
       - title: Elevation
-        description: The shadow levels and when to use each.
+        description: |-
+          [Elevation guidelines](dsds:elevation-guidelines) — the shadow levels and when to use each.
         refs:
           - to: elevation-guidelines
             rel: relates-to
       - title: Accessibility
-        description: The WCAG 2.2 AA requirements every screen meets.
+        description: |-
+          [Accessibility guidelines](dsds:accessibility-guidelines) — the WCAG 2.2 AA requirements every screen meets.
         refs:
           - to: accessibility-guidelines
             rel: relates-to
       - title: Content
-        description: UI copy, labels and casing.
+        description: |-
+          [Content guidelines](dsds:content-guidelines) — UI copy, labels and casing.
         refs:
           - to: content-guidelines
             rel: relates-to
@@ -313,17 +299,26 @@ sections:
     title: Recommended reading, patterns
     items:
       - title: App layouts
-        description: App layouts and their regions.
+        description: |-
+          [Layout patterns](dsds:layouts) — app layouts and their regions.
         refs:
           - to: layouts
             rel: relates-to
       - title: Navigation
-        description: Sidebar navigation built with List.
+        description: |-
+          [Navigation patterns](dsds:navigation) — sidebar navigation built with List.
         refs:
           - to: navigation
             rel: relates-to
       - title: Forms
-        description: Form fields, labels and errors.
+        description: |-
+          [Forms patterns](dsds:forms) — form fields, labels and errors.
         refs:
           - to: forms
+            rel: relates-to
+      - title: Responsive
+        description: |-
+          [Responsive patterns](dsds:responsive) — breakpoint arrays, reflow, and viewport-locked shells.
+        refs:
+          - to: responsive
             rel: relates-to
