@@ -101,7 +101,7 @@ sections:
         examples:
           - title: src/App.tsx after step 3
             ref:
-              href: ./example-project/step-1-app.tsx
+              href: ./quick-start/step-1-app.tsx
               rel: source
               role: React
       - title: 'Build the toolbar'
@@ -112,7 +112,7 @@ sections:
         examples:
           - title: src/App.tsx after step 4
             ref:
-              href: ./example-project/step-2-toolbar.tsx
+              href: ./quick-start/step-2-toolbar.tsx
               rel: source
               role: React
       - title: 'Build the sidebar'
@@ -123,7 +123,7 @@ sections:
         examples:
           - title: src/App.tsx after step 5
             ref:
-              href: ./example-project/step-3-sidebar.tsx
+              href: ./quick-start/step-3-sidebar.tsx
               rel: source
               role: React
       - title: 'Add document cards'
@@ -134,7 +134,7 @@ sections:
         examples:
           - title: src/App.tsx after step 6
             ref:
-              href: ./example-project/step-4-document-cards.tsx
+              href: ./quick-start/step-4-document-cards.tsx
               rel: source
               role: React
       - title: Run it

@@ -158,17 +158,17 @@ sections:
       - title: The shell
         description: Navigation at inline-start, the main content in the center, and landmarks and headings for each region.
         ref:
-          href: ../../overview/example-project/step-1-app.tsx
+          href: ../../overview/quick-start/step-1-app.tsx
           rel: source
       - title: The Content toolbar
         description: The sidebar toggle before the title, the title as the page heading, and one verb-led primary action.
         ref:
-          href: ../../overview/example-project/step-2-toolbar.tsx
+          href: ../../overview/quick-start/step-2-toolbar.tsx
           rel: source
       - title: The navigation sidebar
         description: Navigation items built with List.ItemButton as links, and a labelled hide control with a tooltip.
         ref:
-          href: ../../overview/example-project/step-3-sidebar.tsx
+          href: ../../overview/quick-start/step-3-sidebar.tsx
           rel: source
 
 traits:
