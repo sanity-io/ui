@@ -60,7 +60,7 @@ import {AddIcon} from '@sanity/icons/Add'
 
 export default function App() {
   return (
-    <Flex minHeight="100vh">
+    <Flex minHeight="100dvh">
       <Box as="nav" aria-label="Main" padding={3} borderRight width="240px">
         <Heading as="h2" size={1}>
           My App

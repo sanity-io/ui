@@ -93,48 +93,48 @@ sections:
           Remove Vite's `index.css` from the `main.tsx` file.
       - title: 'Create the app shell'
         description: |-
-          Replace the default `App.tsx` with the code below.
+          At each step, replace the default `App.tsx` with the provided code.
 
-          Use `Flex` to fill the viewport and `Box` to create side-by-side sidebar and main areas. Responsive arrays stack the content on narrow screens and `SkipToContent` allows keyboard-only or assistive-tech users to jump straight to the content.
+          Use Flex with `width="100%"` and `height="100dvh"` to create the root, `Box as="aside"` for the sidebar, and `Flex as="main"` for the content. Responsive arrays stack the content on narrow screens and `SkipToContent` allows keyboard-only or assistive-tech users to jump straight to the content.
 
-          **Key concepts:** [Layout guidelines](dsds:layouts), [Accessibility guidelines](dsds:accessibility-guidelines), [Responsive patterns](dsds:responsive) 
+          **Key concepts:** [Layout guidelines](dsds:layouts), [Accessibility guidelines](dsds:accessibility-guidelines), [Responsive patterns](dsds:responsive)
         examples:
           - title: src/App.tsx after step 3
             ref:
-              href: ./quick-start/step-1-app.tsx
+              href: ./example-project/step-1-app.tsx
               rel: source
               role: React
       - title: 'Build the toolbar'
         description: |-
-          The toolbar holds the page title, action button, and sidebar open control. Use `trim` and `truncate={1}` to adjust `Heading` sizing. The action button shifts from `Button` to `IconButton` with `aria-label` on narrow screens. The sidebar's open is an `IconButton` with `aria-label` and `Tooltip`.
+          The toolbar holds the page title, action button, and sidebar open control. Use `trim` and `truncate={1}` to adjust `Heading` sizing. The action button shifts from `Button` to `IconButton` with `aria-label` on narrow screens. Use an `IconButton` with `Tooltip` to re-open the sidebar if it is hidden.
 
-          **Key concepts:** [Typography guidelines](dsds:typography-guidelines), [Accessibility guidelines](dsds:accessibility-guidelines), [Responsive patterns](dsds:responsive) 
+          **Key concepts:** [Typography guidelines](dsds:typography-guidelines), [Accessibility guidelines](dsds:accessibility-guidelines), [Responsive patterns](dsds:responsive)
         examples:
           - title: src/App.tsx after step 4
             ref:
-              href: ./quick-start/step-2-toolbar.tsx
+              href: ./example-project/step-2-toolbar.tsx
               rel: source
               role: React
       - title: 'Build the sidebar'
         description: |-
-          The sidebar needs its own `IconButton` close control along with navigation using `List`.
+          Give the sidebar a close control in its header and build navigation with `List` and `List.ItemButton as="a"`, wrapped in `Box as="nav"`.
 
           **Key concepts:** [Navigation patterns](dsds:navigation), [Accessibility guidelines](dsds:accessibility-guidelines)
         examples:
           - title: src/App.tsx after step 5
             ref:
-              href: ./quick-start/step-3-sidebar.tsx
+              href: ./example-project/step-3-sidebar.tsx
               rel: source
               role: React
       - title: 'Add document cards'
         description: |-
-          A scrollable `Box` holds a `Container` which caps the width at default size and centers itself. A `VStack` lays out the `Card`s wrapped in `PressArea as="a"` to make the entire card a link. The card titles are `as="h2"`, because the page title is the `h1`.
+          Below the toolbar, use a `Box` with `overflowY="auto"` and `flexGrow={1}` to create a scrollable area. Inside, add a `Container` to cap the width at the default size and center the content. Use `VStack` to lay out the `Card`s wrapped in `PressArea as="a"` to make the entire card a link. The card titles are `as="h2"`, because the page title is the `h1`.
 
           **Key concepts:** [Layout guidelines](dsds:layouts), [Spacing guidelines](dsds:spacing-guidelines)
         examples:
           - title: src/App.tsx after step 6
             ref:
-              href: ./quick-start/step-4-document-cards.tsx
+              href: ./example-project/step-4-document-cards.tsx
               rel: source
               role: React
       - title: Run it
@@ -167,6 +167,15 @@ sections:
         level: must
         statement: >-
           Pass sizing props as CSS strings, including zero: `width`, `height`, `minWidth`, `maxWidth`, `minHeight`, `maxHeight`, `flexBasis` and `gridTemplateColumns`. Pass `flexGrow` and `flexShrink` as numbers, never booleans. Write `<Flex flexGrow={1} minHeight="0">`.
+      - id: shell-height-for-internal-scroll
+        level: must
+        statement: >-
+          For this viewport-locked app shell, use `height="100dvh"` on the root `Flex`, not `minHeight="100dvh"`. A minimum height lets the shell grow with the list and prevents the inner `overflowY="auto"` region from scrolling. When the whole page scrolls instead, use `minHeight="100dvh"` on the outer shell.
+        refs:
+          - to: responsive
+            rel: relates-to
+          - to: layouts
+            rel: relates-to
       - level: must
         statement: >-
           Pass `tone` as a token key, never a CSS color: `<Badge tone="critical">`.

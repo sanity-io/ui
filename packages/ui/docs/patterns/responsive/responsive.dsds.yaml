@@ -24,8 +24,19 @@ sections:
         level: must
         statement: >-
           Tooltip and Popover render in the browser's top layer, so a scrollable or `overflow: hidden` ancestor does not clip them. Set `portal` on Tooltip or on `Popover.Content` only when an ancestor with `transform`, `filter` or `contain` breaks their positioning.
-      - level: must
-        statement: Use `minHeight="100dvh"` on the outermost layout container, not `height="100vh"` or `height="100dvh"`. `height` clips content that is taller than the viewport.
+      - id: outer-shell-min-height-full-page
+        level: must
+        statement: >-
+          When the whole page should scroll and stacked content can grow past the viewport, use `minHeight="100dvh"` on the outermost layout container, not `height="100dvh"`. `height` on the outer shell clips content that is taller than the viewport.
+      - id: outer-shell-height-internal-scroll
+        level: must
+        statement: >-
+          When the shell is viewport-locked and only a region inside `main` scrolls, use `height="100dvh"` on the outermost `Flex`, a column `Flex as="main"` with `overflow="hidden"`, and a child `Box` with `flexGrow={1}` and `overflowY="auto"`. `minHeight="100dvh"` on the root lets the shell grow and inner scroll often fails. See layout guidelines and the example project walkthrough.
+        refs:
+          - to: layouts
+            rel: relates-to
+          - to: example-project
+            rel: relates-to
       - level: should
         statement: Use `maxWidth` instead of `width` for sidebars, so the element can collapse responsively.
 
@@ -166,10 +177,12 @@ sections:
             rel: source
       - title: Let the outer container grow
         description: |-
-          Use `minHeight="100dvh"` on the outermost layout so stacked content can grow. Use `height` only on an inner element that scrolls.
+          Use `minHeight="100dvh"` on the outermost layout when stacked content should grow and the page scrolls as a whole. For a viewport-locked app shell where only the content area scrolls, use `height="100dvh"` on the outer `Flex` instead. Compare the wrong and right examples below.
         refs:
           - href: ./responsive.outer-container-min-height.tsx
             rel: source
+          - to: example-project
+            rel: relates-to
       - title: Truncate metadata, not body text
         description: |-
           Use `truncate` on titles and metadata, and an array to show more lines on wider screens. Never truncate body text, because clipping changes its meaning.
@@ -193,7 +206,7 @@ sections:
     items:
       - title: Container
         description: |-
-          - [ ] Outer layout Flex uses `minHeight` (not `height`)
+          - [ ] Outer layout uses `minHeight="100dvh"` when the page scrolls as a whole, or `height="100dvh"` when a child region scrolls inside a viewport-locked shell
           - [ ] Outer layout Flex has `flexWrap="wrap"`
       - title: Sidebar
         description: |-

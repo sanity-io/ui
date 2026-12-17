@@ -6,7 +6,7 @@ export default function App() {
   const [sidebarOpen] = useState(true)
 
   return (
-    <Flex width="100%" minHeight="100dvh" flexDirection={['column', 'column', 'column', 'row']}>
+    <Flex width="100%" height="100dvh" flexDirection={['column', 'column', 'column', 'row']}>
       <SkipToContent href="#main-content" label="Skip to main content" />
 
       {sidebarOpen && (
@@ -25,10 +25,11 @@ export default function App() {
         </Box>
       )}
 
-      <Box
+      <Flex
         as="main"
         id="main-content"
         tabIndex={-1}
+        flexDirection="column"
         flexBasis={['100%', '100%', '100%', '0']}
         flexGrow={1}
         overflow="hidden"
@@ -36,7 +37,7 @@ export default function App() {
         <Flex paddingY={3} paddingX={4} borderBottom>
           <Heading as="h1">All Documents</Heading>
         </Flex>
-      </Box>
+      </Flex>
     </Flex>
   )
 }

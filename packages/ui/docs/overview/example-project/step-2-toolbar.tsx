@@ -1,6 +1,6 @@
+// src/App.tsx — The Content toolbar
 import {AddIcon} from '@sanity/icons/Add'
 import {MenuIcon} from '@sanity/icons/Menu'
-// src/App.tsx — The Content toolbar
 import {Box, Button, Flex, Heading, IconButton, SkipToContent, Tooltip} from '@sanity/ui'
 import {useState} from 'react'
 
@@ -8,7 +8,7 @@ export default function App() {
   const [sidebarOpen, setSidebarOpen] = useState(true)
 
   return (
-    <Flex width="100%" minHeight="100dvh" flexDirection={['column', 'column', 'column', 'row']}>
+    <Flex width="100%" height="100dvh" flexDirection={['column', 'column', 'column', 'row']}>
       <SkipToContent href="#main-content" label="Skip to main content" />
 
       {sidebarOpen && (
@@ -27,10 +27,11 @@ export default function App() {
         </Box>
       )}
 
-      <Box
+      <Flex
         as="main"
         id="main-content"
         tabIndex={-1}
+        flexDirection="column"
         flexBasis={['100%', '100%', '100%', '0']}
         flexGrow={1}
         overflow="hidden"
@@ -41,7 +42,6 @@ export default function App() {
           borderBottom
           alignItems="center"
           justifyContent="space-between"
-          flexWrap="wrap"
           gap={3}
         >
           <Flex alignItems="center" gap={3}>
@@ -71,7 +71,7 @@ export default function App() {
             <Button text="New document" iconStart={AddIcon} />
           </Flex>
         </Flex>
-      </Box>
+      </Flex>
     </Flex>
   )
 }

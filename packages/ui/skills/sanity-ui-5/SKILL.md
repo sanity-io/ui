@@ -68,7 +68,8 @@ Each rule names the failure it prevents. Fuller tables are in the reference file
 - Use `Box` or `Flex` for toolbars, sidebars, and scroll wrappers. Do not use `Card` there.
 - Put `Container` inside the scroll `Box`, not around it.
 - Add `flexWrap="wrap"` to rows with two or more children, and `minWidth="0"` to flex children that hold text. This prevents overflow at 320px.
-- Use `minHeight="100vh"` on the outer shell, not `height`.
+- When the whole page scrolls, use `minHeight="100dvh"` on the outer shell, not `height`.
+- When only a region inside `main` scrolls (viewport-locked app shell), use `height="100dvh"` on the outer `Flex`, column `main` with `overflow="hidden"`, and `overflowY="auto"` with `flexGrow={1}` on the inner scroll `Box`. Do not use `minHeight` on the outer shell for that pattern.
 - Render one `<main>`. Render shell regions as `nav`, `main`, and `aside`.
 
 ### Interaction

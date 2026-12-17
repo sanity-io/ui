@@ -45,6 +45,11 @@ Things that fail:
 
 The flexbox shrink idiom mixes both types. Write `<Flex flexGrow={1} minHeight="0">`. `flexGrow` is a number and `minHeight` is a string.
 
+**Viewport height on the outer shell**
+
+- **Full-page scroll:** `minHeight="100dvh"` on the outermost `Flex`. The page can grow past one screen.
+- **App shell, scroll inside `main`:** `height="100dvh"` on the outermost `Flex`, column `main` with `overflow="hidden"`, and a child `Box` with `flexGrow={1}` and `overflowY="auto"`. Do not use `minHeight` on the root for that pattern.
+
 Choose `shadow` by the surface's role:
 
 | Step | Use for                                |
