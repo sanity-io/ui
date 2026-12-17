@@ -4,7 +4,7 @@ import {Button, Menu} from '@sanity/ui'
 // ✓ portal on Menu.Content renders the list into document.body
 export function Example({onEdit}: {onEdit: () => void}) {
   return (
-    <div style={{transform: 'translateZ(0)'}}>
+    <div>
       <Menu>
         <Menu.Trigger>
           <Button text="Options" />

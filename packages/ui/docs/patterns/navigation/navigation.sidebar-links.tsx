@@ -1,6 +1,6 @@
 import {CodeIcon} from '@sanity/icons/Code'
 import {DocumentTextIcon} from '@sanity/icons/DocumentText'
-import {Badge, Box, List, Text} from '@sanity/ui'
+import {Badge, Box, Icon, List, Text} from '@sanity/ui'
 
 ;<Box as="nav" aria-label="Main navigation" padding={3}>
   <List>
@@ -10,11 +10,7 @@ import {Badge, Box, List, Text} from '@sanity/ui'
         href="/guides"
         current={activeSection === 'guides'}
         text="Guides"
-        start={
-          <Text size={1}>
-            <DocumentTextIcon />
-          </Text>
-        }
+        start={<Icon icon={DocumentTextIcon} size={1} />}
         end={<Badge>{counts.guides}</Badge>}
       />
     </List.Item>
@@ -24,11 +20,7 @@ import {Badge, Box, List, Text} from '@sanity/ui'
         href="/api"
         current={activeSection === 'api'}
         text="API References"
-        start={
-          <Text size={1}>
-            <CodeIcon />
-          </Text>
-        }
+        start={<Icon icon={CodeIcon} size={1} />}
         end={<Badge>{counts.api}</Badge>}
       />
     </List.Item>
