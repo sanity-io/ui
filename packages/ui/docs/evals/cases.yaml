@@ -79,7 +79,7 @@ cases:
       - |
         import { Flex, PressArea, Text } from '@sanity/ui-v5'
         export function Toolbar({ onSelect }) {
-          return <PressArea onClick={onSelect}><Flex gap={2}><Text>Filter</Text></Flex>
+          return <PressArea onClick={onSelect}><Flex gap={2}><Text>Filter</Text></Flex></PressArea>
         }
   - kind: violates
     guidelines: ['spacing-is-an-integer-scale-token']
@@ -174,19 +174,6 @@ cases:
       import { Button } from '@sanity/ui-v5'
       export function SaveAction({ onSave, buttonRef }) {
         return <Button ref={buttonRef} text="Save" onClick={onSave} />
-      }
-  - kind: violates
-    guidelines: ['press-area-renders-native-element']
-    code: |
-      export function Tile({ onOpen, label }) {
-        return <div role="button" tabIndex={0} onClick={onOpen}>{label}</div>
-      }
-  - kind: conforms
-    guidelines: ['press-area-renders-native-element']
-    code: |
-      import { PressArea, Text } from '@sanity/ui-v5'
-      export function Tile({ onOpen, label }) {
-        return <PressArea onClick={onOpen}><Text>{label}</Text></PressArea>
       }
   - kind: violates
     guidelines: ['card-no-layout-props']

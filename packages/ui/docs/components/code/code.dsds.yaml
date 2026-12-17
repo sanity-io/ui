@@ -23,11 +23,11 @@ sections:
         statement: For body copy, captions, or UI labels. Use Text instead.
         alternatives:
           - to: text
-      - level: should-not
+      - level: must-not
         statement: For keyboard shortcuts. Use KBD instead.
         alternatives:
           - to: kbd
-      - level: should-not
+      - level: must-not
         statement: As an editable input. Code is display-only.
   - kind: guidelines
     for: all
@@ -35,31 +35,49 @@ sections:
     items:
       - level: should
         statement: Pass language when the code has a known type to enable syntax highlighting.
+        example:
+          title: Set language to highlight a code block
+          ref:
+            href: ./code.language-highlighting.tsx
+            rel: source
       - level: should
-        statement: Set `inline` for code inside a sentence. Block code renders as a `pre` element by default.
+        statement: Set `inline` for code inside a sentence.
+        example:
+          title: Use inline, not a block, for code inside a sentence
+          ref:
+            href: ./code.inline-in-sentence.tsx
+            rel: source
+      - id: code-no-monospace-box
+        level: must-not
+        statement: Don't wrap Code in a Box with `fontFamily` style. Code already uses a system monospace stack.
+        example:
+          title: Use Code, not a monospace Box
+          ref:
+            href: ./code.no-monospace-box.tsx
+            rel: source
       - level: must-not
-        statement: Don't wrap Code in a Box with fontFamily style — Code already uses a system monospace stack.
+        statement: Don't add `onClick` or `tabIndex` to Code. Wrap Code in PressArea when necessary.
       - level: must-not
-        statement: Don't add onClick or tabIndex to Code — it is not interactive.
-      - level: must-not
-        statement: Don't set maxWidth with inline styles — wrap Code in a Box with maxWidth instead.
-  - kind: guidelines
-    for: agent
-    framing: how-to-use
-    items:
-      - level: must-not
-        statement: "Setting inline fontFamily: 'monospace' on a Box to render code. Instead: Use the Code component, which provides the correct monospace stack and token colors."
-
+        statement: Don't set `maxWidth` with inline styles. Wrap Code in Box with `maxWidth` instead.
+        example:
+          title: Set `maxWidth` on a Box that wraps Code
+          ref:
+            href: ./code.max-width-in-box.tsx
+            rel: source
   - kind: guidelines
     for: all
     title: Accessibility
     tags: [accessibility]
     items:
       - id: screen-readers-announce-text-inside
-        level: should
-        statement: Screen readers announce the text inside `<code>` but do not show syntax highlighting colors. Do not rely on token colors to convey meaning.
-      - level: should
-        statement: Code has no keyboard handling or focus management. Do not add `onClick` or `tabIndex`. Wrap in a Button or PressArea if the code needs a copy or select action.
+        level: must-not
+        statement: Don't rely on syntax highlighting colors to convey meaning. Screen readers announce the text inside `<code>` but not its token colors.
+        refines:
+          - to: accessibility-guidelines#status-not-color-alone
+      - level: must-not
+        statement: Don't add `onClick` or `tabIndex` to Code. It has no keyboard handling or focus management. Wrap it in PressArea if the code needs a copy or select action.
+        refines:
+          - to: accessibility-guidelines#layout-primitive-as-not-behavioral
 alternatives:
   - to: text
     note: Body copy and UI labels

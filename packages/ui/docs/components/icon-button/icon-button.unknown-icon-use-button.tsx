@@ -1,0 +1,8 @@
+import {AddIcon} from '@sanity/icons/Add'
+import {Button} from '@sanity/ui'
+
+// ✗ <IconButton icon={AddIcon} aria-label="Add translation" />, where people may not know the icon
+// ✓ Button with iconStart and a visible label
+export function Example({onAdd}: {onAdd: () => void}) {
+  return <Button iconStart={AddIcon} text="Add translation" onClick={onAdd} />
+}

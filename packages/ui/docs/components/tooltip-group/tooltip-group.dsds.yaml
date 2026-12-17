@@ -22,7 +22,7 @@ sections:
         alternatives:
           - to: tooltip
       - level: should-not
-        statement: Controls spread across the page. The grouped behaviour only applies inside the group element.
+        statement: Controls spread across the page. The grouped behavior only applies inside the group element.
   - kind: guidelines
     for: all
     framing: how-to-use

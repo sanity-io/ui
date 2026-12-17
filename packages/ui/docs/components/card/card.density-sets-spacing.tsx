@@ -1,6 +1,6 @@
-import { Card, Heading, Text } from '@sanity/ui'
+import {Card, Heading, Text} from '@sanity/ui'
 
-// correct — density sets padding, gap, and border-radius
+// density sets padding, gap, and border-radius together
 export function Example() {
   return (
     <Card density="loose">

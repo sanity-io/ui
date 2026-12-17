@@ -1,0 +1,9 @@
+import {SearchIcon} from '@sanity/icons/Search'
+import {Icon} from '@sanity/ui'
+
+// ✗ <Icon symbol={SearchIcon} /> — the prop was renamed to icon in v5
+// ✗ <Icon as={SearchIcon} /> — as changes the rendered element, not the icon
+// ✓ pass the component to icon
+export function Example() {
+  return <Icon icon={SearchIcon} />
+}
