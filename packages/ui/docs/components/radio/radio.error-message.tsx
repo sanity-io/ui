@@ -1,0 +1,42 @@
+import {Box, HStack, Radio, Text, VStack} from '@sanity/ui'
+
+// ✗ <Radio hasError />. Radio has no error state
+// ✓ show a message near the group and link each Radio to it with aria-describedby
+export function Example() {
+  return (
+    <fieldset>
+      <Text as="legend" weight="medium">
+        Delivery
+      </Text>
+      <Box marginTop={3}>
+        <VStack gap={2}>
+          <HStack gap={2}>
+            <Radio
+              id="delivery-standard"
+              name="delivery"
+              value="standard"
+              aria-describedby="delivery-error"
+            />
+            <Text as="label" htmlFor="delivery-standard">
+              Standard
+            </Text>
+          </HStack>
+          <HStack gap={2}>
+            <Radio
+              id="delivery-express"
+              name="delivery"
+              value="express"
+              aria-describedby="delivery-error"
+            />
+            <Text as="label" htmlFor="delivery-express">
+              Express
+            </Text>
+          </HStack>
+          <Text id="delivery-error" size={1} tone="critical">
+            Choose a delivery option.
+          </Text>
+        </VStack>
+      </Box>
+    </fieldset>
+  )
+}

@@ -30,6 +30,11 @@ sections:
             rel: same-as
       - level: must
         statement: Mark an invalid field with `hasError`. It renders no message. Add the error text yourself and link it with `aria-describedby`.
+        example:
+          title: Describe the error in text
+          ref:
+            href: ./text-area.error-message.tsx
+            rel: source
       - refs:
           - to: error-messaging#name-what-failed
             rel: same-as
@@ -44,17 +49,42 @@ sections:
             rel: same-as
       - level: should
         statement: Set `rows` to fit amount of expected text. The default is 5.
+        example:
+          title: Size the field with rows
+          ref:
+            href: ./text-area.rows-to-content.tsx
+            rel: source
       - level: should
         statement: Use `autoResize` when vertical space is limited and/or the length of text entered can greatly vary. Pair it with `maxHeight`, such as `maxHeight="10rem"`. A long entry then scrolls instead of pushing the page down.
+        example:
+          title: Grow with autoResize and maxHeight
+          ref:
+            href: ./text-area.auto-resize.tsx
+            rel: source
       - level: should
         statement: Use `density="loose"` in forms with wide spacing. `regular` is the default. Give every field in one form the same density.
+        example:
+          title: Use loose density across a form
+          ref:
+            href: ./text-area.density-loose.tsx
+            rel: source
       - level: should
         statement: Use placeholders that are fully visible within the bounds of the input.
+        example:
+          title: Keep the placeholder inside the field
+          ref:
+            href: ./text-area.placeholder-visible.tsx
+            rel: source
       - refs:
           - to: forms#error-state-never-disabled
             rel: same-as
       - level: must-not
         statement: Don't use `readOnly` for long text people need to read or copy. A read-only TextArea ignores the pointer and mouse users can't scroll or select its text. Show the text with Text instead.
+        example:
+          title: Show long text with Text
+          ref:
+            href: ./text-area.no-readonly-long-text.tsx
+            rel: source
         alternatives:
           - to: text
   - kind: guidelines
@@ -65,9 +95,19 @@ sections:
         statement: Don't set `rows` to give an `autoResize` field a starting height. The field sizes to its content and starts one line tall. Browsers without CSS `field-sizing` ignore `autoResize` and use `rows`.
       - level: must-not
         statement: Don't set `aria-invalid` on TextArea by hand. TextArea writes `aria-invalid` from `hasError` after your props and overwrites a hand-set value. Use `hasError`.
+        example:
+          title: Set hasError, not aria-invalid
+          ref:
+            href: ./text-area.no-aria-invalid.tsx
+            rel: source
       - level: must-not
         statement: >-
           Don't pass layout or spacing props to TextArea. It takes the native textarea attributes plus `autoResize`, `density`, `hasError` and `maxHeight`. `margin`, `padding`, `flexGrow` and the like are TypeScript errors. TextArea always fills its container's width. Size it and space it from a wrapping Box or Flex.
+        example:
+          title: Space the field from a Box
+          ref:
+            href: ./text-area.no-layout-props.tsx
+            rel: source
   - kind: guidelines
     for: all
     title: Accessibility

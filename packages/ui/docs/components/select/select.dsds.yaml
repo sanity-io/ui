@@ -45,6 +45,11 @@ sections:
       - id: select-options-as-children
         level: must
         statement: Pass the options as children. Select renders a native `select`. Each option is an `option` element, and `optgroup` groups them.
+        example:
+          title: Pass options as native option elements
+          ref:
+            href: ./select.options-as-children.tsx
+            rel: source
         checks:
           - kind: manual
       - refs:
@@ -56,18 +61,43 @@ sections:
             rel: same-as
       - level: should
         statement: Constrain the width from the parent. Select fills its container. Wrap it in a Box or a grid cell to size it.
+        example:
+          title: Size the Select from a wrapping Box
+          ref:
+            href: ./select.width-from-parent.tsx
+            rel: source
       - level: should
         statement: Keep select option labels concise and lead with the word that distinguishes the option. Labels are scanned, not read, and a label longer than the field runs under the picker icon.
+        example:
+          title: Lead with the distinguishing word
+          ref:
+            href: ./select.concise-option-labels.tsx
+            rel: source
         tags: [content]
       - level: should
         statement: Label an `optgroup` with the trait its options share, not with a verb.
+        example:
+          title: Name each optgroup by its shared trait
+          ref:
+            href: ./select.optgroup-names-trait.tsx
+            rel: source
         tags: [content]
       - level: should
         statement: Pre-select a default option when a clear default exists.
+        example:
+          title: Pre-select a clear default
+          ref:
+            href: ./select.default-option.tsx
+            rel: source
       - level: should
         statement: Order select options logically. When in doubt, order alphabetically or numerically.
       - level: should
         statement: Use `density="loose"` in forms with wide spacing. `regular` is the default and sets padding to space 1; `loose` sets it to space 2.
+        example:
+          title: Use loose density across a form
+          ref:
+            href: ./select.loose-density.tsx
+            rel: source
       - refs:
           - to: forms#stack-fields-vertically
             rel: same-as
@@ -78,10 +108,20 @@ sections:
             rel: same-as
       - level: must-not
         statement: Don't add your own dropdown arrow. Select draws the picker icon itself, and the icon ignores pointer events.
+        example:
+          title: Let Select draw its own arrow
+          ref:
+            href: ./select.no-custom-arrow.tsx
+            rel: source
         checks:
           - kind: manual
       - level: must-not
         statement: Don't mix Select and a Popover option list in a related group of filter UI — the group should exclusively use one pattern.
+        example:
+          title: Use one pattern for a filter group
+          ref:
+            href: ./select.filters-one-pattern.tsx
+            rel: source
         checks:
           - kind: manual
   - kind: guidelines
@@ -90,8 +130,18 @@ sections:
     items:
       - level: should
         statement: Use a visible label in form contexts.
+        example:
+          title: Link a visible label
+          ref:
+            href: ./select.visible-label.tsx
+            rel: source
       - level: must-not
         statement: 'Do not pass `fontSize`, `padding`, `radius` or `space`. Select does not accept them. Instead: use `density` for padding; the type size and the radius are fixed.'
+        example:
+          title: Set padding with density
+          ref:
+            href: ./select.density-not-padding.tsx
+            rel: source
         checks:
           - kind: manual
 
@@ -113,6 +163,11 @@ sections:
             role: WCAG 1.4.11 Non-text Contrast (AA)
       - level: should
         statement: '**Error text, not error color alone.** `hasError` sets `aria-invalid="true"` and recolors the border and the text. None of that says what is wrong. Describe the problem in text and link it with `aria-describedby`.'
+        example:
+          title: Describe the error in text
+          ref:
+            href: ./select.error-message.tsx
+            rel: source
         evidence:
           - href: https://www.w3.org/WAI/WCAG22/Understanding/error-identification.html
             role: WCAG 3.3.1 Error Identification (A)
@@ -137,7 +192,7 @@ sections:
           value from `event.currentTarget.value`. Use `defaultValue` to pre-select
           an option and leave the field uncontrolled.
         ref:
-          href: ./select.example-1.tsx
+          href: ./select.controlled-value.tsx
           rel: source
 
 alternatives:

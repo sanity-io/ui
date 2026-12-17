@@ -43,12 +43,22 @@ sections:
     items:
       - level: must
         statement: Give every Switch an accessible name. Link a visible label element to it with id and htmlFor, or use aria-label or aria-labelledby when there is no visible text to link.
+        example:
+          title: Give every Switch a name
+          ref:
+            href: ./switch.accessible-name.tsx
+            rel: source
         refines:
           - to: forms#pair-with-visible-label
       - level: must-not
         statement: Use Switch without an accessible name. A nameless switch is announced as an unlabeled switch.
       - level: must
         statement: The label should describe the on state using present-tense verb phrases. 'Enable feature flags', 'Show archived items'.
+        example:
+          title: Label the on state
+          ref:
+            href: ./switch.on-state-label.tsx
+            rel: source
       - refs:
           - to: forms#pair-checked-with-onchange
             rel: same-as
@@ -60,6 +70,11 @@ sections:
             rel: same-as
       - level: must-not
         statement: Don't pair Switch with a confirm button or action. Toggling a switch should immediately trigger the action.
+        example:
+          title: Commit on toggle, with no Save button
+          ref:
+            href: ./switch.no-save-button.tsx
+            rel: source
       - refs:
           - to: forms#no-mixed-controlled-uncontrolled
             rel: same-as
@@ -110,6 +125,11 @@ sections:
             role: WCAG 4.1.2 Name, Role, Value (A)
       - level: should
         statement: 'With hasError, the Switch sets aria-invalid on the input and shows error styling on the track. Pair it with a visible error message that the input describes.'
+        example:
+          title: Show a visible error message
+          ref:
+            href: ./switch.error-message.tsx
+            rel: source
       - refs:
           - to: forms#aria-label-overrides-name
             rel: same-as
@@ -131,7 +151,7 @@ sections:
       - title: Example — commit on toggle
         description: Use `checked` and `onChange` to control the switch from React state. A Switch commits on `onChange`. The `id` and `htmlFor` pair gives the switch its name. Use `aria-label` instead when the text can't be rendered visibly.
         ref:
-          href: ./switch.example-1.tsx
+          href: ./switch.commit-on-toggle.tsx
           rel: source
 uses:
   - to: visually-hidden

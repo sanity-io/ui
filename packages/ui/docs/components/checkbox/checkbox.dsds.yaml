@@ -37,6 +37,11 @@ sections:
             rel: same-as
       - level: must-not
         statement: Use Checkbox without an accessible name. A nameless checkbox is announced as an unlabeled checkbox.
+        example:
+          title: Give every Checkbox a name
+          ref:
+            href: ./checkbox.accessible-name.tsx
+            rel: source
       - level: must
         statement: In list rows, name each Checkbox with aria-labelledby pointing at the cell that names the row. Use aria-label for a header checkbox such as select all, which has no visible text beside it.
         example:
@@ -55,6 +60,11 @@ sections:
         statement: Use indeterminate for a parent checkbox that controls a group with mixed state.
       - level: should
         statement: Use a fieldset and legend for groups of checkboxes.
+        example:
+          title: Group checkboxes in a fieldset
+          ref:
+            href: ./checkbox.fieldset-group.tsx
+            rel: source
       - refs:
           - to: forms#stack-fields-vertically
             rel: same-as
@@ -63,6 +73,11 @@ sections:
             rel: same-as
       - level: must-not
         statement: "Don't use indeterminate for form options. It represents a mixed group state, not a value. Use it only for a 'select all' parent."
+        example:
+          title: Keep indeterminate for select all
+          ref:
+            href: ./checkbox.indeterminate-not-a-value.tsx
+            rel: source
       - refs:
           - to: forms#no-mixed-controlled-uncontrolled
             rel: same-as
@@ -80,6 +95,11 @@ sections:
             rel: same-as
       - level: must-not
         statement: "Using a checked state that represents a negative action ('Don't subscribe'). Instead: Map checked to the positive action ('Subscribe to the newsletter')."
+        example:
+          title: Map checked to the positive action
+          ref:
+            href: ./checkbox.positive-action.tsx
+            rel: source
   - kind: guidelines
     for: all
     title: Content
@@ -106,6 +126,11 @@ sections:
             role: WCAG 4.1.2 Name, Role, Value (A)
       - level: should
         statement: 'With hasError, the Checkbox sets aria-invalid on the input and shows error styling on the mark. Pair it with a visible error message that the input describes.'
+        example:
+          title: Show a visible error message
+          ref:
+            href: ./checkbox.error-message.tsx
+            rel: source
       - refs:
           - to: forms#aria-label-overrides-name
             rel: same-as
@@ -127,7 +152,7 @@ sections:
       - title: Example — controlled value with a linked label
         description: Use `checked` and `onChange` to control the checkbox from React state. `indeterminate` does not fire `onChange`. Set it imperatively to reflect a mixed group state, and toggle `checked` alongside it from the same handler. The `id` and `htmlFor` pair gives the checkbox its name. Use `aria-label` instead when the text can't be rendered visibly.
         ref:
-          href: ./checkbox.example-1.tsx
+          href: ./checkbox.controlled-value.tsx
           rel: source
 uses:
   - to: visually-hidden

@@ -34,6 +34,11 @@ sections:
     items:
       - level: must
         statement: Give every Radio an accessible name. Link a visible label element to it with id and htmlFor, or use aria-label or aria-labelledby when there is no visible text to link.
+        example:
+          title: Give every Radio a name
+          ref:
+            href: ./radio.accessible-name.tsx
+            rel: source
         refines:
           - to: forms#pair-with-visible-label
       - level: must-not
@@ -45,6 +50,11 @@ sections:
             rel: same-as
       - level: should
         statement: Wrap groups in a fieldset with a legend to provide group-level labeling.
+        example:
+          title: Label the group with a fieldset
+          ref:
+            href: ./radio.fieldset-group.tsx
+            rel: source
       - refs:
           - to: forms#stack-options-vertically
             rel: same-as
@@ -56,6 +66,11 @@ sections:
             rel: same-as
       - level: must-not
         statement: Don't horizontally arrange more than 2 radio options.
+        example:
+          title: Limit horizontal options to two
+          ref:
+            href: ./radio.max-two-horizontal.tsx
+            rel: source
       - refs:
           - to: forms#no-mixed-controlled-uncontrolled
             rel: same-as
@@ -70,6 +85,11 @@ sections:
           - kind: manual
       - level: must-not
         statement: 'Passing hasError to Radio. Radio has no error state. Instead: Show a visible message near the group and link each Radio to it with aria-describedby.'
+        example:
+          title: Show the error near the group
+          ref:
+            href: ./radio.error-message.tsx
+            rel: source
       - refs:
           - to: forms#error-prop-needs-visible-message
             rel: same-as
@@ -86,6 +106,11 @@ sections:
             rel: same-as
       - level: should
         statement: All labels in a group should follow the same grammatical pattern ("Send weekly", "Send daily", "Send hourly" — not "Send weekly", "Daily digest", "Send hourly notifications").
+        example:
+          title: Use one grammatical pattern per group
+          ref:
+            href: ./radio.parallel-labels.tsx
+            rel: source
       - refs:
           - to: content-guidelines#no-trailing-punctuation-on-fragments
             rel: same-as
@@ -121,7 +146,7 @@ sections:
       - title: Example — single handler for a Radio group
         description: Use `checked` and `onChange` to control each radio from React state. Only the newly-selected Radio fires `onChange`. The previously-checked Radio does not fire a "deselect" event, so derive deselection from the next selection in state. Each `id` and `htmlFor` pair gives its option its name.
         ref:
-          href: ./radio.example-1.tsx
+          href: ./radio.controlled-group.tsx
           rel: source
 uses:
   - to: visually-hidden

@@ -28,8 +28,18 @@ sections:
             rel: same-as
       - level: must
         statement: Give every SearchInput an accessible name, with a visible label or `aria-label`.
+        example:
+          title: Name the search field
+          ref:
+            href: ./search-input.accessible-name.tsx
+            rel: source
       - level: should
         statement: Use `loading` while results for the current query are pending. It swaps the search icon for a spinner and sets `aria-busy="true"` on the input. Pass it only while a request is in flight.
+        example:
+          title: Show loading only while pending
+          ref:
+            href: ./search-input.loading-while-pending.tsx
+            rel: source
       - level: should
         statement: Use `density="loose"` when searching requires more visual weight.
   - kind: guidelines
@@ -38,10 +48,25 @@ sections:
     items:
       - level: should
         statement: Handle the clear button through `onChange`. Clearing dispatches a native input event with an empty value, so `onChange` runs with `''`. Don't add a separate reset button for the same action.
+        example:
+          title: Clear through onChange
+          ref:
+            href: ./search-input.no-reset-button.tsx
+            rel: source
       - level: must-not
         statement: Don't set `type` on SearchInput. It always renders `type="search"`, and the prop is removed from its type.
+        example:
+          title: Leave type off SearchInput
+          ref:
+            href: ./search-input.no-type-prop.tsx
+            rel: source
       - level: must-not
         statement: Don't rely on the default placeholder. It is a space, so it exists to keep the clear button's logic working, not to tell the user anything.
+        example:
+          title: Set a descriptive placeholder
+          ref:
+            href: ./search-input.placeholder.tsx
+            rel: source
   - kind: guidelines
     for: all
     title: Accessibility
@@ -63,7 +88,7 @@ sections:
 
           The clear button does not need its own handler. Clearing the field runs `onChange` with an empty value.
         ref:
-          href: ./search-input.example-1.tsx
+          href: ./search-input.labelled-query.tsx
           rel: source
 refs:
   - to: text-input
