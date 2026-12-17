@@ -14,7 +14,7 @@ export default function App() {
           as="aside"
           borderRight={[false, false, false, true]}
           borderBottom={[true, true, true, false]}
-          flexBasis={['100%', '100%', '100%', '260px']}
+          flexBasis={['auto', 'auto', 'auto', '260px']}
           flexShrink={0}
         >
           <Flex paddingY={3} paddingX={4}>
