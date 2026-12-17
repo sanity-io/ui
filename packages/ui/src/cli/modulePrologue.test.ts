@@ -27,4 +27,17 @@ describe('analyzeModulePrologue', () => {
     const content = `// @ts-expect-error preview types\n'use client'\n\nexport default function Layout() {}\n`
     expect(analyzeModulePrologue(content).insertBeforeIndex).toBe(3)
   })
+
+  it('detects use client after a multiline block comment', () => {
+    const content = `/**\n * Root layout\n * And this\n */\n'use client'\n\nexport default function Layout() {}\n`
+    const analysis = analyzeModulePrologue(content)
+    expect(analysis.isClientModule).toBe(true)
+    expect(analysis.insertBeforeIndex).toBe(6)
+  })
+
+  it('detects use client after a multiline comment and a next-line directive', () => {
+    const content = `/**\n * Licensed under MIT\n */\n// @ts-expect-error types\n'use client'\nexport default {}\n`
+    expect(moduleHasUseClient(content)).toBe(true)
+    expect(analyzeModulePrologue(content).insertBeforeIndex).toBe(5)
+  })
 })

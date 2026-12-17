@@ -27,7 +27,53 @@ export function isSkippableFilePrologueComment(line: string): boolean {
     if (NEXT_LINE_COMMENT.test(trimmed)) return false
     return true
   }
-  return /^\/\*[\s\S]*\*\/$/.test(trimmed) || trimmed.startsWith('*')
+  if (/^\/\*[\s\S]*\*\/$/.test(trimmed)) return true
+  if (trimmed.startsWith('/*') && !trimmed.includes('*/')) return true
+  return trimmed.startsWith('*')
+}
+
+type PrologueLineKind = 'empty' | 'fileComment' | 'nextLineDirective' | 'meaningful'
+
+function classifyPrologueLine(
+  line: string,
+  inBlockComment: boolean,
+): {kind: PrologueLineKind; inBlockComment: boolean} {
+  const trimmed = line.trim()
+
+  if (inBlockComment) {
+    return {
+      kind: 'fileComment',
+      inBlockComment: !trimmed.includes('*/'),
+    }
+  }
+
+  if (trimmed === '') {
+    return {kind: 'empty', inBlockComment: false}
+  }
+
+  if (trimmed.startsWith('//')) {
+    if (NEXT_LINE_COMMENT.test(trimmed)) {
+      return {kind: 'nextLineDirective', inBlockComment: false}
+    }
+    return {kind: 'fileComment', inBlockComment: false}
+  }
+
+  if (/^\/\*[\s\S]*\*\/$/.test(trimmed) || trimmed.startsWith('*')) {
+    return {kind: 'fileComment', inBlockComment: false}
+  }
+
+  const blockStart = trimmed.indexOf('/*')
+  if (blockStart !== -1) {
+    const rest = trimmed.slice(blockStart)
+    const closesOnLine = rest.includes('*/')
+    const codeBefore = trimmed.slice(0, blockStart).trim()
+    if (codeBefore === '') {
+      return {kind: 'fileComment', inBlockComment: !closesOnLine}
+    }
+    return {kind: 'meaningful', inBlockComment: !closesOnLine}
+  }
+
+  return {kind: 'meaningful', inBlockComment: false}
 }
 
 function isModuleDirective(line: string): boolean {
@@ -41,20 +87,19 @@ function nextNonemptyLine(lines: string[], start: number): number | null {
   return null
 }
 
-function isPrologueSkippableForClientScan(line: string): boolean {
-  const trimmed = line.trim()
-  return trimmed === '' || isSkippableFilePrologueComment(line) || isNextLineDirectiveComment(line)
-}
-
 function insertBeforeIndex(lines: string[]): number {
+  let inBlockComment = false
   let i = 0
   while (i < lines.length) {
     const line = lines[i] ?? ''
-    if (isModuleDirective(line) || line.trim() === '' || isSkippableFilePrologueComment(line)) {
+    const {kind, inBlockComment: nextInBlock} = classifyPrologueLine(line, inBlockComment)
+    inBlockComment = nextInBlock
+
+    if (kind === 'empty' || kind === 'fileComment' || isModuleDirective(line)) {
       i++
       continue
     }
-    if (isNextLineDirectiveComment(line)) {
+    if (kind === 'nextLineDirective') {
       const next = nextNonemptyLine(lines, i + 1)
       if (next !== null && isModuleDirective(lines[next] ?? '')) {
         i++
@@ -68,8 +113,13 @@ function insertBeforeIndex(lines: string[]): number {
 }
 
 function isClientModuleFromLines(lines: string[]): boolean {
+  let inBlockComment = false
   for (const line of lines) {
-    if (isPrologueSkippableForClientScan(line)) continue
+    const {kind, inBlockComment: nextInBlock} = classifyPrologueLine(line, inBlockComment)
+    inBlockComment = nextInBlock
+
+    if (kind === 'empty' || kind === 'fileComment' || kind === 'nextLineDirective') continue
+
     const trimmed = line.trim()
     if (USE_CLIENT.test(trimmed)) return true
     if (USE_SERVER.test(trimmed)) return false
