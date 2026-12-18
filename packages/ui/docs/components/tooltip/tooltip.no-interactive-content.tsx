@@ -1,0 +1,17 @@
+import {Button, Popover, Text} from '@sanity/ui'
+
+// ✗ <Tooltip content={<Button text="View history" />}> puts a button inside the label.
+// ✓ a Popover holds interactive content. The button sits in Popover.Content.
+export function Example() {
+  return (
+    <Popover>
+      <Popover.Trigger>
+        <Button text="About this document" />
+      </Popover.Trigger>
+      <Popover.Content>
+        <Text size={1}>Last edited by Ada Lovelace.</Text>
+        <Button text="View history" />
+      </Popover.Content>
+    </Popover>
+  )
+}

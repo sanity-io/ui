@@ -9,7 +9,7 @@ import {Checkbox, Flex, Text, VStack} from '@sanity/ui'
 // mixed mark when some but not all rows are selected. Set `checked` false
 // while indeterminate is true, because the mixed mark replaces the tick.
 
-export function SelectableRows({
+export function Example({
   rows,
   selected,
   onToggleRow,

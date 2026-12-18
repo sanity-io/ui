@@ -14,21 +14,34 @@ sections:
     title: When to use
     items:
       - level: should
-        statement: A toolbar or action bar where each button has a tooltip.
+        statement: For rows of icon-only controls that a user scans across.
       - level: should
-        statement: A row of icon-only controls that a user scans across.
+        statement: For any logical group of elements that have tooltips (such as a row of buttons or an action bar).
+        example:
+          title: Wrap the tooltips of one toolbar
+          ref:
+            href: ./tooltip-group.icon-toolbar.tsx
+            rel: source
       - level: should-not
         statement: A single button with one tooltip. TooltipGroup adds no value for a single trigger.
+        example:
+          title: Use a plain Tooltip for one trigger
+          ref:
+            href: ./tooltip-group.single-trigger.tsx
+            rel: source
         alternatives:
           - to: tooltip
       - level: should-not
         statement: Controls spread across the page. The grouped behavior only applies inside the group element.
+        example:
+          title: Keep each group within one row
+          ref:
+            href: ./tooltip-group.spread-controls.tsx
+            rel: source
   - kind: guidelines
     for: all
     framing: how-to-use
     items:
-      - level: should
-        statement: Wrap only tooltips that are logically grouped — a toolbar, an action bar, or a row of icon buttons.
       - level: must-not
         statement: Do not use TooltipGroup for a single trigger. It adds no value and creates unnecessary markup.
   - kind: guidelines
@@ -36,9 +49,7 @@ sections:
     framing: how-to-use
     items:
       - level: must
-        statement: The group wrapper has no ARIA role. Individual Tooltip components still wire aria-describedby on their triggers.
-      - level: should
-        statement: Use TooltipGroup when multiple adjacent triggers each have a Tooltip — a toolbar, action bar, or icon row.
+        statement: Leave the TooltipGroup wrapper without an ARIA role. Tooltip sets aria-describedby on each trigger, so don't wire it by hand.
   - kind: examples
     for: agent
     items:
@@ -50,7 +61,7 @@ sections:
 
           When the mouse leaves the group or focus moves outside it, the group resets.
         ref:
-          href: ./tooltip-group.example-1.tsx
+          href: ./tooltip-group.icon-toolbar.tsx
           rel: source
 
 source:

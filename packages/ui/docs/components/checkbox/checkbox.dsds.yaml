@@ -127,7 +127,7 @@ sections:
       - title: Example — controlled value with a linked label
         description: Use `checked` and `onChange` to control the checkbox from React state. `indeterminate` does not fire `onChange`. Set it imperatively to reflect a mixed group state, and toggle `checked` alongside it from the same handler. The `id` and `htmlFor` pair gives the checkbox its name. Use `aria-label` instead when the text can't be rendered visibly.
         ref:
-          href: ./checkbox.example-1.tsx
+          href: ./checkbox.labeled-newsletter.tsx
           rel: source
 uses:
   - to: visually-hidden

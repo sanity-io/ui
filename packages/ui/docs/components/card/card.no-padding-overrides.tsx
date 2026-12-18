@@ -1,7 +1,7 @@
 import {Box, Card, Heading, Text} from '@sanity/ui'
 
 // ✗ an inner Box re-spaces the Card
-export function InnerBox() {
+export function InnerBoxExample() {
   return (
     <Card>
       <Box paddingTop={2}>
@@ -12,7 +12,7 @@ export function InnerBox() {
 }
 
 // ✗ padding is not a Card prop
-export function PaddingProp() {
+export function PaddingPropExample() {
   return (
     // @ts-expect-error padding is not a Card prop
     <Card padding={4}>

@@ -205,3 +205,16 @@ sections:
       - level: should
         statement: >-
           **The element comes before the copy:** If a string needs helper text to make sense, the element is the problem. Fix the element first.
+  - kind: section
+    for: all
+    freeform:
+      - title: Labels and actions
+        body: |-
+          Word limits for labels, by element. `label-length-by-element` points here.
+
+          | Element | Limit |
+          | :---- | :---- |
+          | Menu.Button | 1 to 3 words |
+          | Eyebrow | 1 to 3 words |
+          | Tab | 1 to 3 words |
+          | Form field label | 1 to 3 words. Go longer only when a shorter label would be ambiguous. |

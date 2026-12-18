@@ -3,7 +3,7 @@ import {Button, Menu} from '@sanity/ui'
 // A Menu.Submenu groups related actions behind one item. Its Menu.Trigger holds the
 // item label, and its nested Menu.Content has its own name. The submenu renders its own
 // chevron, so the trigger's Menu.Button has none.
-export function AddMenu({
+export function Example({
   onAddImage,
   onAddDocument,
   onAddText,

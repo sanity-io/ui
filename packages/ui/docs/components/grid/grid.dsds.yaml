@@ -26,7 +26,7 @@ sections:
           - to: v-stack
           - to: h-stack
       - level: should-not
-        statement: When you need wrapping rows of variable-width items. Use Flex with flexWrap='wrap' instead.
+        statement: When you need wrapping rows of variable-width items. Use Flex with `flexWrap='wrap'` instead.
         alternatives:
           - to: flex
       - level: should-not
@@ -42,18 +42,22 @@ sections:
             rel: same-as
       - id: grid-columns-fluid-units
         level: should
-        statement: 'Use gridTemplateColumns with repeat() and fr units, minmax(), auto, or responsive arrays to build layouts that adapt gracefully — avoid bare pixel values.'
+        statement: 'Use `gridTemplateColumns` with `repeat()` and `fr` units, `minmax()`, `auto`, or responsive arrays to build layouts that adapt gracefully. Avoid bare pixel values.'
         example:
-          title: How to satisfy this
-          description: "Review the JSX source and confirm gridTemplateColumns values use expressions like 'repeat(3, 1fr)', 'minmax(200px, 1fr)', or 'auto 1fr'. Pass an array to gridTemplateColumns for responsive breakpoints (for example, ['1fr', 'repeat(2, 1fr)', 'repeat(3, 1fr)']) and verify the rendered grid adapts at each breakpoint."
+          title: Use repeat and fr for columns
+          ref:
+            href: ./grid.fluid-columns.tsx
+            rel: source
         checks:
           - kind: manual
       - id: gap-used-not-child-margin
         level: should
-        statement: Use gap, columnGap, or rowGap on the Grid component to control the gap between grid cells, not padding or margin on child elements.
+        statement: Use `gap`, `columnGap`, or `rowGap` on the Grid component to control the gap between grid cells instead of `padding` or `margin` on child elements.
         example:
-          title: How to satisfy this
-          description: Inspect the JSX source and confirm child elements inside Grid have no margin or padding props intended to create inter-cell spacing. In browser DevTools, inspect the computed styles of grid children and verify there is no margin contributing to the gap between cells.
+          title: Space cells with gap, not child margin
+          ref:
+            href: ./grid.gap-not-child-margin.tsx
+            rel: source
         checks:
           - kind: manual
       - tags: [content]
@@ -66,10 +70,12 @@ sections:
             rel: same-as
       - id: grid-no-hardcoded-px
         level: must-not
-        statement: Don't hardcode pixel values in gridTemplateColumns when a fluid unit like fr, minmax(), or auto would serve the same purpose more resiliently.
+        statement: Don't hardcode pixel values in `gridTemplateColumns` when a fluid unit like `fr`, `minmax()`, or `auto` would serve the same purpose more resiliently.
         example:
-          title: How to satisfy this
-          description: "Review the JSX source and confirm gridTemplateColumns does not contain values like '200px 200px' or '33% 33% 33%' where 'repeat(3, 1fr)' or 'repeat(3, minmax(0, 1fr))' would work. If a minimum width is needed, verify it is expressed as the lower bound of minmax() (for example, 'minmax(160px, 1fr)') rather than as a fixed column width."
+          title: Avoid hardcoded pixel columns
+          ref:
+            href: ./grid.no-hardcoded-px.tsx
+            rel: source
         checks:
           - kind: manual
   - kind: guidelines
@@ -83,7 +89,7 @@ sections:
           - to: semantics#landmark-requirements
             rel: same-as
       - refs:
-          - to: semantics#list-semantics
+          - to: accessibility-guidelines#as-list-needs-li-children
             rel: same-as
       - refs:
           - to: responsive#responsive-array-null-css
@@ -101,12 +107,12 @@ sections:
       - title: Responsive array breakpoints
         description: Set `gridTemplateColumns` and `gap` per breakpoint. The array rules are in the Responsive pattern (`responsive`).
         ref:
-          href: ./grid.example-1.tsx
+          href: ./grid.responsive-columns.tsx
           rel: source
       - title: gridTemplateColumns templates
-        description: Grid uses CSS string syntax for columns — there is no numeric columns prop.
+        description: Grid uses CSS string syntax for columns. There is no numeric columns prop.
         ref:
-          href: ./grid.example-2.tsx
+          href: ./grid.column-count-presets.tsx
           rel: source
 
 alternatives:

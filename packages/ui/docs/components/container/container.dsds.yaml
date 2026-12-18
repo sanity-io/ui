@@ -39,18 +39,22 @@ sections:
             rel: same-as
       - id: content-size-prop-used
         level: should
-        statement: Use size to choose a max-width from the design scale instead of setting maxWidth manually — the rendered Container's max-width should come from the size prop, not from an inline style or utility class with a hardcoded max-width value.
+        statement: Use size to choose a max-width from the design scale instead of setting `maxWidth` manually. The rendered Container's max-width should come from the size prop, not from an inline style or utility class with a hardcoded max-width value.
         example:
-          title: How to satisfy this
-          description: Pass a size value (0–5) to the Container and confirm the rendered element carries no inline max-width style. Inspect the computed styles in browser DevTools and verify max-width resolves to a design-scale token rather than a literal pixel value set by the author.
+          title: Set the max-width with size
+          ref:
+            href: ./container.size-prop.tsx
+            rel: source
         checks:
           - kind: manual
       - id: semantic-element-for-primary-region
         level: should
-        statement: Render Container as a semantic element via as when it represents the page's primary content region — typically as='main' or as='article' — so the rendered HTML element is <main> or <article>, not a generic <div>.
+        statement: Render Container as a semantic element via as when it represents the page's primary content region — typically `as='main'` or `as='article'`.
         example:
-          title: How to satisfy this
-          description: Inspect the rendered DOM and confirm the element tag is 'main' or 'article' when the Container holds the page's primary content. Use browser DevTools or the Accessibility tree to verify the element exposes a landmark role (main or article) to assistive technology.
+          title: Render the primary region as main
+          ref:
+            href: ./container.semantic-element.tsx
+            rel: source
         checks:
           - kind: manual
       - tags: [content]
@@ -59,10 +63,12 @@ sections:
             rel: same-as
       - id: no-nested-containers
         level: must-not
-        statement: Don't nest Container components — the outer one already constrains the width, so no Container should render as a direct or indirect descendant of another Container in the same page subtree.
+        statement: Don't nest Container components — the outer one already constrains the width.
         example:
-          title: How to satisfy this
-          description: Inspect the component tree in React DevTools and confirm no Container node appears inside another Container node. Review the JSX source for the page or layout and confirm Container is not used inside another Container's children.
+          title: Use one Container for the page width
+          ref:
+            href: ./container.no-nested.tsx
+            rel: source
         checks:
           - kind: manual
   - kind: guidelines
@@ -71,9 +77,9 @@ sections:
     items:
       - id: container-inside-scroll-box
         level: must
-        statement: Do not use `Container` to handle scrolling. Wrap it in a `Box` or `Flex` that manages scroll overflow. inside the scroll `Box`. `Container` only constrains max-width. A parent `Box` should handle `flexGrow` and `overflowY`.
+        statement: Do not use `Container` to handle scrolling. Wrap it in a `Box` or `Flex` that manages scroll overflow inside the scroll `Box`. `Container` only constrains max-width.
       - level: must
-        statement: 'Size Container with size — exactly one of 0 | 1 | 2 | 3 | 4 | 5. Do not size it with width: width takes a raw CSS string, so width={4} means 4px, not a scale step. When you reach for width={n} on Container, you want size={n}.'
+        statement: 'Size Container with size — exactly one of 0 | 1 | 2 | 3 | 4 | 5. Do not size it with width: width takes a raw CSS string, so width={4} would be an invalid value, not a scale step.'
       - level: must-not
         statement: 'Using Box with a manual maxWidth style to constrain content. Instead: Use Container with size from the design scale.'
 
