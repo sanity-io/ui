@@ -1,7 +1,7 @@
 import {Flex} from '@sanity/ui'
 
-// Stacked layout at narrow widths: a fixed outer height clips content.
-// (Viewport-locked app shells that scroll inside main use height="100dvh" on the root — see layout guidelines.)
+// Vertical layout at narrow widths: a fixed outer height clips content.
+// (App shells sized to the viewport that scroll inside main use height="100dvh" on the root — see layout guidelines.)
 
 // ✗ Outer height clips when regions stack and grow
 export function Wrong() {
