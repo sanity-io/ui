@@ -1,5 +1,12 @@
 # @sanity/ui
 
+## 5.0.0-alpha.36
+
+### Patch Changes
+
+- c9c57af: update icon types in badge, button, tabs, and toast
+- 2febccb: Updates to component docs for container, grid, hstack, menu family, popover, tooltip, tooltip-group, and vstack
+
 ## 5.0.0-alpha.35
 
 ### Patch Changes
