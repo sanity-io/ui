@@ -31,7 +31,7 @@ sections:
       - id: outer-shell-height-internal-scroll
         level: must
         statement: >-
-          When the shell is viewport-locked and only a region inside `main` scrolls, use `height="100dvh"` on the outermost `Flex`, a column `Flex as="main"` with `overflow="hidden"`, and a child `Box` with `flexGrow={1}` and `overflowY="auto"`. `minHeight="100dvh"` on the root lets the shell grow and inner scroll often fails. See layout guidelines and the example project walkthrough.
+          When the shell is sized to the viewport and only a region inside `main` scrolls, use `height="100dvh"` on the outermost `Flex`, a `Flex as="main"` column with `overflow="hidden"`, and a child `Box` with `flexGrow={1}` and `overflowY="auto"`. `minHeight="100dvh"` on the root lets the shell grow and inner scroll often fails. See layout guidelines and the example project walkthrough.
         refs:
           - to: layouts
             rel: relates-to
