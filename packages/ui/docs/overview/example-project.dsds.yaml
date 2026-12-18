@@ -61,9 +61,6 @@ sections:
       - level: must
         statement: >-
           Use the prop the component provides, even when it is coarser than the control you had in mind. Card's spacing is `density` (`compact`, `regular` or `loose`). Card has no `padding`, `gap` or `radius` prop.
-      - level: should-not
-        statement: >-
-          Don't wrap a component in a Box only to add spacing the component withholds. That wrapper is an override one level out.
   # ------------------------------------------------------------------- Setup
   - kind: steps
     for: all
@@ -154,7 +151,7 @@ sections:
           Pass each prop the value type it takes. A wrong type is a TypeScript error.
       - level: must
         statement: >-
-          Pass scale props as an integer step, never a string or a pixel value: `padding`, `margin`, `gap`, `radius`, `top`, `right`, `bottom`, `left` and `inset`, `shadow`, and `size` on Text, Heading, Code and Eyebrow. Write `<Box padding={2}>`. Position props also accept `"auto"`, and `radius` accepts `"full"`. For a length outside the scale, such as `50%`, use `style`. The step values are in the spacing, elevation and typography guidelines.
+          Pass scale props as an integer step, never a string or a pixel value. This applies to `padding`, `margin`, `gap`, `radius`, `top`, `right`, `bottom`, `left` and `inset`, `shadow`, and `size` on Text, Heading, Code and Eyebrow. For example, `<Box padding={2}>`. Position props also accept `"auto"`, and `radius` accepts `"full"`. For a length outside the scale, such as `50%`, use `style`. The step values are in the spacing, elevation and typography guidelines.
         refs:
           - to: spacing-guidelines
             rel: relates-to
@@ -165,7 +162,7 @@ sections:
       - id: sizing-is-a-css-string
         level: must
         statement: >-
-          Pass sizing props as CSS strings, including zero: `width`, `height`, `minWidth`, `maxWidth`, `minHeight`, `maxHeight`, `flexBasis` and `gridTemplateColumns`. Pass `flexGrow` and `flexShrink` as numbers, never booleans. Write `<Flex flexGrow={1} minHeight="0">`.
+          Pass sizing props as CSS strings, including zero. This applies to `width`, `height`, `minWidth`, `maxWidth`, `minHeight`, `maxHeight`, `flexBasis` and `gridTemplateColumns`. Pass `flexGrow` and `flexShrink` as numbers, never booleans. For example, `<Flex flexGrow={1} minHeight="0">`.
       - id: shell-height-for-internal-scroll
         level: must
         statement: >-
@@ -177,7 +174,7 @@ sections:
             rel: relates-to
       - level: must
         statement: >-
-          Pass `tone` as a token key, never a CSS color: `<Badge tone="critical">`.
+          Pass `tone` as a token key, never a CSS color. For example, `<Badge tone="critical">`.
         refines:
           - to: color-guidelines#tone-over-custom-property
         refs:
@@ -185,13 +182,13 @@ sections:
             rel: relates-to
       - level: must
         statement: >-
-          Pass responsive props as a breakpoint array with one value per breakpoint, narrow to wide — for example `flexDirection={['column', 'column', 'column', 'row']}`, `flexBasis={['100%', '100%', '100%', '260px']}`, and `display={['flex', 'none']}`. The breakpoint table and array rules are in **Responsive arrays** in the [responsive](dsds:responsive) pattern.
+          Pass responsive props as a breakpoint array with one value per breakpoint, narrow to wide. For example, `flexDirection={['column', 'column', 'column', 'row']}`, `flexBasis={['100%', '100%', '100%', '260px']}`, and `display={['flex', 'none']}`. The breakpoint table and array rules are in **Responsive arrays** in the [responsive](dsds:responsive) pattern.
         refs:
           - to: responsive#responsive-array-shape
             rel: same-as
       - level: must
         statement: >-
-          Use CSS property names for layout: `flexDirection`, `alignItems`, `justifyContent` and `flexWrap` on `Flex`, and `gridTemplateColumns` on `Grid`. Don't use `direction`, `align`, `justify`, `wrap` or `columns`, and don't pass the flex props to `Box`.
+          Use CSS property names for layout props. For example, `flexDirection`, `alignItems`, `justifyContent` and `flexWrap` on `Flex`, and `gridTemplateColumns` on `Grid`. Common shorthands such as `direction`, `align`, `justify`, `wrap` or `columns` are invalid. Flex props are not accepted by `Box`.
       - id: no-layout-props-actions
         level: must
         statement: >-
