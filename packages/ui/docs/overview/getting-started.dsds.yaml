@@ -144,7 +144,7 @@ sections:
           npx @sanity/ui@alpha init
           ```
 
-          It detects your framework and package manager, checks your React and Node versions, then installs the package along with `@sanity/icons`, adds the polyfills and stylesheet imports to your entry file, reconciles `tsconfig.json`, and writes a `sanity-ui.json`. Before changing anything, it prints a plan and asks.
+          It detects your framework and package manager, checks your React and Node versions, then installs the package along with `@sanity/icons`, adds the polyfills and stylesheet imports to your entry file, reconciles `tsconfig.json`, and writes a `sanity-ui.json`. Before changing anything, it prints a plan and asks for confirmation before proceeding.
 
           `init` requires that `@sanity/ui` is not already a dependency. If it is — including a pre-v5 install or v5 under a package alias — `init` exits with code 1. Use **Manual** instead.
 
