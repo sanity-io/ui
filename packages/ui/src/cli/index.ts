@@ -2,6 +2,7 @@ import {resolve} from 'node:path'
 import process from 'node:process'
 import {parseArgs} from 'node:util'
 
+import {runCssBuild} from './css-build.js'
 import {runDoctor} from './doctor.js'
 import {runInit} from './init.js'
 import {color, fail, info} from './log.js'
@@ -15,13 +16,20 @@ ${color.bold('Usage')}
 ${color.bold('Commands')}
   init      Scaffold a correct Sanity UI install (deps, stylesheet, tsconfig)
   doctor    Check an existing setup and report fixes
+  css       Build scoped CSS from the published stylesheet (see: css build)
 
 ${color.bold('Options')}
-  --dry        Print the plan and exit without changing anything (init)
+  --dry        Print the plan and exit without changing anything (init, css build)
   --yes, -y    Accept every prompt with its default (non-interactive)
   --cwd <dir>  Run against another directory (default: current directory)
   --version    Print the CLI version
   --help, -h   Show this help
+
+${color.bold('css build')}
+  --scope <selector>   Wrapper selector (e.g. "#sanity-embed")
+  --out <path>         Output CSS file (default: sanity-ui.built.css)
+  --input <path>       Input CSS (default: this package's dist/styles.css)
+  --theme <path>       Extra CSS appended before scoping (token overrides)
 `
 
 /**
@@ -39,6 +47,10 @@ export async function main(argv: string[]): Promise<number> {
       cwd: {type: 'string'},
       version: {type: 'boolean', default: false},
       help: {type: 'boolean', short: 'h', default: false},
+      scope: {type: 'string'},
+      out: {type: 'string'},
+      input: {type: 'string'},
+      theme: {type: 'string'},
     },
   })
 
@@ -69,6 +81,22 @@ export async function main(argv: string[]): Promise<number> {
       return runInit(options)
     case 'doctor':
       return runDoctor(options)
+    case 'css': {
+      const subcommand = positionals[1]
+      if (subcommand !== 'build') {
+        fail(subcommand ? `Unknown css command: ${subcommand}` : 'Missing css subcommand')
+        info('Usage: npx @sanity/ui css build --scope "<selector>" --out <path>')
+        return 1
+      }
+      return runCssBuild({
+        cwd: options.cwd,
+        dry: options.dry,
+        scope: values.scope,
+        out: values.out,
+        input: values.input,
+        theme: values.theme,
+      })
+    }
     default:
       fail(`Unknown command: ${command}`)
       info(HELP)

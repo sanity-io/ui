@@ -1,0 +1,24 @@
+/* Deliberately hostile host styles — should not affect #sanity-embed when scoped CSS works. */
+body {
+  font-family: 'Comic Sans MS', cursive;
+  background: #2a0033;
+  color: #ff66ff;
+  margin: 0;
+  padding: 2rem;
+}
+
+.host-chrome h1 {
+  font-size: 2.5rem;
+  text-decoration: underline wavy;
+}
+
+.host-chrome button {
+  all: unset;
+  display: inline-block;
+  padding: 1rem 2rem;
+  background: lime;
+  color: black;
+  border: 4px dashed red;
+  font-size: 1.25rem;
+  cursor: pointer;
+}

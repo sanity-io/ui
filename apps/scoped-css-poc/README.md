@@ -1,0 +1,37 @@
+# Scoped Sanity UI CSS (POC)
+
+Demonstrates embedding Sanity UI under a **scoped wrapper** without importing global `@sanity/ui/styles.css` in the host.
+
+## What to look for
+
+- **Above** `#sanity-embed`: Comic Sans, purple background, lime “Host button” (from `src/host.css`).
+- **Inside** `#sanity-embed`: normal Sanity UI typography, Card, and Button.
+
+## Commands
+
+From the monorepo root:
+
+```sh
+pnpm --filter @sanity/ui build
+pnpm --filter scoped-css-poc build:css
+pnpm --filter scoped-css-poc dev
+```
+
+`predev` / `prebuild` run `build:css` automatically.
+
+## How CSS is produced
+
+```sh
+node ../../packages/ui/bin/sanity-ui.js css build \
+  --scope "#sanity-embed" \
+  --out src/sanity-ui.built.css
+```
+
+That reads `@sanity/ui`’s prebuilt `dist/styles.css`, runs the scope PostCSS pass, and writes `src/sanity-ui.built.css` (gitignored).
+
+Config mirror: [`sanity-ui.json`](./sanity-ui.json) (`css.scope`, `css.out`).
+
+## Limitations (POC)
+
+- Portaled UI (`portal={true}` on Tooltip/Popover/Menu) renders on `document.body` and may **not** receive scoped custom properties.
+- Re-run `build:css` after every `@sanity/ui` upgrade (class hashes are versioned).

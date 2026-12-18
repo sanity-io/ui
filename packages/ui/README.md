@@ -97,6 +97,16 @@ npx @sanity/ui@alpha doctor
 
 It checks that the package and `@sanity/icons` are installed, the stylesheet resolves and is imported, `tsconfig.json` has the options the components need, and your React and Node versions are supported.
 
+### Scoped CSS (preview)
+
+Embed Sanity UI under a host wrapper without global `styles.css` on the document. Build a scoped stylesheet from the precompiled bundle:
+
+```sh
+npx @sanity/ui@alpha css build --scope "#sanity-embed" --out src/sanity-ui.built.css
+```
+
+Import the output in your entry file, and render React inside an element that matches `--scope`. See the monorepo demo `apps/scoped-css-poc`.
+
 ## For apps using Sanity UI v3
 
 ### Install
