@@ -70,15 +70,12 @@ sections:
             href: ../../evals/cases.yaml
             role: classifier
         tags: [content]
-        $extensions:
-          io.jev:
-            type: boolean
       - level: must
         statement: Dialog body text must present the full details of what will happen — for example, listing every item being deleted and whether the data is recoverable.
         tags: [content]
       - tags: [content]
         refs:
-          - to: shared-foundations#destructive-critical-tone
+          - to: color-guidelines#destructive-critical-tone
             rel: same-as
       - level: should
         statement: >-
@@ -146,9 +143,6 @@ sections:
             role: classifier
         refines:
           - to: content-guidelines#name-the-action
-        $extensions:
-          io.jev:
-            type: boolean
   - kind: definitions
     for: all
     title: Anatomy

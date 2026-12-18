@@ -19,84 +19,93 @@ sections:
         statement: Labeling categories, tags, or types inline within a list or table.
       - level: should
         statement: Showing counts or numeric indicators.
-      - level: should-not
-        statement: For actions — use Button instead.
+      - level: must-not
+        statement: Triggering actions. Use Button instead.
         alternatives:
           - to: button
-      - level: should-not
-        statement: For long text. Badges are for scanning, not reading.
-  - kind: guidelines
-    for: agent
-    framing: when-to-use
-    title: When to use
-    items:
-      - level: should-not
-        statement: Don't use Badge for inline status prose. Use Text with a tone instead.
-        alternatives:
-          - to: text
   - kind: guidelines
     for: all
     framing: how-to-use
     items:
       - level: must
-        statement: 'A toned Badge''s `text` leads with the state, such as "Error" or "Warning: expires soon", or the Badge carries an `iconStart` that reinforces it. Text that describes the item instead, such as "Failed" or "Timed out", needs the icon.'
+        statement: 'A Badge that represents an important state (such as success, error, or warning) must use the relevant `tone` and include an icon in `iconStart` for visual refinforcement.'
         refines:
-          - to: shared-foundations#tone-paired-with-second-channel
+          - to: accessibility-guidelines#second-channel-required
+        example:
+          title: Lead the text with the state
+          ref:
+            href: ./badge.leads-with-state.tsx
+            rel: source
       - level: should
-        statement: Use `text` as the primary way to add a Badge label. `children` should only be used in rares cases where internal text needs specific styling.
+        statement: Use `text` as the primary way to add a Badge label. Don't use `children` for text unless custom typographic styling is required.
+        example:
+          title: Set the label with the text prop
+          ref:
+            href: ./badge.text-not-children.tsx
+            rel: source
       - refs:
           - to: content-guidelines#label-length-by-element
             rel: same-as
-      - level: should
-        statement: Use tone='neutral' for plain metadata and a semantic tone (positive, suggest, caution, critical) for status.
-        refines:
-          - to: shared-foundations#tone-signals-state
       - id: badge-density-matches-context
         level: should
         statement: Use `density` to match the layout around the Badge. Set `compact` in a high-density list or table row, or beside size 0 text. Leave it at the default `regular` elsewhere.
-      - level: should
-        statement: Use the iconStart prop for a leading icon. Don't nest an Icon as a child — iconStart sizes and aligns it against the badge's own padding automatically.
-      - level: should-not
-        statement: Don't place more than 3 badges in a single row. Group related statuses or use a table for dense data.
+        example:
+          title: Match compact density to size 0 text
+          ref:
+            href: ./badge.density-matches-text-size.tsx
+            rel: source
       - level: must-not
-        statement: Don't use Badge for actions. Use Button instead.
-        alternatives:
-          - to: button
+        statement: Don't nest an Icon as a child of Badge. Use the `iconStart` prop for adding an icon.
+        example:
+          title: Pass a leading icon to iconStart
+          ref:
+            href: ./badge.icon-start.tsx
+            rel: source
       - id: badge-no-emojis
         level: must-not
-        statement: Never put an emoji in a Badge's `text` or `children`. The emoji rule and its reasons are in content guidelines. If the badge needs a symbol, use `iconStart` instead.
+        statement: Never put an emoji in a Badge's `text` or `children`. If the badge needs a symbol, use `iconStart` instead.
         checks:
           - kind: discriminative
             href: ../../evals/cases.yaml
             role: classifier
         refines:
           - to: content-guidelines#no-emojis
-        $extensions:
-          io.jev:
-            type: boolean
+        example:
+          title: Use iconStart instead of an emoji
+          ref:
+            href: ./badge.no-emoji-use-icon.tsx
+            rel: source
   - kind: guidelines
     for: agent
     framing: how-to-use
     items:
       - level: must
-        statement: Size a Badge with `density`, which takes `compact` or `regular` and defaults to `regular`. Badge has no `size`, `padding` or `fontSize` prop, so don't add one or override its spacing with `style`.
-      - level: should
-        statement: '`density` sets the label size together with the padding. It resizes the `text` prop only: `compact` uses size 0 text and `regular` uses size 1. Text you put in `children` keeps its own size, so set density with `text`.'
-      - level: should-not
-        statement: Don't use `children` to add text to Badge unless it is critical to add custom styling. Use the `text` prop instead.
-      - level: must-not
-        statement: Never place an icon within Badge within `children`. `iconStart` is used for adding icons.
+        statement: "Size a Badge with `density`: `compact` or `regular`, which is the default. Don't add a `size`, `padding` or `fontSize` prop, or override its spacing with `style`."
+        example:
+          title: Set the size with density, not style
+          ref:
+            href: ./badge.density-not-style.tsx
+            rel: source
       - level: must-not
         statement: 'Using Badge as a clickable element without keyboard handling. Instead: Use Button for any interactive control.'
+        example:
+          title: Use Button for an action
+          ref:
+            href: ./badge.not-for-actions.tsx
+            rel: source
   - kind: guidelines
     for: all
     title: Accessibility
     tags: [accessibility]
     items:
-      - level: should
-        statement: '**Badge is not an icon-plus-count control.** When Badge shows a bare count next to another icon (a comment icon with a "3" badge), the icon still needs its own alternative — Badge''s visible number does not substitute for it. See the Accessibility foundation''s icon-and-value rule.'
-      - level: should
-        statement: '**Not a substitute for `aria-selected` or `aria-current`.** Badge conveys status inline; it does not set any ARIA state on a parent row. If the badge marks the current or selected item in a list, add `aria-current` or `aria-selected` on the row itself.'
+      - refs:
+          - to: accessibility-guidelines#icon-number-names-count
+            rel: same-as
+        example:
+          title: Give the icon its own label beside a count
+          ref:
+            href: ./badge.count-with-icon.tsx
+            rel: source
 alternatives:
   - to: button
   - to: text
@@ -111,18 +120,18 @@ traits:
   - traitType: variant
     kind: enum
     id: tone
-    description: Semantic color of the badge. The `text` label and a component passed to `iconStart` take the same tone.
+    description: Semantic tone of the badge. The `text` label and a component passed to `iconStart` take the same tone. Use `neutral` for plain metadata, and a semantic tone (`positive`, `suggest`, `caution`, `critical`) for status.
     values:
       - id: neutral
-        description: Gray. Default. No semantic meaning.
+        description: Default. No semantic meaning.
       - id: positive
-        description: Green. Success, published, healthy.
+        description: Success, published, healthy.
       - id: suggest
-        description: Purple. Educational moments, promotions, soft nudges.
+        description: Educational moments, promotions, soft nudges.
       - id: caution
-        description: Yellow/amber. Needs attention, in review.
+        description: Needs attention, in review.
       - id: critical
-        description: Red. Error, failed, rejected, deprecated.
+        description: Error, failed, rejected, deprecated.
   - traitType: variant
     kind: enum
     id: density

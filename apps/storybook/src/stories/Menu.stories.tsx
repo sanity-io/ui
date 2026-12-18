@@ -34,6 +34,7 @@ export const Default: Story = {
           {Array.from({length: 5}, (_value, i) => (
             <Menu.Button key={i} text={`Menu Item ${i + 1}`} />
           ))}
+          <Menu.Button text="Critical Menu Item" tone="critical" />
         </Menu.Content>
       </Menu>
     )

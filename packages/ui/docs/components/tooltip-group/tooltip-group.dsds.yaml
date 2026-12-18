@@ -22,7 +22,7 @@ sections:
         alternatives:
           - to: tooltip
       - level: should-not
-        statement: Controls spread across the page. The grouped behaviour only applies inside the group element.
+        statement: Controls spread across the page. The grouped behavior only applies inside the group element.
   - kind: guidelines
     for: all
     framing: how-to-use
@@ -49,18 +49,10 @@ sections:
           Once one tooltip in the group is visible, the rest show at once.
 
           When the mouse leaves the group or focus moves outside it, the group resets.
-
-          Once one tooltip in the group is visible, the rest show at once.
-
-          When the mouse leaves the group or focus moves outside it, the group resets.
         ref:
           href: ./tooltip-group.example-1.tsx
           rel: source
 
-refs:
-  - to: tooltip
-    rel: relates-to
-    note: The floating label that TooltipGroup coordinates
 source:
   - platform: react
     href: packages/ui/src/components/tooltip-group/TooltipGroup.tsx

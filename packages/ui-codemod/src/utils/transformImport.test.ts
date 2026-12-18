@@ -221,3 +221,16 @@ defineInlineTest(
   `,
   'updates import path for with type keyword outside',
 )
+
+defineInlineTest(
+  transform,
+  {fromPackage: '@legacy/ui'},
+  `
+  import type {BoxProps, CardProps} from '@legacy/ui'
+  `,
+  `
+import type { CardProps } from '@legacy/ui';
+  import type { BoxProps } from "@sanity/ui";
+  `,
+  'keeps import type when it moves some specifiers of a type-only import',
+)

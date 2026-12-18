@@ -35,7 +35,7 @@ sections:
     framing: how-to-use
     items:
       - refs:
-          - to: getting-started#sizing-is-a-css-string
+          - to: example-project#sizing-is-a-css-string
             rel: same-as
       - id: content-size-prop-used
         level: should
@@ -69,6 +69,9 @@ sections:
     for: agent
     framing: how-to-use
     items:
+      - id: container-inside-scroll-box
+        level: must
+        statement: Do not use `Container` to handle scrolling. Wrap it in a `Box` or `Flex` that manages scroll overflow. inside the scroll `Box`. `Container` only constrains max-width. A parent `Box` should handle `flexGrow` and `overflowY`.
       - level: must
         statement: 'Size Container with size — exactly one of 0 | 1 | 2 | 3 | 4 | 5. Do not size it with width: width takes a raw CSS string, so width={4} means 4px, not a scale step. When you reach for width={n} on Container, you want size={n}.'
       - level: must-not
@@ -82,10 +85,11 @@ sections:
       - refs:
           - to: semantics#landmark-requirements
             rel: same-as
-      - level: should
-        statement: '**Layout only.** Container provides width constraint and centering. It does not add keyboard handling, focus management, or ARIA state. If you render Container as a semantic element via `as`, you own the behavior that element requires.'
       - refs:
-          - to: shared-foundations#layout-primitive-as-not-behavioral
+          - to: accessibility-guidelines#layout-primitive-no-behavior
+            rel: same-as
+      - refs:
+          - to: accessibility-guidelines#layout-primitive-as-not-behavioral
             rel: same-as
 alternatives:
   - to: box

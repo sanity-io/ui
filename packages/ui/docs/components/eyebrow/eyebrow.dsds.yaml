@@ -17,76 +17,68 @@ sections:
         statement: "A short category name or content type placed directly above a Heading (for example, 'Case study', 'New feature', 'Guide')."
       - level: should
         statement: Context for a group of titles in a list, so readers can tell what each title leads to.
-      - level: should-not
-        statement: To label a TextInput, Select or other input. Use a label element linked with htmlFor instead.
-      - level: should-not
-        statement: For body copy, descriptions, metadata, or long strings. Use Text instead.
-        alternatives:
-          - to: text
-      - level: should-not
-        statement: As a heading element, or to title a group of navigation links. Use Heading instead.
-        alternatives:
-          - to: heading
       - id: status-state-published-draft-beta
         level: should-not
         statement: For a status or state (Published, Draft, Beta). Use Badge instead — Eyebrow carries no state semantics.
         alternatives:
           - to: badge
+      - level: must-not
+        statement: To label a TextInput, Select or other input. Use a label element linked with htmlFor instead.
+      - level: must-not
+        statement: For body copy, descriptions, metadata, or long strings. Use Text instead.
+        alternatives:
+          - to: text
+      - level: must-not
+        statement: As a heading element, or to title a group of navigation links. Use Heading instead.
+        alternatives:
+          - to: heading
   - kind: guidelines
     for: all
     framing: how-to-use
     items:
       - id: eyebrow-no-manual-uppercase
         level: must
-        statement: Pass eyebrow text as written, with no text-transform override and no all-caps string literal — the component applies the uppercase treatment and letter-spacing itself.
+        statement: Pass eyebrow text as written, with no text-transform override and no all-caps string literal.
         example:
-          title: How to satisfy this
-          description: Read the source string and confirm it is not typed in all caps. Confirm no style or className sets text-transform on the Eyebrow.
+          title: Pass Eyebrow text as written, not in capitals
+          ref:
+            href: ./eyebrow.no-manual-uppercase.tsx
+            rel: source
         checks:
           - kind: manual
       - id: eyebrow-paired-with-heading
         level: should
-        statement: Place each Eyebrow directly above the Heading it categorizes, inside a shared stack with a small gap (gap={1} or gap={2} in a VStack).
+        statement: Place each Eyebrow directly above the Heading it categorizes, inside a VStack rendered as an hgroup, with a small gap (`gap={1}` or `gap={2}`).
         example:
-          title: How to satisfy this
-          description: Confirm the Eyebrow and its Heading share a VStack parent with a small gap. Confirm the Eyebrow is not used on its own without an adjacent Heading.
+          title: Place the Eyebrow directly above its Heading in an hgroup
+          ref:
+            href: ./eyebrow.paired-with-heading.tsx
+            rel: source
         checks:
           - kind: manual
+        refines:
+          - to: semantics#eyebrow-heading-in-hgroup
       - level: should
         statement: Keep Eyebrow text to one to three words, with no trailing punctuation.
-      - level: must-not
-        statement: 'Using Eyebrow as the label in a form field. Instead: Use a label element linked to the input with htmlFor.'
-        alternatives:
-          - to: text
-            note: Set as='label' and link it with htmlFor.
-  - kind: guidelines
-    for: all
-    title: Content
-    tags: [content]
-    items:
-      - refs:
-          - to: content-guidelines#sentence-case-all-system-set
-            rel: same-as
-      - level: should
-        statement: Keep to a single word or short phrase. "Case study," not "This is a case study about our redesign process."
-
+        refines:
+          - to: content-guidelines#label-length-by-element
+          - to: content-guidelines#no-trailing-punctuation-on-fragments
   - kind: guidelines
     for: all
     title: Accessibility
     tags: [accessibility]
     items:
       - level: must
-        statement: Eyebrow text must maintain 4.5:1 contrast against the background for standard text and 3:1 for large text (WCAG 1.4.3 AA). Check contrast again with `muted` set, since it lowers the color level.
-      - level: should
-        statement: Eyebrow defaults to `<span>`, an inline, non-semantic element. Use `as="p"` if the eyebrow needs to read as its own block-level text node.
-      - level: should
-        statement: An eyebrow is visually distinct but carries no heading semantics of its own — it does not create a new heading level or landmark. Don't rely on it to convey document structure; the Heading it precedes still needs the correct `as` level.
-      - id: eyebrow-tone-needs-second-channel
-        level: must-not
-        statement: Do not use `tone` alone to convey a category's meaning — pair it with an icon or make sure the same meaning is stated in the adjacent heading or body text.
-
+        statement: Meet the contrast minimums for the eyebrow text. Check contrast again with `muted` set, since it lowers the color level.
         refines:
-          - to: shared-foundations#tone-paired-with-second-channel
+          - to: accessibility-guidelines#contrast-minimums
+      - refs:
+          - to: accessibility-guidelines#second-channel-required
+            rel: same-as
+      - level: must-not
+        statement: Don't use Eyebrow to set the structure of a page. The Heading it introduces handles that structure.
+        refines:
+          - to: semantics#heading-levels-sequential
 alternatives:
   - to: text
     note: Body copy, descriptions, and metadata

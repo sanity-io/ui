@@ -8,8 +8,16 @@ import {type BoxProps, boxProps} from './box.props'
 const boxClassName = suffixClassName('sui-Box')
 
 /** @public */
-export function Box<T extends ElementType = 'div'>({display = 'block', ...props}: BoxProps<T>) {
-  const {as, children, className, style, ...rest} = getProps({display, ...props}, boxProps)
+export function Box<T extends ElementType = 'div'>({
+  display = 'block',
+  minHeight = '0',
+  minWidth = '0',
+  ...props
+}: BoxProps<T>) {
+  const {as, children, className, style, ...rest} = getProps(
+    {display, minHeight, minWidth, ...props},
+    boxProps,
+  )
   const Component = as || 'div'
 
   return (

@@ -28,9 +28,6 @@ sections:
             rel: same-as
       - level: must
         statement: Give every SearchInput an accessible name, with a visible label or `aria-label`.
-      - refs:
-          - to: forms#placeholder-not-a-label
-            rel: same-as
       - level: should
         statement: Use `loading` while results for the current query are pending. It swaps the search icon for a spinner and sets `aria-busy="true"` on the input. Pass it only while a request is in flight.
       - level: should

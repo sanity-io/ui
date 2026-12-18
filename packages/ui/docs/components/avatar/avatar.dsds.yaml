@@ -91,18 +91,18 @@ traits:
     description: Background color behind the letter.
     values:
       - id: gray
-        description: Gray (default).
+        description: Default.
       - id: purple
-        description: Purple.
+        description: Accent.
       - id: magenta
-        description: Magenta.
+        description: Accent.
       - id: red
-        description: Red.
+        description: Accent.
       - id: orange
-        description: Orange.
+        description: Accent.
       - id: yellow
-        description: Yellow.
+        description: Accent.
       - id: green
-        description: Green.
+        description: Accent.
       - id: cyan
-        description: Cyan.
+        description: Accent.

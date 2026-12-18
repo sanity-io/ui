@@ -1,5 +1,33 @@
 # @sanity/ui
 
+## 5.0.0-alpha.34
+
+### Patch Changes
+
+- 9e153fe: Docs updates to foundational guidelines
+- c13cb18: set min-width and min-height with default props instead of css in box, flex, and grid, set width with default prop in container
+- 928b069: update tooltip-group, color, and semantic token docs to meet dsds spec
+
+## 5.0.0-alpha.33
+
+### Patch Changes
+
+- 6f06b7a: fix docs that don't meet dsds spec
+
+## 5.0.0-alpha.32
+
+### Major Changes
+
+- 2e70b25: Updated documentation to simplify foundational docs
+
+### Patch Changes
+
+- 0a62532: moves license from ISC to MIT
+- cab0a95: enabled discretionary ligatures and stylistic set 2 for Inter
+- 541d040: fix: pick pressed prop for IconButton types
+- 8ba9a67: add tone to list and menu buttons, active styling to menu button
+- 69bc782: shift form element font size with density
+
 ## 5.0.0-alpha.31
 
 ### Patch Changes

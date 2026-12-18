@@ -10,10 +10,22 @@
   color: var(--sui-menu-color);
 }
 
+.sui-MenuButton:active {
+  transform: scale(0.975);
+}
+
 .sui-MenuButton:hover,
 .sui-MenuButton:focus,
 .sui-MenuButton[aria-expanded="true"] {
   --sui-background-color: var(--sui-active-background-emphasized);
   --sui-menu-color: var(--sui-active-foreground-emphasized);
   --sui-menu-color-muted: var(--sui-active-background-normal);
+}
+
+.sui-MenuButton.sui-tone-critical:hover,
+.sui-MenuButton.sui-tone-critical:focus,
+.sui-MenuButton.sui-tone-critical[aria-expanded="true"] {
+  --sui-background-color: var(--sui-background-low-emphasized);
+  --sui-list-color: var(--sui-foreground-low-emphasized);
+  --sui-list-color-muted: var(--sui-foreground-low-emphasized);
 }

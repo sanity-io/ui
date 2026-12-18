@@ -58,9 +58,9 @@ sections:
     items:
       - title: Composition pattern
         description: |-
-          List.Item is always a direct child of List. Its children render as the row's content. It has no start or end slots, because those belong to List.ItemButton.
+          List.Item is always a direct child of List. Its children render as the row's content. It has no start or end props, because those belong to List.ItemButton.
 
-          For a row the user can press, put a List.ItemButton inside the List.Item instead. See **List.ItemButton** for the density values and slots.
+          For a row the user can press, put a List.ItemButton inside the List.Item instead. See **List.ItemButton** for the density values and props.
         ref:
           href: ./list-item.example-3.tsx
           rel: source

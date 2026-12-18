@@ -7,7 +7,7 @@ import {type ButtonProps, buttonProps} from '../button/button.props'
 /** @public */
 export type IconButtonProps<T extends ElementType = 'button'> = Polymorphic<
   T,
-  Pick<ButtonProps<T>, 'as' | 'density' | 'level' | 'loading' | 'tone'> & {
+  Pick<ButtonProps<T>, 'as' | 'density' | 'level' | 'loading' | 'pressed' | 'tone'> & {
     /**
      * Accessible name for the button.
      * @remarks Because IconButtons have no visible text, this is required.

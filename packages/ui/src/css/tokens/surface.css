@@ -15,7 +15,8 @@
   --sui-foreground-low: light-dark(var(--sui-gray-600), var(--sui-gray-400));
   --sui-foreground-low-emphasized: light-dark(var(--sui-gray-100), var(--sui-gray-900));
   /* Used to create equivalent text + block size for form elements vs UI v3/4. Can drop once migration is complete. */
-  --sui-form-element-text: var(--sui-regular) 13px / 1.15 var(--sui-sans);
+  --sui-form-element-text-1: var(--sui-regular) 13px / 1.15 var(--sui-sans);
+  --sui-form-element-text-2: var(--sui-regular) 15px / 1.15 var(--sui-sans);
   /* Used to increase hit sizes across smaller inputs. */
   --sui-form-element-inset: -4.5px;
 }

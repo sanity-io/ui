@@ -6,6 +6,7 @@
   src: url('https://design-system-static.sanity.io/InterVariable-latin-20260728.woff2') format('woff2-variations');
   src: url('https://design-system-static.sanity.io/InterVariable-latin-20260728.woff2') format('woff2')
     tech('variations');
+  font-feature-settings: "dlig" 1, "ss02" 1;
 }
 
 @font-face {
@@ -17,4 +18,5 @@
     format('woff2-variations');
   src: url('https://design-system-static.sanity.io/InterVariable-Italic-latin-20260728.woff2') format('woff2')
     tech('variations');
+  font-feature-settings: "dlig" 1, "ss02" 1;
 }

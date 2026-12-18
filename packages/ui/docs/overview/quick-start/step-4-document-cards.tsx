@@ -1,3 +1,4 @@
+// src/App.tsx — The document list
 import {AddIcon} from '@sanity/icons/Add'
 import {CloseIcon} from '@sanity/icons/Close'
 import {MenuIcon} from '@sanity/icons/Menu'
@@ -10,13 +11,13 @@ import {
   Flex,
   Heading,
   IconButton,
-  Link,
+  List,
   PressArea,
   SkipToContent,
   Text,
+  Tooltip,
   VStack,
 } from '@sanity/ui'
-// src/App.tsx, after step 4
 import {useState} from 'react'
 
 const DOCUMENTS = [
@@ -29,45 +30,49 @@ export default function App() {
   const [sidebarOpen, setSidebarOpen] = useState(true)
 
   return (
-    <Flex flexWrap="wrap" minHeight="100vh">
-      <SkipToContent href="#main-content" label="Skip to content" />
+    <Flex width="100%" height="100dvh" flexDirection={['column', 'column', 'column', 'row']}>
+      <SkipToContent href="#main-content" label="Skip to main content" />
+
       {sidebarOpen && (
         <Box
-          as="nav"
-          aria-label="Main navigation"
+          as="aside"
           borderRight={[false, false, false, true]}
-          flexBasis={['100%', '100%', '100%', '260px']}
+          borderBottom={[true, true, true, false]}
+          flexBasis={['auto', 'auto', 'auto', '260px']}
           flexShrink={0}
-          overflowY="auto"
         >
-          <VStack>
-            <Box padding={3} borderBottom>
-              <Flex alignItems="center" justifyContent="space-between">
-                <Heading as="h2" size={1}>
-                  Studio
-                </Heading>
+          <Box padding={3} paddingLeft={4} borderBottom>
+            <Flex alignItems="center" justifyContent="space-between">
+              <Heading as="h2" size={1}>
+                Studio
+              </Heading>
+
+              <Tooltip content="Hide navigation">
                 <IconButton
                   level="tertiary"
                   icon={CloseIcon}
-                  aria-label="Close navigation"
+                  aria-label="Hide navigation"
                   onClick={() => setSidebarOpen(false)}
                 />
-              </Flex>
-            </Box>
-            <Box padding={3}>
-              <VStack gap={3}>
-                <Link href="/documents" underlined={false}>
-                  Documents
-                </Link>
-                <Link href="/authors" underlined={false}>
-                  Authors
-                </Link>
-                <Link href="/settings" underlined={false}>
-                  Settings
-                </Link>
-              </VStack>
-            </Box>
-          </VStack>
+              </Tooltip>
+            </Flex>
+          </Box>
+
+          <Box as="nav" padding={3}>
+            <List>
+              <List.Item>
+                <List.ItemButton as="a" href="/documents" text="Documents" />
+              </List.Item>
+
+              <List.Item>
+                <List.ItemButton as="a" href="/authors" text="Authors" />
+              </List.Item>
+
+              <List.Item>
+                <List.ItemButton as="a" href="/settings" text="Settings" />
+              </List.Item>
+            </List>
+          </Box>
         </Box>
       )}
 
@@ -75,30 +80,47 @@ export default function App() {
         as="main"
         id="main-content"
         tabIndex={-1}
-        flexBasis={['100%', '100%', '100%', '0']}
         flexDirection="column"
+        flexBasis={['100%', '100%', '100%', '0']}
         flexGrow={1}
-        minWidth="0"
         overflow="hidden"
       >
-        <Box padding={3} borderBottom>
-          <Flex alignItems="center" justifyContent="space-between" flexWrap="wrap" gap={2}>
-            <Flex alignItems="center" gap={3} minWidth="0">
-              {!sidebarOpen && (
+        <Flex
+          paddingY={3}
+          paddingX={4}
+          borderBottom
+          alignItems="center"
+          justifyContent="space-between"
+          flexShrink={0}
+          gap={2}
+        >
+          <Flex alignItems="center" gap={3}>
+            {!sidebarOpen && (
+              <Tooltip content="Show navigation">
                 <IconButton
                   level="tertiary"
                   icon={MenuIcon}
                   aria-label="Show navigation"
                   onClick={() => setSidebarOpen(true)}
                 />
-              )}
-              <Heading truncate={1} as="h1">
+              </Tooltip>
+            )}
+
+            <Box>
+              <Heading as="h1" truncate={1} trim>
                 All Documents
               </Heading>
-            </Flex>
+            </Box>
+          </Flex>
+
+          <Flex display={['flex', 'none']} flexShrink={0}>
+            <IconButton aria-label="New document" icon={AddIcon} />
+          </Flex>
+
+          <Flex display={['none', 'flex']} flexShrink={0}>
             <Button text="New document" iconStart={AddIcon} />
           </Flex>
-        </Box>
+        </Flex>
 
         <Box padding={4} flexGrow={1} overflowY="auto">
           <Container>
@@ -107,17 +129,19 @@ export default function App() {
                 <PressArea key={doc.title} as="a" href={doc.href}>
                   <Card>
                     <Flex
-                      alignItems="center"
+                      flexDirection={['column', 'row']}
+                      alignItems={['flex-start', 'center']}
                       justifyContent="space-between"
-                      flexWrap="wrap"
                       gap={2}
                     >
                       <VStack gap={2}>
                         <Heading as="h2">{doc.title}</Heading>
+
                         <Text as="p" size={1} muted>
                           Last edited 2 hours ago
                         </Text>
                       </VStack>
+
                       <Badge
                         tone={doc.status === 'Published' ? 'positive' : 'caution'}
                         text={doc.status}

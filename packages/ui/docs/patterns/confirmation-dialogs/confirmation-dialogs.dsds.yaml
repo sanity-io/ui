@@ -30,7 +30,7 @@ sections:
         level: must
         statement: Default destructive confirms to `tone="critical"` on both the popover's accent and the confirm button, and give the confirm button `level="primary"`. The confirm button is the most important action on a confirmation surface — that is what the surface exists for — so it carries the primary level alongside the critical tone. Cancel is the secondary or tertiary action.
         refines:
-          - to: shared-foundations#destructive-critical-tone
+          - to: color-guidelines#destructive-critical-tone
       - level: must
         statement: 'Disable or hide the confirm action until an async impact check resolves — for example, counting how many other documents reference this one, or checking permissions. Once it resolves, name the consequence on the confirm button. A generic confirm gives a destructive action less friction than it needs, and lets someone confirm before they know what breaks.'
         example:
@@ -44,7 +44,7 @@ sections:
       - level: must
         statement: When building a fully custom confirmation overlay instead of composing `Dialog` or `Popover`, wire Escape-to-close, click-outside, a backdrop dismissal, and an explicit close control yourself. Nothing gives you these for free outside of `Dialog` and `Popover`. Otherwise the surface can end up with no declared close handler at all — closeable by neither the keyboard nor a click.
       - level: should
-        statement: Name the resolved consequence on the confirm button itself once it''s known (for example, "Delete (3 refs)"), instead of leaving a generic "Confirm" label. "Delete (3 refs)" tells the user what they''re about to do; "Confirm" doesn''t. The confirm button must repeat the action verb, per the Button content rule (`button#confirm-button-names-action`) — even though the number in the label wasn''t known a moment ago.
+        statement: Name the resolved consequence on the confirm button itself once it''s known (for example, "Delete (3 refs)"), instead of leaving a generic "Confirm" label. "Delete (3 refs)" tells the user what they''re about to do; "Confirm" doesn''t. The confirm button must repeat the action verb, per the content rule on naming the action (`content-guidelines#name-the-action`) — even though the number in the label wasn''t known a moment ago.
         refines:
           - to: content-guidelines#name-the-action
       - level: must-not
@@ -71,7 +71,6 @@ sections:
       - title: Escape, click-outside, and an explicit Cancel/close control all resolve to the same close behavior.
       - title: The confirm button is disabled, not styled to look disabled, while an async impact check is pending.
       - title: The confirm button's label meets the Button content rule for confirm labels. It names the action and, when known, its scale, not a bare "Confirm."
-      - title: Destructive confirms use `tone="critical"` on the confirm button, not color alone, and `level="primary"` — the confirm action is not visually demoted for being destructive.
   - kind: section
     for: all
     freeform:
@@ -125,7 +124,7 @@ traits:
         description: Use for a small, local action — one row's delete button, an inline discard. Anchored beside the trigger that opened it, does not trap focus, and the rest of the page stays interactive. Body content is one line of consequence text.
         examples:
           - title: Popover + Button composing an inline confirm
-            description: Popover and Button compose the whole thing. Anchor the popover to the row's own trigger element, and default its tone to critical for destructive confirms.
+            description: Popover and Button compose the whole thing. Anchor the popover to the row's own trigger element.
             ref:
               href: ./confirmation-dialogs.example-2.tsx
               rel: source

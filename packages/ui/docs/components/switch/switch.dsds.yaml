@@ -56,7 +56,7 @@ sections:
           - to: forms#stack-fields-vertically
             rel: same-as
       - refs:
-          - to: shared-foundations#error-state-never-disabled
+          - to: forms#error-state-never-disabled
             rel: same-as
       - level: must-not
         statement: Don't pair Switch with a confirm button or action. Toggling a switch should immediately trigger the action.
@@ -95,10 +95,7 @@ sections:
       - level: should
         statement: Pair the on state with the positive outcome. ("Show archived items", not "Hide archived items".)
       - refs:
-          - to: forms#label-no-trailing-period
-            rel: same-as
-      - refs:
-          - to: forms#label-no-trailing-colon
+          - to: content-guidelines#no-trailing-punctuation-on-fragments
             rel: same-as
   - kind: guidelines
     for: all
@@ -107,7 +104,10 @@ sections:
     tags: [accessibility]
     items:
       - level: must
-        statement: The Switch has no name of its own (WCAG 4.1.2). Name it through a linked label element, aria-label or aria-labelledby.
+        statement: The Switch has no name of its own. Name it through a linked label element, aria-label or aria-labelledby.
+        evidence:
+          - href: https://www.w3.org/WAI/WCAG22/Understanding/name-role-value.html
+            role: WCAG 4.1.2 Name, Role, Value (A)
       - level: should
         statement: 'With hasError, the Switch sets aria-invalid on the input and shows error styling on the track. Pair it with a visible error message that the input describes.'
       - refs:
@@ -133,6 +133,9 @@ sections:
         ref:
           href: ./switch.example-1.tsx
           rel: source
+uses:
+  - to: visually-hidden
+    note: Uses VisuallyHidden to hide the native input while keeping it focusable.
 alternatives:
   - to: checkbox
     note: multi-select or boolean within a form that's submitted later
@@ -165,7 +168,7 @@ traits:
   - traitType: state
     kind: boolean
     id: hasError
-    description: Red track styling and aria-invalid on the input for a validation error.
+    description: Error styling and aria-invalid on the input for a validation error.
 $extensions:
   com.sanity.ui:
     migrationGuide:

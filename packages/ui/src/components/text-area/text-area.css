@@ -4,7 +4,6 @@
   --sui-color: var(--sui-foreground-high);
   background-color: var(--sui-background-color);
   border: 1px solid var(--sui-border-color);
-  font: var(--sui-form-element-text);
   color: var(--sui-color);
   resize: none;
 }

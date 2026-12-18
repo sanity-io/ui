@@ -1,5 +1,11 @@
 # @sanity/ui-codemod
 
+## 1.0.0-alpha.20
+
+### Patch Changes
+
+- 3662a57: feat: add codemod for toast
+
 ## 1.0.0-alpha.19
 
 ### Patch Changes

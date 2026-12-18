@@ -120,7 +120,7 @@ entries:
           - level: must
             statement: Take every value from the scale. The scale is a Fibonacci sequence. Read the value of each step from `https://github.com/sanity-labs/design-tokens/blob/v0.0.2-alpha.12/dist/json/space.tokens.json`.
           - refs:
-              - to: shared-foundations#inner-spacing-smaller-than-outer
+              - to: spacing-guidelines#inner-spacing-smaller-than-outer
                 rel: same-as
           - level: should
             statement: Prefer the parent's `gap` over a `margin` on each child.
@@ -173,3 +173,6 @@ entries:
       - href: https://github.com/sanity-labs/design-tokens/blob/v0.0.2-alpha.12/dist/json/space.tokens.json
         rel: source
         role: DTCG source
+refs:
+  - href: ../foundations/spacing-guidelines/spacing-guidelines.dsds.yaml
+    rel: file

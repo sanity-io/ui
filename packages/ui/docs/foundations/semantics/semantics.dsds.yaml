@@ -60,6 +60,14 @@ sections:
           description: Run `document.querySelectorAll('h1').length` in the browser console on the rendered page. The result is 1.
         checks:
           - kind: manual
+      - id: eyebrow-heading-in-hgroup
+        level: should
+        statement: 'Wrap each Eyebrow and the Heading it introduces in an hgroup, using `<VStack as="hgroup">`.'
+        example:
+          title: How to satisfy this
+          description: Inspect the rendered DOM and confirm the Eyebrow and its Heading share one hgroup element, with no other element between them.
+        checks:
+          - kind: manual
       - id: heading-levels-sequential
         level: must
         statement: Don't skip heading levels. Each heading is at most one level deeper than the heading before it. An `h2` follows an `h1`, and an `h3` follows an `h2`. Screen reader users navigate by level, and a gap breaks their map of the page.
@@ -114,6 +122,23 @@ sections:
         evidence:
           - href: https://www.w3.org/WAI/WCAG22/Understanding/info-and-relationships.html
             role: WCAG 1.3.1 Info and Relationships (A)
+      - id: back-groups-with-markup
+        level: must
+        statement: Back every visual group with markup, such as a `<label>`, a `<fieldset>` with a `<legend>`, list markup, or a labeled region.
+        checks:
+          - kind: manual
+      - id: semantics-mirror-visuals
+        level: must
+        statement: Semantics must mirror visuals. Spacing, color, and motion all rely on visual acuity to convey information; none of that reaches assistive technology unless the same information appears in markup. Use semantic HTML, and provide ARIA roles and ARIA properties additively where gaps in HTML semantics exist, to express what the visual layer shows.
+      - id: page-has-one-main
+        level: must
+        statement: A page has exactly one `<main>` landmark. Render the primary content region with `as="main"`, unless an outer shell already provides one. Without a `<main>`, screen reader users get no skip target.
+        evidence:
+          - href: https://www.w3.org/WAI/ARIA/apg/practices/landmark-regions/
+            role: WAI-ARIA landmark regions
+          - href: https://www.w3.org/WAI/WCAG22/Understanding/bypass-blocks.html
+            role: WCAG 2.4.1 Bypass Blocks (A)
+
   - kind: guidelines
     for: all
     framing: how-to-use
