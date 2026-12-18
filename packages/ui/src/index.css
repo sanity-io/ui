@@ -8,7 +8,7 @@
 @import './css/global/index.css' layer(sui.global);
 
 /* 2. Tokens */
-@import '@sanity-labs/design-tokens/dist/css/index.css';
+@import '@sanity/design-tokens/dist/css/index.css';
 @import './css/tokens/index.css';
 
 /* 3. Component styles */
