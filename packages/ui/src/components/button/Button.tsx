@@ -52,7 +52,7 @@ export function Button<T extends ElementType = 'button'>({
             }
           : onClick
       }
-      type={Component === 'button' ? 'button' : undefined}
+      {...(Component === 'button' ? {type: 'button'} : {})}
       {...rest}
     >
       {loading && (
