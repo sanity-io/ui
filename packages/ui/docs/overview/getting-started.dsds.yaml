@@ -155,7 +155,7 @@ sections:
     ordered: true
     title: Manual
     description: |-
-      Use a manual installation for more fine grained control. Helpful for installing multiple versions of Sanity UI in the same app.
+      Perform a manual installation for more fine grained control. This is also helpful if you’re installing multiple versions of Sanity UI in the same app.
     items:
       - title: 'Requirements'
         description: |-
