@@ -1,0 +1,311 @@
+kind: sanity.guide
+id: example-project
+name: Example project
+description: >-
+  This tutorial walks through building a three-region admin interface with Sanity UI: a sidebar, a toolbar, and a content list, the same layout used in Sanity Studio. It follows documented accessibility, heading hierarchy, and responsive reflow patterns.
+metadata:
+  tags:
+    - tutorial
+    - example
+    - react
+    - typescript
+    - vite
+    - layout
+    - app shell
+    - sidebar
+    - navigation
+    - props
+    - accessibility
+    - responsive
+  status:
+    status: stable
+sections:
+  # ---------------------------------------------------------------- Read first
+  - kind: guidelines
+    for: agent
+    framing: how-to-use
+    title: Before you write code
+    items:
+      - level: must
+        statement: >-
+          Verify a component's export before you write against it: run `node -e "console.log(Object.keys(require('@sanity/ui')))"` in the project. The installed package wins over this guide. Import a compound component, such as `List`, alone, and reach its parts with dot access: `<List.Item>`, `<List.ItemButton>`.
+      - level: must
+        statement: >-
+          Check each component's status before you write against it. Read **Component status** and **Before you import components** in the [getting started](dsds:getting-started) guide.
+      - level: must
+        statement: >-
+          Compose existing components. Don't write your own version of one.
+      - id: icon-import-from-subpath
+        level: must
+        statement: >-
+          Import each icon from its own subpath, without the `Icon` suffix: `import {SearchIcon} from '@sanity/icons/Search'`. Don't import from the package root, a type-only stub that passes `tsc` and fails in the browser. To find an icon by purpose, search `docs/icons.dsds.yaml`.
+        checks:
+          - kind: discriminative
+            href: ../evals/cases.yaml
+            role: classifier
+      - level: should
+        statement: >-
+          Read the pattern in `docs/patterns/` before you build a common pattern out of primitives, such as landmarks and heading order.
+      - id: least-that-does-the-job
+        level: should
+        statement: "Use the least that does the job. Each foundation provides a constrained set: a spacing scale, a tone family, motion tokens, and elevation levels. The set exists so you don't invent. One emphasized element draws attention; three cancel each other out."
+        refines:
+          - to: shared-foundations#constrained-tokens
+      - id: prefer-component-over-native
+        level: should
+        statement: 'Use Sanity UI components before native elements that have a direct equivalent: `Box` (or `VStack`/`HStack`/`Flex`/`Grid`) instead of `div`, `Text` instead of `p` or `span`, `Heading` instead of `h1`–`h6`, `Button` instead of `button`, `Link` instead of `a`, `List` instead of `ul`/`ol`, `Divider` instead of `hr`.'
+        checks:
+          - kind: discriminative
+            href: ../evals/cases.yaml
+            role: classifier
+      - level: must
+        statement: >-
+          Use the prop the component provides, even when it is coarser than the control you had in mind. Card's spacing is `density` (`compact`, `regular` or `loose`). Card has no `padding`, `gap` or `radius` prop.
+  # ------------------------------------------------------------------- Setup
+  - kind: steps
+    for: all
+    ordered: true
+    title: Set up and build the app
+    items:
+      - title: 'Create Vite app'
+        description: |-
+          Set up a new React app with TypeScript using Vite:
+
+          ```shell
+          pnpm create vite my-app --template react-ts
+          ```
+
+          Follow the prompts to create your app.
+      - title: 'Add Sanity UI'
+        description: |-
+          Navigate into your new app's directory and run `init`:
+
+          ```shell
+          cd my-app && npx @sanity/ui@alpha init
+          ```
+
+          Remove Vite's `index.css` from the `main.tsx` file.
+      - title: 'Create the app shell'
+        description: |-
+          At each step, replace the default `App.tsx` with the provided code.
+
+          Use Flex with `width="100%"` and `height="100dvh"` to create the root, `Box as="aside"` for the sidebar, and `Flex as="main"` for the content. Responsive arrays stack the content on narrow screens and `SkipToContent` allows keyboard-only or assistive-tech users to jump straight to the content.
+
+          **Key concepts:** [Layout guidelines](dsds:layouts), [Accessibility guidelines](dsds:accessibility-guidelines), [Responsive patterns](dsds:responsive)
+        examples:
+          - title: src/App.tsx after step 3
+            ref:
+              href: ./quick-start/step-1-app.tsx
+              rel: source
+              role: React
+      - title: 'Build the toolbar'
+        description: |-
+          The toolbar holds the page title, action button, and sidebar open control. Use `trim` and `truncate={1}` to adjust `Heading` sizing. The action button shifts from `Button` to `IconButton` with `aria-label` on narrow screens. Use an `IconButton` with `Tooltip` to re-open the sidebar if it is hidden.
+
+          **Key concepts:** [Typography guidelines](dsds:typography-guidelines), [Accessibility guidelines](dsds:accessibility-guidelines), [Responsive patterns](dsds:responsive)
+        examples:
+          - title: src/App.tsx after step 4
+            ref:
+              href: ./quick-start/step-2-toolbar.tsx
+              rel: source
+              role: React
+      - title: 'Build the sidebar'
+        description: |-
+          Give the sidebar a close control in its header and build navigation with `List` and `List.ItemButton as="a"`, wrapped in `Box as="nav"`.
+
+          **Key concepts:** [Navigation patterns](dsds:navigation), [Accessibility guidelines](dsds:accessibility-guidelines)
+        examples:
+          - title: src/App.tsx after step 5
+            ref:
+              href: ./quick-start/step-3-sidebar.tsx
+              rel: source
+              role: React
+      - title: 'Add document cards'
+        description: |-
+          Below the toolbar, use a `Box` with `overflowY="auto"` and `flexGrow={1}` to create a scrollable area. Inside, add a `Container` to cap the width at the default size and center the content. Use `VStack` to lay out the `Card`s wrapped in `PressArea as="a"` to make the entire card a link. The card titles are `as="h2"`, because the page title is the `h1`.
+
+          **Key concepts:** [Layout guidelines](dsds:layouts), [Spacing guidelines](dsds:spacing-guidelines)
+        examples:
+          - title: src/App.tsx after step 6
+            ref:
+              href: ./quick-start/step-4-document-cards.tsx
+              rel: source
+              role: React
+      - title: Run it
+        description: |-
+          ```shell
+          pnpm dev
+          ```
+
+          Open `http://localhost:5173`. You should see an admin screen with a sidebar on the left and document list on the right.
+
+  - kind: guidelines
+    for: all
+    framing: how-to-use
+    title: Props cheatsheet
+    description: >-
+      Quick reference for prop types and names used in this example—not a complete prop guide. For full rules, see the recommended readings below.
+    items:
+      - level: must
+        statement: >-
+          Pass each prop the value type it takes. A wrong type is a TypeScript error.
+      - level: must
+        statement: >-
+          Pass scale props as an integer step, never a string or a pixel value. This applies to `padding`, `margin`, `gap`, `radius`, `top`, `right`, `bottom`, `left` and `inset`, `shadow`, and `size` on Text, Heading, Code and Eyebrow. For example, `<Box padding={2}>`. Position props also accept `"auto"`, and `radius` accepts `"full"`. For a length outside the scale, such as `50%`, use `style`. The step values are in the spacing, elevation and typography guidelines.
+        refs:
+          - to: spacing-guidelines
+            rel: relates-to
+          - to: elevation-guidelines
+            rel: relates-to
+          - to: typography-guidelines
+            rel: relates-to
+      - id: sizing-is-a-css-string
+        level: must
+        statement: >-
+          Pass sizing props as CSS strings, including zero. This applies to `width`, `height`, `minWidth`, `maxWidth`, `minHeight`, `maxHeight`, `flexBasis` and `gridTemplateColumns`. Pass `flexGrow` and `flexShrink` as numbers, never booleans. For example, `<Flex flexGrow={1} minHeight="0">`.
+      - id: shell-height-for-internal-scroll
+        level: must
+        statement: >-
+          Size the app shell to the viewport: `height="100dvh"` on the root `Flex`, with `overflow="hidden"` on the content container and `flexGrow={1}` plus `overflowY="auto"` on the scroll region inside it.
+        refs:
+          - to: responsive
+            rel: relates-to
+          - to: layouts
+            rel: relates-to
+      - level: must
+        statement: >-
+          Pass `tone` as a token key, never a CSS color. For example, `<Badge tone="critical">`.
+        refines:
+          - to: color-guidelines#tone-over-custom-property
+        refs:
+          - to: semantic-tokens
+            rel: relates-to
+      - level: must
+        statement: >-
+          Pass responsive props as a breakpoint array with one value per breakpoint, narrow to wide. For example, `flexDirection={['column', 'column', 'column', 'row']}`, `flexBasis={['100%', '100%', '100%', '260px']}`, and `display={['flex', 'none']}`. The breakpoint table and array rules are in **Responsive arrays** in the [responsive](dsds:responsive) pattern.
+        refs:
+          - to: responsive#responsive-array-shape
+            rel: same-as
+      - level: must
+        statement: >-
+          Use CSS property names for layout props. For example, `flexDirection`, `alignItems`, `justifyContent` and `flexWrap` on `Flex`, and `gridTemplateColumns` on `Grid`. Common shorthands such as `direction`, `align`, `justify`, `wrap` or `columns` are invalid. Flex props are not accepted by `Box`.
+      - id: no-layout-props-actions
+        level: must
+        statement: >-
+          Use `Box` or `Flex` wrappers for layout and spacing around components. Typographic components accept margin props; for components like `Button` and `IconButton`, margin and other layout props are not valid.
+        checks:
+          - kind: discriminative
+            href: ../evals/cases.yaml
+            role: classifier
+      - id: prop-before-inline-style
+        level: should
+        statement: >-
+          Prefer component props over `style`. Use `style` for values with no prop path — a transform, a gradient, an aspect ratio, a CSS custom property.
+        checks:
+          - kind: discriminative
+            href: ../evals/cases.yaml
+            role: classifier
+  - kind: guidelines
+    for: agent
+    framing: how-to-use
+    title: Inline styles
+    items:
+      - id: inline-style-replace-with-prop
+        level: must-not
+        statement: |-
+          Don't use `style={{ ... }}` for a value that a prop already sets. Use the prop instead:
+
+          | Inline style | Replace with |
+          |---|---|
+          | `style={{ padding: '12px' }}` | `padding={3}` |
+          | `style={{ gap: '8px' }}` | `gap={2}` (on Flex or Grid) |
+          | `style={{ width: '260px' }}` | `width="260px"` |
+          | `style={{ minWidth: '0' }}` | `minWidth="0"` |
+          | `style={{ height: '100vh' }}` | `height="100dvh"` |
+          | `style={{ minHeight: '100vh' }}` | `minHeight="100dvh"` |
+          | `style={{ overflow: 'hidden' }}` | `overflow="hidden"` |
+          | `style={{ overflowY: 'auto' }}` | `overflowY="auto"` |
+          | `style={{ flexGrow: 1 }}` | `flexGrow={1}` |
+          | `style={{ flexShrink: 0 }}` | `flexShrink={0}` |
+          | `style={{ display: 'flex' }}` | Use `<Flex>` instead of `<Box>` |
+          | `style={{ flexDirection: 'column' }}` | `flexDirection="column"` on Flex |
+          | `style={{ overflow: 'hidden', whiteSpace: 'nowrap', textOverflow: 'ellipsis' }}` | `truncate={1}` on Heading or Text |
+          | `style={{ fontSize: '24px' }}` on an icon | Wrap in `<Text as="span" size={3}>` |
+          | `style={{ borderRadius: '4px' }}` | `radius={2}` on Box or use Card `density` |
+          | `style={{ background: 'var(--card-bg)' }}` on Box | Use a Card ancestor or `tone` on Box |
+  - kind: steps
+    for: all
+    ordered: false
+    title: Recommended reading, foundations
+    items:
+      - title: Layout
+        description: |-
+          [Layout guidelines](dsds:layouts) — which layout component to use, and which one adds a visual surface.
+        refs:
+          - to: layouts
+            rel: relates-to
+      - title: Spacing
+        description: |-
+          [Spacing guidelines](dsds:spacing-guidelines) — how to choose a spacing step.
+        refs:
+          - to: spacing-guidelines
+            rel: relates-to
+      - title: Typography
+        description: |-
+          [Typography guidelines](dsds:typography-guidelines) — the type scale and heading hierarchy.
+        refs:
+          - to: typography-guidelines
+            rel: relates-to
+      - title: Color
+        description: |-
+          [Color guidelines](dsds:color-guidelines) — tones and the semantic color tokens.
+        refs:
+          - to: color-guidelines
+            rel: relates-to
+      - title: Elevation
+        description: |-
+          [Elevation guidelines](dsds:elevation-guidelines) — the shadow levels and when to use each.
+        refs:
+          - to: elevation-guidelines
+            rel: relates-to
+      - title: Accessibility
+        description: |-
+          [Accessibility guidelines](dsds:accessibility-guidelines) — the WCAG 2.2 AA requirements every screen meets.
+        refs:
+          - to: accessibility-guidelines
+            rel: relates-to
+      - title: Content
+        description: |-
+          [Content guidelines](dsds:content-guidelines) — UI copy, labels and casing.
+        refs:
+          - to: content-guidelines
+            rel: relates-to
+  - kind: steps
+    for: all
+    ordered: false
+    title: Recommended reading, patterns
+    items:
+      - title: App layouts
+        description: |-
+          [Layout patterns](dsds:layouts) — app layouts and their regions.
+        refs:
+          - to: layouts
+            rel: relates-to
+      - title: Navigation
+        description: |-
+          [Navigation patterns](dsds:navigation) — sidebar navigation built with List.
+        refs:
+          - to: navigation
+            rel: relates-to
+      - title: Forms
+        description: |-
+          [Forms patterns](dsds:forms) — form fields, labels and errors.
+        refs:
+          - to: forms
+            rel: relates-to
+      - title: Responsive
+        description: |-
+          [Responsive patterns](dsds:responsive) — breakpoint arrays, reflow, and viewport-locked shells.
+        refs:
+          - to: responsive
+            rel: relates-to
