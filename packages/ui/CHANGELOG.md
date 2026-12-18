@@ -1,5 +1,11 @@
 # @sanity/ui
 
+## 5.0.0-alpha.37
+
+### Patch Changes
+
+- c8752d6: add default type to press area if it is a button
+
 ## 5.0.0-alpha.36
 
 ### Patch Changes
