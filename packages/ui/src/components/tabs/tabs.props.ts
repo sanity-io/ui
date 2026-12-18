@@ -1,8 +1,9 @@
-import type {ComponentProps, ReactNode, ElementType} from 'react'
+import type {ComponentProps} from 'react'
 
 import type {LayoutProps} from '../../props/layout'
 import {toneProps, type ToneProps} from '../../props/tone'
 import type {PropDef} from '../../types/PropDef'
+import type {IconProps} from '../icon/icon.props'
 
 /** @public */
 export interface TabsProps extends ComponentProps<'div'> {
@@ -32,7 +33,7 @@ export const tabsListProps: Record<string, PropDef> = {}
 export interface TabProps
   extends Omit<ComponentProps<'button'>, 'aria-disabled' | 'disabled' | 'id' | 'role'>, ToneProps {
   /** Optional icon for the tab */
-  icon?: ElementType | ReactNode
+  icon?: IconProps['icon']
   /** Text label to display in the tab */
   label: string
   /** Unique string used to identify this tab and its matching Tabs.Panel */

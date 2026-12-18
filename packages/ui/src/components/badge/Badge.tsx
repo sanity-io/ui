@@ -1,5 +1,5 @@
 import clsx from 'clsx'
-import {isValidElement, type ElementType} from 'react'
+import {type ElementType} from 'react'
 
 import {getProps} from '../../utils/getProps'
 import {suffixClassName} from '../../utils/suffixClassName'
@@ -36,12 +36,8 @@ export function Badge<T extends ElementType = 'span'>({
 
   return (
     <Component className={clsx(badgeClasses, className)} style={style} data-ui="Badge" {...rest}>
-      {IconStart &&
-        (isValidElement(IconStart) ? (
-          IconStart
-        ) : (
-          <Icon icon={IconStart} marginX={-1} marginY={-2} size={0} tone={tone} />
-        ))}
+      {IconStart && <Icon icon={IconStart} marginX={-1} marginY={-2} size={0} tone={tone} />}
+
       {text && (
         <Text size={isCompact ? 0 : 1} tone={tone} trim>
           {text}
