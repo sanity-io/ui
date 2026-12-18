@@ -1,0 +1,10 @@
+{
+  "extends": "./tsconfig.settings.json",
+  "compilerOptions": {
+    "noEmit": true,
+    "paths": {
+      "@sanity/ui": ["./src/index.ts"]
+    }
+  },
+  "include": ["./docs/components/**/*.tsx"]
+}
