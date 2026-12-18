@@ -10,7 +10,7 @@ entries:
         status: stable
       group: color.semantic
     source:
-      href: ./dtcg/json/semantic.tokens.json#background-high
+      href: ../../src/css/tokens/semantic.css#background-high
   - kind: token
     id: background-high-emphasized
     name: background-high-emphasized
@@ -20,7 +20,7 @@ entries:
         status: stable
       group: color.semantic
     source:
-      href: ./dtcg/json/semantic.tokens.json#background-high-emphasized
+      href: ../../src/css/tokens/semantic.css#background-high-emphasized
   - kind: token
     id: background-low
     name: background-low
@@ -30,7 +30,7 @@ entries:
         status: stable
       group: color.semantic
     source:
-      href: ./dtcg/json/semantic.tokens.json#background-low
+      href: ../../src/css/tokens/semantic.css#background-low
   - kind: token
     id: background-low-emphasized
     name: background-low-emphasized
@@ -40,7 +40,7 @@ entries:
         status: stable
       group: color.semantic
     source:
-      href: ./dtcg/json/semantic.tokens.json#background-low-emphasized
+      href: ../../src/css/tokens/semantic.css#background-low-emphasized
   - kind: token
     id: separator-high
     name: separator-high
@@ -50,7 +50,7 @@ entries:
         status: stable
       group: color.semantic
     source:
-      href: ./dtcg/json/semantic.tokens.json#separator-high
+      href: ../../src/css/tokens/semantic.css#separator-high
   - kind: token
     id: separator-low
     name: separator-low
@@ -60,7 +60,7 @@ entries:
         status: stable
       group: color.semantic
     source:
-      href: ./dtcg/json/semantic.tokens.json#separator-low
+      href: ../../src/css/tokens/semantic.css#separator-low
   - kind: token
     id: foreground-high
     name: foreground-high
@@ -70,7 +70,7 @@ entries:
         status: stable
       group: color.semantic
     source:
-      href: ./dtcg/json/semantic.tokens.json#foreground-high
+      href: ../../src/css/tokens/semantic.css#foreground-high
   - kind: token
     id: foreground-high-emphasized
     name: foreground-high-emphasized
@@ -80,7 +80,7 @@ entries:
         status: stable
       group: color.semantic
     source:
-      href: ./dtcg/json/semantic.tokens.json#foreground-high-emphasized
+      href: ../../src/css/tokens/semantic.css#foreground-high-emphasized
   - kind: token
     id: foreground-low
     name: foreground-low
@@ -90,7 +90,7 @@ entries:
         status: stable
       group: color.semantic
     source:
-      href: ./dtcg/json/semantic.tokens.json#foreground-low
+      href: ../../src/css/tokens/semantic.css#foreground-low
   - kind: token
     id: foreground-low-emphasized
     name: foreground-low-emphasized
@@ -100,7 +100,7 @@ entries:
         status: stable
       group: color.semantic
     source:
-      href: ./dtcg/json/semantic.tokens.json#foreground-low-emphasized
+      href: ../../src/css/tokens/semantic.css#foreground-low-emphasized
   - kind: token
     id: backdrop
     name: backdrop
@@ -110,7 +110,7 @@ entries:
         status: stable
       group: color.semantic
     source:
-      href: ./dtcg/json/semantic.tokens.json#backdrop
+      href: ../../src/css/tokens/semantic.css#backdrop
   - kind: token
     id: brand-background
     name: brand-background
@@ -120,7 +120,7 @@ entries:
         status: stable
       group: color.semantic
     source:
-      href: ./dtcg/json/semantic.tokens.json#brand-background
+      href: ../../src/css/tokens/semantic.css#brand-background
   - kind: token
     id: brand-foreground
     name: brand-foreground
@@ -130,7 +130,7 @@ entries:
         status: stable
       group: color.semantic
     source:
-      href: ./dtcg/json/semantic.tokens.json#brand-foreground
+      href: ../../src/css/tokens/semantic.css#brand-foreground
   - kind: token
     id: placeholder-opacity
     name: placeholder-opacity
@@ -140,7 +140,7 @@ entries:
         status: stable
       group: opacity
     source:
-      href: ./dtcg/json/semantic.tokens.json#placeholder-opacity
+      href: ../../src/css/tokens/semantic.css#placeholder-opacity
   - kind: token
     id: overlay-opacity
     name: overlay-opacity
@@ -150,7 +150,7 @@ entries:
         status: stable
       group: opacity
     source:
-      href: ./dtcg/json/semantic.tokens.json#overlay-opacity
+      href: ../../src/css/tokens/semantic.css#overlay-opacity
   - kind: token
     id: active-background-normal
     name: active-background-normal
@@ -160,7 +160,7 @@ entries:
         status: stable
       group: color.semantic
     source:
-      href: ./dtcg/json/semantic.tokens.json#active-background-normal
+      href: ../../src/css/tokens/semantic.css#active-background-normal
   - kind: token
     id: active-foreground-normal
     name: active-foreground-normal
@@ -170,7 +170,7 @@ entries:
         status: stable
       group: color.semantic
     source:
-      href: ./dtcg/json/semantic.tokens.json#active-foreground-normal
+      href: ../../src/css/tokens/semantic.css#active-foreground-normal
   - kind: token
     id: active-background-emphasized
     name: active-background-emphasized
@@ -180,7 +180,7 @@ entries:
         status: stable
       group: color.semantic
     source:
-      href: ./dtcg/json/semantic.tokens.json#active-background-emphasized
+      href: ../../src/css/tokens/semantic.css#active-background-emphasized
   - kind: token
     id: active-foreground-emphasized
     name: active-foreground-emphasized
@@ -190,7 +190,7 @@ entries:
         status: stable
       group: color.semantic
     source:
-      href: ./dtcg/json/semantic.tokens.json#active-foreground-emphasized
+      href: ../../src/css/tokens/semantic.css#active-foreground-emphasized
   - kind: token
     id: error-background-emphasized
     name: error-background-emphasized
@@ -200,7 +200,7 @@ entries:
         status: stable
       group: color.semantic
     source:
-      href: ./dtcg/json/semantic.tokens.json#error-background-emphasized
+      href: ../../src/css/tokens/semantic.css#error-background-emphasized
   - kind: token
     id: error-foreground
     name: error-foreground
@@ -210,7 +210,7 @@ entries:
         status: stable
       group: color.semantic
     source:
-      href: ./dtcg/json/semantic.tokens.json#error-foreground
+      href: ../../src/css/tokens/semantic.css#error-foreground
   - kind: token
     id: error-separator
     name: error-separator
@@ -220,7 +220,7 @@ entries:
         status: stable
       group: color.semantic
     source:
-      href: ./dtcg/json/semantic.tokens.json#error-separator
+      href: ../../src/css/tokens/semantic.css#error-separator
   - kind: token
     id: focus-outline
     name: focus-outline
@@ -230,7 +230,7 @@ entries:
         status: stable
       group: color.semantic
     source:
-      href: ./dtcg/json/semantic.tokens.json#focus-outline
+      href: ../../src/css/tokens/semantic.css#focus-outline
   - kind: token
     id: focus-offset
     name: focus-offset
@@ -240,7 +240,7 @@ entries:
         status: stable
       group: color.semantic
     source:
-      href: ./dtcg/json/semantic.tokens.json#focus-offset
+      href: ../../src/css/tokens/semantic.css#focus-offset
   - kind: token
     id: hover-lightness-delta
     name: hover-lightness-delta
@@ -250,7 +250,7 @@ entries:
         status: stable
       group: motion
     source:
-      href: ./dtcg/json/semantic.tokens.json#hover-lightness-delta
+      href: ../../src/css/tokens/semantic.css#hover-lightness-delta
   - kind: token
     id: hover-transition
     name: hover-transition
@@ -260,7 +260,7 @@ entries:
         status: stable
       group: motion
     source:
-      href: ./dtcg/json/semantic.tokens.json#hover-transition
+      href: ../../src/css/tokens/semantic.css#hover-transition
   - kind: token
     id: inert-background
     name: inert-background
@@ -270,7 +270,7 @@ entries:
         status: stable
       group: color.semantic
     source:
-      href: ./dtcg/json/semantic.tokens.json#inert-background
+      href: ../../src/css/tokens/semantic.css#inert-background
   - kind: token
     id: inert-foreground
     name: inert-foreground
@@ -280,7 +280,7 @@ entries:
         status: stable
       group: color.semantic
     source:
-      href: ./dtcg/json/semantic.tokens.json#inert-foreground
+      href: ../../src/css/tokens/semantic.css#inert-foreground
   - kind: token
     id: fade-in-transition
     name: fade-in-transition
@@ -290,7 +290,7 @@ entries:
         status: stable
       group: motion
     source:
-      href: ./dtcg/json/semantic.tokens.json#fade-in-transition
+      href: ../../src/css/tokens/semantic.css#fade-in-transition
   - kind: token
     id: opacity-low
     name: opacity-low
@@ -300,7 +300,7 @@ entries:
         status: stable
       group: opacity
     source:
-      href: ./dtcg/json/semantic.tokens.json#opacity-low
+      href: ../../src/css/tokens/opacity.css#opacity-low
   - kind: token
     id: opacity-mid
     name: opacity-mid
@@ -310,7 +310,7 @@ entries:
         status: stable
       group: opacity
     source:
-      href: ./dtcg/json/semantic.tokens.json#opacity-mid
+      href: ../../src/css/tokens/opacity.css#opacity-mid
   - kind: token
     id: opacity-high
     name: opacity-high
@@ -320,7 +320,7 @@ entries:
         status: stable
       group: opacity
     source:
-      href: ./dtcg/json/semantic.tokens.json#opacity-high
+      href: ../../src/css/tokens/opacity.css#opacity-high
   - kind: token
     id: opacity-full
     name: opacity-full
@@ -330,7 +330,7 @@ entries:
         status: stable
       group: opacity
     source:
-      href: ./dtcg/json/semantic.tokens.json#opacity-full
+      href: ../../src/css/tokens/opacity.css#opacity-full
   - kind: entry
     id: semantic-tokens
     name: Semantic tokens
@@ -381,13 +381,13 @@ entries:
         freeform:
           - title: Overview
             body: |-
-              Sanity UI 5 defines this layer in its own CSS, not in `@sanity-labs/design-tokens`. Each property is built from the palette with `light-dark()`, so one name serves both color schemes. This corpus keeps a generated copy in `tokens/dtcg/json/semantic.tokens.json`. Read `docs/tokens/dtcg/json/semantic.tokens.json` for every name with its light and dark value.
+              Sanity UI 5 defines this layer in its own CSS, not in `@sanity-labs/design-tokens`. Each property is built from the palette with `light-dark()`, so one name serves both color schemes. The source CSS for these tokens is in `src/css/tokens/`.
     uses:
       - to: color-palette
     refs:
       - to: color-guidelines
         rel: relates-to
-      - href: ./dtcg/json/semantic.tokens.json
+      - href: ../../src/css/tokens/semantic.css
         rel: source
         role: DTCG source
 refs:
