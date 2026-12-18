@@ -81,7 +81,8 @@
     "dev:js": "tsdown --watch",
     "sync-version": "node scripts/write-version.js",
     "test": "vitest run",
-    "ts:check": "tsc --noEmit"
+    "ts:check": "tsc --noEmit",
+    "ts:check:docs": "tsc -p tsconfig.docs.json"
   },
   "dependencies": {
     "@sanity-labs/design-tokens": "0.0.2-alpha.13",

@@ -2,7 +2,7 @@ import {Button, useToast} from '@sanity/ui'
 
 // A failure the user has to act on stays open until they close it. Infinity keeps
 // the toast open, and closable stays on, the default, so there is always a way to dismiss it.
-export function UploadButton() {
+export function Example() {
   const {push} = useToast()
 
   return (

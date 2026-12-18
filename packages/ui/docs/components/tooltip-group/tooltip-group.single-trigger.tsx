@@ -12,7 +12,7 @@ export function Wrong() {
 }
 
 // ✓ a single Tooltip, with no group
-export function Right() {
+export function Example() {
   return (
     <Tooltip content="Publish this document">
       <Button text="Publish" />

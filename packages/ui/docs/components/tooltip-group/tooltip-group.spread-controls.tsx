@@ -31,7 +31,7 @@ export function Wrong() {
 
 // ✓ a group for each row, with the rows apart. The footer's single action
 // has no group, because one tooltip needs no group.
-export function Right() {
+export function Example() {
   return (
     <>
       <header>

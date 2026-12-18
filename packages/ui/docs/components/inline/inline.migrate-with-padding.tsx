@@ -11,7 +11,7 @@ export function Before() {
 }
 
 // After
-export function After() {
+export function Example() {
   return (
     <Box padding={3}>
       <HStack gap={2}>

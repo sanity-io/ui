@@ -1,6 +1,12 @@
 import {Switch} from '@sanity/ui'
 
-export function NotificationsSwitch({settings, save}) {
+export function Example({
+  settings,
+  save,
+}: {
+  settings: {notifications: boolean}
+  save: (next: {notifications: boolean}) => void
+}) {
   return (
     <>
       <Switch

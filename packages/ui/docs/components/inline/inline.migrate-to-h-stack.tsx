@@ -11,7 +11,7 @@ export function Before() {
 }
 
 // After
-export function After() {
+export function Example() {
   return (
     <HStack gap={2}>
       <Badge>One</Badge>

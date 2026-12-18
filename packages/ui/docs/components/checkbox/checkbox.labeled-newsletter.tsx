@@ -1,7 +1,7 @@
 import {Checkbox} from '@sanity/ui'
 import {useState} from 'react'
 
-export function NewsletterCheckbox() {
+export function Example() {
   const [subscribed, setSubscribed] = useState(false)
 
   return (

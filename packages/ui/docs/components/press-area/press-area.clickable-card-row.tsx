@@ -8,7 +8,7 @@ type Recipe = {
 }
 
 // The whole Card is the press target. The aria-label names the action, not the layout.
-export function RecipeRow({recipe, onSelect}: {recipe: Recipe; onSelect: () => void}) {
+export function Example({recipe, onSelect}: {recipe: Recipe; onSelect: () => void}) {
   return (
     <PressArea onClick={onSelect} aria-label={`Open recipe: ${recipe.title}`}>
       <Card>

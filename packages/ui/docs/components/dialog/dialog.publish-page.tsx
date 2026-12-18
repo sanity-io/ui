@@ -1,7 +1,9 @@
 import {Button, Dialog, Flex, Text} from '@sanity/ui'
 import {useState} from 'react'
 
-export function PublishPageDialog({page, onPublish}) {
+type Page = {title: string}
+
+export function Example({page, onPublish}: {page: Page; onPublish: (page: Page) => void}) {
   const [open, setOpen] = useState(false)
 
   function handlePublish() {

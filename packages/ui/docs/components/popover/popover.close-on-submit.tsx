@@ -11,7 +11,7 @@ function focusFirstControl(event: ToggleEvent<HTMLDivElement>) {
 // Close the popover from code once the form inside it is submitted.
 // The ref on Popover.Content reaches the native popover element, so the browser's own
 // showPopover(), hidePopover() and togglePopover() are available on it.
-export function RenamePopover({name, onRename}: {name: string; onRename: (next: string) => void}) {
+export function Example({name, onRename}: {name: string; onRename: (next: string) => void}) {
   const popoverRef = useRef<HTMLDivElement>(null)
   const [value, setValue] = useState(name)
 

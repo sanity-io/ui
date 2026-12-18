@@ -11,7 +11,7 @@ function focusFirstControl(event: ToggleEvent<HTMLDivElement>) {
 }
 
 // A filter panel. Opening it moves focus to the first filter.
-export function FilterPopover() {
+export function Example() {
   return (
     <Popover>
       <Popover.Trigger>

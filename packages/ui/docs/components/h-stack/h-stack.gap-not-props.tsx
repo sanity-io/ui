@@ -1,7 +1,7 @@
 import {Button, HStack} from '@sanity/ui'
 
 // correct — gap is the only spacing control
-export function Correct() {
+export function Example() {
   return (
     <HStack gap={3}>
       <Button text="Save" />
@@ -13,8 +13,10 @@ export function Correct() {
 // wrong — TS2322: alignItems and padding do not exist on HStack
 export function Wrong() {
   return (
+    // @ts-expect-error padding is not an HStack prop
     <HStack gap={3} padding={4}>
-      ...
+      <Button text="Save" />
+      <Button level="tertiary" text="Cancel" />
     </HStack>
   )
 }

@@ -15,7 +15,7 @@ function PublishButton() {
   )
 }
 
-export function App() {
+export function Example() {
   return (
     <Toaster>
       <PublishButton />

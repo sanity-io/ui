@@ -6,7 +6,7 @@ import {Icon, IconButton, Menu} from '@sanity/ui'
 
 // A "more options" menu on a row. The IconButton in Menu.Trigger opens the menu. Each action
 // is a Menu.Button, and Menu.Divider separates the destructive action from the edit actions.
-export function RowActions({
+export function Example({
   onEdit,
   onDuplicate,
   onDelete,
