@@ -1,6 +1,6 @@
 import {CodeIcon} from '@sanity/icons/Code'
 import {DocumentTextIcon} from '@sanity/icons/DocumentText'
-import {Badge, Box, Icon, List, Text} from '@sanity/ui'
+import {Badge, Box, Icon, List} from '@sanity/ui'
 
 ;<Box as="nav" aria-label="Main navigation" padding={3}>
   <List>
