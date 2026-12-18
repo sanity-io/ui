@@ -10,7 +10,13 @@ import {
   PACKAGE_NAME,
   readInstalledPackageVersion,
 } from './detect.js'
-import {inspectStylesheet, STYLES_SPECIFIER} from './styles.js'
+import {inspectPolyfillsEffective, NEXT_POLYFILLS_COMPONENT} from './polyfills.js'
+import {
+  inspectStylesheet,
+  polyfillsPrecedeStyles,
+  POLYFILLS_SPECIFIER,
+  STYLES_SPECIFIER,
+} from './styles.js'
 import {inspectTsconfig} from './tsconfig.js'
 import type {Check, CheckStatus, Detected} from './types.js'
 import {meetsNode, meetsReact, NODE_REQUIREMENT, REACT_MIN} from './versions.js'
@@ -117,6 +123,45 @@ export function collectChecks(cwd: string): CheckReport {
     }),
   )
 
+  const polyfills = inspectPolyfillsEffective(cwd, detected.entry, detected.framework)
+  checks.push(
+    check('polyfills-wired', polyfills.imported, {
+      title: 'Polyfills imported',
+      detail: polyfills.imported
+        ? `imported in ${polyfills.importedIn ?? detected.entry}`
+        : polyfills.exists
+          ? `missing from ${detected.entry}`
+          : `entry file ${detected.entry} not found`,
+      fix:
+        detected.framework === 'next-app'
+          ? `Run \`npx ${PACKAGE_NAME}@alpha init\` or add a \`use client\` module that imports \`${POLYFILLS_SPECIFIER}\` and mount \`<${NEXT_POLYFILLS_COMPONENT} />\` in ${detected.entry}`
+          : detected.framework === 'astro'
+            ? `Import \`${POLYFILLS_SPECIFIER}\` in a client <script> block in ${detected.entry}, not only in frontmatter`
+            : `Add \`import '${POLYFILLS_SPECIFIER}'\` above the stylesheet import in ${detected.entry}`,
+    }),
+  )
+
+  if (polyfills.imported) {
+    checks.push(
+      check('polyfills-client', polyfills.effective, {
+        title: 'Polyfills run on the client',
+        detail: polyfills.effective
+          ? `effective in ${polyfills.importedIn ?? detected.entry}`
+          : detected.framework === 'astro'
+            ? 'import is server-only (Astro frontmatter)'
+            : detected.framework === 'next-app'
+              ? `import in server ${detected.entry} does not run in the browser`
+              : 'polyfills import is not in a client entry module',
+        fix:
+          detected.framework === 'next-app'
+            ? `Use a \`use client\` file that imports \`${POLYFILLS_SPECIFIER}\` and render \`<${NEXT_POLYFILLS_COMPONENT} />\` from ${detected.entry}`
+            : detected.framework === 'astro'
+              ? `Move \`import '${POLYFILLS_SPECIFIER}'\` into a bundled <script> block after the frontmatter in ${detected.entry}`
+              : `Import \`${POLYFILLS_SPECIFIER}\` from a client entry file`,
+      }),
+    )
+  }
+
   const stylesheet = inspectStylesheet(cwd, detected.entry)
   checks.push(
     check('stylesheet-wired', stylesheet.imported, {
@@ -129,6 +174,28 @@ export function collectChecks(cwd: string): CheckReport {
       fix: `Add \`import '${STYLES_SPECIFIER}'\` to ${detected.entry}`,
     }),
   )
+
+  if (polyfills.imported && stylesheet.imported && detected.framework !== 'astro') {
+    const entryFile = join(cwd, detected.entry)
+    let orderOk: boolean | null = null
+    if (existsSync(entryFile)) {
+      try {
+        orderOk = polyfillsPrecedeStyles(readFileSync(entryFile, 'utf8'))
+      } catch {
+        orderOk = null
+      }
+    }
+    if (orderOk === false) {
+      checks.push(
+        check('polyfills-order', false, {
+          title: 'Polyfills import order',
+          status: 'warn',
+          detail: `polyfills must appear above ${STYLES_SPECIFIER} in ${detected.entry}`,
+          fix: `Move \`import '${POLYFILLS_SPECIFIER}'\` above \`import '${STYLES_SPECIFIER}'\``,
+        }),
+      )
+    }
+  }
 
   if (detected.typescript) {
     const tsconfig = inspectTsconfig(cwd)
@@ -181,7 +248,13 @@ export function collectChecks(cwd: string): CheckReport {
 /** The subset `init` verifies on exit, plus the render probe. */
 export function verifyAfterInit(cwd: string): Check[] {
   const {checks, stylesheetPath} = collectChecks(cwd)
-  const ids = new Set(['stylesheet-resolves', 'stylesheet-wired', 'tsconfig'])
+  const ids = new Set([
+    'stylesheet-resolves',
+    'polyfills-wired',
+    'polyfills-client',
+    'stylesheet-wired',
+    'tsconfig',
+  ])
   const subset = checks.filter((c) => ids.has(c.id))
 
   const probeOk = stylesheetPath ? stylesheetHasComponentStyles(stylesheetPath) : false
