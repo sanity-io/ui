@@ -27,7 +27,7 @@ sections:
       - id: outer-shell-min-height-full-page
         level: must
         statement: >-
-          When the whole page should scroll and stacked content can grow past the viewport, use `minHeight="100dvh"` on the outermost layout container, not `height="100dvh"`. `height` on the outer shell clips content that is taller than the viewport.
+          When the whole page should scroll and vertically oriented content can grow past the viewport, use `minHeight="100dvh"` on the outermost layout container, not `height="100dvh"`. `height` on the outer shell clips content that is taller than the viewport.
       - id: outer-shell-height-internal-scroll
         level: must
         statement: >-
