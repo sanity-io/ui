@@ -17,6 +17,7 @@ export function PressArea<T extends ElementType = 'button'>(props: PressAreaProp
       className={clsx(pressAreaClassName, 'sui-width-full', className)}
       style={style}
       data-ui="PressArea"
+      type={Component === 'button' ? 'button' : undefined}
       {...rest}
     >
       {children}
