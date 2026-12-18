@@ -1,0 +1,9 @@
+{
+  "$schema": "https://sanity-ui.sanity.dev/schema.json",
+  "framework": "vite",
+  "entry": "src/main.tsx",
+  "css": {
+    "scope": "#sanity-embed",
+    "out": "src/sanity-ui.built.css"
+  }
+}
