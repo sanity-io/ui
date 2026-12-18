@@ -146,7 +146,7 @@ sections:
       - title: Example — single handler for a Radio group
         description: Use `checked` and `onChange` to control each radio from React state. Only the newly-selected Radio fires `onChange`. The previously-checked Radio does not fire a "deselect" event, so derive deselection from the next selection in state. Each `id` and `htmlFor` pair gives its option its name.
         ref:
-          href: ./radio.controlled-group.tsx
+          href: ./radio.plan-group.tsx
           rel: source
 uses:
   - to: visually-hidden

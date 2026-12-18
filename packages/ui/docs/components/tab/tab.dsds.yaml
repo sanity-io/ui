@@ -43,7 +43,7 @@ sections:
           - `tone` (optional, default `neutral`): `neutral`, `positive`, `suggest`, `caution` or `critical`.
           - Other button attributes, such as `onClick`, pass through to the button. `id`, `role`, `disabled` and `aria-disabled` are not accepted.
         ref:
-          href: ./tab.example-1.tsx
+          href: ./tab.drafts.tsx
           rel: source
 
 refs:

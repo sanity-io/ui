@@ -7,11 +7,5 @@
   "quoteProps": "consistent",
   "sortImports": true,
   "sortPackageJson": {"sortScripts": true},
-  "ignorePatterns": [
-    "dist/**",
-    "pnpm-lock.yaml",
-    "packages/ui/src/**/*.css",
-    ".ailf/**",
-    "packages/ui/docs/**/*.example-*"
-  ]
+  "ignorePatterns": ["dist/**", "pnpm-lock.yaml", "packages/ui/src/**/*.css", ".ailf/**"]
 }

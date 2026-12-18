@@ -28,21 +28,15 @@ sections:
         description: |-
           Inline itself is deprecated in favor of HStack (see the notice at the top of this doc). This is a separate, manual migration — there is no codemod for it.
 
-          ### From Inline to HStack
-
-          For most cases, replace `Inline` with `HStack`:
+          For most cases, replace `Inline` with `HStack`.
         ref:
-          href: ./inline.example-1.tsx
+          href: ./inline.migrate-to-h-stack.tsx
           rel: source
       - title: 'Deprecation guide: Inline to HStack (2 of 2)'
         description: |-
-          If you used padding props on Inline, add a Box wrapper:
-
-          ### Behavioral difference
-
-          Inline wraps each child in a `<div>` with `display: inline-block`. HStack is a flex box with no extra wrappers. Items still flow to a new row: HStack wraps by default, and centers its children on the cross axis.
+          If you used padding props on Inline, add a Box wrapper.  Inline wraps each child in a `<div>` with `display: inline-block`. HStack is a flex box with no extra wrappers. Items still flow to a new row: HStack wraps by default, and centers its children on the cross axis.
         ref:
-          href: ./inline.example-2.tsx
+          href: ./inline.migrate-with-padding.tsx
           rel: source
 alternatives:
   - to: h-stack

@@ -192,7 +192,7 @@ sections:
           value from `event.currentTarget.value`. Use `defaultValue` to pre-select
           an option and leave the field uncontrolled.
         ref:
-          href: ./select.controlled-value.tsx
+          href: ./select.grouped-options.tsx
           rel: source
 
 alternatives:

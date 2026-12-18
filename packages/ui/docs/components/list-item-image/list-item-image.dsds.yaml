@@ -44,7 +44,7 @@ sections:
 
           On a pressable row, pass List.ItemImage as the `start` of List.ItemButton. On a non-interactive row, put it first among the children of List.Item.
         ref:
-          href: ./list-item-image.example-1.tsx
+          href: ./list-item-image.meaningful-vs-decorative.tsx
           rel: source
 
 refs:

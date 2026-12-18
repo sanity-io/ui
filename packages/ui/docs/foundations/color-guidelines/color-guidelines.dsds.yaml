@@ -365,7 +365,7 @@ sections:
         description: |-
           Read a semantic token, not a fixed color. The first rule pins the light value in both schemes. The second resolves per scheme.
         ref:
-          href: ./color-guidelines.example-1.css
+          href: ./color-guidelines.card-background-per-scheme.css
           rel: source
       - title: Semantic custom properties (2 of 2)
         description: |-
@@ -380,7 +380,7 @@ sections:
           The stylesheet sets `color-scheme: light dark` on `:root`, and every
           semantic color is declared with the CSS `light-dark()` function:
         ref:
-          href: ./color-guidelines.example-2.css
+          href: ./color-guidelines.semantic-background-token.css
           rel: source
       - title: Light and dark (2 of 3)
         description: |-
@@ -389,7 +389,7 @@ sections:
 
           To force one scheme, set the standard `color-scheme` property:
         ref:
-          href: ./color-guidelines.example-3.css
+          href: ./color-guidelines.color-scheme-light-dark.css
           rel: source
       - title: Light and dark (3 of 3)
         description: |-
@@ -399,5 +399,5 @@ sections:
 
           `Card` has no `scheme` prop.
         ref:
-          href: ./color-guidelines.example-2.tsx
+          href: ./color-guidelines.scheme-toggle.tsx
           rel: source

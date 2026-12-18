@@ -2,9 +2,10 @@
   "extends": "./tsconfig.settings.json",
   "compilerOptions": {
     "paths": {
-      "@sanity/ui": ["./src/index.ts"]
+      "@sanity/ui": ["./src/index.ts"],
+      "@sanity/ui/polyfills": ["./src/polyfills.ts"]
     }
   },
   "include": ["./**/*.cjs", "./**/*.mts", "./**/*.ts", "./**/*.tsx"],
-  "exclude": ["./node_modules", "./docs/**/*.example-*"]
+  "exclude": ["./node_modules"]
 }

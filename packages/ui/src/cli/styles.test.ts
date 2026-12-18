@@ -4,7 +4,34 @@ import {join} from 'node:path'
 
 import {afterEach, beforeEach, describe, expect, it} from 'vitest'
 
-import {hasStylesImport, inspectStylesheet, wireStylesheet} from './styles.js'
+import {
+  hasPolyfillsImport,
+  hasStylesImport,
+  inspectPolyfills,
+  inspectStylesheet,
+  polyfillsPrecedeStyles,
+  wireStylesheet,
+} from './styles.js'
+
+describe('hasPolyfillsImport', () => {
+  it('matches single and double quoted imports', () => {
+    expect(hasPolyfillsImport(`import '@sanity/ui/polyfills'`)).toBe(true)
+    expect(hasPolyfillsImport(`import "@sanity/ui/polyfills"`)).toBe(true)
+    expect(hasPolyfillsImport(`import '@sanity/ui/styles.css'`)).toBe(false)
+  })
+})
+
+describe('polyfillsPrecedeStyles', () => {
+  it('is true when polyfills appear above the stylesheet', () => {
+    const content = `import '@sanity/ui/polyfills'\nimport '@sanity/ui/styles.css'\n`
+    expect(polyfillsPrecedeStyles(content)).toBe(true)
+  })
+
+  it('is false when the stylesheet appears first', () => {
+    const content = `import '@sanity/ui/styles.css'\nimport '@sanity/ui/polyfills'\n`
+    expect(polyfillsPrecedeStyles(content)).toBe(false)
+  })
+})
 
 describe('hasStylesImport', () => {
   it('matches single and double quoted imports', () => {
@@ -72,6 +99,36 @@ describe('wireStylesheet', () => {
     expect(lines.includes(`import '@sanity/ui/styles.css'`)).toBe(true)
   })
 
+  it('inserts after use client when a comment precedes the directive', () => {
+    write(
+      'app/layout.tsx',
+      `// @ts-nocheck\n'use client'\n\nexport default function Layout() { return null }\n`,
+    )
+    wireStylesheet(dir, 'app/layout.tsx')
+    const layout = readFileSync(join(dir, 'app/layout.tsx'), 'utf8')
+    expect(layout.indexOf(`'use client'`)).toBeLessThan(layout.indexOf(`@sanity/ui/styles.css`))
+  })
+
+  it('keeps a next-line directive above the statement it applies to', () => {
+    write('src/main.tsx', `// eslint-disable-next-line no-console\nconsole.log('boot')\n`)
+    wireStylesheet(dir, 'src/main.tsx')
+    const lines = readFileSync(join(dir, 'src/main.tsx'), 'utf8').split('\n')
+    expect(lines[0]).toBe(`import '@sanity/ui/styles.css'`)
+    expect(lines[1]).toBe(`// eslint-disable-next-line no-console`)
+    expect(lines[2]).toBe(`console.log('boot')`)
+  })
+
+  it('inserts after use client when a next-line comment precedes the directive', () => {
+    write(
+      'app/layout.tsx',
+      `// @ts-expect-error missing types in preview\n'use client'\n\nexport default function Layout() { return null }\n`,
+    )
+    wireStylesheet(dir, 'app/layout.tsx')
+    const layout = readFileSync(join(dir, 'app/layout.tsx'), 'utf8')
+    expect(layout.indexOf(`'use client'`)).toBeLessThan(layout.indexOf(`@sanity/ui/styles.css`))
+    expect(layout).toContain(`// @ts-expect-error missing types in preview`)
+  })
+
   it('injects into astro frontmatter', () => {
     write('src/layouts/Layout.astro', `---\nconst {title} = Astro.props\n---\n<html></html>\n`)
     wireStylesheet(dir, 'src/layouts/Layout.astro')
@@ -93,6 +150,25 @@ describe('wireStylesheet', () => {
   it('reports a missing entry instead of throwing', () => {
     const result = wireStylesheet(dir, 'src/main.tsx')
     expect(result.missing).toBe(true)
+  })
+})
+
+describe('inspectPolyfills', () => {
+  let dir: string
+  beforeEach(() => {
+    dir = mkdtempSync(join(tmpdir(), 'sui-inspect-poly-'))
+  })
+  afterEach(() => {
+    rmSync(dir, {recursive: true, force: true})
+  })
+
+  it('finds the import in a sibling file when not in the entry', () => {
+    mkdirSync(join(dir, 'src'), {recursive: true})
+    writeFileSync(join(dir, 'src/main.tsx'), `import App from './App'\n`)
+    writeFileSync(join(dir, 'src/App.tsx'), `import '@sanity/ui/polyfills'\n`)
+    const result = inspectPolyfills(dir, 'src/main.tsx')
+    expect(result.imported).toBe(true)
+    expect(result.importedIn).toBe(join('src', 'App.tsx'))
   })
 })
 

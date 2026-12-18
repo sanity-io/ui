@@ -77,12 +77,12 @@ sections:
       - title: Examples (1 of 2)
         description: 'A list of documents, where one is the current row:'
         ref:
-          href: ./list-item-button.example-1.tsx
+          href: ./list-item-button.document-row.tsx
           rel: source
       - title: Examples (2 of 2)
         description: 'A navigation row that renders as a link:'
         ref:
-          href: ./list-item-button.example-2.tsx
+          href: ./list-item-button.as-link.tsx
           rel: source
 alternatives:
   - to: list-item

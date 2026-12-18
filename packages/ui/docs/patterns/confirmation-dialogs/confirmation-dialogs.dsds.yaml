@@ -36,7 +36,7 @@ sections:
         example:
           title: Confirm waits on an async impact check
           ref:
-            href: ./confirmation-dialogs.example-3.tsx
+            href: ./confirmation-dialogs.wait-for-count.tsx
             rel: source
       - id: confirm-surface-escape
         level: must
@@ -54,7 +54,7 @@ sections:
         example:
           title: Hand-built confirmation vs. Dialog
           ref:
-            href: ./confirmation-dialogs.example-4.tsx
+            href: ./confirmation-dialogs.hand-rolled-dialog.tsx
             rel: source
   - kind: guidelines
     for: agent
@@ -117,7 +117,7 @@ traits:
           - title: Confirmation built on Dialog
             description: Dialog handles the backdrop, focus trap, and Escape for a full confirmation.
             ref:
-              href: ./confirmation-dialogs.example-1.tsx
+              href: ./confirmation-dialogs.dialog-confirm.tsx
               rel: source
       - id: inline-popover
         name: Inline confirm popover
@@ -126,7 +126,7 @@ traits:
           - title: Popover + Button composing an inline confirm
             description: Popover and Button compose the whole thing. Anchor the popover to the row's own trigger element.
             ref:
-              href: ./confirmation-dialogs.example-2.tsx
+              href: ./confirmation-dialogs.focus-cancel-on-open.tsx
               rel: source
 uses:
   - to: dialog
