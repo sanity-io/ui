@@ -1,7 +1,8 @@
-import type {ComponentProps, ElementType, ReactNode} from 'react'
+import type {ComponentProps} from 'react'
 
 import type {PropDef} from '../../types/PropDef'
 import {TOAST_TONE, type ToastTone} from '../../types/Toast'
+import type {IconProps} from '../icon/icon.props'
 
 /** @internal */
 export interface ToastOwnProps {
@@ -12,7 +13,7 @@ export interface ToastOwnProps {
   /** If true, users can dismiss the Toast manually via a close button. Defaults to true. */
   closable?: boolean
   /** Optional icon for the Toast */
-  icon?: ElementType | ReactNode
+  icon?: IconProps['icon']
   /** A subset of the global tones. Has accessibility implications - please see the Toast docs. */
   tone?: ToastTone
   /**

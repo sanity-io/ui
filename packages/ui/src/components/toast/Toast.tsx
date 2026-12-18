@@ -1,6 +1,5 @@
 import CloseIcon from '@sanity/icons/Close'
 import clsx from 'clsx'
-import {isValidElement} from 'react'
 
 import {getProps} from '../../utils/getProps'
 import {suffixClassName} from '../../utils/suffixClassName'
@@ -46,12 +45,9 @@ export function Toast({
       <Flex gap={3} alignItems="flex-start" justifyContent="space-between">
         <Flex flexDirection="column" padding={3} gap={3}>
           <HStack gap={2}>
-            {IconProp &&
-              (isValidElement(IconProp) ? (
-                IconProp
-              ) : (
-                <Icon icon={IconProp} marginX={-1} marginY={-2} size={1} tone={contentTone} />
-              ))}
+            {IconProp && (
+              <Icon icon={IconProp} marginX={-1} marginY={-2} size={1} tone={contentTone} />
+            )}
             <Text trim size={1} weight="medium" tone={contentTone}>
               {title}
             </Text>
