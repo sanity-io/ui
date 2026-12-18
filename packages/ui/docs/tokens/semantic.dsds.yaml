@@ -381,7 +381,7 @@ entries:
         freeform:
           - title: Overview
             body: |-
-              Sanity UI 5 defines this layer in its own CSS, not in `@sanity-labs/design-tokens`. Each property is built from the palette with `light-dark()`, so one name serves both color schemes. The source CSS for these tokens is in `src/css/tokens/`.
+              Sanity UI 5 defines this layer in its own CSS, not in `@sanity/design-tokens`. Each property is built from the palette with `light-dark()`, so one name serves both color schemes. The source CSS for these tokens is in `src/css/tokens/`.
     uses:
       - to: color-palette
     refs:
