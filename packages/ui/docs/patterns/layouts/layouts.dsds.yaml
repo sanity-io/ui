@@ -62,6 +62,15 @@ sections:
         statement: >-
           Use Box for padding, borders, scroll containers and landmarks. Use Flex for a row or column with alignment and gap. Use Container to limit a content area's width and center it. Use Card only for content that needs its own background, border and tone.
         tags: [visual-design]
+      - level: must
+        statement: >-
+          For a viewport-sized app shell, set `height="100dvh"` on the root `Flex`. Render `main` as a `Flex` column with `overflow="hidden"`, pin the toolbar with `flexShrink={0}`, and put `overflowY="auto"` and `flexGrow={1}` on the `Box` that wraps the scrolling content. Put `Container` inside that `Box`, not around it. Do not use `minHeight="100dvh"` on the root for this pattern; the shell must not grow with the list.
+        tags: [visual-design]
+        refs:
+          - to: example-project
+            rel: relates-to
+          - to: responsive
+            rel: relates-to
       - refs:
           - to: shared-foundations#card-not-for-structural-regions
             rel: same-as

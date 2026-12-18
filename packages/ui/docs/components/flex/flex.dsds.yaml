@@ -56,7 +56,7 @@ sections:
     framing: how-to-use
     items:
       - refs:
-          - to: getting-started#sizing-is-a-css-string
+          - to: example-project#sizing-is-a-css-string
             rel: same-as
       - id: flex-start-alignment-default
         level: should

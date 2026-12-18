@@ -7,7 +7,9 @@ Each document is a DSDS file, written as YAML. Its `guidelines` carry a level: `
 
 ## Start here
 
-- [Getting started](docs/overview/getting-started.dsds.yaml): Everything needed to start with Sanity UI 5: the component status table and exports, project setup, the props rules, and a three-region admin layout that follows the accessibility and responsive patterns.
+- [Getting started](docs/overview/getting-started.dsds.yaml): Install and verify Sanity UI 5 with `init` or manual setup and `doctor`, TypeScript and version rules for agents, component status vocabulary, a hello-world snippet, and next steps toward the example project.
+
+- [Example project](docs/overview/example-project.dsds.yaml): Step-by-step tutorial for a three-region admin layout (sidebar, toolbar, content list) with accessibility, heading hierarchy, and responsive reflow. Includes key props rules and agent guidelines for composing components. Complete getting started first.
 
 - [Icons](docs/icons.dsds.yaml): Interface icons for actions, objects and status, from the @sanity/icons package. Look up an icon here by its purpose before you choose one.
 
@@ -101,4 +103,4 @@ Each document is a DSDS file, written as YAML. Its `guidelines` carry a level: `
 
 ## Skills
 
-- [Sanity UI 5 skill](skills/sanity-ui-5/SKILL.md): the build workflow, the rules that prevent most failures, and the reference files for setup, props, components, forms, migration, and taste (tone, density, component choice, silent failures).
+- [Sanity UI 5 skill](skills/sanity-ui-5/SKILL.md): the build workflow, the rules that prevent most failures, and the reference files for setup, props, components (status table and export checks), forms, migration, and taste (tone, density, component choice, silent failures).
