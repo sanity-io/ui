@@ -177,7 +177,7 @@ sections:
             rel: source
       - title: Let the outer container grow
         description: |-
-          Use `minHeight="100dvh"` on the outermost layout when stacked content should grow and the page scrolls as a whole. For a viewport-locked app shell where only the content area scrolls, use `height="100dvh"` on the outer `Flex` instead. Compare the wrong and right examples below.
+          Use `minHeight="100dvh"` on the outermost layout when vertically oriented content should grow and the page scrolls as a whole. For an app shell sized to the viewport where only the content area scrolls, use `height="100dvh"` on the outer `Flex` instead. Compare the wrong and right examples below.
         refs:
           - href: ./responsive.outer-container-min-height.tsx
             rel: source
