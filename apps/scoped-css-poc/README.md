@@ -22,9 +22,14 @@ pnpm --filter scoped-css-poc dev
 ## How CSS is produced
 
 ```sh
-node ../../packages/ui/bin/sanity-ui.js css build \
-  --scope "#sanity-embed" \
-  --out src/sanity-ui.built.css
+pnpm run build:css
+# runs: sanity-ui css build  (scope/out from sanity-ui.json)
+```
+
+One-off from any v5 project (same style as `npx @sanity/ui@alpha doctor`):
+
+```sh
+npx @sanity/ui@alpha css build
 ```
 
 That reads `@sanity/ui`’s prebuilt `dist/styles.css`, runs the scope PostCSS pass, and writes `src/sanity-ui.built.css` (gitignored).

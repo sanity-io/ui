@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "build": "tsc -b && vite build",
-    "build:css": "node ../../packages/ui/bin/sanity-ui.js css build --scope \"#sanity-embed\" --out src/sanity-ui.built.css",
+    "build:css": "sanity-ui css build",
     "dev": "vite --port 3010 --strictPort",
     "prebuild": "pnpm run build:css",
     "predev": "pnpm run build:css",

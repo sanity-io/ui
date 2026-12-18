@@ -105,6 +105,8 @@ Embed Sanity UI under a host wrapper without global `styles.css` on the document
 npx @sanity/ui@alpha css build --scope "#sanity-embed" --out src/sanity-ui.built.css
 ```
 
+With `sanity-ui.json` set (`css.scope`, `css.out`), you can omit the flags: `npx @sanity/ui@alpha css build`. If `@sanity/ui` is already in your dependencies, `npx @sanity/ui css build` uses the installed copy.
+
 Import the output in your entry file, and render React inside an element that matches `--scope`. See the monorepo demo `apps/scoped-css-poc`.
 
 ## For apps using Sanity UI v3
