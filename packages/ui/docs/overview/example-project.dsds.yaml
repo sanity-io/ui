@@ -169,7 +169,7 @@ sections:
       - id: shell-height-for-internal-scroll
         level: must
         statement: >-
-          Lock this app shell to the viewport: `height="100dvh"` on the root `Flex`, with `overflow="hidden"` on content container and `flexGrow={1}` plus `overflowY="auto"` on the scroll region inside it.
+          Size the app shell to the viewport: `height="100dvh"` on the root `Flex`, with `overflow="hidden"` on the content container and `flexGrow={1}` plus `overflowY="auto"` on the scroll region inside it.
         refs:
           - to: responsive
             rel: relates-to
