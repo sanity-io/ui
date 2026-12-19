@@ -11,7 +11,7 @@ export function Example({enabled, onToggle}: {enabled: boolean; onToggle: (on: b
         onChange={(event) => onToggle(event.currentTarget.checked)}
       />
       <Text as="label" htmlFor="public-page">
-        Make this page public
+        Public page
       </Text>
     </HStack>
   )

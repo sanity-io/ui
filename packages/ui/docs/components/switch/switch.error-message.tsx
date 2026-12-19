@@ -8,7 +8,7 @@ export function Example() {
       <HStack gap={2}>
         <Switch id="two-factor" hasError aria-describedby="two-factor-error" />
         <Text as="label" htmlFor="two-factor">
-          Require two-factor sign-in
+          Two-factor sign-in
         </Text>
       </HStack>
       <Text id="two-factor-error" size={1} tone="critical">

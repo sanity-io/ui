@@ -31,7 +31,7 @@ sections:
         alternatives:
           - to: text-input
       - level: should-not
-        statement: When an option needs an icon, a description, or any markup beyond text. Options are native `option` elements and hold text only. Use a Popover with Buttons instead.
+        statement: When an option needs an icon, a description, or any markup beyond text. Options are native `option` elements and hold text only. Use a Popover instead.
         alternatives:
           - to: popover
       - level: should-not
@@ -55,10 +55,11 @@ sections:
       - refs:
           - to: forms#pair-with-visible-label
             rel: same-as
-      - tags: [content]
-        refs:
-          - to: content-guidelines#sentence-case-all-system-set
-            rel: same-as
+        example:
+          title: Link a visible label
+          ref:
+            href: ./select.visible-label.tsx
+            rel: source
       - level: should
         statement: Constrain the width from the parent. Select fills its container. Wrap it in a Box or a grid cell to size it.
         example:
@@ -67,22 +68,6 @@ sections:
             href: ./select.width-from-parent.tsx
             rel: source
       - level: should
-        statement: Keep select option labels concise and lead with the word that distinguishes the option. Labels are scanned, not read, and a label longer than the field runs under the picker icon.
-        example:
-          title: Lead with the distinguishing word
-          ref:
-            href: ./select.concise-option-labels.tsx
-            rel: source
-        tags: [content]
-      - level: should
-        statement: Label an `optgroup` with the trait its options share, not with a verb.
-        example:
-          title: Name each optgroup by its shared trait
-          ref:
-            href: ./select.optgroup-names-trait.tsx
-            rel: source
-        tags: [content]
-      - level: should
         statement: Pre-select a default option when a clear default exists.
         example:
           title: Pre-select a clear default
@@ -90,9 +75,9 @@ sections:
             href: ./select.default-option.tsx
             rel: source
       - level: should
-        statement: Order select options logically. When in doubt, order alphabetically or numerically.
-      - level: should
-        statement: Use `density="loose"` in forms with wide spacing. `regular` is the default and sets padding to space 1; `loose` sets it to space 2.
+        statement: Select's `density` sets its padding. `regular` is space 1 and `loose` is space 2.
+        refines:
+          - to: forms#density-matches-across-form
         example:
           title: Use loose density across a form
           ref:
@@ -107,16 +92,7 @@ sections:
           - to: forms#error-state-never-disabled
             rel: same-as
       - level: must-not
-        statement: Don't add your own dropdown arrow. Select draws the picker icon itself, and the icon ignores pointer events.
-        example:
-          title: Let Select draw its own arrow
-          ref:
-            href: ./select.no-custom-arrow.tsx
-            rel: source
-        checks:
-          - kind: manual
-      - level: must-not
-        statement: Don't mix Select and a Popover option list in a related group of filter UI — the group should exclusively use one pattern.
+        statement: Don't mix Select and a Popover option list in a related group of filter UI . The group should exclusively use one pattern.
         example:
           title: Use one pattern for a filter group
           ref:
@@ -125,15 +101,41 @@ sections:
         checks:
           - kind: manual
   - kind: guidelines
+    for: all
+    title: Content
+    tags: [content]
+    items:
+      - refs:
+          - to: content-guidelines#sentence-case-all-system-set
+            rel: same-as
+      - level: should
+        statement: Order select options logically. When in doubt, order alphabetically or numerically.
+      - level: should
+        statement: Lead option labels with the word that distinguishes the option. Labels are scanned, not read, and a label longer than the field runs under the picker icon.
+        refines:
+          - to: content-guidelines#label-length-by-element
+        example:
+          title: Lead with the distinguishing word
+          ref:
+            href: ./select.concise-option-labels.tsx
+            rel: source
+      - level: should
+        statement: Label an `optgroup` with the trait its options share, not with a verb.
+        example:
+          title: Name each optgroup by its shared trait
+          ref:
+            href: ./select.optgroup-names-trait.tsx
+            rel: source
+  - kind: guidelines
     for: agent
     framing: how-to-use
     items:
-      - level: should
-        statement: Use a visible label in form contexts.
+      - level: must-not
+        statement: Don't add your own dropdown arrow. Select draws the picker icon itself, and the icon ignores pointer events.
         example:
-          title: Link a visible label
+          title: Let Select draw its own arrow
           ref:
-            href: ./select.visible-label.tsx
+            href: ./select.no-custom-arrow.tsx
             rel: source
       - level: must-not
         statement: 'Do not pass `fontSize`, `padding`, `radius` or `space`. Select does not accept them. Instead: use `density` for padding; the type size and the radius are fixed.'
@@ -157,25 +159,16 @@ sections:
           - to: forms#programmatic-name-required
             rel: same-as
       - level: should
-        statement: '**Border contrast.** The default border must reach 3:1 against the field background — check this in both light and dark themes.'
-        evidence:
-          - href: https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html
-            role: WCAG 1.4.11 Non-text Contrast (AA)
-      - level: should
-        statement: '**Error text, not error color alone.** `hasError` sets `aria-invalid="true"` and recolors the border and the text. None of that says what is wrong. Describe the problem in text and link it with `aria-describedby`.'
+        statement: '`hasError` sets `aria-invalid="true"` and recolors the border and the text. None of that says what is wrong.'
+        refines:
+          - to: forms#error-described-in-text
         example:
           title: Describe the error in text
           ref:
             href: ./select.error-message.tsx
             rel: source
-        evidence:
-          - href: https://www.w3.org/WAI/WCAG22/Understanding/error-identification.html
-            role: WCAG 3.3.1 Error Identification (A)
       - level: should
         statement: '**A disabled Select cannot be focused or clicked.** It leaves the tab order and sets `pointer-events: none`, so no hover or click reaches it and it is hidden from screen readers. Never rely on a disabled field to explain why it is unavailable.'
-      - refs:
-          - to: forms#error-described-in-text
-            rel: same-as
       - refs:
           - to: forms#error-prop-needs-visible-message
             rel: same-as

@@ -41,26 +41,23 @@ sections:
       - refs:
           - to: forms#pair-with-visible-label
             rel: same-as
-      - level: must
-        statement: Mark an invalid field with `hasError`. It colors the border and text and sets `aria-invalid="true"` on the input. It renders no message, so add the error text yourself and link it with `aria-describedby`.
-        example:
-          title: Describe the error in text
-          ref:
-            href: ./text-input.invalid-field.tsx
-            rel: source
       - refs:
           - to: forms#mark-optional-fields
             rel: same-as
       - refs:
           - to: forms#stack-fields-vertically
             rel: same-as
-      - level: should
-        statement: Use `density="loose"` in forms with wide spacing. `regular` is the default. Give every field in one form the same density, including any Select beside it.
+      - refs:
+          - to: forms#density-matches-across-form
+            rel: same-as
         example:
           title: Match density across a form
           ref:
             href: ./text-input.density-loose.tsx
             rel: source
+      - refs:
+          - to: forms#placeholder-fully-visible
+            rel: same-as
       - refs:
           - to: forms#error-state-never-disabled
             rel: same-as
@@ -127,9 +124,15 @@ sections:
       - refs:
           - to: forms#error-described-in-text
             rel: same-as
-      - refs:
+      - level: should
+        statement: 'Mark an invalid field with `hasError`. It colors the border and text and sets `aria-invalid="true"` on the input, but renders no message. Add the error text yourself.'
+        refines:
           - to: forms#error-prop-needs-visible-message
-            rel: same-as
+        example:
+          title: Describe the error in text
+          ref:
+            href: ./text-input.invalid-field.tsx
+            rel: source
   - kind: examples
     for: agent
     items:

@@ -28,19 +28,6 @@ sections:
       - refs:
           - to: forms#pair-with-visible-label
             rel: same-as
-      - level: must
-        statement: Mark an invalid field with `hasError`. It renders no message. Add the error text yourself and link it with `aria-describedby`.
-        example:
-          title: Describe the error in text
-          ref:
-            href: ./text-area.error-message.tsx
-            rel: source
-      - refs:
-          - to: error-messaging#name-what-failed
-            rel: same-as
-      - refs:
-          - to: forms#error-described-in-text
-            rel: same-as
       - refs:
           - to: forms#mark-optional-fields
             rel: same-as
@@ -61,15 +48,17 @@ sections:
           ref:
             href: ./text-area.auto-resize.tsx
             rel: source
-      - level: should
-        statement: Use `density="loose"` in forms with wide spacing. `regular` is the default. Give every field in one form the same density.
+      - refs:
+          - to: forms#density-matches-across-form
+            rel: same-as
         example:
           title: Use loose density across a form
           ref:
             href: ./text-area.density-loose.tsx
             rel: source
-      - level: should
-        statement: Use placeholders that are fully visible within the bounds of the input.
+      - refs:
+          - to: forms#placeholder-fully-visible
+            rel: same-as
         example:
           title: Keep the placeholder inside the field
           ref:
@@ -126,8 +115,20 @@ sections:
           - to: forms#placeholder-contrast
             rel: same-as
       - refs:
-          - to: forms#error-prop-needs-visible-message
+          - to: error-messaging#name-what-failed
             rel: same-as
+      - refs:
+          - to: forms#error-described-in-text
+            rel: same-as
+      - level: should
+        statement: 'Mark an invalid field with `hasError`. It sets the error styling and `aria-invalid`, but renders no message. Add the error text yourself.'
+        refines:
+          - to: forms#error-prop-needs-visible-message
+        example:
+          title: Describe the error in text
+          ref:
+            href: ./text-area.error-message.tsx
+            rel: source
       - refs:
           - to: forms#field-group-name
             rel: same-as

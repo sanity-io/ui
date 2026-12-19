@@ -73,6 +73,9 @@ sections:
       - id: stack-options-vertically
         level: should
         statement: Lay out a group of Checkbox or Radio options vertically for easier scanning.
+      - id: density-matches-across-form
+        level: should
+        statement: Give every field in a form the same `density`, including a Select beside a TextInput. Use `density="loose"` in forms with wide spacing. `regular` is the default.
   - kind: guidelines
     for: all
     framing: how-to-use
@@ -216,6 +219,9 @@ sections:
           ref:
             href: ./forms.placeholder-format.tsx
             rel: source
+      - id: placeholder-fully-visible
+        level: should
+        statement: Use placeholders that are fully visible within the bounds of the input. Clipped placeholder text hides the example it was meant to show.
   - kind: guidelines
     for: all
     framing: how-to-use
