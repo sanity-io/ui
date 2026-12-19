@@ -23,25 +23,45 @@ sections:
     for: all
     framing: how-to-use
     items:
-      - refs:
-          - to: forms#pair-with-visible-label
-            rel: same-as
       - level: must
-        statement: Give every SearchInput an accessible name, with a visible label or `aria-label`.
+        statement: Always set the placeholder that describes the action and its subject. Examples include, "Search documents" and "Filter results by name".
+        example:
+          title: Set a descriptive placeholder
+          ref:
+            href: ./search-input.placeholder.tsx
+            rel: source
+      - refs:
+          - to: forms#placeholder-fully-visible
+            rel: same-as
       - level: should
-        statement: Use `loading` while results for the current query are pending. It swaps the search icon for a spinner and sets `aria-busy="true"` on the input. Pass it only while a request is in flight.
+        statement: Use `loading` while results for the current query are pending. It swaps the search icon for a spinner and sets `aria-busy="true"` on the input. Pass it only while a request is in progress.
+        example:
+          title: Show loading only while pending
+          ref:
+            href: ./search-input.loading-while-pending.tsx
+            rel: source
       - level: should
-        statement: Use `density="loose"` when searching requires more visual weight.
+        statement: Use `density="loose"` when searching needs more visual weight.
+        refines:
+          - to: forms#density-matches-across-form
   - kind: guidelines
     for: agent
     framing: how-to-use
     items:
       - level: should
         statement: Handle the clear button through `onChange`. Clearing dispatches a native input event with an empty value, so `onChange` runs with `''`. Don't add a separate reset button for the same action.
+        example:
+          title: Clear through onChange
+          ref:
+            href: ./search-input.no-reset-button.tsx
+            rel: source
       - level: must-not
         statement: Don't set `type` on SearchInput. It always renders `type="search"`, and the prop is removed from its type.
-      - level: must-not
-        statement: Don't rely on the default placeholder. It is a space, so it exists to keep the clear button's logic working, not to tell the user anything.
+        example:
+          title: Leave type off SearchInput
+          ref:
+            href: ./search-input.no-type-prop.tsx
+            rel: source
   - kind: guidelines
     for: all
     title: Accessibility
@@ -51,9 +71,15 @@ sections:
         statement: The clear button is labelled "Clear search query" in English. The label is fixed and can't be changed through props, so use this component only where that English label is acceptable.
       - level: should
         statement: The clear button shows only when the field has a value and is editable. Don't expect it on an empty or read-only field.
-      - refs:
+      - id: search-input-has-accessible-name
+        refs:
           - to: forms#programmatic-name-required
             rel: same-as
+        example:
+          title: Name the search field
+          ref:
+            href: ./search-input.accessible-name.tsx
+            rel: source
   - kind: examples
     for: agent
     items:

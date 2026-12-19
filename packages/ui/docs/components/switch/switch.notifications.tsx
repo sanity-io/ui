@@ -14,7 +14,7 @@ export function Example({
         checked={settings.notifications}
         onChange={(e) => save({notifications: e.currentTarget.checked})}
       />
-      <label htmlFor="notifications">Enable notifications</label>
+      <label htmlFor="notifications">Notifications</label>
     </>
   )
 }

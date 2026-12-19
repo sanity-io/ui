@@ -17,13 +17,6 @@ sections:
         statement: To make a non-Button interactive surface (such as a whole Card, or an avatar that opens a profile).
       - level: should
         statement: To wrap a complex layout (icon + title + description + badge) in a single press target without rebuilding Button's chrome.
-      - level: should
-        statement: Add type='button' when PressArea is inside a <form> — the component sets no type, so the browser would default to type='submit'.
-        example:
-          title: Set type button on a PressArea in a form
-          ref:
-            href: ./press-area.type-button-in-form.tsx
-            rel: source
       - level: should-not
         statement: "Don't use for standard labeled actions like 'Save', 'Cancel', or 'Publish'. Use Button instead. For an icon-only control, use IconButton with `aria-label` on it."
         alternatives:
