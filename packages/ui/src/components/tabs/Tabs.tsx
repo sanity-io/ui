@@ -1,5 +1,5 @@
 import clsx from 'clsx'
-import {createContext, isValidElement, useContext, useId} from 'react'
+import {createContext, useContext, useId} from 'react'
 
 import {getProps} from '../../utils/getProps'
 import {handleKeyDownFocus} from '../../utils/handleKeyDownFocus'
@@ -109,12 +109,7 @@ function Tab({value, tone = 'neutral', ...props}: TabProps) {
         onValueChange(value)
       }}
     >
-      {IconProp &&
-        (isValidElement(IconProp) ? (
-          IconProp
-        ) : (
-          <Icon icon={IconProp} marginX={-1} marginY={-2} size={1} />
-        ))}
+      {IconProp && <Icon icon={IconProp} marginX={-1} marginY={-2} size={1} />}
       {label}
     </button>
   )

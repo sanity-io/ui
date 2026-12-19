@@ -1,5 +1,20 @@
 # @sanity/ui
 
+## 5.0.0-alpha.36
+
+### Patch Changes
+
+- c9c57af: update icon types in badge, button, tabs, and toast
+- 2febccb: Updates to component docs for container, grid, hstack, menu family, popover, tooltip, tooltip-group, and vstack
+
+## 5.0.0-alpha.35
+
+### Patch Changes
+
+- 40df0eb: migrate from @sanity-labs/design-tokens to @sanity/design-tokens@0.0.3 (updated blue palette and gray-950)
+- 7deea39: Docs refinements to badge, box, button, card, code, eyebrow, flex, heading, icon, iconbutton, menu, pressarea, and text components
+- a15721a: update readme and cli commands to include polyfills
+
 ## 5.0.0-alpha.34
 
 ### Patch Changes
