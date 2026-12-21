@@ -2,7 +2,9 @@ import {ChevronDownIcon} from '@sanity/icons/ChevronDown'
 import {Button, Popover, Text} from '@sanity/ui'
 import type {ToggleEvent} from 'react'
 
+// @audit-ignore-start
 // ✗ mirroring the open state in React state, which Popover does not support
+// @audit-ignore-end
 // ✓ onToggle on Popover.Content reports each open and close, with event.newState
 export function Example({track}: {track: (name: string) => void}) {
   function handleToggle(event: ToggleEvent<HTMLDivElement>) {

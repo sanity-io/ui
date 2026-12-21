@@ -19,9 +19,9 @@ sections:
       - level: should
         statement: For help dialogs or keyboard shortcut cheat sheets.
       - level: should
-        statement: Tooltips that reveal the shortcut for an action.
+        statement: Within Tooltips that reveal the shortcut for an action.
       - level: should-not
-        statement: Inline references to a single key within running text — use KBD instead.
+        statement: For inline references to a single key within running text. Use KBD instead.
         alternatives:
           - to: kbd
   - kind: guidelines

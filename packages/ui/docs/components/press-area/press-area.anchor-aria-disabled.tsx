@@ -3,7 +3,9 @@ import type {MouseEvent} from 'react'
 
 const preventNavigation = (event: MouseEvent) => event.preventDefault()
 
+// @audit-ignore-start
 // ✗ <PressArea as="a" href="/export" disabled>, because <a> has no native disabled
+// @audit-ignore-end
 // ✓ aria-disabled marks the state, and onClick stops navigation
 export function Example() {
   return (

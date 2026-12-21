@@ -1,5 +1,6 @@
 import {Text, TextInput, VStack} from '@sanity/ui'
 
+// @audit-ignore-start
 // ✗ The helper text repeats the label
 export function Wrong() {
   return (
@@ -14,6 +15,7 @@ export function Wrong() {
     </VStack>
   )
 }
+// @audit-ignore-end
 
 // ✓ No helper text: the label and the format are enough
 export function Correct() {

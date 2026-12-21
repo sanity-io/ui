@@ -1,5 +1,6 @@
 import {Box, Flex} from '@sanity/ui'
 
+// @audit-ignore-start
 // ✗ FAILS — sidebar won't collapse below 260px (no flexWrap, no flexShrink)
 export function Wrong1() {
   return (
@@ -11,7 +12,9 @@ export function Wrong1() {
     </Flex>
   )
 }
+// @audit-ignore-end
 
+// @audit-ignore-start
 // ✗ ALSO FAILS — flexWrap is set, but the wrap never triggers at 375px
 export function Wrong2() {
   return (
@@ -23,6 +26,7 @@ export function Wrong2() {
     </Flex>
   )
 }
+// @audit-ignore-end
 
 // ✓ PASSES — both children claim a full row at narrow widths; sidebar takes 260px from 900px up
 export function Correct() {

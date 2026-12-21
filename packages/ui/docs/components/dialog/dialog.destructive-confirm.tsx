@@ -1,6 +1,8 @@
 import {Button, Dialog, Flex, Text} from '@sanity/ui'
 
+// @audit-ignore-start
 // ✗ "Delete?" and "Yes" don't say what will be lost.
+// @audit-ignore-end
 // ✓ the title names the action and its target. The body says what goes and whether it can be recovered.
 // The buttons repeat the action: "Delete page" and "Do not delete", not "Yes" and "No".
 export function Example({

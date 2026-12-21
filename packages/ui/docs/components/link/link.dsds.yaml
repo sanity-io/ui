@@ -26,8 +26,8 @@ sections:
     framing: when-to-use
     title: When to use
     items:
-      - level: should-not
-        statement: SkipToContent is a specialized skip-navigation Link; use it at the top of the page for keyboard bypass.
+      - level: must-not
+        statement: As a skip-to accessibility anchor. Use SkipToContent instead.
         alternatives:
           - to: skip-to-content
   - kind: guidelines
@@ -42,7 +42,7 @@ sections:
         statement: Use the openInNewTab prop instead of manually setting target='_blank', so it sets both target='_blank' and rel='noopener noreferrer' together.
         example:
           title: 'Open in a new tab'
-          description: Review the component source or JSX and confirm that any link intended to open in a new tab passes openInNewTab={true} rather than target='_blank'. Inspect the rendered anchor element in DevTools and confirm rel='noopener noreferrer' is present alongside target='_blank'.
+          description: Confirm the link passes `openInNewTab={true}`, not `target='_blank'`. In DevTools, confirm the anchor has `rel='noopener noreferrer'`.
           ref:
             href: ./link.open-in-new-tab.tsx
             rel: source
@@ -53,7 +53,7 @@ sections:
         statement: Don't use Link to trigger a side effect, such as opening a dialog, submitting data, or toggling state, without navigating to a new URL or fragment — use Button instead.
         example:
           title: 'Use a Button for actions'
-          description: Review each Link's onClick handler and href. Confirm the href is a real destination (URL, path, or fragment), not '#' or 'javascript:void(0)'. For any link that triggers an action, confirm the element has been replaced with a Button.
+          description: Confirm each action link has been replaced with a Button. A real Link has an `href` to a URL, path or fragment, not `#` or `javascript:void(0)`.
           ref:
             href: ./link.not-for-actions.tsx
             rel: source
@@ -66,7 +66,7 @@ sections:
         statement: "Don't nest interactive elements inside Link's children, such as a Button, input, select, textarea, or another anchor."
         example:
           title: 'Keep Link content text-only'
-          description: Inspect the rendered DOM and confirm there is no button, input, select, textarea, or anchor element descendant inside the Link's anchor tag. Review the JSX passed to the children prop and confirm it contains only non-interactive content (text, icons, inline images).
+          description: In the DOM, confirm the anchor has no button, input, select, textarea or anchor descendants. The children should be text, icons or inline images.
           ref:
             href: ./link.no-nested-interactive.tsx
             rel: source

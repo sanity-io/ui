@@ -1,6 +1,8 @@
 import {Button, Dialog, Flex, Text} from '@sanity/ui'
 
+// @audit-ignore-start
 // ✗ No focus trap, no Escape handling, no focus return on close.
+// @audit-ignore-end
 export function HandRolledDialog({onConfirm}: {onConfirm: () => void}) {
   return (
     <div style={{position: 'fixed', inset: 0, background: 'rgba(0,0,0,0.4)'}}>

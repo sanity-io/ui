@@ -1,6 +1,7 @@
 import {CloseIcon} from '@sanity/icons/Close'
 import {Box, Flex, Heading, IconButton} from '@sanity/ui'
 
+// @audit-ignore-start
 // ✗ Long heading in flex row pushes layout past viewport
 export function Wrong() {
   return (
@@ -10,6 +11,7 @@ export function Wrong() {
     </Flex>
   )
 }
+// @audit-ignore-end
 
 // ✓ Heading container can shrink; text truncates instead of overflowing
 export function Correct() {

@@ -1,6 +1,8 @@
 import {Checkbox, HStack, Text, VStack} from '@sanity/ui'
 
+// @audit-ignore-start
 // ✗ <Checkbox hasError /> alone. The error styling says nothing about what is wrong
+// @audit-ignore-end
 // ✓ show a visible message and link it with aria-describedby
 export function Example() {
   return (

@@ -30,7 +30,7 @@ sections:
     title: When to use
     items:
       - level: should-not
-        statement: Don't use SkipToContent for visible navigation links. Use Link instead — SkipToContent is a specialized hidden skip-link that uses Link internally.
+        statement: Don't use SkipToContent for visible navigation links. Use Link instead.
         alternatives:
           - to: link
       - level: should-not
@@ -59,14 +59,14 @@ sections:
     framing: how-to-use
     items:
       - level: must-not
-        statement: 'Using `hash` instead of `href` on SkipToContent. `hash` is not a prop, so passing it is a TypeScript error. Use `<SkipToContent href="#main" label="Skip to content" />`. The `sanity-ui/no-skip-to-content-hash` ESLint rule autofixes `hash` to `href`.'
+        statement: 'Use `href`, not `hash`. `hash` is not a prop, so passing it is a TypeScript error. Write `<SkipToContent href="#main" label="Skip to content" />`. The `sanity-ui/no-skip-to-content-hash` ESLint rule autofixes `hash` to `href`.'
         example:
           title: 'Use href, not hash'
           ref:
             href: ./skip-to-content.href.tsx
             rel: source
       - level: must-not
-        statement: 'Omitting the leading ''#'' from href (for example, `href="main"` instead of `href="#main"`). `href` is passed straight through to the underlying anchor — without the ''#'' it compiles fine but links to a relative URL instead of jumping to the same-page fragment. This produces no build error, so it must be checked explicitly.'
+        statement: 'Include the leading `#` in `href`. Without it, `href="main"` compiles but links to a relative URL instead of the same-page fragment, and no build error reports it.'
         example:
           title: 'Include the leading #'
           ref:

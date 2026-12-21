@@ -1,6 +1,8 @@
 import {Select} from '@sanity/ui'
 
+// @audit-ignore-start
 // ✗ <optgroup label="Pick a European region">, a verb, not what the options share
+// @audit-ignore-end
 // ✓ label each group with the trait its options share
 export function Example() {
   return (

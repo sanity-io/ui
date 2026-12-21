@@ -1,6 +1,8 @@
 import {Button, Flex} from '@sanity/ui'
 
+// @audit-ignore-start
 // ✗ three level="primary" buttons in one section, which compete for attention
+// @audit-ignore-end
 // ✓ tertiary for most actions, and one primary for the section's single most important action
 export function Example({
   onPreview,

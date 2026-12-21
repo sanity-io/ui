@@ -1,6 +1,8 @@
 import {Text, TextInput, VStack} from '@sanity/ui'
 
+// @audit-ignore-start
 // ✗ <TextInput type="checkbox" />, or any control type. TextInput is a text field and TypeScript does not catch it
+// @audit-ignore-end
 // ✓ set type to the kind of text the field takes, so the right keyboard and autofill appear
 export function Example() {
   return (

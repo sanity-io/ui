@@ -6,7 +6,9 @@ function matchesDesktop() {
   return typeof window !== 'undefined' && window.matchMedia(DESKTOP_QUERY).matches
 }
 
+// @audit-ignore-start
 // ✗ Inspector stays open on mobile — never hides
+// @audit-ignore-end
 export function useInspectorWrong() {
   return useState(true)
 }

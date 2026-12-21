@@ -1,6 +1,8 @@
 import {Box, HStack, Radio, Text, VStack} from '@sanity/ui'
 
+// @audit-ignore-start
 // ✗ <Radio hasError />. Radio has no error state
+// @audit-ignore-end
 // ✓ show a message near the group and link each Radio to it with aria-describedby
 export function Example() {
   return (

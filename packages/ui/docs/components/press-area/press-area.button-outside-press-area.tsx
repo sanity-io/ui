@@ -2,7 +2,9 @@ import {Button, Card, Flex, Heading, PressArea} from '@sanity/ui'
 
 type RowProps = {title: string; onOpen: () => void; onEdit: () => void}
 
+// @audit-ignore-start
 // ✗ Button inside a clickable PressArea. Screen readers and keyboard users can't reach the inner Button reliably.
+// @audit-ignore-end
 export function ButtonInside({title, onOpen, onEdit}: RowProps) {
   return (
     <PressArea onClick={onOpen}>

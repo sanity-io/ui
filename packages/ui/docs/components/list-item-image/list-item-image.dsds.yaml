@@ -31,10 +31,7 @@ sections:
     items:
       - id: list-item-image-alt-always-required
         level: must
-        statement: Always pass `alt`. The component renders a native `<img>` with no implicit accessible name.
-      - id: only-image-decorative-row-title
-        level: must
-        statement: Use `alt=""` only when the image is decorative and the row title already describes the item.
+        statement: Always pass `alt`. The component renders a native `<img>` with no implicit accessible name. Use blank alt text (`alt=""`) only when the image is decorative and the row title already describes the item.
   - kind: examples
     for: agent
     items:

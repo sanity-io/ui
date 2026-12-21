@@ -10,6 +10,7 @@ export function Example() {
   )
 }
 
+// @audit-ignore-start
 // wrong — TS2322: alignItems and padding do not exist on HStack
 export function Wrong() {
   return (
@@ -20,3 +21,4 @@ export function Wrong() {
     </HStack>
   )
 }
+// @audit-ignore-end

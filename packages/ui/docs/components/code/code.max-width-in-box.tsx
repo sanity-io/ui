@@ -1,6 +1,8 @@
 import {Box, Code} from '@sanity/ui'
 
+// @audit-ignore-start
 // ✗ <Code style={{ maxWidth: '24rem' }}>…</Code>
+// @audit-ignore-end
 // ✓ wrap Code in a Box, and set maxWidth on the Box
 export function Example() {
   return (

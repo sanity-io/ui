@@ -1,6 +1,8 @@
 import {Checkbox, HStack, Text} from '@sanity/ui'
 
+// @audit-ignore-start
 // ✗ <Text as="label">Don't send me weekly digests</Text>. Checked means "don't"
+// @audit-ignore-end
 // ✓ map the checked state to the positive action
 export function Example() {
   return (

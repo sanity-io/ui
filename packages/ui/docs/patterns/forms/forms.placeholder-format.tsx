@@ -1,5 +1,6 @@
 import {TextInput, Text, VStack} from '@sanity/ui'
 
+// @audit-ignore-start
 // ✗ The placeholder restates the label
 export function Wrong() {
   return (
@@ -11,6 +12,7 @@ export function Wrong() {
     </VStack>
   )
 }
+// @audit-ignore-end
 
 // ✓ The placeholder shows a short example value
 export function Correct() {

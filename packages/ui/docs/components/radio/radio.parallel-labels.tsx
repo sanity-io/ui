@@ -6,7 +6,9 @@ const options = [
   {id: 'hourly', label: 'Send hourly'},
 ]
 
+// @audit-ignore-start
 // ✗ "Send weekly", "Daily digest", "Send hourly notifications". Three different patterns
+// @audit-ignore-end
 // ✓ every label in the group follows the same grammatical pattern
 export function Example() {
   return (

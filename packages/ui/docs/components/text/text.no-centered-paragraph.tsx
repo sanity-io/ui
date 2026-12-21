@@ -1,6 +1,8 @@
 import {Text} from '@sanity/ui'
 
+// @audit-ignore-start
 // ✗ <Text align="center"> on a multi-line paragraph
+// @audit-ignore-end
 // ✓ the default start alignment keeps the paragraph readable
 export function Example() {
   return (

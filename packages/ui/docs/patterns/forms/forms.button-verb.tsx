@@ -1,5 +1,6 @@
 import {Button, Flex} from '@sanity/ui'
 
+// @audit-ignore-start
 // ✗ Submit, OK and Done do not say what will happen
 export function Wrong() {
   return (
@@ -10,6 +11,7 @@ export function Wrong() {
     </Flex>
   )
 }
+// @audit-ignore-end
 
 // ✓ Each label is a verb that says what will happen
 export function Correct() {

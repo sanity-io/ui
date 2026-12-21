@@ -1,7 +1,9 @@
 import {ChevronDownIcon} from '@sanity/icons/ChevronDown'
 import {Button, Menu} from '@sanity/ui'
 
+// @audit-ignore-start
 // ✗ a Menu.Content with no name, which leaves the list unlabelled
+// @audit-ignore-end
 // ✓ aria-labelledby points at the trigger's own text, so the list takes its name from it
 export function Example({onPublish, onSchedule}: {onPublish: () => void; onSchedule: () => void}) {
   return (

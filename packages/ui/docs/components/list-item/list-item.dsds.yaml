@@ -53,15 +53,15 @@ sections:
     tags: [accessibility]
     items:
       - level: should
-        statement: A decorative preview image (`List.ItemImage`) whose `alt` repeats the row's own name announces that name twice. Mark it decorative instead.
+        statement: Mark a decorative preview image (`List.ItemImage`) as decorative. Don't give it an `alt` that repeats the row's name, or screen readers announce the name twice.
   - kind: examples
     for: agent
     items:
       - title: Composition pattern
         description: |-
-          List.Item is always a direct child of List. Its children render as the row's content. It has no start or end props, because those belong to List.ItemButton.
+          List.Item is a direct child of List and renders the row's content. It has no `start` or `end` props; those belong to List.ItemButton.
 
-          For a row the user can press, put a List.ItemButton inside the List.Item instead. See **List.ItemButton** for the density values and props.
+          For a pressable row, put a List.ItemButton inside List.Item.
         ref:
           href: ./list-item.decorative-image.tsx
           rel: source

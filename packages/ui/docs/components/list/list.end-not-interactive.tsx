@@ -1,5 +1,6 @@
 import {Badge, Button, List} from '@sanity/ui'
 
+// @audit-ignore-start
 // ✗ a Button in end sits inside the row's own button, so one control nests inside another
 export function Wrong() {
   return (
@@ -10,6 +11,7 @@ export function Wrong() {
     </List>
   )
 }
+// @audit-ignore-end
 
 // ✓ end holds a non-interactive badge
 export function Example() {

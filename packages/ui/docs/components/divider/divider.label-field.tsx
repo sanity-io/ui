@@ -1,5 +1,6 @@
 import {Divider, Text, TextInput, VStack} from '@sanity/ui'
 
+// @audit-ignore-start
 // ✗ the Divider between the label and its field reads as a new section
 export function Wrong() {
   return (
@@ -12,6 +13,7 @@ export function Wrong() {
     </VStack>
   )
 }
+// @audit-ignore-end
 
 // ✓ a small gap pairs the label with its field
 export function Example() {

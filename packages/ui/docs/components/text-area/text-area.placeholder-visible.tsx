@@ -1,6 +1,8 @@
 import {Text, TextArea, VStack} from '@sanity/ui'
 
+// @audit-ignore-start
 // ✗ a placeholder longer than the field, which is cut off mid-sentence
+// @audit-ignore-end
 // ✓ a placeholder that fits fully inside the field
 export function Example() {
   return (

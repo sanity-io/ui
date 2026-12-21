@@ -1,5 +1,6 @@
 import {Button, Card, Flex, Text} from '@sanity/ui'
 
+// @audit-ignore-start
 // ✗ Helper text carries an irreversible warning, where it is easy to miss
 export function Wrong() {
   return (
@@ -14,6 +15,7 @@ export function Wrong() {
     </Flex>
   )
 }
+// @audit-ignore-end
 
 // ✓ A caution beside the action, where the user decides
 export function Correct() {

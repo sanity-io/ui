@@ -51,17 +51,17 @@ sections:
     framing: how-to-use
     items:
       - level: must
-        statement: List has three subcomponents, List.Item, List.ItemButton and List.ItemImage. Each has its own entry, `list-item`, `list-item-button` and `list-item-image`. Read each one's entry in `docs/components/` before you write it. Its props are not listed here.
+        statement: Read each subcomponent's entry before you write it. Use `list-item` for List.Item, `list-item-button` for List.ItemButton, and `list-item-image` for List.ItemImage. Their props are not listed here.
       - id: subcomponents-not-named-exports
         level: must
-        statement: "Access subcomponents via dot notation: List.Item, List.ItemButton, List.ItemImage. They are not separate named exports, so don't import them that way."
+        statement: "Access subcomponents with dot notation: List.Item, List.ItemButton, List.ItemImage. Don't import them as named exports."
       - id: no-density-on-list
         level: must-not
-        statement: Do not set `density` on List. It has no `density` prop, and `<List density="compact">` is a TypeScript error. Set it on each List.ItemButton.
+        statement: Don't set `density` on List. It has no `density` prop, and `<List density="compact">` is a TypeScript error. Set density on each List.ItemButton instead.
       - level: must-not
-        statement: List.Item does not support the `as` prop. It always renders as `<li>`. Passing `as` to List.Item causes a TypeScript error.
+        statement: Don't pass `as` to List.Item. It always renders as `<li>`, and passing `as` is a TypeScript error.
       - level: must-not
-        statement: There is no `trailing` prop. Use `end` on List.ItemButton.
+        statement: Don't use a `trailing` prop. Use `end` on List.ItemButton instead.
   - kind: guidelines
     for: all
     title: Content

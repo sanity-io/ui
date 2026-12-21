@@ -1,6 +1,8 @@
 import {Button, Menu} from '@sanity/ui'
 
+// @audit-ignore-start
 // ✗ a nested Menu.Content with no placement, which uses right-start by default
+// @audit-ignore-end
 //    and can run off the edge of a narrow panel
 // ✓ placement and portal on the nested Menu.Content
 export function Example({onAddImage}: {onAddImage: () => void}) {

@@ -53,51 +53,6 @@ sections:
         refines:
           - to: accessibility-guidelines#second-channel-required
   - kind: guidelines
-    for: agent
-    framing: how-to-use
-    title: Setup and usage
-    items:
-      - level: must
-        statement: >-
-          Import only `Toaster`, `useToast` and the `ToastTone` type from `@sanity/ui`. `Toast` is not exported, so `import { Toast }` fails. The Toast entry describes the message, and `Toaster` and `useToast` render and push it.
-      - level: must
-        statement: >-
-          Render one `Toaster` near the root of the app so it wraps every component that pushes a toast in it. `useToast()` throws when it is called outside a `Toaster`.
-      - level: must
-        statement: >-
-          Show a Toast with `useToast().push({...})`, which takes the same props as the Toast (`title`, `description`, `tone`, `icon`, `closable`, `duration`, `onClose`) and returns the toast's id. Don't render a `Toast` element yourself. It is internal and not exported.
-      - level: should
-        statement: >-
-          To update a toast that is already showing, call `push` again with its `id`. The update restarts the timer, and the toast moves to the end of the list.
-      - level: must-not
-        statement: >-
-          Don't put a button, link or other control in a Toast. It renders the title, the description, and the close button, and has no prop for an action.
-      - level: must-not
-        statement: >-
-          Don't add a second live region for a Toast's message. The Toaster already announces each toast, so a copy in your own live region is read out twice.
-  - kind: guidelines
-    for: all
-    framing: how-to-use
-    title: Dismissal and timing
-    items:
-      - level: must
-        statement: >-
-          For any Toast that contains a critical message or notice, `duration` should be set to `Infinity` with `closable` on to ensure the message does not auto-hide.
-      - level: must
-        statement: >-
-          A Toast closes itself after `duration`, which defaults to 5000 ms. Use `duration: Infinity` and `closable` on for a failure the user has to act on, so the message doesn't disappear before they read it.
-        refines:
-          - to: messaging#status-message-timing
-      - level: should
-        statement: >-
-          Set a finite `duration` from the message length: 500 ms per word of the title and description, at least 5000 ms, and at most 10000 ms. A 12-word message stays for 6000 ms. A message that needs more than 10 seconds, about 20 words, is longer than a Toast can hold.
-      - level: should
-        statement: >-
-          Use `onClose` for cleanup, such as clearing a pending state. The Toaster removes the toast itself, so `onClose` doesn't need to. It runs when the user closes the toast and when its duration runs out.
-      - level: must
-        statement: >-
-          Don't show a Toast for every item in a batch. Show one Toast that summarizes the batch, such as '3 items deleted', so the stack doesn't fill the screen.
-  - kind: guidelines
     for: all
     title: Accessibility
     tags: [accessibility]
@@ -143,6 +98,35 @@ sections:
         description: 'A critical toast with `duration: Infinity`. It has no timer, and `closable` stays on.'
         ref:
           href: ./toast.persistent-error.tsx
+          rel: source
+      - title: Set up the Toaster and update a toast
+        description: >-
+          A Toaster near the root, and a button that pushes a toast and later updates it. Import only `Toaster`, `useToast` and the `ToastTone` type from `@sanity/ui`. `Toast` is not exported, so `import { Toast }` fails, and don't render a Toast element yourself. `useToast()` throws when it is called outside a Toaster. `push` returns the toast's id. Pushing with that id again updates the same toast, restarts its timer, and moves it to the end of the list.
+          A Toast has no prop for an action, so don't put a button, link or other control in it. Don't add a live region for the message either. The Toaster already announces each toast, so a second copy is read out twice.
+        ref:
+          href: ./toast.setup-usage.tsx
+          rel: source
+  - kind: guidelines
+    for: all
+    framing: how-to-use
+    title: Dismissal and timing
+    items:
+      - level: must
+        statement: >-
+          A Toast closes itself after `duration`, which defaults to 5000 ms. Use `duration: Infinity` with `closable` on for a failure the user has to act on, so the message doesn't disappear before they read it.
+        refines:
+          - to: messaging#status-message-timing
+  - kind: examples
+    for: all
+    title: Dismissal and timing
+    items:
+      - title: Time a toast from its message
+        description: >-
+          A summary toast for a batch, with its timer set from the message length. Push one toast for the batch, not one per item. The timer runs for 500 ms per word of the title and description, between 5000 and 10000 ms. A 12-word message stays for 6000 ms. A message that needs more than 10 seconds, about 20 words, is too long for a Toast.
+          The default is 5000 ms, and a `duration` of 0 also falls back to it. Any critical message gets `duration: Infinity` with `closable` on, so it does not auto-hide. Infinity has no timer. For a failure the user must act on, see the persistent error example above.
+          `onClose` runs when the user closes the toast and when its duration runs out. The Toaster removes the toast itself, so `onClose` only needs cleanup, such as clearing a pending state.
+        ref:
+          href: ./toast.dismissal-timing.tsx
           rel: source
 alternatives:
   - to: dialog

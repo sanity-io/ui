@@ -1,6 +1,8 @@
 import {Button, Menu} from '@sanity/ui'
 
+// @audit-ignore-start
 // ✗ a Button placed directly in Menu.Content breaks the menu role pattern
+// @audit-ignore-end
 // ✓ each action is a Menu.Button, and the content holds only menu parts
 export function Example({onEdit, onDelete}: {onEdit: () => void; onDelete: () => void}) {
   return (

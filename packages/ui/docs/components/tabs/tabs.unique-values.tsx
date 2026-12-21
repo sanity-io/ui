@@ -1,6 +1,7 @@
 import {Tabs} from '@sanity/ui'
 import {useState} from 'react'
 
+// @audit-ignore-start
 // ✗ "Draft notes" and "Draft-notes" both become "draft-notes" in the ids Tabs builds
 export function Wrong() {
   const [value, setValue] = useState('Draft notes')
@@ -13,6 +14,7 @@ export function Wrong() {
     </Tabs>
   )
 }
+// @audit-ignore-end
 
 // ✓ values that differ by more than spaces and punctuation
 export function Example() {

@@ -1,5 +1,6 @@
 import {Button, Link} from '@sanity/ui'
 
+// @audit-ignore-start
 // ✗ a Link that runs an action has no real destination
 export function Wrong({onDelete}: {onDelete: () => void}) {
   return (
@@ -8,6 +9,7 @@ export function Wrong({onDelete}: {onDelete: () => void}) {
     </Link>
   )
 }
+// @audit-ignore-end
 
 // ✓ a Button runs the action
 export function Example({onDelete}: {onDelete: () => void}) {

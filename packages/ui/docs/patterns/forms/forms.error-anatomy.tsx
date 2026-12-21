@@ -1,5 +1,6 @@
 import {Text, TextInput, VStack} from '@sanity/ui'
 
+// @audit-ignore-start
 // ✗ Vague, and no field or next step
 export function Wrong() {
   return (
@@ -11,6 +12,7 @@ export function Wrong() {
     </VStack>
   )
 }
+// @audit-ignore-end
 
 // ✓ Names the field, states the cause, and says what to do
 export function Correct() {

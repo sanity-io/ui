@@ -1,6 +1,8 @@
 import {Box, TextInput} from '@sanity/ui'
 
+// @audit-ignore-start
 // ✗ <TextInput margin={3} padding={2} width={300} />. These are TypeScript errors, and the native width does nothing here
+// @audit-ignore-end
 // ✓ size and space the field from a wrapping Box or Flex
 export function Example() {
   return (

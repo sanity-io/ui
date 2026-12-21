@@ -28,13 +28,13 @@ sections:
     framing: how-to-use
     items:
       - level: should
-        statement: Place Divider between distinct content groups — it renders a semantic hr that screen readers announce as a thematic break. Don't place one between every item; if items need spacing, use VStack gap.
+        statement: Place Divider between distinct content groups. It renders a semantic hr that screen readers announce as a thematic break. Don't place one between every item; if items need spacing, use VStack gap.
       - level: should
         statement: Use Divider inside a VStack so spacing on either side is consistent.
       - level: must-not
-        statement: "Don't use Divider at the top or bottom of a container (toolbars, nav headers) to create an edge border — use borderTop or borderBottom on Box instead."
+        statement: "Don't use Divider at the top or bottom of a container (toolbars, nav headers) to create an edge border. Use borderTop or borderBottom on Box instead."
       - level: must-not
-        statement: Don't add multiple Dividers in a row — use VStack with a larger gap value instead.
+        statement: Don't add multiple Dividers in a row. Use VStack with a larger gap value instead.
         example:
           title: 'Keep one Divider between groups'
           ref:
@@ -64,12 +64,12 @@ sections:
     tags: [accessibility]
     items:
       - level: should
-        statement: Divider renders as `<hr>`, which carries the implicit ARIA role `separator`. Screen readers announce it as a thematic break. Use it only when the content on either side is distinct — not for visual spacing alone.
+        statement: Use Divider only when the content on either side is distinct, not for visual spacing alone. It renders as `<hr>`, which carries the implicit ARIA role `separator`, so screen readers announce it as a thematic break.
       - id: divider-not-focusable
         level: should
-        statement: Divider is not focusable and has no keyboard interaction. Do not add `onClick` or other event handlers to it.
+        statement: Don't add `onClick` or other event handlers to Divider. It is not focusable and has no keyboard interaction.
       - level: should
-        statement: Unlike `<section>` or `<nav>`, `<hr>` does not create an ARIA landmark. Screen reader users who navigate by landmarks will not stop at a Divider. Use it for in-flow separation only, not as a navigation aid.
+        statement: Use Divider for in-flow separation only, not as a navigation aid. Unlike `<section>` or `<nav>`, `<hr>` creates no ARIA landmark, so screen reader users who navigate by landmarks won't stop at it.
       - level: must-not
         statement: Do not override the `<hr>` role with `role="presentation"` or `aria-hidden="true"` unless the line is decorative. If it is decorative, use a CSS border or Box with `borderBottom` instead of Divider.
 

@@ -1,6 +1,8 @@
 import {HStack, Switch, Text, VStack} from '@sanity/ui'
 
+// @audit-ignore-start
 // ✗ "Enable Bluetooth" describes the action, not the setting
+// @audit-ignore-end
 // ✓ "Bluetooth", the setting the switch turns on and off
 export function Example() {
   return (

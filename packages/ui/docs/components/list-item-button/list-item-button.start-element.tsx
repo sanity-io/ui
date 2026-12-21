@@ -1,6 +1,7 @@
 import {SearchIcon} from '@sanity/icons/Search'
 import {Icon, List} from '@sanity/ui'
 
+// @audit-ignore-start
 export function Wrong() {
   // ✗ TS2322: start takes a rendered element, not a component
   // @ts-expect-error start takes a rendered element, not a component
@@ -11,6 +12,7 @@ export function Wrong() {
     </List>
   )
 }
+// @audit-ignore-end
 
 // ✓ pass an element, sized with an Icon
 export function Example() {

@@ -1,6 +1,8 @@
 import {Button, Menu} from '@sanity/ui'
 
+// @audit-ignore-start
 // ✗ a Menu inside an ancestor with transform, which can misplace the list
+// @audit-ignore-end
 // ✓ portal on Menu.Content renders the list into document.body
 export function Example({onEdit}: {onEdit: () => void}) {
   return (

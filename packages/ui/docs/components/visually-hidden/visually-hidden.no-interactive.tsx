@@ -1,5 +1,6 @@
 import {Button, VisuallyHidden} from '@sanity/ui'
 
+// @audit-ignore-start
 // ✗ a button inside VisuallyHidden is invisible, but Tab still reaches it
 export function Wrong() {
   return (
@@ -8,6 +9,7 @@ export function Wrong() {
     </VisuallyHidden>
   )
 }
+// @audit-ignore-end
 
 // ✓ show the action. Remove it from the page when it isn't needed.
 export function Example() {

@@ -1,7 +1,9 @@
 import {ChevronDownIcon} from '@sanity/icons/ChevronDown'
 import {Button, Popover, Text} from '@sanity/ui'
 
+// @audit-ignore-start
 // ✗ <Button iconEnd={ChevronDownIcon} /> with no text announces as an unnamed button
+// @audit-ignore-end
 // ✓ the text names what the Popover reveals
 export function Example() {
   return (

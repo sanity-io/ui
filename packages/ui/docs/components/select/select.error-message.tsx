@@ -1,6 +1,8 @@
 import {Select, Text, VStack} from '@sanity/ui'
 
+// @audit-ignore-start
 // ✗ <Select hasError />, which colors the field but never says what is wrong
+// @audit-ignore-end
 // ✓ describe the problem in text and link it with aria-describedby
 export function Example() {
   return (

@@ -1,5 +1,6 @@
 import {List} from '@sanity/ui'
 
+// @audit-ignore-start
 export function Wrong() {
   // ✗ TS error: List.ItemButton has no compact density
   // @ts-expect-error List.ItemButton has no compact density
@@ -10,6 +11,7 @@ export function Wrong() {
     </List>
   )
 }
+// @audit-ignore-end
 
 // ✓ regular is the default, and it suits sidebars and panels
 export function Example() {
