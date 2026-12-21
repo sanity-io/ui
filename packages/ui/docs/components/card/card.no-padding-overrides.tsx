@@ -2,7 +2,6 @@ import {Box, Card, Heading, Text} from '@sanity/ui'
 
 // @audit-ignore-start
 // ✗ an inner Box re-spaces the Card
-// @audit-ignore-end
 export function InnerBoxExample() {
   return (
     <Card>
@@ -12,10 +11,10 @@ export function InnerBoxExample() {
     </Card>
   )
 }
+// @audit-ignore-end
 
 // @audit-ignore-start
 // ✗ padding is not a Card prop
-// @audit-ignore-end
 export function PaddingPropExample() {
   return (
     // @ts-expect-error padding is not a Card prop
@@ -24,3 +23,4 @@ export function PaddingPropExample() {
     </Card>
   )
 }
+// @audit-ignore-end

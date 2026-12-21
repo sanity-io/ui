@@ -395,7 +395,7 @@ sections:
           rel: source
       - title: Light and dark (3 of 3)
         description: |-
-          For a user-facing toggle, write that property from React. Nothing else is needed — every component re-resolves its colors from the same variables:
+          For a user-facing toggle, write that property from React. Leave it unset until the reader picks a scheme, so Sanity UI follows their system setting until then. Nothing else is needed — every component re-resolves its colors from the same variables:
 
           `color-scheme` also applies to a subtree. A single panel can be inverted without touching the rest of the page.
 

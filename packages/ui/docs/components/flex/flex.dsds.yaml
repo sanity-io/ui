@@ -138,7 +138,7 @@ sections:
           - to: accessibility-guidelines#as-list-needs-li-children
             rel: same-as
       - refs:
-          - to: responsive#responsive-array-null-css
+          - to: responsive#responsive-array-null-keyword
             rel: same-as
       - refs:
           - to: accessibility-guidelines#layout-primitive-no-behavior

@@ -12,25 +12,19 @@ export function Example() {
 
 function SaveButton() {
   const {push} = useToast()
-  // push() returns the id of the toast. Keep it to update the same toast later.
+  // push() returns the id of the toast. Keep it so a second save updates the same toast.
   const toastId = useRef<string | undefined>(undefined)
 
   return (
     <Button
       text="Save"
       onClick={() => {
-        if (toastId.current) {
-          // Pushing an existing id updates that toast and restarts its timer.
-          push({id: toastId.current, title: 'Still saving', tone: 'default'})
-          return
-        }
-
+        // The first save creates the toast. Each later save pushes the same id, which
+        // updates that toast and restarts its timer instead of stacking a new one.
         toastId.current = push({
-          title: 'Saving changes',
-          description: 'Your changes are being saved.',
-          tone: 'default',
-          closable: true,
-          duration: 5000,
+          id: toastId.current,
+          title: 'Document saved',
+          tone: 'positive',
         })
       }}
     />

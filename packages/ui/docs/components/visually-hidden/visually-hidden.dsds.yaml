@@ -41,9 +41,9 @@ sections:
         alternatives:
           - to: box
       - level: should-not
-        statement: To hide decorative imagery — use aria-hidden='true' on the visual instead.
+        statement: To hide decorative imagery. Use aria-hidden='true' on the visual instead.
       - level: should-not
-        statement: For collapsible UI — use hidden on the wrapping element or conditional rendering.
+        statement: For collapsible UI. Use hidden on the wrapping element or conditional rendering.
   - kind: guidelines
     for: agent
     framing: when-to-use

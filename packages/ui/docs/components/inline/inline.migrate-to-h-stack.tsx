@@ -1,5 +1,6 @@
 import {Badge, HStack, Inline} from '@sanity/ui'
 
+// @audit-ignore-start
 // Before
 export function Before() {
   return (
@@ -9,6 +10,7 @@ export function Before() {
     </Inline>
   )
 }
+// @audit-ignore-end
 
 // After
 export function Example() {

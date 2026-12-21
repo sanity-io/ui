@@ -30,7 +30,7 @@ sections:
         statement: Lay out the row's children yourself, for example with Flex, when the row holds an image and text. List.Item adds no padding and no density.
       - id: don-place-more-one-interactive
         level: must-not
-        statement: Don't place an interactive element, such as a button or link, inside List.Item. Use List.ItemButton for the row's action, so it has one press target.
+        statement: Don't place an interactive element, such as a button or link, inside List.Item, other than its one List.ItemButton. Use List.ItemButton for the row's action, so the row has one press target.
   - kind: guidelines
     for: agent
     framing: how-to-use

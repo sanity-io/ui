@@ -8,10 +8,10 @@ function matchesDesktop() {
 
 // @audit-ignore-start
 // ✗ Inspector stays open on mobile — never hides
-// @audit-ignore-end
 export function useInspectorWrong() {
   return useState(true)
 }
+// @audit-ignore-end
 
 // ✓ Inspector defaults to closed on mobile, open on desktop
 export function useInspectorCorrect() {

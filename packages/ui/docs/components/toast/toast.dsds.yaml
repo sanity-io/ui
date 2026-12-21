@@ -101,7 +101,7 @@ sections:
           rel: source
       - title: Set up the Toaster and update a toast
         description: >-
-          A Toaster near the root, and a button that pushes a toast and later updates it. Import only `Toaster`, `useToast` and the `ToastTone` type from `@sanity/ui`. `Toast` is not exported, so `import { Toast }` fails, and don't render a Toast element yourself. `useToast()` throws when it is called outside a Toaster. `push` returns the toast's id. Pushing with that id again updates the same toast, restarts its timer, and moves it to the end of the list.
+          A Toaster near the root, and a Save button. Saving again pushes with the same id, so one toast updates instead of a second one stacking up. Import only `Toaster`, `useToast` and the `ToastTone` type from `@sanity/ui`. `Toast` is not exported, so `import { Toast }` fails, and don't render a Toast element yourself. `useToast()` throws when it is called outside a Toaster. `push` returns the toast's id. Pushing with that id again updates the same toast, restarts its timer, and moves it to the end of the list.
           A Toast has no prop for an action, so don't put a button, link or other control in it. Don't add a live region for the message either. The Toaster already announces each toast, so a second copy is read out twice.
         ref:
           href: ./toast.setup-usage.tsx

@@ -24,7 +24,7 @@ function DeleteButton() {
       onClick={() => {
         // One summary toast for the batch, not one toast per item.
         const title = '3 items deleted'
-        const description = 'Select Undo to restore them.'
+        const description = 'The documents and their drafts were removed.'
 
         push({
           title,
