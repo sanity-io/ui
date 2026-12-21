@@ -304,8 +304,8 @@ importers:
   apps/docs:
     dependencies:
       '@babel/standalone':
-        specifier: ^7.29.15
-        version: 7.29.17
+        specifier: ^7.29.21
+        version: 7.29.21
       '@codemirror/lang-javascript':
         specifier: ^6.2.5
         version: 6.2.5
@@ -1361,8 +1361,8 @@ packages:
     resolution: {integrity: sha512-CvlZdpED5dsu21yK0DfpXksJWt1zeW09lY49hp7P9cA5Qedx/QkwEs1PfluSJjijH9i94oT9LmtgGWlPY8ISzw==}
     engines: {node: '>=6.9.0'}
 
-  '@babel/standalone@7.29.17':
-    resolution: {integrity: sha512-PLJypvxUX7OwFVf69uCAdl7+fmnA3s4ddMzm6NDOXM+24Mk5Ytwq1wmZYxSMRGXyJHqHg712g+egHb4s5TP1AQ==}
+  '@babel/standalone@7.29.21':
+    resolution: {integrity: sha512-pvLQIsZAl3P6u4hDy3v6kjgtmtqIsMvS+FdzlU+QCAumxMI50ql/BFHBo40nN4HZLhmS/QbBNOorKB4xwyTRIg==}
     engines: {node: '>=6.9.0'}
 
   '@babel/template@7.29.17':
@@ -9566,7 +9566,7 @@ snapshots:
 
   '@babel/runtime@7.29.17': {}
 
-  '@babel/standalone@7.29.17': {}
+  '@babel/standalone@7.29.21': {}
 
   '@babel/template@7.29.17':
     dependencies:
