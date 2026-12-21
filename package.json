@@ -15,14 +15,15 @@
     "dev": "turbo dev --ui=tui --filter=./packages/ui --filter=./apps/storybook",
     "format": "oxfmt . --no-error-on-unmatched-pattern",
     "format:docs": "oxfmt --check packages/ui/docs --no-error-on-unmatched-pattern",
-    "lint": "oxlint --disable-nested-config",
+    "lint": "oxlint --disable-nested-config && pnpm run validate:docs",
     "lint:fix": "pnpm lint --fix",
     "perf": "turbo dev --ui=tui --filter=./apps/*-testing",
     "prepare": "husky",
     "release": "pnpm --filter @sanity/ui sync-version && pnpm run build && changeset publish",
     "test": "turbo test -- --run",
     "test:e2e": "turbo test:e2e --filter=./apps/frameworks",
-    "ts:check": "turbo ts:check --filter=./packages/*"
+    "ts:check": "turbo ts:check --filter=./packages/*",
+    "validate:docs": "pnpm --filter @sanity/ui validate:docs"
   },
   "devDependencies": {
     "@changesets/changelog-github": "^0.6.0",

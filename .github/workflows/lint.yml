@@ -16,5 +16,7 @@ jobs:
         uses: actions/checkout@v5
       - name: Set up environment
         uses: ./.github/actions/setup
-      - name: Run oxlint
+      - name: Format docs
+        run: pnpm format:docs
+      - name: Run lint
         run: pnpm lint --format github

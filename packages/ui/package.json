@@ -81,7 +81,8 @@
     "dev:js": "tsdown --watch",
     "sync-version": "node scripts/write-version.js",
     "test": "vitest run",
-    "ts:check": "tsc --noEmit"
+    "ts:check": "tsc --noEmit",
+    "validate:docs": "node scripts/validate-docs.js"
   },
   "dependencies": {
     "@sanity/design-tokens": "0.0.3",
@@ -104,6 +105,7 @@
     "autoprefixer": "^10.4.27",
     "concurrently": "^9.2.1",
     "cssnano": "^8.0.0",
+    "design-system-documentation-schema": "0.25.0",
     "oxc-transform-react": "catalog:",
     "postcss": "^8.5.14",
     "postcss-cli": "^11.0.1",
