@@ -1,6 +1,7 @@
 import '@sanity/ui/polyfills'
 import './host.css'
 import './sanity-ui.built.css'
+import {PortalProvider} from '@sanity/ui'
 import {StrictMode} from 'react'
 import {createRoot} from 'react-dom/client'
 
@@ -15,7 +16,9 @@ createRoot(document.getElementById('root')!).render(
     </div>
 
     <div id="sanity-embed">
-      <App />
+      <PortalProvider>
+        <App />
+      </PortalProvider>
     </div>
   </StrictMode>,
 )

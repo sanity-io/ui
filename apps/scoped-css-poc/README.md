@@ -38,5 +38,5 @@ Config mirror: [`sanity-ui.json`](./sanity-ui.json) (`css.scope`, `css.out`).
 
 ## Limitations (POC)
 
-- Portaled UI (`portal={true}` on Tooltip/Popover/Menu) renders on `document.body` and may **not** receive scoped custom properties.
+- Wrap scoped UI in `<PortalProvider>` (inside `#sanity-embed`) so `portal={true}` on Tooltip/Popover/Menu targets `data-sui-portal` instead of `document.body`.
 - Re-run `build:css` after every `@sanity/ui` upgrade (class hashes are versioned).

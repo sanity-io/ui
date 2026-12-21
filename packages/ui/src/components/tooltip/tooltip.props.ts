@@ -15,7 +15,7 @@ export interface TooltipProps
    */
   content?: ReactNode
   /**
-   * Renders the label into `document.body` through a React portal instead of inline.
+   * Renders the label in a portal instead of inline. Uses `PortalProvider`'s `data-sui-portal` target when wrapped; otherwise `document.body`.
    */
   portal?: boolean
 }
