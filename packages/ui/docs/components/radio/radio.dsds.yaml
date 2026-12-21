@@ -97,7 +97,7 @@ sections:
             href: ./radio.accessible-name.tsx
             rel: source
       - level: must-not
-        statement: 'Passing hasError to Radio. Radio has no error state. Instead: show a visible message near the group and link each Radio to it with aria-describedby.'
+        statement: "Don't pass hasError to Radio. Radio has no error state. Instead: show a visible message near the group and link each Radio to it with aria-describedby."
         refines:
           - to: forms#error-prop-needs-visible-message
         example:
