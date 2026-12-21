@@ -359,8 +359,8 @@ importers:
         version: 6.7.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
     devDependencies:
       '@next/playwright':
-        specifier: ^16.4.6
-        version: 16.5.1(@playwright/test@1.65.2)
+        specifier: ^16.5.3
+        version: 16.5.3(@playwright/test@1.65.2)
       '@playwright/test':
         specifier: ^1.65.1
         version: 1.65.2
@@ -2479,8 +2479,8 @@ packages:
   '@next/env@16.5.3':
     resolution: {integrity: sha512-nbG6LWUHzmaOmclRdHMWDlSUXqnCcYGlnDjSWCWt5YeuKNsRec3GQaBuG6mdK1lDYPnGTm6eurl7qbI4rwadwA==}
 
-  '@next/playwright@16.5.1':
-    resolution: {integrity: sha512-kWAeKdrTYBRuNPKCfSla4zi6yvAg3peZRkmr6r6ehLRkkQndWwpfuk93BoxBSMRCguINNUqB91ipqHfPe3PIsA==}
+  '@next/playwright@16.5.3':
+    resolution: {integrity: sha512-io32oPDOwgy901ha4JiGIH93lEK10uZKRBeBgsjgjyQCn1uAwHTPzdQPHlVg5GsaASj86Al1tBmOo2PLrhCU4w==}
     peerDependencies:
       '@playwright/test': '>=1.0.0'
     peerDependenciesMeta:
@@ -10745,7 +10745,7 @@ snapshots:
 
   '@next/env@16.5.3': {}
 
-  '@next/playwright@16.5.1(@playwright/test@1.65.2)':
+  '@next/playwright@16.5.3(@playwright/test@1.65.2)':
     optionalDependencies:
       '@playwright/test': 1.65.2
 
