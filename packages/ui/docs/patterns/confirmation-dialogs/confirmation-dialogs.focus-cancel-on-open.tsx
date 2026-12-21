@@ -40,6 +40,7 @@ export function DeleteRowConfirm({onConfirm, message}: {onConfirm: () => void; m
                 <Button
                   text="Delete"
                   tone="critical"
+                  level="primary"
                   onClick={() => {
                     onConfirm()
                     contentRef.current?.hidePopover()

@@ -23,6 +23,7 @@ export function ConfirmAfterCount({
     <Button
       text={ready ? `Delete (${referenceCount} refs)` : 'Checking references…'}
       tone="critical"
+      level="primary"
       aria-disabled={!ready}
       onClick={ready ? onConfirm : undefined}
     />

@@ -71,22 +71,27 @@ sections:
     framing: how-to-use
     items:
       - level: must
-        statement: >-
-          Dialog needs the entry-file setup in the `getting-started` guide. Without it, backdrop-click dismissal does not work in Safari; Escape and the close button still do.
+        statement: Import `@sanity/ui/polyfills` once in the app's entry file. Without it, backdrop-click dismissal fails in Safari. Escape and the close button still work.
+        example:
+          title: 'Import the polyfills'
+          description: Import the polyfills before anything renders. This is the only setup Dialog needs for backdrop-click dismissal.
+          ref:
+            href: ./dialog.entry-polyfills.tsx
+            rel: source
       - level: must
-        statement: The component is called Dialog. Modal, Modal.Content, Modal.Footer, and ModalProps no longer exist and there is no alias.
+        statement: Use Dialog, not Modal. Modal, Modal.Content, Modal.Footer and ModalProps no longer exist, and there is no alias.
       - level: must
-        statement: Dialog has two parts, Dialog.Content and Dialog.Footer. Look up their props in the Anatomy section of this entry before you write them.
+        statement: Look up the props of Dialog.Content and Dialog.Footer in the Anatomy section before you write them.
       - level: must
-        statement: onClose is required. It binds to the native close event and fires for every close cause.
+        statement: Pass `onClose`. It is required, and it fires for every close cause because it binds to the native close event.
       - level: should
-        statement: Keep Dialog mounted and drive it with the open prop. Conditional mounting works but skips the open and close transitions.
+        statement: Keep Dialog mounted and drive it with `open`. Conditional mounting skips the open and close transitions.
       - level: must-not
-        statement: Dialog has no `width` prop. Set the width with `size`, or compose a Container inside Dialog.Content.
+        statement: Don't pass a `width` prop. Set the width with `size`, or compose a Container inside Dialog.Content.
       - level: must-not
-        statement: Do not implement a focus trap, an Escape handler, or backdrop-click handling. The native dialog element provides all three.
+        statement: Don't add a focus trap, an Escape handler or backdrop-click handling. The native dialog element provides all three.
       - level: must-not
-        statement: 'Focusing the destructive action button when a destructive Dialog opens. Instead: Focus the Cancel button or the dialog container. An accidental Enter must not confirm the destructive action. The native dialog focuses its close button on open unless focus is moved.'
+        statement: Don't focus the destructive action when a destructive Dialog opens. Focus Cancel or the dialog container, so an accidental Enter doesn't confirm the action.
   - kind: guidelines
     for: all
     title: Content
@@ -94,7 +99,7 @@ sections:
     items:
       - id: destructive-title-names-target
         level: must
-        statement: 'Destructive-action Dialogs must name the action and its target in the title — for example, "Delete [PAGE NAME]?", not a vague title like "Delete?". The consequence goes in the body, not the title: what will be lost and whether it can be recovered.'
+        statement: 'Destructive-action Dialogs must name the action and its target in the title. For example, "Delete [PAGE NAME]?", not a vague title like "Delete?". The consequence goes in the body, not the title: what will be lost and whether it can be recovered.'
         example:
           title: 'Name the action and its target'
           ref:
@@ -149,24 +154,27 @@ sections:
         ref:
           href: ./dialog.publish-page.tsx
           rel: source
-  - kind: section
+  - kind: examples
     for: agent
-    freeform:
-      - title: How it works
-        body: |-
-          Dialog renders a native `<dialog>`. An effect calls `showModal()` when `open` becomes true and `close()` when it becomes false, and closes the dialog on unmount. Because it is opened as modal, the browser makes the rest of the document inert, renders it in the top layer, and traps focus — no focus-trap library is needed.
-
-          `onClose` is bound to the element's native `close` event, so it fires for every close cause: Escape, the close button, a backdrop click, or a programmatic `close()`.
-
-          `closedby="any"` is what makes a backdrop click dismiss the dialog. That attribute is not yet in Safari. v5 ships `dialog-closedby-polyfill` and applies it as part of the entry-file setup in the `getting-started` guide.
-
-          `size` maps to the shared container class, setting `max-width` only. The dialog's width is `calc(100dvw - 2rem)` and its height is capped at `calc(100dvh - 2rem)`.
-  - kind: section
+    title: How it works
+    items:
+      - title: Control the dialog with open and onClose
+        description: >-
+          Dialog renders a native `<dialog>`. `open` set to true calls `showModal()`, and set to false calls `close()`. While it is open, the browser traps focus and makes the rest of the page inert.
+          `onClose` fires for every close cause: Escape, the close button, a backdrop click, or a programmatic `close()`. `size` sets only the max width.
+        ref:
+          href: ./dialog.controlled-open.tsx
+          rel: source
+  - kind: examples
     for: all
-    freeform:
-      - title: Setup
-        body: |-
-          Dialog sets `closedby="any"` on the element so the browser dismisses it on a backdrop click. That attribute is not yet in Safari. v5 ships `dialog-closedby-polyfill` as a dependency and applies it through the entry-file setup in the `getting-started` guide, only where the attribute is missing. Without it, backdrop clicks will not dismiss the dialog in Safari; Escape and the close button still work.
+    title: Setup
+    items:
+      - title: Import the polyfills in the entry file
+        description: >-
+          Import the polyfills once in the app's entry file, before anything renders. Dialog sets `closedby="any"` so a backdrop click dismisses it. Safari doesn't support that attribute yet, and the polyfills in `@sanity/ui/polyfills` fill the gap. Without them, backdrop clicks don't dismiss the dialog in Safari.
+        ref:
+          href: ./dialog.entry-polyfills.tsx
+          rel: source
 alternatives:
   - to: popover
     note: Use for non-essential secondary content that should not block the page

@@ -35,7 +35,7 @@ export function Correct({
         onChange={onChange}
       />
       <Text id="email-error" size={1} tone="critical">
-        Error: Enter a valid email address.
+        Error: Enter an email address in the format name@example.com.
       </Text>
     </VStack>
   )
