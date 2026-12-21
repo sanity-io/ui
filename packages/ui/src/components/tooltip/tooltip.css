@@ -24,10 +24,13 @@
   transition: var(--sui-fade-in-transition);
 }
 
-@starting-style {
-  .sui-Tooltip:popover-open {
-    visibility: hidden;
-    opacity: 0;
-    scale: 0.9;
+/* Wrapped in `@supports` to work around a Chrome 117–121 crash on cached stylesheet reload (crbug.com/1508254) */
+@supports (display: block) {
+  @starting-style {
+    .sui-Tooltip:popover-open {
+      visibility: hidden;
+      opacity: 0;
+      scale: 0.9;
+    }
   }
 }
