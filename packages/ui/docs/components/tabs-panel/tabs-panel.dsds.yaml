@@ -21,6 +21,11 @@ sections:
       - id: panel-no-conditional-render
         level: must-not
         statement: "Don't render Tabs.Panel conditionally. Unselected panels stay mounted with display none. Their content keeps its state."
+        example:
+          title: 'Keep panels mounted'
+          ref:
+            href: ./tabs-panel.always-mounted.tsx
+            rel: source
       - level: should
         statement: Use layout props such as padding on Tabs.Panel for spacing inside the panel.
   - kind: guidelines

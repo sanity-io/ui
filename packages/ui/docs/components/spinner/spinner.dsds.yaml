@@ -38,6 +38,11 @@ sections:
     items:
       - level: must
         statement: Pair with a visible text label explaining what's loading. A spinner alone does not tell the user what is happening.
+        example:
+          title: 'Pair Spinner with a label'
+          ref:
+            href: ./spinner.with-label.tsx
+            rel: source
       - level: must
         statement: >-
           Carry the loading state in text, not in the rotation. Under reduced motion, Sanity UI's reset (inside `sui-` trees, which Spinner is) stops Spinner's animation after one short iteration, so the spinner renders still. The paired text label, or an `aria-live` announcement, is what tells the user that work is in progress.
@@ -68,6 +73,11 @@ sections:
       - id: aria-busy
         level: must
         statement: Set aria-busy='true' on the container that is loading. Remove it when loading completes.
+        example:
+          title: 'Mark the loading region'
+          ref:
+            href: ./spinner.aria-busy.tsx
+            rel: source
       - id: aria-label
         level: must
         statement: "Spinner ships with a built-in role='status' and aria-label='Loading...', so a bare <Spinner /> is announced by screen readers as 'Loading...' — it is not hidden from assistive technology. Pass your own aria-label to announce a more specific state (for example, 'Loading documents'); it overrides the default."

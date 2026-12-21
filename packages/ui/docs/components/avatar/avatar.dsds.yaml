@@ -31,6 +31,11 @@ sections:
     items:
       - level: must
         statement: 'Pass the full name of the person or agent as `name`. It is required. Avatar has no `initials` prop: it shows the first letter of `name` as its fallback, so passing `initials` is a TypeScript error.'
+        example:
+          title: 'Pass the full name'
+          ref:
+            href: ./avatar.name-prop.tsx
+            rel: source
       - level: must
         statement: Pass `src` when you have an image. If the image is missing or fails to load, Avatar shows the first letter of `name` instead.
       - level: should
@@ -60,6 +65,11 @@ sections:
         statement: "**The accessible name is `aria-label`, or `name` when there is no `aria-label`.** Avatar uses it as the image's `alt` text, and as the label of the letter fallback. Pass the full name in `name`, and set `aria-label` only when the name needs different wording for assistive technology."
       - level: should
         statement: '**Hidden when the name is already announced elsewhere.** The surrounding row, option or button may already state the name. Set `aria-hidden` on the Avatar, which Avatar passes through to its element. Screen readers then skip the repeated name.'
+        example:
+          title: 'Hide a repeated name'
+          ref:
+            href: ./avatar.hidden-beside-name.tsx
+            rel: source
 alternatives:
   - to: avatar-stack
 refs:

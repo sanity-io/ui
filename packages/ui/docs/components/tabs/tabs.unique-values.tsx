@@ -1,0 +1,28 @@
+import {Tabs} from '@sanity/ui'
+import {useState} from 'react'
+
+// ✗ "Draft notes" and "Draft-notes" both become "draft-notes" in the ids Tabs builds
+export function Wrong() {
+  const [value, setValue] = useState('Draft notes')
+  return (
+    <Tabs value={value} onValueChange={setValue}>
+      <Tabs.List aria-label="Notes">
+        <Tabs.Tab label="Draft notes" value="Draft notes" />
+        <Tabs.Tab label="Draft-notes" value="Draft-notes" />
+      </Tabs.List>
+    </Tabs>
+  )
+}
+
+// ✓ values that differ by more than spaces and punctuation
+export function Example() {
+  const [value, setValue] = useState('draft')
+  return (
+    <Tabs value={value} onValueChange={setValue}>
+      <Tabs.List aria-label="Notes">
+        <Tabs.Tab label="Draft notes" value="draft" />
+        <Tabs.Tab label="Reviewed notes" value="reviewed" />
+      </Tabs.List>
+    </Tabs>
+  )
+}

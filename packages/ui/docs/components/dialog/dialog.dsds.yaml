@@ -65,6 +65,11 @@ sections:
       - id: destructive-title-names-target
         level: must
         statement: 'Destructive-action Dialogs must name the action and its target in the title — for example, "Delete [PAGE NAME]?", not a vague title like "Delete?". The consequence goes in the body, not the title: what will be lost and whether it can be recovered.'
+        example:
+          title: 'Name the action and its target'
+          ref:
+            href: ./dialog.destructive-confirm.tsx
+            rel: source
         checks:
           - kind: discriminative
             href: ../../evals/cases.yaml
@@ -80,6 +85,11 @@ sections:
       - level: should
         statement: >-
           Set `topAnchor` when the Dialog's content can grow taller, so the Dialog does not shift as it grows. It takes a CSS length, the distance from the top of the viewport, such as `topAnchor="10vh"`. The Dialog docks at that distance, and its height is capped at the viewport height minus twice the distance.
+        example:
+          title: 'Dock with topAnchor'
+          ref:
+            href: ./dialog.top-anchor.tsx
+            rel: source
       - level: should
         statement: Use Dialog only in cases where a decision must be made to proceed. If the user can carry on without answering, it is not a Dialog.
         tags: [interaction]
@@ -137,6 +147,11 @@ sections:
       - id: dialog-buttons-reinforce-the-action
         level: should
         statement: Dialog buttons should reinforce the action. The confirmation button for a dialog to delete 2 items should be labeled, "Delete 2 items". The cancel button should be labeled, "Do not delete". Do not use vague button labels, such as "Yes"/"No".
+        example:
+          title: 'Button labels repeat the action'
+          ref:
+            href: ./dialog.destructive-confirm.tsx
+            rel: source
         checks:
           - kind: discriminative
             href: ../../evals/cases.yaml

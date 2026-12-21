@@ -41,6 +41,11 @@ sections:
         statement: Keep the start and end props of List.ItemButton to one non-interactive element each, such as a thumbnail or icon for start, and a badge, icon or timestamp for end.
       - level: must-not
         statement: "Don't place a button, link or other interactive element in the start or end props of List.ItemButton. The props render inside the row's own button, so the element would be nested inside another control."
+        example:
+          title: 'Keep interactive controls out of end'
+          ref:
+            href: ./list.end-not-interactive.tsx
+            rel: source
       - level: must-not
         statement: Don't override List.ItemImage dimensions with inline styles. The 42px maximum width keeps rows visually even.
   - kind: guidelines

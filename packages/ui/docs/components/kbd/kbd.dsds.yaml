@@ -34,6 +34,11 @@ sections:
     items:
       - level: should
         statement: 'Use standard key symbols where they exist: ⌘ not Cmd, ⌥ not Alt, ⇧ not Shift on Mac.'
+        example:
+          title: 'Use standard key symbols'
+          ref:
+            href: ./kbd.key-symbols.tsx
+            rel: source
       - level: should
         statement: Keep content to a single character or short label (Esc, Tab, F1).
       - level: should
@@ -51,9 +56,7 @@ sections:
     items:
       - title: Props
         description: |-
-          Pass the key label in `text`:
-
-          The type marks `text` as optional, but a KBD without `text` renders an empty key, so always pass it. Don't pass children. The type rejects them.
+          Pass the key label in `text`. The type marks `text` as optional, but a KBD without `text` renders an empty key, so always pass it. Don't pass children. The type rejects them.
         ref:
           href: ./kbd.shortcut-key.tsx
           rel: source

@@ -14,6 +14,11 @@ sections:
     items:
       - level: must
         statement: When `tone` is not set to neutral, use the `icon` prop to visually reinforce the state of a tab.
+        example:
+          title: 'Tone with an icon'
+          ref:
+            href: ./tab.tone-icon.tsx
+            rel: source
         refines:
           - to: accessibility-guidelines#second-channel-required
       - level: should

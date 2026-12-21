@@ -50,8 +50,18 @@ sections:
     items:
       - level: must-not
         statement: Don't pass a component to `start` or `end`, as in `start={SearchIcon}`. They take a rendered element, `start={<SearchIcon />}`, and a component is a TypeScript error (TS2322). Use an element with a size, such as `start={<Icon icon={SearchIcon} size={1} />}`, rather than a bare glyph.
+        example:
+          title: 'Pass an element to start'
+          ref:
+            href: ./list-item-button.start-element.tsx
+            rel: source
       - level: must-not
         statement: Don''t pass `density="compact"` to List.ItemButton. The installed type is `Responsive<"regular" | "loose">`, so compact fails type-checking. Use `regular` for a sidebar or panel row.
+        example:
+          title: 'Use regular or loose density'
+          ref:
+            href: ./list-item-button.density-compact.tsx
+            rel: source
       - id: button-props-forward
         level: must
         statement: Props other than `as`, `current`, `density`, `start`, `end`, `text`, `subtext` and `children` pass to the inner button or anchor. Put `onClick`, `href` and `aria-*` on List.ItemButton.
@@ -69,20 +79,25 @@ sections:
         body: |-
           Content renders in this order: `start`, then the text block made of `text`, `subtext` and children, then `end`. Use `start` for a thumbnail or icon. Use `end` for a non-interactive badge, icon or timestamp.
 
-          `start` and `end` take a rendered element, such as `<Icon icon={SearchIcon} size={1} />`, `<List.ItemImage>` or a Badge. They do not take a component: `start={SearchIcon}` is a TypeScript error. Both props are type `ReactNode`, so a string renders as plain text, not an icon.
+          `start` and `end` take a rendered element, not a component. Both props are type `ReactNode`, so a string renders as plain text, not an icon.
 
   - kind: examples
     for: all
     items:
-      - title: Examples (1 of 2)
+      - title: Examples (1 of 3)
         description: 'A list of documents, where one is the current row:'
         ref:
           href: ./list-item-button.document-row.tsx
           rel: source
-      - title: Examples (2 of 2)
+      - title: Examples (2 of 3)
         description: 'A navigation row that renders as a link:'
         ref:
           href: ./list-item-button.as-link.tsx
+          rel: source
+      - title: Examples (3 of 3)
+        description: 'An icon in start, text and subtext, and a non-interactive badge in end:'
+        ref:
+          href: ./list-item-button.start-text-end.tsx
           rel: source
 alternatives:
   - to: list-item

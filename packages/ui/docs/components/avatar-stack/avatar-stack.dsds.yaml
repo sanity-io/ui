@@ -29,6 +29,11 @@ sections:
     items:
       - level: must
         statement: Put the people who matter most last in `children`. With `maxLength`, AvatarStack shows the last children and counts the rest.
+        example:
+          title: 'Truncate with maxLength'
+          ref:
+            href: ./avatar-stack.max-length.tsx
+            rel: source
       - level: should
         statement: 'Sort children logically: by most recently shared or last edited. If no sort logic exists, show the active user first.'
       - level: should

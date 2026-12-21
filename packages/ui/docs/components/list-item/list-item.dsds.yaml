@@ -42,6 +42,11 @@ sections:
         statement: Do not use List.Item for an interactive row. Use List.ItemButton, which takes `density`, `start`, `end`, `text` and `subtext`. List.Item has none of these props.
       - level: must-not
         statement: Do not pass paddingX, paddingY, padding or margin to List.Item. Those props are not part of its API.
+        example:
+          title: 'List.Item has no spacing props'
+          ref:
+            href: ./list-item.no-padding-props.tsx
+            rel: source
       - level: must-not
         statement: Don't pass `trailing` to List.Item. Use `end` on List.ItemButton.
   - kind: guidelines

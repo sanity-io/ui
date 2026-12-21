@@ -30,10 +30,20 @@ sections:
     items:
       - level: should
         statement: 'Use platform-appropriate labels: Ctrl on Windows/Linux, ⌘ on Mac. Detect the platform at runtime.'
+        example:
+          title: 'Detect the platform'
+          ref:
+            href: ./hotkeys.platform-keys.tsx
+            rel: source
       - level: should
         statement: Keep shortcuts to 2–3 keys. Anything longer is difficult to press and read.
       - level: should
         statement: Pair the key caps with a visible action label so the shortcut has context.
+        example:
+          title: 'Pair key caps with an action label'
+          ref:
+            href: ./hotkeys.platform-keys.tsx
+            rel: source
       - level: must-not
         statement: Don't display more than 3 keys in a single Hotkeys instance.
       - level: must-not

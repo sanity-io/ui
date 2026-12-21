@@ -45,6 +45,11 @@ sections:
     items:
       - level: must
         statement: Place SkipToContent as the first child of body so it's the first thing Tab reaches.
+        example:
+          title: 'Place the skip link first'
+          ref:
+            href: ./skip-to-content.page-structure.tsx
+            rel: source
       - level: must
         statement: Point href at a focusable element. The target (typically main) should have tabIndex={-1}.
       - level: must-not
@@ -62,9 +67,19 @@ sections:
       - level: must-not
         statement: 'Linking to a non-focusable element as the href target. Instead: Add tabIndex={-1} to the target element (for example, the main element) so focus moves correctly.'
       - level: must-not
-        statement: 'Using `hash` instead of `href` on SkipToContent (for example, `<SkipToContent hash="#main" />`). `hash` is not a prop, so passing it is a TypeScript error. Use `<SkipToContent href="#main" label="Skip to content" />`. The `sanity-ui/no-skip-to-content-hash` ESLint rule autofixes `hash` to `href`.'
+        statement: 'Using `hash` instead of `href` on SkipToContent. `hash` is not a prop, so passing it is a TypeScript error. Use `<SkipToContent href="#main" label="Skip to content" />`. The `sanity-ui/no-skip-to-content-hash` ESLint rule autofixes `hash` to `href`.'
+        example:
+          title: 'Use href, not hash'
+          ref:
+            href: ./skip-to-content.href.tsx
+            rel: source
       - level: must-not
         statement: 'Omitting the leading ''#'' from href (for example, `href="main"` instead of `href="#main"`). `href` is passed straight through to the underlying anchor — without the ''#'' it compiles fine but links to a relative URL instead of jumping to the same-page fragment. This produces no build error, so it must be checked explicitly.'
+        example:
+          title: 'Include the leading #'
+          ref:
+            href: ./skip-to-content.href.tsx
+            rel: source
   - kind: guidelines
     for: all
     title: Content

@@ -44,6 +44,11 @@ sections:
     items:
       - level: should
         statement: '**Say what the number counts.** Without an `aria-label`, screen readers announce AvatarCounter as "+ 3 more". Set one that names the people, such as "3 more reviewers".'
+        example:
+          title: 'Name what the count holds'
+          ref:
+            href: ./avatar-counter.labelled.tsx
+            rel: source
 alternatives:
   - to: badge
 refs:

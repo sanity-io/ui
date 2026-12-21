@@ -45,16 +45,22 @@ sections:
         level: should
         statement: Use the openInNewTab prop instead of manually setting target='_blank', so it sets both target='_blank' and rel='noopener noreferrer' together.
         example:
-          title: How to satisfy this
+          title: 'Open in a new tab'
           description: Review the component source or JSX and confirm that any link intended to open in a new tab passes openInNewTab={true} rather than target='_blank'. Inspect the rendered anchor element in DevTools and confirm rel='noopener noreferrer' is present alongside target='_blank'.
+          ref:
+            href: ./link.open-in-new-tab.tsx
+            rel: source
         checks:
           - kind: manual
       - id: link-not-used-for-actions
         level: must-not
         statement: Don't use Link to trigger a side effect, such as opening a dialog, submitting data, or toggling state, without navigating to a new URL or fragment — use Button instead.
         example:
-          title: How to satisfy this
+          title: 'Use a Button for actions'
           description: Review each Link's onClick handler and href. Confirm the href is a real destination (URL, path, or fragment), not '#' or 'javascript:void(0)'. For any link that triggers an action, confirm the element has been replaced with a Button.
+          ref:
+            href: ./link.not-for-actions.tsx
+            rel: source
         alternatives:
           - to: button
         checks:
@@ -63,16 +69,22 @@ sections:
         level: must-not
         statement: "Don't nest interactive elements inside Link's children, such as a Button, input, select, textarea, or another anchor."
         example:
-          title: How to satisfy this
+          title: 'Keep Link content text-only'
           description: Inspect the rendered DOM and confirm there is no button, input, select, textarea, or anchor element descendant inside the Link's anchor tag. Review the JSX passed to the children prop and confirm it contains only non-interactive content (text, icons, inline images).
+          ref:
+            href: ./link.no-nested-interactive.tsx
+            rel: source
         checks:
           - kind: manual
       - id: link-no-unsafe-blank-target
         level: must-not
         statement: Don't hand-set target='_blank' without also setting rel='noopener noreferrer' — use the openInNewTab prop, which sets both safely.
         example:
-          title: How to satisfy this
+          title: 'Open in a new tab'
           description: Search the codebase for target='_blank' and confirm every occurrence either uses the openInNewTab prop or explicitly includes rel='noopener noreferrer'. Inspect rendered anchor elements with target='_blank' in DevTools and confirm the rel attribute includes both 'noopener' and 'noreferrer'.
+          ref:
+            href: ./link.open-in-new-tab.tsx
+            rel: source
         checks:
           - kind: manual
   - kind: guidelines

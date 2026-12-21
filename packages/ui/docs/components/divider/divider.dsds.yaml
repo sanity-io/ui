@@ -43,6 +43,11 @@ sections:
         statement: "Don't use Divider at the top or bottom of a container (toolbars, nav headers) to create an edge border — use borderTop or borderBottom on Box instead."
       - level: must-not
         statement: Don't add multiple Dividers in a row — use VStack with a larger gap value instead.
+        example:
+          title: 'Keep one Divider between groups'
+          ref:
+            href: ./divider.stacked-sections.tsx
+            rel: source
   - kind: guidelines
     for: all
     title: Content
@@ -57,6 +62,11 @@ sections:
         statement: In long lists (nav, settings panels), use a heading or label above each group. This lets users find sections without reading every item. The Divider marks the boundary; the heading names it.
       - level: should
         statement: A label followed by a Divider followed by a field creates a false thematic break. Use VStack `gap={1}` to pair a label with its field.
+        example:
+          title: 'Pair a label with its field'
+          ref:
+            href: ./divider.label-field.tsx
+            rel: source
 
   - kind: guidelines
     for: all

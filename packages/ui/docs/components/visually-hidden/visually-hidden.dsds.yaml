@@ -63,6 +63,11 @@ sections:
         statement: Don't use VisuallyHidden to hide content you'll show later — use conditional rendering or hidden.
       - level: must-not
         statement: Don't put interactive elements (button, a) inside VisuallyHidden — they remain keyboard-reachable and the user sees a focus ring on invisible content.
+        example:
+          title: 'Keep actions out of VisuallyHidden'
+          ref:
+            href: ./visually-hidden.no-interactive.tsx
+            rel: source
   - kind: guidelines
     for: agent
     framing: how-to-use
@@ -84,6 +89,11 @@ sections:
       - id: visuallyhidden-not-label
         level: should
         statement: VisuallyHidden does not replace `aria-label`. Prefer `aria-label` for short, fixed strings (`aria-label="Close"`). Prefer VisuallyHidden when the content includes dynamic data, formatting, or multiple elements (`<VisuallyHidden>Sort by date, descending</VisuallyHidden>`).
+        example:
+          title: 'Use VisuallyHidden for dynamic text'
+          ref:
+            href: ./visually-hidden.dynamic-label.tsx
+            rel: source
 
 refs:
   - to: icon-button
