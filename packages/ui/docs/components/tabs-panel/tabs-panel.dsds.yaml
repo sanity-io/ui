@@ -10,6 +10,17 @@ metadata:
 sections:
   - kind: guidelines
     for: all
+    framing: when-to-use
+    title: When to use
+    items:
+      - level: should
+        statement: To hold the content for one tab, inside Tabs.
+      - level: must-not
+        statement: For content that should show all at once. Use VStack instead.
+        alternatives:
+          - to: v-stack
+  - kind: guidelines
+    for: all
     framing: how-to-use
     items:
       - id: tabpanel-tabindex

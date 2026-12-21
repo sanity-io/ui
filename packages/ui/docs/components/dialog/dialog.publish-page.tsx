@@ -20,7 +20,7 @@ export function Example({page, onPublish}: {page: Page; onPublish: (page: Page) 
         </Dialog.Content>
         <Dialog.Footer>
           <Flex gap={3} justifyContent="flex-end">
-            <Button text="Keep editing" level="secondary" onClick={() => setOpen(false)} />
+            <Button text="Do not publish" level="secondary" onClick={() => setOpen(false)} />
             <Button text="Publish page" onClick={handlePublish} />
           </Flex>
         </Dialog.Footer>

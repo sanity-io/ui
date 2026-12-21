@@ -10,6 +10,15 @@ metadata:
 sections:
   - kind: guidelines
     for: all
+    framing: when-to-use
+    title: When to use
+    items:
+      - level: should
+        statement: To show a thumbnail or preview image at the start of a List row.
+      - level: must-not
+        statement: For images outside a List row.
+  - kind: guidelines
+    for: all
     framing: how-to-use
     items:
       - level: should

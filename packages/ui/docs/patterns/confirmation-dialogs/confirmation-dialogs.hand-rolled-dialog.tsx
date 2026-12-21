@@ -32,7 +32,7 @@ export function DeleteDialog({
       <Dialog.Footer>
         <Flex gap={3} justifyContent="flex-end">
           <Button text="Cancel" level="secondary" onClick={onCancel} />
-          <Button text="Delete" tone="critical" onClick={onConfirm} />
+          <Button text="Delete" tone="critical" level="primary" onClick={onConfirm} />
         </Flex>
       </Dialog.Footer>
     </Dialog>

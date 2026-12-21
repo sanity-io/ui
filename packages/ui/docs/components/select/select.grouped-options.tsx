@@ -14,7 +14,9 @@ export function Example() {
         <option value="eu-west">Ireland</option>
         <option value="eu-central">Frankfurt</option>
       </optgroup>
-      <option value="us-east">Virginia</option>
+      <optgroup label="North America">
+        <option value="us-east">Virginia</option>
+      </optgroup>
     </Select>
   )
 }
