@@ -5,8 +5,6 @@ import {existsSync, readdirSync} from 'node:fs'
 import {dirname, join, relative} from 'node:path'
 import {fileURLToPath} from 'node:url'
 
-const RESERVED_ARGS = new Set(['--strict', '--json'])
-
 function validateDsdsYamlFiles() {
   const packageRoot = join(dirname(fileURLToPath(import.meta.url)), '..')
   const docsRoot = join(packageRoot, 'docs')
@@ -24,8 +22,7 @@ function validateDsdsYamlFiles() {
   }
 
   const fileArgs = files.map((file) => relative(packageRoot, file))
-  const customArgs = process.argv.slice(2).filter((arg) => !RESERVED_ARGS.has(arg))
-  const args = ['exec', 'dsds-validate', '--strict', '--json', ...customArgs, ...fileArgs]
+  const args = ['exec', 'dsds-validate', '--strict', '--json', ...fileArgs]
 
   const result = spawnSync('pnpm', args, {
     cwd: packageRoot,
