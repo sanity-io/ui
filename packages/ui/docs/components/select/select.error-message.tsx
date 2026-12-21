@@ -14,8 +14,11 @@ export function Example() {
         <option value="" disabled>
           Choose a category
         </option>
-        <option value="news">News</option>
         <option value="guide">Guide</option>
+        <option value="news">News</option>
+        <option value="release-notes">Release notes</option>
+        <option value="tutorial">Tutorial</option>
+        <option value="update">Update</option>
       </Select>
       <Text id="category-error" size={1} tone="critical">
         Choose a category before you publish.

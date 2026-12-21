@@ -5,7 +5,13 @@ import {Button, Menu} from '@sanity/ui'
 // @audit-ignore-end
 //    and can run off the edge of a narrow panel
 // ✓ placement and portal on the nested Menu.Content
-export function Example({onAddImage}: {onAddImage: () => void}) {
+export function Example({
+  onAddImage,
+  onAddDocument,
+}: {
+  onAddImage: () => void
+  onAddDocument: () => void
+}) {
   return (
     <Menu>
       <Menu.Trigger>
@@ -18,6 +24,7 @@ export function Example({onAddImage}: {onAddImage: () => void}) {
           </Menu.Trigger>
           <Menu.Content aria-label="Media" placement="left-start" portal>
             <Menu.Button text="Image" onClick={onAddImage} />
+            <Menu.Button text="Document" onClick={onAddDocument} />
           </Menu.Content>
         </Menu.Submenu>
       </Menu.Content>

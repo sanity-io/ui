@@ -1,3 +1,4 @@
+import {TrashIcon} from '@sanity/icons/Trash'
 import {Popover, Box, VStack, Text, Button, Flex} from '@sanity/ui'
 import {type ReactNode, useEffect, useRef} from 'react'
 
@@ -24,7 +25,7 @@ export function DeleteRowConfirm({onConfirm, message}: {onConfirm: () => void; m
   return (
     <Popover>
       <Popover.Trigger>
-        <Button text="Delete" tone="critical" level="tertiary" />
+        <Button text="Delete" tone="critical" level="tertiary" iconStart={TrashIcon} />
       </Popover.Trigger>
       <Popover.Content ref={contentRef} placement="top">
         <Box padding={3}>
@@ -41,6 +42,7 @@ export function DeleteRowConfirm({onConfirm, message}: {onConfirm: () => void; m
                   text="Delete"
                   tone="critical"
                   level="primary"
+                  iconStart={TrashIcon}
                   onClick={() => {
                     onConfirm()
                     contentRef.current?.hidePopover()

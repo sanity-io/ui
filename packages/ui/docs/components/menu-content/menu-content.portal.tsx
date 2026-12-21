@@ -4,7 +4,7 @@ import {Button, Menu} from '@sanity/ui'
 // ✗ a Menu inside an ancestor with transform, which can misplace the list
 // @audit-ignore-end
 // ✓ portal on Menu.Content renders the list into document.body
-export function Example({onEdit}: {onEdit: () => void}) {
+export function Example({onEdit, onDuplicate}: {onEdit: () => void; onDuplicate: () => void}) {
   return (
     <div>
       <Menu>
@@ -13,6 +13,7 @@ export function Example({onEdit}: {onEdit: () => void}) {
         </Menu.Trigger>
         <Menu.Content aria-label="Options" portal>
           <Menu.Button text="Edit" onClick={onEdit} />
+          <Menu.Button text="Duplicate" onClick={onDuplicate} />
         </Menu.Content>
       </Menu>
     </div>

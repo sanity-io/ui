@@ -167,7 +167,7 @@ sections:
             role: WCAG 1.4.10 Reflow (AA)
       - id: flex-wrap-for-reflow
         level: must
-        statement: Set `flexWrap="wrap"` on every `Flex` with two or more children, so the children reflow at a 320px viewport instead of overflowing.
+        statement: Set `flexWrap="wrap"` on a `Flex` whose children should flow onto the next line at a 320px viewport instead of overflowing, such as a row of actions or tags. A row where one child should shrink and truncate does not need it.
       - id: target-size-minimum
         level: must
         statement: "Tight spacing must not shrink hit targets. A dense layout may use the 2.5.8 spacing exception: a target under 24px passes when a 24px-diameter circle centered on it does not overlap a neighboring target's circle."

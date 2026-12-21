@@ -18,6 +18,9 @@ export function Wrong() {
 export function Correct() {
   return (
     <VStack gap={2}>
+      <Text as="label" htmlFor="email">
+        Email address
+      </Text>
       <TextInput id="email" hasError aria-describedby="email-error" />
       <Text id="email-error" size={1} tone="critical">
         Email address is missing an @ symbol. Use the format name@example.com.

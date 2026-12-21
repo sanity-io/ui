@@ -16,7 +16,10 @@ export function Example() {
         </Text>
         <Select id="project-region" density="loose">
           <option value="eu-west">Ireland</option>
+          <option value="eu-central">Frankfurt</option>
+          <option value="uk">London</option>
           <option value="us-east">Virginia</option>
+          <option value="us-west">Oregon</option>
         </Select>
       </VStack>
     </VStack>

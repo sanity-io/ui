@@ -1,3 +1,4 @@
+import {ChevronDownIcon} from '@sanity/icons/ChevronDown'
 import {Button, Checkbox, Flex, Popover, Select, Text, VStack} from '@sanity/ui'
 import type {ToggleEvent} from 'react'
 
@@ -15,7 +16,7 @@ export function Example() {
   return (
     <Popover>
       <Popover.Trigger>
-        <Button text="Filters" level="secondary" />
+        <Button text="Filters" level="secondary" iconEnd={ChevronDownIcon} />
       </Popover.Trigger>
       <Popover.Content onToggle={focusFirstControl}>
         <VStack gap={3}>

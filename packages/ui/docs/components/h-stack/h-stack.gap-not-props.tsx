@@ -1,9 +1,9 @@
 import {Button, HStack} from '@sanity/ui'
 
-// correct — gap is the only spacing control
+// correct — gap is the only spacing control, and a row of buttons uses gap 2
 export function Example() {
   return (
-    <HStack gap={3}>
+    <HStack gap={2}>
       <Button text="Save" />
       <Button level="tertiary" text="Cancel" />
     </HStack>

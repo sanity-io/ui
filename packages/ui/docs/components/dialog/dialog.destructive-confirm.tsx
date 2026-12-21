@@ -1,3 +1,4 @@
+import {TrashIcon} from '@sanity/icons/Trash'
 import {Button, Dialog, Flex, Text} from '@sanity/ui'
 
 // @audit-ignore-start
@@ -22,7 +23,13 @@ export function Example({
       <Dialog.Footer>
         <Flex gap={3} justifyContent="flex-end">
           <Button text="Do not delete" level="secondary" onClick={onClose} />
-          <Button text="Delete page" tone="critical" onClick={onDelete} />
+          <Button
+            text="Delete page"
+            tone="critical"
+            level="primary"
+            iconStart={TrashIcon}
+            onClick={onDelete}
+          />
         </Flex>
       </Dialog.Footer>
     </Dialog>

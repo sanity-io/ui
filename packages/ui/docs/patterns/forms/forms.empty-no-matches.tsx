@@ -4,7 +4,10 @@ import {Box, Text, TextInput, VStack} from '@sanity/ui'
 export function NoMatches({query}: {query: string}) {
   return (
     <VStack gap={3}>
-      <TextInput placeholder="Search" value={query} />
+      <Text as="label" htmlFor="search-matches">
+        Search
+      </Text>
+      <TextInput id="search-matches" placeholder="Search" value={query} />
       <Box padding={2}>
         <Text size={1} muted>
           No results for "{query}".
@@ -18,7 +21,10 @@ export function NoMatches({query}: {query: string}) {
 export function NoMatchesShort() {
   return (
     <VStack gap={3}>
-      <TextInput placeholder="Search" />
+      <Text as="label" htmlFor="search-short">
+        Search
+      </Text>
+      <TextInput id="search-short" placeholder="Search" />
       <Text size={1} muted>
         No matches found.
       </Text>

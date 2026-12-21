@@ -27,7 +27,5 @@ export function AutoFitExample() {
 
 // Responsive: 1 col mobile → 2 col at 600px → 3 col at 1200px
 export function ResponsiveExample() {
-  return (
-    <Grid gridTemplateColumns={['1fr', '1fr', '1fr 1fr', '1fr 1fr', 'repeat(3, 1fr)']} gap={3} />
-  )
+  return <Grid gridTemplateColumns={['1fr', null, '1fr 1fr', null, 'repeat(3, 1fr)']} gap={3} />
 }

@@ -1,3 +1,4 @@
+import {TrashIcon} from '@sanity/icons/Trash'
 import {Button} from '@sanity/ui'
 
 // @audit-ignore-start
@@ -24,6 +25,7 @@ export function ConfirmAfterCount({
       text={ready ? `Delete (${referenceCount} refs)` : 'Checking references…'}
       tone="critical"
       level="primary"
+      iconStart={TrashIcon}
       aria-disabled={!ready}
       onClick={ready ? onConfirm : undefined}
     />

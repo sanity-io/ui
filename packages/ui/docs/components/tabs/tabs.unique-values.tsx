@@ -1,4 +1,4 @@
-import {Tabs} from '@sanity/ui'
+import {Tabs, Text} from '@sanity/ui'
 import {useState} from 'react'
 
 // @audit-ignore-start
@@ -25,6 +25,12 @@ export function Example() {
         <Tabs.Tab label="Draft notes" value="draft" />
         <Tabs.Tab label="Reviewed notes" value="reviewed" />
       </Tabs.List>
+      <Tabs.Panel value="draft" padding={3}>
+        <Text>Notes you are still writing.</Text>
+      </Tabs.Panel>
+      <Tabs.Panel value="reviewed" padding={3}>
+        <Text>Notes a teammate has checked.</Text>
+      </Tabs.Panel>
     </Tabs>
   )
 }

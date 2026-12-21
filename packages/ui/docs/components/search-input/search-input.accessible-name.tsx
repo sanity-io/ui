@@ -5,5 +5,5 @@ import {SearchInput} from '@sanity/ui'
 // @audit-ignore-end
 // ✓ give it a visible label with htmlFor, or an aria-label
 export function Example() {
-  return <SearchInput aria-label="Search projects" />
+  return <SearchInput aria-label="Search projects" placeholder="Search projects" />
 }

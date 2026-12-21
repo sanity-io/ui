@@ -8,7 +8,7 @@ import {Flex, Icon, Text} from '@sanity/ui'
 export function Example() {
   return (
     <Flex alignItems="center" gap={2}>
-      <Icon icon={CheckmarkIcon} muted />
+      <Icon icon={CheckmarkIcon} size={1} muted />
       <Text muted size={1}>
         Saved 2 minutes ago
       </Text>

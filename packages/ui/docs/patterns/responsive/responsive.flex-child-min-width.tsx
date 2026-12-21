@@ -13,7 +13,8 @@ export function Wrong() {
 }
 // @audit-ignore-end
 
-// ✓ Heading container can shrink; text truncates instead of overflowing
+// ✓ Heading container can shrink; text truncates instead of overflowing.
+// There is no flexWrap, because the heading should shrink, not push the button to a new line.
 export function Correct() {
   return (
     <Flex gap={3}>

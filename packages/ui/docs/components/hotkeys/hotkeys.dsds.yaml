@@ -29,7 +29,7 @@ sections:
     framing: how-to-use
     items:
       - level: should
-        statement: 'Use platform-appropriate labels: Ctrl on Windows/Linux, ⌘ on Mac. Detect the platform at runtime.'
+        statement: 'Use platform-appropriate labels: Ctrl on Windows/Linux, ⌘ on Mac. Detect the platform at runtime, after the component mounts, because `navigator` does not exist during server rendering.'
         example:
           title: 'Detect the platform'
           ref:

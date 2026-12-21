@@ -1,9 +1,9 @@
 import {Box, Card, Grid} from '@sanity/ui'
 
-// Featured item spans all 3 columns
+// One column on narrow screens and three from 600px. The featured item spans every column
 export function Example() {
   return (
-    <Grid gridTemplateColumns="repeat(3, 1fr)" gap={3}>
+    <Grid gridTemplateColumns={['1fr', null, 'repeat(3, 1fr)']} gap={3}>
       <Box gridColumn="1 / -1">
         <Card>Featured</Card>
       </Box>
