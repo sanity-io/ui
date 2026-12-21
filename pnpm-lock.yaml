@@ -206,8 +206,8 @@ catalogs:
       specifier: ^2.2.6
       version: 2.2.6
     '@sanity/pandacss-tsdown-plugin':
-      specifier: ^0.4.1
-      version: 0.4.1
+      specifier: ^0.4.2
+      version: 0.4.2
     '@sanity/tsdown-config':
       specifier: ^0.35.5
       version: 0.35.5
@@ -399,7 +399,7 @@ importers:
         version: 5.4.1(react@19.3.1)
       '@sanity/pandacss-tsdown-plugin':
         specifier: 'catalog:'
-        version: 0.4.1(@emnapi/core@2.0.0-beta.3)(@emnapi/runtime@2.0.0-beta.3)(@pandacss/dev@2.6.0(@emnapi/core@2.0.0-beta.3)(@emnapi/runtime@2.0.0-beta.3)(postcss@8.5.34))(tsdown@0.23.8(oxc-resolver@11.25.0)(publint@0.3.25)(tsrs@0.25.0-ts7.1.0-beta)(typescript@7.0.2)(unrun@0.3.1))(vite@8.4.1(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))
+        version: 0.4.2(@emnapi/core@2.0.0-beta.3)(@emnapi/runtime@2.0.0-beta.3)(@pandacss/dev@2.6.0(@emnapi/core@2.0.0-beta.3)(@emnapi/runtime@2.0.0-beta.3)(postcss@8.5.34))(tsdown@0.23.8(oxc-resolver@11.25.0)(publint@0.3.25)(tsrs@0.25.0-ts7.1.0-beta)(typescript@7.0.2)(unrun@0.3.1))(vite@8.4.1(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))
       '@sanity/ui':
         specifier: workspace:*
         version: link:../../packages/ui
@@ -544,7 +544,7 @@ importers:
         version: 1.143.0
       '@sanity/tsdown-config':
         specifier: 'catalog:'
-        version: 0.35.5(@babel/core@7.29.17(supports-color@8.1.1))(@rolldown/plugin-babel@0.3.2(@babel/core@7.29.17(supports-color@8.1.1))(@babel/runtime@7.29.17)(rolldown@1.4.0)(vite@8.4.1(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1)))(@sanity/pandacss-tsdown-plugin@0.4.1(@emnapi/core@2.0.0-beta.3)(@emnapi/runtime@2.0.0-beta.3)(@pandacss/dev@2.6.0(@emnapi/core@2.0.0-beta.3)(@emnapi/runtime@2.0.0-beta.3)(postcss@8.5.34))(tsdown@0.23.8(oxc-resolver@11.25.0)(publint@0.3.25)(tsrs@0.25.0-ts7.1.0-beta)(typescript@7.0.2)(unrun@0.3.1))(vite@8.4.1(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1)))(@types/node@26.6.11)(oxc-transform-react@0.158.0)(tsdown@0.23.8(oxc-resolver@11.25.0)(publint@0.3.25)(tsrs@0.25.0-ts7.1.0-beta)(typescript@7.0.2)(unrun@0.3.1))(typescript@7.0.2)(vite@8.4.1(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))
+        version: 0.35.5(@babel/core@7.29.17(supports-color@8.1.1))(@rolldown/plugin-babel@0.3.2(@babel/core@7.29.17(supports-color@8.1.1))(@babel/runtime@7.29.17)(rolldown@1.4.0)(vite@8.4.1(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1)))(@sanity/pandacss-tsdown-plugin@0.4.2(@emnapi/core@2.0.0-beta.3)(@emnapi/runtime@2.0.0-beta.3)(@pandacss/dev@2.6.0(@emnapi/core@2.0.0-beta.3)(@emnapi/runtime@2.0.0-beta.3)(postcss@8.5.34))(tsdown@0.23.8(oxc-resolver@11.25.0)(publint@0.3.25)(tsrs@0.25.0-ts7.1.0-beta)(typescript@7.0.2)(unrun@0.3.1))(vite@8.4.1(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1)))(@types/node@26.6.11)(oxc-transform-react@0.158.0)(tsdown@0.23.8(oxc-resolver@11.25.0)(publint@0.3.25)(tsrs@0.25.0-ts7.1.0-beta)(typescript@7.0.2)(unrun@0.3.1))(typescript@7.0.2)(vite@8.4.1(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))
       '@sanity/ui':
         specifier: workspace:*
         version: link:../ui
@@ -602,10 +602,10 @@ importers:
         version: 2.6.0(@emnapi/core@2.0.0-beta.3)(@emnapi/runtime@2.0.0-beta.3)(vite@8.4.1(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))
       '@sanity/pandacss-tsdown-plugin':
         specifier: 'catalog:'
-        version: 0.4.1(@emnapi/core@2.0.0-beta.3)(@emnapi/runtime@2.0.0-beta.3)(@pandacss/dev@2.6.0(@emnapi/core@2.0.0-beta.3)(@emnapi/runtime@2.0.0-beta.3)(postcss@8.5.34))(tsdown@0.23.8(oxc-resolver@11.25.0)(publint@0.3.25)(tsrs@0.25.0-ts7.1.0-beta)(typescript@7.0.2)(unrun@0.3.1))(vite@8.4.1(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))
+        version: 0.4.2(@emnapi/core@2.0.0-beta.3)(@emnapi/runtime@2.0.0-beta.3)(@pandacss/dev@2.6.0(@emnapi/core@2.0.0-beta.3)(@emnapi/runtime@2.0.0-beta.3)(postcss@8.5.34))(tsdown@0.23.8(oxc-resolver@11.25.0)(publint@0.3.25)(tsrs@0.25.0-ts7.1.0-beta)(typescript@7.0.2)(unrun@0.3.1))(vite@8.4.1(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))
       '@sanity/tsdown-config':
         specifier: 'catalog:'
-        version: 0.35.5(@babel/core@7.29.17(supports-color@8.1.1))(@rolldown/plugin-babel@0.3.2(@babel/core@7.29.17(supports-color@8.1.1))(@babel/runtime@7.29.17)(rolldown@1.4.0)(vite@8.4.1(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1)))(@sanity/pandacss-tsdown-plugin@0.4.1(@emnapi/core@2.0.0-beta.3)(@emnapi/runtime@2.0.0-beta.3)(@pandacss/dev@2.6.0(@emnapi/core@2.0.0-beta.3)(@emnapi/runtime@2.0.0-beta.3)(postcss@8.5.34))(tsdown@0.23.8(oxc-resolver@11.25.0)(publint@0.3.25)(tsrs@0.25.0-ts7.1.0-beta)(typescript@7.0.2)(unrun@0.3.1))(vite@8.4.1(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1)))(@types/node@26.6.11)(oxc-transform-react@0.158.0)(tsdown@0.23.8(oxc-resolver@11.25.0)(publint@0.3.25)(tsrs@0.25.0-ts7.1.0-beta)(typescript@7.0.2)(unrun@0.3.1))(typescript@7.0.2)(vite@8.4.1(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))
+        version: 0.35.5(@babel/core@7.29.17(supports-color@8.1.1))(@rolldown/plugin-babel@0.3.2(@babel/core@7.29.17(supports-color@8.1.1))(@babel/runtime@7.29.17)(rolldown@1.4.0)(vite@8.4.1(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1)))(@sanity/pandacss-tsdown-plugin@0.4.2(@emnapi/core@2.0.0-beta.3)(@emnapi/runtime@2.0.0-beta.3)(@pandacss/dev@2.6.0(@emnapi/core@2.0.0-beta.3)(@emnapi/runtime@2.0.0-beta.3)(postcss@8.5.34))(tsdown@0.23.8(oxc-resolver@11.25.0)(publint@0.3.25)(tsrs@0.25.0-ts7.1.0-beta)(typescript@7.0.2)(unrun@0.3.1))(vite@8.4.1(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1)))(@types/node@26.6.11)(oxc-transform-react@0.158.0)(tsdown@0.23.8(oxc-resolver@11.25.0)(publint@0.3.25)(tsrs@0.25.0-ts7.1.0-beta)(typescript@7.0.2)(unrun@0.3.1))(typescript@7.0.2)(vite@8.4.1(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))
       '@testing-library/dom':
         specifier: ^10.4.2
         version: 10.4.2
@@ -4585,8 +4585,8 @@ packages:
     resolution: {integrity: sha512-XOO51cJqJXCqBEvFvMz/QDZwSTn5H+Ic4GemEScWbUnWdM+4JfCggGeXLcKS6kOv8Qku9sqiDK8LIzfcAGKjbQ==}
     engines: {node: '>=22.12'}
 
-  '@sanity/pandacss-tsdown-plugin@0.4.1':
-    resolution: {integrity: sha512-ApVssmWmU7unFT/VvoZHxbjQeg0d+fHUxzyQcGUtXguWW6PAXhDEv4UONS29Ej56sN/o47GhhsZ0NQ4Oq8GOZQ==}
+  '@sanity/pandacss-tsdown-plugin@0.4.2':
+    resolution: {integrity: sha512-nafd7o2oVQ06qJJXuUaZ9vcX0Hett8lDTNAn5BKsbXSu71l26s2OjTIBARsibYY45hZsShjzW84lQhiyAOPgAQ==}
     engines: {node: ^22.18.0 || ^24.11.0 || >=26.0.0}
     peerDependencies:
       '@pandacss/dev': '*'
@@ -6048,6 +6048,7 @@ packages:
   doc-path@4.1.4:
     resolution: {integrity: sha512-yw5D++UCIB6a033PvQaUvSpW2QuKW0+DOId763n0Q4z3brxS7G8oQr8yBQ1nQFkognKrAVrV6I55TLeU9cfXTg==}
     engines: {node: '>=16'}
+    deprecated: 'SECURITY ADVISORY: Please upgrade to 4.3.0 or later as soon as possible.'
 
   doctrine@3.0.0:
     resolution: {integrity: sha512-yS+Q5i3hBf7GBkd4KG8a7eBNNWNGLTaEwwYWUijIYM7zrlYDM0BFXHjjPWlWZ1Rg7UaddZeIDmi9jF3HmqiQ2w==}
@@ -12565,7 +12566,7 @@ snapshots:
       - '@types/react'
       - vitest
 
-  '@sanity/pandacss-tsdown-plugin@0.4.1(@emnapi/core@2.0.0-beta.3)(@emnapi/runtime@2.0.0-beta.3)(@pandacss/dev@2.6.0(@emnapi/core@2.0.0-beta.3)(@emnapi/runtime@2.0.0-beta.3)(postcss@8.5.34))(tsdown@0.23.8(oxc-resolver@11.25.0)(publint@0.3.25)(tsrs@0.25.0-ts7.1.0-beta)(typescript@7.0.2)(unrun@0.3.1))(vite@8.4.1(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))':
+  '@sanity/pandacss-tsdown-plugin@0.4.2(@emnapi/core@2.0.0-beta.3)(@emnapi/runtime@2.0.0-beta.3)(@pandacss/dev@2.6.0(@emnapi/core@2.0.0-beta.3)(@emnapi/runtime@2.0.0-beta.3)(postcss@8.5.34))(tsdown@0.23.8(oxc-resolver@11.25.0)(publint@0.3.25)(tsrs@0.25.0-ts7.1.0-beta)(typescript@7.0.2)(unrun@0.3.1))(vite@8.4.1(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))':
     dependencies:
       '@pandacss/compiler': 2.6.0(@emnapi/core@2.0.0-beta.3)(@emnapi/runtime@2.0.0-beta.3)
       '@pandacss/transformer': 2.6.0(@emnapi/core@2.0.0-beta.3)(@emnapi/runtime@2.0.0-beta.3)(vite@8.4.1(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))
@@ -12746,7 +12747,7 @@ snapshots:
     dependencies:
       yaml: 2.9.1
 
-  '@sanity/tsdown-config@0.35.5(@babel/core@7.29.17(supports-color@8.1.1))(@rolldown/plugin-babel@0.3.2(@babel/core@7.29.17(supports-color@8.1.1))(@babel/runtime@7.29.17)(rolldown@1.4.0)(vite@8.4.1(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1)))(@sanity/pandacss-tsdown-plugin@0.4.1(@emnapi/core@2.0.0-beta.3)(@emnapi/runtime@2.0.0-beta.3)(@pandacss/dev@2.6.0(@emnapi/core@2.0.0-beta.3)(@emnapi/runtime@2.0.0-beta.3)(postcss@8.5.34))(tsdown@0.23.8(oxc-resolver@11.25.0)(publint@0.3.25)(tsrs@0.25.0-ts7.1.0-beta)(typescript@7.0.2)(unrun@0.3.1))(vite@8.4.1(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1)))(@types/node@26.6.11)(oxc-transform-react@0.158.0)(tsdown@0.23.8(oxc-resolver@11.25.0)(publint@0.3.25)(tsrs@0.25.0-ts7.1.0-beta)(typescript@7.0.2)(unrun@0.3.1))(typescript@7.0.2)(vite@8.4.1(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))':
+  '@sanity/tsdown-config@0.35.5(@babel/core@7.29.17(supports-color@8.1.1))(@rolldown/plugin-babel@0.3.2(@babel/core@7.29.17(supports-color@8.1.1))(@babel/runtime@7.29.17)(rolldown@1.4.0)(vite@8.4.1(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1)))(@sanity/pandacss-tsdown-plugin@0.4.2(@emnapi/core@2.0.0-beta.3)(@emnapi/runtime@2.0.0-beta.3)(@pandacss/dev@2.6.0(@emnapi/core@2.0.0-beta.3)(@emnapi/runtime@2.0.0-beta.3)(postcss@8.5.34))(tsdown@0.23.8(oxc-resolver@11.25.0)(publint@0.3.25)(tsrs@0.25.0-ts7.1.0-beta)(typescript@7.0.2)(unrun@0.3.1))(vite@8.4.1(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1)))(@types/node@26.6.11)(oxc-transform-react@0.158.0)(tsdown@0.23.8(oxc-resolver@11.25.0)(publint@0.3.25)(tsrs@0.25.0-ts7.1.0-beta)(typescript@7.0.2)(unrun@0.3.1))(typescript@7.0.2)(vite@8.4.1(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))':
     dependencies:
       '@microsoft/api-extractor': 7.60.2(@types/node@26.6.11)
       '@microsoft/tsdoc-config': 0.18.3
@@ -12765,7 +12766,7 @@ snapshots:
     optionalDependencies:
       '@babel/core': 7.29.17(supports-color@8.1.1)
       '@rolldown/plugin-babel': 0.3.2(@babel/core@7.29.17(supports-color@8.1.1))(@babel/runtime@7.29.17)(rolldown@1.4.0)(vite@8.4.1(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))
-      '@sanity/pandacss-tsdown-plugin': 0.4.1(@emnapi/core@2.0.0-beta.3)(@emnapi/runtime@2.0.0-beta.3)(@pandacss/dev@2.6.0(@emnapi/core@2.0.0-beta.3)(@emnapi/runtime@2.0.0-beta.3)(postcss@8.5.34))(tsdown@0.23.8(oxc-resolver@11.25.0)(publint@0.3.25)(tsrs@0.25.0-ts7.1.0-beta)(typescript@7.0.2)(unrun@0.3.1))(vite@8.4.1(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))
+      '@sanity/pandacss-tsdown-plugin': 0.4.2(@emnapi/core@2.0.0-beta.3)(@emnapi/runtime@2.0.0-beta.3)(@pandacss/dev@2.6.0(@emnapi/core@2.0.0-beta.3)(@emnapi/runtime@2.0.0-beta.3)(postcss@8.5.34))(tsdown@0.23.8(oxc-resolver@11.25.0)(publint@0.3.25)(tsrs@0.25.0-ts7.1.0-beta)(typescript@7.0.2)(unrun@0.3.1))(vite@8.4.1(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))
       oxc-transform-react: 0.158.0
     transitivePeerDependencies:
       - '@types/node'
