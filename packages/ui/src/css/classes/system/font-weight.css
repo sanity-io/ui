@@ -1,4 +1,4 @@
-.sui-weight-bold { font-weight: var(--sui-bold); }
-.sui-weight-medium { font-weight: var(--sui-medium); }
-.sui-weight-regular { font-weight: var(--sui-regular); }
-.sui-weight-semibold { font-weight: var(--sui-semibold); }
+.sui-weight-bold { font-weight: var(--sui-weight-bold); }
+.sui-weight-medium { font-weight: var(--sui-weight-medium); }
+.sui-weight-regular { font-weight: var(--sui-weight-regular); }
+.sui-weight-semibold { font-weight: var(--sui-weight-semibold); }

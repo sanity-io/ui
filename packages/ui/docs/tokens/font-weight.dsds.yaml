@@ -2,45 +2,45 @@ schemaVersion: '0.25.0'
 name: Sanity UI
 entries:
   - kind: token
-    id: regular
-    name: regular
+    id: weight-regular
+    name: weight-regular
     description: Body copy, captions, prose.
     metadata:
       status:
         status: stable
       group: font-weight
     source:
-      href: https://unpkg.com/@sanity/design-tokens@0.0.2/dist/json/fontWeight.tokens.json#regular
+      href: https://unpkg.com/@sanity/design-tokens@0.1.0/dist/json/fontWeight.tokens.json#weight-regular
   - kind: token
-    id: medium
-    name: medium
+    id: weight-medium
+    name: weight-medium
     description: UI labels, form labels, inline emphasis.
     metadata:
       status:
         status: stable
       group: font-weight
     source:
-      href: https://unpkg.com/@sanity/design-tokens@0.0.2/dist/json/fontWeight.tokens.json#medium
+      href: https://unpkg.com/@sanity/design-tokens@0.1.0/dist/json/fontWeight.tokens.json#weight-medium
   - kind: token
-    id: semibold
-    name: semibold
+    id: weight-semibold
+    name: weight-semibold
     description: Sub-section headings and dense UI chrome.
     metadata:
       status:
         status: stable
       group: font-weight
     source:
-      href: https://unpkg.com/@sanity/design-tokens@0.0.2/dist/json/fontWeight.tokens.json#semibold
+      href: https://unpkg.com/@sanity/design-tokens@0.1.0/dist/json/fontWeight.tokens.json#weight-semibold
   - kind: token
-    id: bold
-    name: bold
+    id: weight-bold
+    name: weight-bold
     description: Page titles and section headings.
     metadata:
       status:
         status: stable
       group: font-weight
     source:
-      href: https://unpkg.com/@sanity/design-tokens@0.0.2/dist/json/fontWeight.tokens.json#bold
+      href: https://unpkg.com/@sanity/design-tokens@0.1.0/dist/json/fontWeight.tokens.json#weight-bold
   - kind: entry
     id: font-weight
     name: Font weights
@@ -77,10 +77,10 @@ entries:
             body: |-
               | Token | Use for |
               | --- | --- |
-              | `regular` | Body copy, captions, prose |
-              | `medium` | UI labels, form labels, inline emphasis |
-              | `semibold` | Sub-section headings, dense UI chrome (Heading `0`–`1`) |
-              | `bold` | Page titles, section headings (Heading `2`–`3`) |
+              | `weight-regular` | Body copy, captions, prose |
+              | `weight-medium` | UI labels, form labels, inline emphasis |
+              | `weight-semibold` | Sub-section headings, dense UI chrome (Heading `0`–`1`) |
+              | `weight-bold` | Page titles, section headings (Heading `2`–`3`) |
 
               Reach for weight and space before adding a new size.
           - title: Related
@@ -94,6 +94,6 @@ entries:
           - title: Intent
             body: Choose a weight by role. Lean on weight and space for hierarchy before adding a size or color.
     refs:
-      - href: https://unpkg.com/@sanity/design-tokens@0.0.2/dist/json/fontWeight.tokens.json
+      - href: https://unpkg.com/@sanity/design-tokens@0.1.0/dist/json/fontWeight.tokens.json
         rel: source
         role: DTCG source

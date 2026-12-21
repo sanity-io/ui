@@ -48,7 +48,7 @@ defineInlineTest(
 
   <KBD
     style={{
-      font: "var(--sui-body-1)",
+      font: "var(--sui-text-body-1)",
       padding: "var(--sui-space-1)",
       borderRadius: "var(--sui-radius-1)"
     }} />

@@ -65,7 +65,7 @@ defineInlineTest(
   `,
   `
   <TextInput style={{
-    font: "var(--sui-body-2)"
+    font: "var(--sui-text-body-2)"
   }} />
   `,
   'moves the fontSize prop to a font style value',
@@ -93,7 +93,7 @@ defineInlineTest(
   `,
   `
   <TextInput style={{
-    fontWeight: "var(--sui-semibold)"
+    fontWeight: "var(--sui-weight-semibold)"
   }} />
   `,
   'moves the weight prop to a fontWeight style value',

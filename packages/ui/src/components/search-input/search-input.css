@@ -1,16 +1,16 @@
 .sui-SearchInput {
-  --sui-background-color: var(--sui-backdrop);
-  --sui-border-color: var(--sui-separator-high);
-  --sui-color: var(--sui-foreground-high);
-  background-color: var(--sui-background-color);
-  border: 1px solid var(--sui-border-color);
-  color: var(--sui-color);
+  --sui-search-input-background: var(--sui-backdrop);
+  --sui-search-input-border-color: var(--sui-separator-high);
+  --sui-search-input-color: var(--sui-foreground-high);
+  background-color: var(--sui-search-input-background);
+  border: 1px solid var(--sui-search-input-border-color);
+  color: var(--sui-search-input-color);
   /* Use text-indent to clear the search icon */
   text-indent: var(--sui-space-4);
 }
 
 .sui-SearchInput::placeholder {
-  color: oklch(from var(--sui-color) l c h / var(--sui-placeholder-opacity));
+  color: oklch(from var(--sui-search-input-color) l c h / var(--sui-placeholder-opacity));
 }
 
 /* Hide webkit default clear button */
@@ -31,8 +31,8 @@
 }
 
 .sui-SearchInput-Icon svg {
-  --sui-background-color: var(--sui-backdrop);
-  background-color: var(--sui-background-color);
+  --sui-search-input-icon-background: var(--sui-backdrop);
+  background-color: var(--sui-search-input-icon-background);
 }
 
 /* Shift search icon's left inset when SearchInput uses loose density */
@@ -74,13 +74,13 @@
 }
 
 .sui-SearchInput-Clear [data-ui="PressArea"] svg {
-  --sui-background-color: var(--sui-backdrop);
-  background-color: var(--sui-background-color);
+  --sui-search-input-icon-background: var(--sui-backdrop);
+  background-color: var(--sui-search-input-icon-background);
   border-radius: var(--sui-radius-2);
 }
 
 .sui-SearchInput-Clear [data-ui="PressArea"]:hover svg {
-  --sui-background-color: var(--sui-background-high);
+  --sui-search-input-icon-background: var(--sui-background-high);
 }
 
 .sui-SearchInput-Clear [data-ui="PressArea"]:focus-visible {
@@ -93,8 +93,8 @@
   */
 .sui-SearchInput:hover {
   border-color: light-dark(
-    oklch(from var(--sui-border-color) calc(l - var(--sui-hover-lightness-delta)) c h),
-    oklch(from var(--sui-border-color) calc(l + var(--sui-hover-lightness-delta)) c h)
+    oklch(from var(--sui-search-input-border-color) calc(l - var(--sui-hover-lightness-delta)) c h),
+    oklch(from var(--sui-search-input-border-color) calc(l + var(--sui-hover-lightness-delta)) c h)
   );
 }
 
@@ -102,16 +102,16 @@
   * Disabled, read only
   */
 .sui-SearchInput:is(:disabled, :read-only) {
-  --sui-background-color: var(--sui-inert-background);
-  --sui-border-color: var(--sui-separator-low);
+  --sui-search-input-background: var(--sui-inert-background);
+  --sui-search-input-border-color: var(--sui-separator-low);
 }
 
 .sui-SearchInput:disabled {
-  --sui-color: var(--sui-inert-foreground);
+  --sui-search-input-color: var(--sui-inert-foreground);
 }
 
 .sui-SearchInput:is(:disabled, :read-only) + .sui-SearchInput-Icon svg {
-  --sui-background-color: transparent;
+  --sui-search-input-icon-background: transparent;
   color: var(--sui-inert-foreground);
 }
 

@@ -84,7 +84,7 @@
     "ts:check": "tsc --noEmit"
   },
   "dependencies": {
-    "@sanity/design-tokens": "0.0.3",
+    "@sanity/design-tokens": "0.1.0",
     "@sanity/icons": "^5.2.1",
     "clsx": "^2.1.1",
     "comment-json": "^5.0.0",

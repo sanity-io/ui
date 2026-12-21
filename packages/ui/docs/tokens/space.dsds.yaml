@@ -10,7 +10,7 @@ entries:
         status: stable
       group: space
     source:
-      href: https://unpkg.com/@sanity/design-tokens@0.0.2/dist/json/space.tokens.json#space-0
+      href: https://unpkg.com/@sanity/design-tokens@0.1.0/dist/json/space.tokens.json#space-0
   - kind: token
     id: space-1
     name: space-1
@@ -20,7 +20,7 @@ entries:
         status: stable
       group: space
     source:
-      href: https://unpkg.com/@sanity/design-tokens@0.0.2/dist/json/space.tokens.json#space-1
+      href: https://unpkg.com/@sanity/design-tokens@0.1.0/dist/json/space.tokens.json#space-1
   - kind: token
     id: space-2
     name: space-2
@@ -30,7 +30,7 @@ entries:
         status: stable
       group: space
     source:
-      href: https://unpkg.com/@sanity/design-tokens@0.0.2/dist/json/space.tokens.json#space-2
+      href: https://unpkg.com/@sanity/design-tokens@0.1.0/dist/json/space.tokens.json#space-2
   - kind: token
     id: space-3
     name: space-3
@@ -40,7 +40,7 @@ entries:
         status: stable
       group: space
     source:
-      href: https://unpkg.com/@sanity/design-tokens@0.0.2/dist/json/space.tokens.json#space-3
+      href: https://unpkg.com/@sanity/design-tokens@0.1.0/dist/json/space.tokens.json#space-3
   - kind: token
     id: space-4
     name: space-4
@@ -50,7 +50,7 @@ entries:
         status: stable
       group: space
     source:
-      href: https://unpkg.com/@sanity/design-tokens@0.0.2/dist/json/space.tokens.json#space-4
+      href: https://unpkg.com/@sanity/design-tokens@0.1.0/dist/json/space.tokens.json#space-4
   - kind: token
     id: space-5
     name: space-5
@@ -60,7 +60,7 @@ entries:
         status: stable
       group: space
     source:
-      href: https://unpkg.com/@sanity/design-tokens@0.0.2/dist/json/space.tokens.json#space-5
+      href: https://unpkg.com/@sanity/design-tokens@0.1.0/dist/json/space.tokens.json#space-5
   - kind: token
     id: space-6
     name: space-6
@@ -70,7 +70,7 @@ entries:
         status: stable
       group: space
     source:
-      href: https://unpkg.com/@sanity/design-tokens@0.0.2/dist/json/space.tokens.json#space-6
+      href: https://unpkg.com/@sanity/design-tokens@0.1.0/dist/json/space.tokens.json#space-6
   - kind: token
     id: space-7
     name: space-7
@@ -80,7 +80,7 @@ entries:
         status: stable
       group: space
     source:
-      href: https://unpkg.com/@sanity/design-tokens@0.0.2/dist/json/space.tokens.json#space-7
+      href: https://unpkg.com/@sanity/design-tokens@0.1.0/dist/json/space.tokens.json#space-7
   - kind: token
     id: space-8
     name: space-8
@@ -90,7 +90,7 @@ entries:
         status: stable
       group: space
     source:
-      href: https://unpkg.com/@sanity/design-tokens@0.0.2/dist/json/space.tokens.json#space-8
+      href: https://unpkg.com/@sanity/design-tokens@0.1.0/dist/json/space.tokens.json#space-8
   - kind: token
     id: space-9
     name: space-9
@@ -100,7 +100,7 @@ entries:
         status: stable
       group: space
     source:
-      href: https://unpkg.com/@sanity/design-tokens@0.0.2/dist/json/space.tokens.json#space-9
+      href: https://unpkg.com/@sanity/design-tokens@0.1.0/dist/json/space.tokens.json#space-9
   - kind: entry
     id: space
     name: Space scale
@@ -118,7 +118,7 @@ entries:
           - level: must
             statement: Pass spacing as an integer in braces — `padding={2}`, `gap={3}`. A string like `padding="2"` is a TypeScript error.
           - level: must
-            statement: Take every value from the scale. The scale is a Fibonacci sequence. Read the value of each step from `https://unpkg.com/@sanity/design-tokens@0.0.2/dist/json/space.tokens.json`.
+            statement: Take every value from the scale. The scale is a Fibonacci sequence. Read the value of each step from `https://unpkg.com/@sanity/design-tokens@0.1.0/dist/json/space.tokens.json`.
           - refs:
               - to: spacing-guidelines#inner-spacing-smaller-than-outer
                 rel: same-as
@@ -157,7 +157,7 @@ entries:
               | `8` | `space-8` | Page-level |
               | `9` | `space-9` | Page-level |
 
-              The values live in `https://unpkg.com/@sanity/design-tokens@0.0.2/dist/json/space.tokens.json`.
+              The values live in `https://unpkg.com/@sanity/design-tokens@0.1.0/dist/json/space.tokens.json`.
           - title: Related
             body: |-
               - **Spacing guidelines** — principles, props, and grouping rules.
@@ -170,7 +170,7 @@ entries:
           - title: Intent
             body: Apply the spacing scale by integer step, chosen by content density. Most component work lives in steps 0–5.
     refs:
-      - href: https://unpkg.com/@sanity/design-tokens@0.0.2/dist/json/space.tokens.json
+      - href: https://unpkg.com/@sanity/design-tokens@0.1.0/dist/json/space.tokens.json
         rel: source
         role: DTCG source
 refs:

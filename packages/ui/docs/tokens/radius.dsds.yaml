@@ -10,7 +10,7 @@ entries:
         status: stable
       group: radius
     source:
-      href: https://unpkg.com/@sanity/design-tokens@0.0.2/dist/json/radius.tokens.json#radius-0
+      href: https://unpkg.com/@sanity/design-tokens@0.1.0/dist/json/radius.tokens.json#radius-0
   - kind: token
     id: radius-1
     name: radius-1
@@ -20,7 +20,7 @@ entries:
         status: stable
       group: radius
     source:
-      href: https://unpkg.com/@sanity/design-tokens@0.0.2/dist/json/radius.tokens.json#radius-1
+      href: https://unpkg.com/@sanity/design-tokens@0.1.0/dist/json/radius.tokens.json#radius-1
   - kind: token
     id: radius-2
     name: radius-2
@@ -30,7 +30,7 @@ entries:
         status: stable
       group: radius
     source:
-      href: https://unpkg.com/@sanity/design-tokens@0.0.2/dist/json/radius.tokens.json#radius-2
+      href: https://unpkg.com/@sanity/design-tokens@0.1.0/dist/json/radius.tokens.json#radius-2
   - kind: token
     id: radius-3
     name: radius-3
@@ -40,7 +40,7 @@ entries:
         status: stable
       group: radius
     source:
-      href: https://unpkg.com/@sanity/design-tokens@0.0.2/dist/json/radius.tokens.json#radius-3
+      href: https://unpkg.com/@sanity/design-tokens@0.1.0/dist/json/radius.tokens.json#radius-3
   - kind: token
     id: radius-4
     name: radius-4
@@ -50,7 +50,7 @@ entries:
         status: stable
       group: radius
     source:
-      href: https://unpkg.com/@sanity/design-tokens@0.0.2/dist/json/radius.tokens.json#radius-4
+      href: https://unpkg.com/@sanity/design-tokens@0.1.0/dist/json/radius.tokens.json#radius-4
   - kind: token
     id: radius-5
     name: radius-5
@@ -60,7 +60,7 @@ entries:
         status: stable
       group: radius
     source:
-      href: https://unpkg.com/@sanity/design-tokens@0.0.2/dist/json/radius.tokens.json#radius-5
+      href: https://unpkg.com/@sanity/design-tokens@0.1.0/dist/json/radius.tokens.json#radius-5
   - kind: token
     id: radius-6
     name: radius-6
@@ -70,7 +70,7 @@ entries:
         status: stable
       group: radius
     source:
-      href: https://unpkg.com/@sanity/design-tokens@0.0.2/dist/json/radius.tokens.json#radius-6
+      href: https://unpkg.com/@sanity/design-tokens@0.1.0/dist/json/radius.tokens.json#radius-6
   - kind: token
     id: radius-round
     name: radius-round
@@ -80,7 +80,7 @@ entries:
         status: stable
       group: radius
     source:
-      href: https://unpkg.com/@sanity/design-tokens@0.0.2/dist/json/radius.tokens.json#radius-round
+      href: https://unpkg.com/@sanity/design-tokens@0.1.0/dist/json/radius.tokens.json#radius-round
   - kind: entry
     id: radius
     name: Radius scale
@@ -128,7 +128,7 @@ entries:
               | `6` | `radius-6` | Extra-large containers |
               | `full` | `radius-round` | Fully rounded — pills, avatars, circular buttons |
 
-              The sizes live in `https://unpkg.com/@sanity/design-tokens@0.0.2/dist/json/radius.tokens.json`. `radius-round` is a fixed large value, not a step in the numeric progression. Use it when a shape should read as a pill or circle at any size.
+              The sizes live in `https://unpkg.com/@sanity/design-tokens@0.1.0/dist/json/radius.tokens.json`. `radius-round` is a fixed large value, not a step in the numeric progression. Use it when a shape should read as a pill or circle at any size.
           - title: Related
             body: |-
               - **Card** — couples its corner rounding to the `density` prop.
@@ -140,6 +140,6 @@ entries:
           - title: Intent
             body: Choose a corner-rounding step by surface size. Use `radius="full"` only for pills and circles.
     refs:
-      - href: https://unpkg.com/@sanity/design-tokens@0.0.2/dist/json/radius.tokens.json
+      - href: https://unpkg.com/@sanity/design-tokens@0.1.0/dist/json/radius.tokens.json
         rel: source
         role: DTCG source
