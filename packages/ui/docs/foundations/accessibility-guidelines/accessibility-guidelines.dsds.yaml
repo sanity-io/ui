@@ -4,25 +4,27 @@ name: Accessibility guidelines
 description: Rules, requirements and the review checklist for accessible color, content, iconography, motion, spacing, and typography in Sanity UI.
 metadata:
   tags:
-    - concept
-    - accessibility
-    - WCAG
-    - color
-    - contrast
-    - motion
-    - typography
-    - spacing
-    - iconography
-    - content
-    - aria-label
-    - prefers-reduced-motion
-    - color vision
-    - target size
-    - reflow
-    - text spacing
-    - icon contrast
-    - checklist
-    - review
+    [
+      concept,
+      accessibility,
+      WCAG,
+      color,
+      contrast,
+      motion,
+      typography,
+      spacing,
+      iconography,
+      content,
+      aria-label,
+      prefers-reduced-motion,
+      color vision,
+      target size,
+      reflow,
+      text spacing,
+      icon contrast,
+      checklist,
+      review,
+    ]
   status:
     status: stable
 sections:
@@ -234,8 +236,7 @@ sections:
       - id: aria-pressed-toggle
         level: must
         statement: Set `aria-pressed` on a two-state toggle button (favorite, mute, follow). Keep the button's label — its `text` or `aria-label` — describing the action, not the state, and keep it the same in every state. Screen readers announce the pressed state on their own.
-        tags:
-          - accessibility
+        tags: [accessibility]
       - id: status-live-region
         level: must
         statement: Status copy must reach screen reader users through a live region (`aria-live`). Never show status visually only.

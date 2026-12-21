@@ -29,21 +29,22 @@ sections:
     items:
       - id: list-item-button-in-list-item
         level: must
-        statement: Wrap every List.ItemButton in a List.Item. A List renders a <ul>, which accepts only <li> children, and List.ItemButton renders a button or anchor.
+        statement: Wrap every List.ItemButton in a List.Item. A List renders a <ul>, which accepts only <li> children, and List.ItemButton renders a button or anchor. Don't use it outside a List.Item inside a List.
       - level: should
         statement: Pass the main label as `text` and the secondary line as `subtext`. They are clamped to one line each. Do not wrap them in Text.
       - level: should
         statement: Set `density` on each row to match the surrounding layout. Density sets the row's gap, horizontal padding and minimum height together.
       - level: should
-        statement: Pass `current` to mark the active row, as `current={isActive}`. The component sets `aria-current="true"` for `true`, and styles the row only for that value.
-      - level: must-not
-        statement: Don't use `aria-current` with a string such as "page" and expect the active style. The style applies only when the attribute is "true". Use `current` and let the component set the attribute.
+        statement: Pass `current` to mark the active row, as `current={isActive}`. The component sets `aria-current="true"` for `true`, and styles the row only for that value. Don't set aria-current to a string such as "page" and expect the active style.
       - level: must-not
         statement: Don't place a button, link or other interactive element inside List.ItemButton, in `start`, `end` or children.
       - level: must-not
-        statement: Don't use List.ItemButton outside of a List.Item inside a List.
-      - level: must-not
-        statement: Don't use `density="compact"` on List.ItemButton. It has two values, `regular` and `loose`. Card and Badge have compact; List.ItemButton does not.
+        statement: Don't use `density="compact"` on List.ItemButton. It has two values, `regular` and `loose`. Card and Badge have compact; List.ItemButton does not. The installed type is `Responsive<"regular" | "loose">`, so compact fails type-checking. Use `regular` for a sidebar or panel row.
+        example:
+          title: 'Use regular or loose density'
+          ref:
+            href: ./list-item-button.density-compact.tsx
+            rel: source
   - kind: guidelines
     for: agent
     framing: how-to-use
@@ -54,13 +55,6 @@ sections:
           title: 'Pass an element to start'
           ref:
             href: ./list-item-button.start-element.tsx
-            rel: source
-      - level: must-not
-        statement: Don''t pass `density="compact"` to List.ItemButton. The installed type is `Responsive<"regular" | "loose">`, so compact fails type-checking. Use `regular` for a sidebar or panel row.
-        example:
-          title: 'Use regular or loose density'
-          ref:
-            href: ./list-item-button.density-compact.tsx
             rel: source
       - id: button-props-forward
         level: must

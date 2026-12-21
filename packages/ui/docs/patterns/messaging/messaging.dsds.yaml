@@ -3,15 +3,7 @@ id: messaging
 name: Messaging
 description: Rules and guidance for writing tooltips, confirm dialogs, and status messages in Sanity UI.
 metadata:
-  tags:
-    - tutorial
-    - tooltip
-    - dialog
-    - status
-    - messaging
-    - confirm dialog
-    - status message
-    - toast
+  tags: [tutorial, tooltip, dialog, status, messaging, confirm dialog, status message, toast]
   status:
     status: stable
 sections:

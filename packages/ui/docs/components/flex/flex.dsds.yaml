@@ -4,22 +4,24 @@ name: Flex
 description: The lowest-level building block for laying out UI elements along a single axis.
 metadata:
   tags:
-    - layout
-    - flex
-    - alignment
-    - row
-    - column
-    - responsive
-    - flexbox
-    - gap
-    - wrap
-    - direction
-    - justify
-    - align
-    - alignItems
-    - justifyContent
-    - flexDirection
-    - flexWrap
+    [
+      layout,
+      flex,
+      alignment,
+      row,
+      column,
+      responsive,
+      flexbox,
+      gap,
+      wrap,
+      direction,
+      justify,
+      align,
+      alignItems,
+      justifyContent,
+      flexDirection,
+      flexWrap,
+    ]
   status:
     status: stable
   group: component.layout

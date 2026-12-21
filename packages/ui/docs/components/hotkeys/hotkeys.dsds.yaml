@@ -6,7 +6,7 @@ metadata:
   tags: [keyboard, shortcut, hotkey, keycap, display, hotkeys, keyboard shortcut, modifier]
   status:
     status: experimental
-    note: Exported from @sanity/ui 5.0.0-alpha.16, marked @alpha in the source. Its API can change without notice.
+    note: Exported from @sanity/ui, marked @alpha in the source. Its API can change without notice.
   group: component.information
 sections:
   - kind: guidelines
@@ -45,19 +45,7 @@ sections:
             href: ./hotkeys.platform-keys.tsx
             rel: source
       - level: must-not
-        statement: Don't display more than 3 keys in a single Hotkeys instance.
-      - level: must-not
-        statement: Don't rely on the Hotkeys display as the only way to discover a feature.
-      - level: must-not
-        statement: Don't use Hotkeys inside body text — use KBD for inline key references.
-  - kind: guidelines
-    for: agent
-    framing: how-to-use
-    items:
-      - level: should
-        statement: Detect the platform at runtime and pass the correct platform-specific key labels.
-      - level: must-not
-        statement: 'Using Hotkeys as the sole mechanism to discover a feature. Instead: Shortcuts should supplement visible UI — never gate functionality.'
+        statement: Don't rely on the Hotkeys display as the only way to discover a feature. Shortcuts supplement visible UI and never gate functionality.
 alternatives:
   - to: kbd
 source:

@@ -4,24 +4,26 @@ name: Color guidelines
 description: Explains Sanity UI's color principles, token layers, semantic tone system, interaction states, and practical rules for applying color in interface design.
 metadata:
   tags:
-    - concept
-    - color
-    - tokens
-    - semantic
-    - accessibility
-    - theming
-    - contrast
-    - tones
-    - design-foundations
-    - semantic-tokens
-    - base-palette
-    - emphasis
-    - intensity
-    - interaction-states
-    - error
-    - critical
-    - inert
-    - active
+    [
+      concept,
+      color,
+      tokens,
+      semantic,
+      accessibility,
+      theming,
+      contrast,
+      tones,
+      design-foundations,
+      semantic-tokens,
+      base-palette,
+      emphasis,
+      intensity,
+      interaction-states,
+      error,
+      critical,
+      inert,
+      active,
+    ]
   status:
     status: stable
 sections:

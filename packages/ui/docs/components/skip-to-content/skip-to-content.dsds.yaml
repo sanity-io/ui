@@ -18,8 +18,6 @@ sections:
         evidence:
           - href: https://www.w3.org/WAI/WCAG22/Understanding/bypass-blocks.html
             role: WCAG 2.4.1 Bypass Blocks (A)
-      - level: should
-        statement: As the first focusable element in the document so the first Tab press lands on it.
       - level: should-not
         statement: On single-page apps with no repeated navigation block — the skip link adds noise without value.
       - level: should-not
@@ -51,7 +49,7 @@ sections:
             href: ./skip-to-content.page-structure.tsx
             rel: source
       - level: must
-        statement: Point href at a focusable element. The target (typically main) should have tabIndex={-1}.
+        statement: Point href at a focusable element. The target (typically main) should have tabIndex={-1}. Without it, activation does not move focus.
       - level: must-not
         statement: "Don't hide SkipToContent with display: none or aria-hidden — the clip-rect technique keeps it focusable."
       - level: must-not
@@ -60,12 +58,6 @@ sections:
     for: agent
     framing: how-to-use
     items:
-      - level: must
-        statement: The target element must have tabIndex={-1} for focus to move correctly on activation.
-      - level: must-not
-        statement: 'Do not hide with display: none — this breaks keyboard accessibility.'
-      - level: must-not
-        statement: 'Linking to a non-focusable element as the href target. Instead: Add tabIndex={-1} to the target element (for example, the main element) so focus moves correctly.'
       - level: must-not
         statement: 'Using `hash` instead of `href` on SkipToContent. `hash` is not a prop, so passing it is a TypeScript error. Use `<SkipToContent href="#main" label="Skip to content" />`. The `sanity-ui/no-skip-to-content-hash` ESLint rule autofixes `hash` to `href`.'
         example:
@@ -89,9 +81,9 @@ sections:
           - to: content-guidelines#sentence-case-all-system-set
             rel: same-as
       - level: should
-        statement: '**"Skip to content"** or **"Skip to main content"** is the convention.'
+        statement: '"Skip to content" or "Skip to main content" is the convention.'
       - level: should
-        statement: '**No trailing period.**'
+        statement: No trailing period.
 
 alternatives:
   - to: link

@@ -4,22 +4,24 @@ name: Elevation guidelines
 description: How to use Sanity UI's six elevation levels. Covers why depth works, the rules, and tests to check your work.
 metadata:
   tags:
-    - concept
-    - elevation
-    - shadow
-    - depth
-    - z-index
-    - tokens
-    - dark-mode
-    - accessibility
-    - motion
-    - foundations
-    - tonal elevation
-    - dark mode
-    - elevation tokens
-    - stacking order
-    - light source
-    - effect styles
+    [
+      concept,
+      elevation,
+      shadow,
+      depth,
+      z-index,
+      tokens,
+      dark-mode,
+      accessibility,
+      motion,
+      foundations,
+      tonal elevation,
+      dark mode,
+      elevation tokens,
+      stacking order,
+      light source,
+      effect styles,
+    ]
   status:
     status: stable
 sections:

@@ -51,17 +51,11 @@ sections:
       - level: should
         statement: Place the spinner near the content region it relates to.
       - level: must-not
-        statement: Don't show spinners for tasks that finish in under 200ms.
-      - level: must-not
         statement: Don't use multiple spinners on the same screen — use a single spinner at a higher level or skeleton placeholders per region.
   - kind: guidelines
     for: agent
     framing: how-to-use
     items:
-      - level: must
-        statement: Spinner renders `role="status"` and `aria-label="Loading..."` by default. Don't wrap it in another status region. Pass your own `aria-label` to name the operation.
-      - level: must-not
-        statement: 'Showing a spinner without any text label. Instead: Always pair Spinner with a visible text label or aria-label describing the operation.'
       - level: must-not
         statement: 'Using a tone or muted prop on Spinner.'
   - kind: guidelines
@@ -80,7 +74,7 @@ sections:
             rel: source
       - id: aria-label
         level: must
-        statement: "Spinner ships with a built-in role='status' and aria-label='Loading...', so a bare <Spinner /> is announced by screen readers as 'Loading...' — it is not hidden from assistive technology. Pass your own aria-label to announce a more specific state (for example, 'Loading documents'); it overrides the default."
+        statement: "Spinner ships with a built-in role='status' and aria-label='Loading...', so a bare <Spinner /> is announced by screen readers as 'Loading...' — it is not hidden from assistive technology. Pass your own aria-label to announce a more specific state (for example, 'Loading documents'); it overrides the default. Don't wrap it in another status region."
 
 alternatives:
   - to: button

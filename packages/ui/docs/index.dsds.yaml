@@ -28,18 +28,20 @@ shared:
     description: Cross-cutting principles that apply to every component and pattern in Sanity UI. When a guideline is unclear, trace it back here.
     metadata:
       tags:
-        - concept
-        - foundations
-        - principles
-        - accessibility
-        - semantics
-        - color
-        - spacing
-        - motion
-        - iconography
-        - behavior
-        - purpose
-        - design system
+        [
+          concept,
+          foundations,
+          principles,
+          accessibility,
+          semantics,
+          color,
+          spacing,
+          motion,
+          iconography,
+          behavior,
+          purpose,
+          design system,
+        ]
     sections:
       - kind: guidelines
         for: all

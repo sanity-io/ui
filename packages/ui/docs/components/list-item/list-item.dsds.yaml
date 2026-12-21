@@ -39,8 +39,6 @@ sections:
           - to: list#subcomponents-not-named-exports
             rel: same-as
       - level: must-not
-        statement: Do not use List.Item for an interactive row. Use List.ItemButton, which takes `density`, `start`, `end`, `text` and `subtext`. List.Item has none of these props.
-      - level: must-not
         statement: Do not pass paddingX, paddingY, padding or margin to List.Item. Those props are not part of its API.
         example:
           title: 'List.Item has no spacing props'
@@ -56,8 +54,6 @@ sections:
     items:
       - level: should
         statement: A decorative preview image (`List.ItemImage`) whose `alt` repeats the row's own name announces that name twice. Mark it decorative instead.
-      - level: must-not
-        statement: '`List.Item` renders as `<li>`. Do not use it outside a `<ul>` or `<ol>`.'
   - kind: examples
     for: agent
     items:

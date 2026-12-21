@@ -3,12 +3,7 @@ id: responsive
 name: Responsive
 description: A complete reference for building responsive Sanity UI layouts using spacing tokens, breakpoint arrays, reflow patterns, grid columns, sizing props, text overflow, and overflow portal rules.
 metadata:
-  tags:
-    - tutorial
-    - responsive
-    - layout
-    - breakpoints
-    - Responsive<T>
+  tags: [tutorial, responsive, layout, breakpoints, 'Responsive<T>']
   status:
     status: stable
 sections:

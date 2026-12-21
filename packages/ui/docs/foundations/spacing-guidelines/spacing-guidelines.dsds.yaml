@@ -4,18 +4,20 @@ name: Spacing guidelines
 description: How to apply the spacing scale in Sanity UI layout components, and how space shows what belongs together.
 metadata:
   tags:
-    - concept
-    - spacing
-    - layout
-    - scale
-    - padding
-    - gap
-    - grouping
-    - responsive
-    - accessibility
-    - margin
-    - proximity
-    - Fibonacci
+    [
+      concept,
+      spacing,
+      layout,
+      scale,
+      padding,
+      gap,
+      grouping,
+      responsive,
+      accessibility,
+      margin,
+      proximity,
+      Fibonacci,
+    ]
   status:
     status: stable
 sections:

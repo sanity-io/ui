@@ -4,23 +4,25 @@ name: Semantics
 description: The HTML a component renders, and what it owes assistive technology. Covers heading structure, landmark elements, and lists rendered through `as`.
 metadata:
   tags:
-    - concept
-    - foundations
-    - semantics
-    - accessibility
-    - heading
-    - heading level
-    - outline
-    - landmark
-    - as
-    - section
-    - nav
-    - main
-    - aside
-    - form
-    - article
-    - list
-    - WCAG
+    [
+      concept,
+      foundations,
+      semantics,
+      accessibility,
+      heading,
+      heading level,
+      outline,
+      landmark,
+      as,
+      section,
+      nav,
+      main,
+      aside,
+      form,
+      article,
+      list,
+      WCAG,
+    ]
   status:
     status: stable
 sections:

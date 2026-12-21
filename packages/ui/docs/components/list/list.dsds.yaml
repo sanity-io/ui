@@ -37,10 +37,8 @@ sections:
         statement: Use `gap` on List to set the space between rows. It takes the Space scale (0–9) or `inherit`. Rows have no spacing of their own.
       - level: should
         statement: Use as='ol' when list order is meaningful (ranked results, step sequences).
-      - level: should
-        statement: Keep the start and end props of List.ItemButton to one non-interactive element each, such as a thumbnail or icon for start, and a badge, icon or timestamp for end.
       - level: must-not
-        statement: "Don't place a button, link or other interactive element in the start or end props of List.ItemButton. The props render inside the row's own button, so the element would be nested inside another control."
+        statement: "Don't place a button, link or other interactive element in the start or end props of List.ItemButton. The props render inside the row's own button, so the element would be nested inside another control. Keep start and end to one non-interactive element each, such as a thumbnail or icon for start, and a badge, icon or timestamp for end."
         example:
           title: 'Keep interactive controls out of end'
           ref:
@@ -57,8 +55,6 @@ sections:
       - id: subcomponents-not-named-exports
         level: must
         statement: "Access subcomponents via dot notation: List.Item, List.ItemButton, List.ItemImage. They are not separate named exports, so don't import them that way."
-      - level: must
-        statement: Provide alt on every List.ItemImage. It renders a native <img> with no implicit accessible name.
       - id: no-density-on-list
         level: must-not
         statement: Do not set `density` on List. It has no `density` prop, and `<List density="compact">` is a TypeScript error. Set it on each List.ItemButton.
@@ -91,8 +87,6 @@ sections:
         statement: Always pass `alt` on `List.ItemImage`. Use `alt=""` only if the image is decorative and the row's text already describes the item.
       - level: must
         statement: Every List.ItemButton needs a visible name from `text` or its children. An image with `alt=""` does not name the row.
-      - level: should
-        statement: '`List` renders as `<ul>` by default. Use `as="ol"` when order is meaningful.'
       - level: must-not
         statement: '`List.Item` renders as `<li>`. Do not use it outside a `<ul>` or `<ol>`.'
 

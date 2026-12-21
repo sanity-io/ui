@@ -4,20 +4,22 @@ name: Forms
 description: 'Shared guidance for form fields and their inputs (Checkbox, Radio, Switch, TextInput, TextArea, Select).'
 metadata:
   tags:
-    - form
-    - forms
-    - input
-    - label
-    - checkbox
-    - radio
-    - switch
-    - text input
-    - text area
-    - select
-    - validation
-    - tutorial
-    - copy
-    - placeholder
+    [
+      form,
+      forms,
+      input,
+      label,
+      checkbox,
+      radio,
+      switch,
+      text input,
+      text area,
+      select,
+      validation,
+      tutorial,
+      copy,
+      placeholder,
+    ]
   status:
     status: stable
 sections:
@@ -93,8 +95,7 @@ sections:
   - kind: guidelines
     for: all
     title: Accessibility
-    tags:
-      - accessibility
+    tags: [accessibility]
     items:
       - id: aria-label-overrides-name
         level: must
@@ -161,8 +162,7 @@ sections:
   - kind: guidelines
     for: all
     framing: how-to-use
-    tags:
-      - content
+    tags: [content]
     items:
       - refs:
           - to: error-messaging#name-what-failed

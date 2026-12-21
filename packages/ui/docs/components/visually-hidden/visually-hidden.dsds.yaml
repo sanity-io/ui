@@ -4,15 +4,17 @@ name: VisuallyHidden
 description: Hides content from sighted users while keeping it in the accessibility tree.
 metadata:
   tags:
-    - accessibility
-    - screen-reader
-    - hidden
-    - visually-hidden
-    - ARIA
-    - accessible-name
-    - sr-only
-    - clip
-    - aria-label
+    [
+      accessibility,
+      screen-reader,
+      hidden,
+      visually-hidden,
+      ARIA,
+      accessible-name,
+      sr-only,
+      clip,
+      aria-label,
+    ]
   status:
     status: stable
   group: component.layout
@@ -56,7 +58,7 @@ sections:
     framing: how-to-use
     items:
       - level: should
-        statement: 'Pair VisuallyHidden with content that must reach assistive technology but not sighted users: per-row context on a control that already has a visible label, or status text backing a color-only indicator. For an icon-only control, use IconButton instead.'
+        statement: 'Pair VisuallyHidden with content that must reach assistive technology but not sighted users: per-row context on a control that already has a visible label, or status text backing a color-only indicator.'
       - level: should
         statement: Use sentence-case, action-describing text. 'Close dialog' not 'Close'.
       - level: must-not
@@ -74,10 +76,6 @@ sections:
     items:
       - level: must
         statement: Use a visible label element (Text as='label', linked with htmlFor) for form labels. Use VisuallyHidden with as='label' when a visible label is not possible.
-      - level: must-not
-        statement: 'Do not use VisuallyHidden for content that should be fully hidden — use display: none.'
-      - level: must-not
-        statement: "Putting a button inside VisuallyHidden to hide an action from sighted users. Instead: Use display='none' or conditional rendering — VisuallyHidden keeps content focusable."
 
   - kind: guidelines
     for: all
@@ -85,7 +83,7 @@ sections:
     tags: [accessibility]
     items:
       - level: should
-        statement: VisuallyHidden does not make its children non-focusable. If you put a `<button>` or `<a>` inside, it stays keyboard-reachable — and users get a focus ring on something they can't see. Avoid putting focusable elements inside VisuallyHidden. If you need a hidden control, use `tabIndex={-1}`.
+        statement: VisuallyHidden does not make its children non-focusable. If you put a `<button>` or `<a>` inside, it stays keyboard-reachable — and users get a focus ring on something they can't see. If you need a hidden control, use `tabIndex={-1}`.
       - id: visuallyhidden-not-label
         level: should
         statement: VisuallyHidden does not replace `aria-label`. Prefer `aria-label` for short, fixed strings (`aria-label="Close"`). Prefer VisuallyHidden when the content includes dynamic data, formatting, or multiple elements (`<VisuallyHidden>Sort by date, descending</VisuallyHidden>`).

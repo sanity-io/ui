@@ -23,20 +23,12 @@ sections:
         statement: As a spacing tool. Use VStack gap prop for vertical spacing instead.
         alternatives:
           - to: v-stack
-      - level: should-not
-        statement: To add a border to the bottom of a container like a toolbar. Use borderBottom on Box instead.
-        alternatives:
-          - to: box
-      - level: should-not
-        statement: When the line is purely decorative. Use a CSS border on Box instead.
-        alternatives:
-          - to: box
   - kind: guidelines
     for: all
     framing: how-to-use
     items:
       - level: should
-        statement: Place Divider between distinct content groups — it renders a semantic hr that screen readers announce as a thematic break.
+        statement: Place Divider between distinct content groups — it renders a semantic hr that screen readers announce as a thematic break. Don't place one between every item; if items need spacing, use VStack gap.
       - level: should
         statement: Use Divider inside a VStack so spacing on either side is consistent.
       - level: must-not
@@ -54,8 +46,6 @@ sections:
     description: Divider has no text content of its own. These guidelines cover the content around a Divider.
     tags: [content]
     items:
-      - level: should
-        statement: Place a Divider between groups of related content, not between every item. If each item needs spacing, use VStack `gap` instead.
       - level: should
         statement: A Divider signals that two sections are different. The content on each side should make that clear without relying on the line itself.
       - level: should

@@ -5,16 +5,18 @@ description: >-
   Get up and running with Sanity UI 5 in your React app.
 metadata:
   tags:
-    - getting-started
-    - installation
-    - setup
-    - react
-    - typescript
-    - stylesheet
-    - polyfills
-    - peer dependency
-    - init
-    - doctor
+    [
+      getting-started,
+      installation,
+      setup,
+      react,
+      typescript,
+      stylesheet,
+      polyfills,
+      peer dependency,
+      init,
+      doctor,
+    ]
   status:
     status: stable
 sections:

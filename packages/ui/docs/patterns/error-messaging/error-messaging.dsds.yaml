@@ -4,16 +4,18 @@ name: Error messaging
 description: Guidelines for writing clear, actionable error messages that name the problem and direct users to the next step.
 metadata:
   tags:
-    - tutorial
-    - errors
-    - messaging
-    - copy
-    - feedback
-    - error
-    - error message
-    - validation
-    - field error
-    - critical
+    [
+      tutorial,
+      errors,
+      messaging,
+      copy,
+      feedback,
+      error,
+      error message,
+      validation,
+      field error,
+      critical,
+    ]
   status:
     status: stable
 sections:

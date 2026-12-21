@@ -18,10 +18,6 @@ sections:
       - level: should
         statement: To scroll to a fragment within the same page (href='#section').
       - level: should-not
-        statement: To trigger an action that doesn't navigate. Use Button instead.
-        alternatives:
-          - to: button
-      - level: should-not
         statement: To switch between views on a screen. Use Tab instead.
         alternatives:
           - to: tabs
@@ -42,7 +38,7 @@ sections:
           - to: content-guidelines#name-the-action
             rel: same-as
       - id: link-open-in-new-tab-prop
-        level: should
+        level: must
         statement: Use the openInNewTab prop instead of manually setting target='_blank', so it sets both target='_blank' and rel='noopener noreferrer' together.
         example:
           title: 'Open in a new tab'
@@ -73,17 +69,6 @@ sections:
           description: Inspect the rendered DOM and confirm there is no button, input, select, textarea, or anchor element descendant inside the Link's anchor tag. Review the JSX passed to the children prop and confirm it contains only non-interactive content (text, icons, inline images).
           ref:
             href: ./link.no-nested-interactive.tsx
-            rel: source
-        checks:
-          - kind: manual
-      - id: link-no-unsafe-blank-target
-        level: must-not
-        statement: Don't hand-set target='_blank' without also setting rel='noopener noreferrer' — use the openInNewTab prop, which sets both safely.
-        example:
-          title: 'Open in a new tab'
-          description: Search the codebase for target='_blank' and confirm every occurrence either uses the openInNewTab prop or explicitly includes rel='noopener noreferrer'. Inspect rendered anchor elements with target='_blank' in DevTools and confirm the rel attribute includes both 'noopener' and 'noreferrer'.
-          ref:
-            href: ./link.open-in-new-tab.tsx
             rel: source
         checks:
           - kind: manual

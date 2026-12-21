@@ -6,7 +6,7 @@ metadata:
   tags: [keyboard, key, shortcut, inline, kbD, kbd, hotkey, press]
   status:
     status: experimental
-    note: Exported from @sanity/ui 5.0.0-alpha.16, marked @alpha in the source. Its API can change without notice.
+    note: Exported from @sanity/ui, marked @alpha in the source. Its API can change without notice.
   group: component.information
 sections:
   - kind: guidelines
@@ -40,17 +40,9 @@ sections:
             href: ./kbd.key-symbols.tsx
             rel: source
       - level: should
-        statement: Keep content to a single character or short label (Esc, Tab, F1).
+        statement: Keep content to a single character or short label (Esc, Tab, F1). KBD is designed for single keys, so don't put long strings in it.
       - level: should
         statement: Pair with surrounding Text to provide context for what the key does.
-      - level: must-not
-        statement: Don't place long strings inside KBD — it is designed for single keys only.
-  - kind: guidelines
-    for: agent
-    framing: how-to-use
-    items:
-      - level: must-not
-        statement: "Putting a full shortcut string like 'Ctrl+Shift+S' in a single KBD. Instead: Use Hotkeys to render multi-key shortcuts."
   - kind: examples
     for: agent
     items:

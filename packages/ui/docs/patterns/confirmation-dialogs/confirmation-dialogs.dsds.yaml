@@ -4,19 +4,21 @@ name: Confirmation & action dialogs
 description: 'Sanity UI has one modal overlay (Dialog) and one floating layer (Popover), and no built-in lightweight inline confirm. This pattern shows how to choose between a full Dialog and a Popover-based inline confirm, and the rules every confirmation surface must follow regardless of which shape is used: an informed confirm button, and a guaranteed way to close.'
 metadata:
   tags:
-    - tutorial
-    - confirm
-    - confirmation
-    - dialog
-    - modal
-    - popover
-    - destructive
-    - delete
-    - focus trap
-    - escape
-    - dismissal
-    - critical
-    - alertdialog
+    [
+      tutorial,
+      confirm,
+      confirmation,
+      dialog,
+      modal,
+      popover,
+      destructive,
+      delete,
+      focus trap,
+      escape,
+      dismissal,
+      critical,
+      alertdialog,
+    ]
   status:
     status: stable
 sections:

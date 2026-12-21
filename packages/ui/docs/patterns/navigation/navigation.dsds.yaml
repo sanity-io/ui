@@ -5,16 +5,18 @@ description: >-
   How to build navigation in Sanity UI: persistent sidebar links, the active item, and collapsible trees. Build the rows from List and List.ItemButton, rather than from a native button or a Box, so keyboard access and link semantics come with them. For a menu that opens from a trigger, use Menu instead.
 metadata:
   tags:
-    - tutorial
-    - navigation
-    - sidebar
-    - nav item
-    - menu
-    - list
-    - badge
-    - keyboard accessible
-    - aria-current
-    - current state
+    [
+      tutorial,
+      navigation,
+      sidebar,
+      nav item,
+      menu,
+      list,
+      badge,
+      keyboard accessible,
+      aria-current,
+      current state,
+    ]
   status:
     status: stable
 sections:
