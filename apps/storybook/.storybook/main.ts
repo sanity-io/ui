@@ -42,6 +42,11 @@ function reactDevtoolsMcp(): Plugin {
 
 const config: StorybookConfig = {
   stories: ['../stories/**/*.stories.@(js|jsx|mjs|ts|tsx)'],
+  storySorts: [
+    {
+      order: ['primitives', 'components', 'hooks', 'utils', 'theme', '*'],
+    },
+  ],
   addons: [
     '@storybook/addon-a11y',
     '@storybook/addon-docs',
@@ -52,6 +57,10 @@ const config: StorybookConfig = {
   framework: {
     name: '@storybook/react-vite',
     options: {},
+  },
+  typescript: {
+    // oxlint-disable-next-line typescript/no-deprecated -- TypeScript 7 lacks the compiler API required by Storybook 11's server docgen
+    reactDocgen: 'react-docgen',
   },
   refs: {
     color: {

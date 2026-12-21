@@ -37,11 +37,6 @@ const preview: Preview = {
       },
     },
     layout: 'fullscreen',
-    options: {
-      storySort: {
-        order: ['primitives', 'components', 'hooks', 'utils', 'theme', '*'],
-      },
-    },
   },
 }
 
