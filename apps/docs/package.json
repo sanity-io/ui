@@ -38,7 +38,7 @@
     "styled-components": "catalog:"
   },
   "devDependencies": {
-    "@next/playwright": "^16.4.6",
+    "@next/playwright": "^16.5.3",
     "@playwright/test": "^1.65.1",
     "@types/babel__standalone": "^7.1.9",
     "@types/lodash-es": "^4.17.12",
