@@ -1,0 +1,23 @@
+import {Select, Text, VStack} from '@sanity/ui'
+
+// ✗ <Select hasError />, which colors the field but never says what is wrong
+// ✓ describe the problem in text and link it with aria-describedby
+export function Example() {
+  return (
+    <VStack gap={2}>
+      <Text as="label" htmlFor="category">
+        Category
+      </Text>
+      <Select id="category" hasError aria-describedby="category-error" defaultValue="">
+        <option value="" disabled>
+          Choose a category
+        </option>
+        <option value="news">News</option>
+        <option value="guide">Guide</option>
+      </Select>
+      <Text id="category-error" size={1} tone="critical">
+        Choose a category before you publish.
+      </Text>
+    </VStack>
+  )
+}

@@ -40,21 +40,33 @@ sections:
       - refs:
           - to: forms#pair-with-visible-label
             rel: same-as
-      - level: must
-        statement: Mark an invalid field with `hasError`. It colors the border and text and sets `aria-invalid="true"` on the input. It renders no message, so add the error text yourself and link it with `aria-describedby`.
       - refs:
           - to: forms#mark-optional-fields
             rel: same-as
       - refs:
           - to: forms#stack-fields-vertically
             rel: same-as
-      - level: should
-        statement: Use `density="loose"` in forms with wide spacing. `regular` is the default. Give every field in one form the same density, including any Select beside it.
+      - refs:
+          - to: forms#density-matches-across-form
+            rel: same-as
+        example:
+          title: Match density across a form
+          ref:
+            href: ./text-input.density-loose.tsx
+            rel: source
+      - refs:
+          - to: forms#placeholder-fully-visible
+            rel: same-as
       - refs:
           - to: forms#error-state-never-disabled
             rel: same-as
       - level: must-not
         statement: Don't horizontally stack more than two TextInputs in a row.
+        example:
+          title: Limit a row to two fields
+          ref:
+            href: ./text-input.max-two-in-row.tsx
+            rel: source
   - kind: guidelines
     for: agent
     framing: how-to-use
@@ -62,15 +74,35 @@ sections:
       - level: should
         statement: >-
           Set `type` to the kind of text the field takes: `email`, `password`, `search`, `tel`, `url`, `number`, `date`, `time`, `datetime-local`, `month` or `week`. `text` is the default. The right type gives the matching mobile keyboard and browser autofill.
+        example:
+          title: Set the type for the keyboard and autofill
+          ref:
+            href: ./text-input.input-type.tsx
+            rel: source
       - level: must-not
         statement: >-
           Don't set `type` to `button`, `checkbox`, `color`, `file`, `hidden`, `image`, `radio`, `range`, `reset` or `submit`. TextInput is a text field and is not styled for those controls. TypeScript does not catch this: the `type` prop still accepts any string. Use Button, Checkbox, Radio or a native element instead.
+        example:
+          title: Use a native element for controls
+          ref:
+            href: ./text-input.input-type.tsx
+            rel: source
       - level: must-not
         statement: >-
           Don't set `aria-invalid` on TextInput by hand. TextInput writes `aria-invalid` from `hasError` after your props, so a hand-set value is ignored. Use `hasError`.
+        example:
+          title: Set hasError, not aria-invalid
+          ref:
+            href: ./text-input.no-aria-invalid.tsx
+            rel: source
       - level: must-not
         statement: >-
           Don't pass layout or spacing props to TextInput. It takes the native input attributes plus `density` and `hasError`, so `margin`, `padding`, `flexGrow` and the like are TypeScript errors. TextInput always fills its container's width. Size it and space it from a wrapping Box or Flex. The native `width` attribute compiles but has no effect on a text field.
+        example:
+          title: Space the field from a Box
+          ref:
+            href: ./text-input.no-layout-props.tsx
+            rel: source
   - kind: guidelines
     for: all
     title: Accessibility
@@ -91,9 +123,15 @@ sections:
       - refs:
           - to: forms#error-described-in-text
             rel: same-as
-      - refs:
+      - level: should
+        statement: 'Mark an invalid field with `hasError`. It colors the border and text and sets `aria-invalid="true"` on the input, but renders no message. Add the error text yourself.'
+        refines:
           - to: forms#error-prop-needs-visible-message
-            rel: same-as
+        example:
+          title: Describe the error in text
+          ref:
+            href: ./text-input.invalid-field.tsx
+            rel: source
   - kind: examples
     for: agent
     items:
