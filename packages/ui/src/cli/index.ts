@@ -14,7 +14,7 @@ ${color.bold('Usage')}
   npx @sanity/ui@alpha <command> [options]
 
 ${color.bold('Commands')}
-  init      Scaffold a correct Sanity UI install (deps, stylesheet, tsconfig)
+  init      Scaffold a correct Sanity UI install (deps, polyfills, stylesheet, tsconfig)
   doctor    Check an existing setup and report fixes
   css       Build scoped CSS from the published stylesheet (see: css build)
 

@@ -71,7 +71,7 @@ shared:
             level: must
             statement: 'Use the constrained token set: spacing scale, tone family, motion tokens, elevation levels. Do not invent custom values outside the system.'
           - level: should
-            statement: Design token values ship from `@sanity-labs/design-tokens` as DTCG tokens and CSS custom properties. Each token group has a file in the package's `docs/tokens/` folder, with its values in `docs/tokens/dtcg/json/`. The groups are `color`, `container-widths`, `font-family`, `font-weight`, `radius`, `semantic`, `shadow`, `space` and `typography`.
+            statement: Design token values ship from `@sanity/design-tokens` as DTCG tokens and CSS custom properties. Each token group has a file in the package's `docs/tokens/` folder, with its values in `docs/tokens/dtcg/json/`. The groups are `color`, `container-widths`, `font-family`, `font-weight`, `radius`, `semantic`, `shadow`, `space` and `typography`.
 
 refs:
   - href: ./components/avatar/avatar.dsds.yaml
@@ -251,6 +251,9 @@ refs:
   - href: ./overview/getting-started.dsds.yaml
     rel: file
     role: Getting started
+  - href: ./overview/example-project.dsds.yaml
+    rel: file
+    role: Example project
   - href: ./patterns/confirmation-dialogs/confirmation-dialogs.dsds.yaml
     rel: file
     role: Confirmation & action dialogs

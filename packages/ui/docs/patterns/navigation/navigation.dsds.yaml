@@ -73,7 +73,7 @@ sections:
           - No arrow-key navigation between items. Each row is a separate Tab stop.
           - `current` sets `aria-current="true"` on the active row. That is valid ARIA, but it is not `aria-current="page"`. If your team requires `"page"` for navigation, this component does not produce it.
         ref:
-          href: ./navigation.example-1.tsx
+          href: ./navigation.sidebar-links.tsx
           rel: source
   - kind: section
     for: agent

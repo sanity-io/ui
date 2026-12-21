@@ -4,7 +4,7 @@ import {useRef} from 'react'
 
 // Menu does not close when an item is chosen. Keep a ref to Menu.Content and call
 // hidePopover() in the item's handler.
-export function PublishMenu({onPublish}: {onPublish: () => void}) {
+export function Example({onPublish}: {onPublish: () => void}) {
   const contentRef = useRef<HTMLDivElement>(null)
 
   return (

@@ -45,6 +45,11 @@ Things that fail:
 
 The flexbox shrink idiom mixes both types. Write `<Flex flexGrow={1} minHeight="0">`. `flexGrow` is a number and `minHeight` is a string.
 
+**Viewport height on the outer shell**
+
+- **Full-page scroll:** `minHeight="100dvh"` on the outermost `Flex`. The page can grow past one screen.
+- **App shell, scroll inside `main`:** `height="100dvh"` on the outermost `Flex`, column `main` with `overflow="hidden"`, and a child `Box` with `flexGrow={1}` and `overflowY="auto"`. Do not use `minHeight` on the root for that pattern.
+
 Choose `shadow` by the surface's role:
 
 | Step | Use for                                |
@@ -58,7 +63,7 @@ Choose `shadow` by the surface's role:
 
 Never write a `box-shadow` in `style`.
 
-Read `docs/tokens/dtcg/json/` for the real values behind each step. Pass `space`, `radius`, `shadow`, `typography`, `font-family`, `font-weight`, `container`, `semantic`, or a color name such as `blue`.
+Open the `source` link of each token in `docs/tokens/` for the real values behind each step. `semantic` is the exception: its values are in the CSS in `packages/ui/src/css/tokens/`. Pass `space`, `radius`, `shadow`, `typography`, `font-family`, `font-weight`, `container`, `semantic`, or a color name such as `blue`.
 
 ## Which component accepts which prop
 

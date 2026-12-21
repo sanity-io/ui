@@ -117,11 +117,9 @@ sections:
           - href: https://www.w3.org/WAI/WCAG22/Understanding/bypass-blocks.html
             role: WCAG 2.4.1 Bypass Blocks
       - id: list-semantics
-        level: must
-        statement: When `as` renders a `ul` or an `ol`, its children must be `li` elements. Add `role="list"` when `list-style` is `none`. WebKit drops the list semantics without it.
-        evidence:
-          - href: https://www.w3.org/WAI/WCAG22/Understanding/info-and-relationships.html
-            role: WCAG 1.3.1 Info and Relationships (A)
+        refs:
+          - to: accessibility-guidelines#as-list-needs-li-children
+            rel: same-as
       - id: back-groups-with-markup
         level: must
         statement: Back every visual group with markup, such as a `<label>`, a `<fieldset>` with a `<legend>`, list markup, or a labeled region.

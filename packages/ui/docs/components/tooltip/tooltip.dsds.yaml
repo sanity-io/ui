@@ -27,31 +27,61 @@ sections:
         statement: When you are restating text that is already visible on the screen.
       - id: tooltip-interactive-only
         level: must-not
-        statement: Never use Tooltip on a non-interactive element — text, a Badge, a status dot, an Avatar, a bare Icon, or a Box or Card. Its trigger must be a button, a link, or a PressArea. Either put the information in visible text or wrap the non-interactive element in a PressArea.
+        statement: Never use Tooltip on a non-interactive element (text, a Badge, a status dot, an Avatar, a bare Icon, or a Box or Card). Its trigger must be a button, a link, or a PressArea. Either put the information in visible text or wrap the non-interactive element in a PressArea.
+        example:
+          title: Wrap a non-interactive element in PressArea
+          ref:
+            href: ./tooltip.no-interactive-trigger.tsx
+            rel: source
   - kind: guidelines
     for: all
     framing: how-to-use
     items:
       - level: must
         statement: For an icon-only trigger, give the trigger its own aria-label and make it focusable (use IconButton or Button, not a bare Icon). Tooltip's content sets aria-describedby — a description, not the trigger's accessible name; a bare Icon is aria-hidden by default and cannot receive focus.
+        example:
+          title: Icon-only trigger with a named IconButton
+          ref:
+            href: ./tooltip.basic.tsx
+            rel: source
         tags: [accessibility]
       - level: should
         statement: Limit text to a maximum of 50 characters where possible.
       - level: should
         statement: "Start with a verb if describing an action (for example, 'Edit profile' rather than 'Profile editor')."
+        example:
+          title: Start the label with a verb
+          ref:
+            href: ./tooltip.verb-label.tsx
+            rel: source
       - level: should
         statement: Omit the Tooltip entirely when the label text is already visible next to the trigger.
+        example:
+          title: Skip the Tooltip when the label is visible
+          ref:
+            href: ./tooltip.omit-visible-label.tsx
+            rel: source
       - level: should
         statement: "Wrap a toolbar of tooltipped triggers in TooltipGroup so the row's tooltips behave as one group."
         uses:
           - to: tooltip-group
       - level: must-not
         statement: Don't put interactive content like links or buttons inside a Tooltip — use Popover instead.
+        example:
+          title: Hold interactive content in a Popover
+          ref:
+            href: ./tooltip.no-interactive-content.tsx
+            rel: source
         alternatives:
           - to: popover
       - id: no-tooltip-on-disabled
         level: must
         statement: There is no `disabled` prop. When the trigger is disabled or loading, render it without the Tooltip wrapper.
+        example:
+          title: Render a disabled trigger without the Tooltip
+          ref:
+            href: ./tooltip.no-tooltip-disabled.tsx
+            rel: source
         refines:
           - to: accessibility-guidelines#disabled-control-no-tooltip
   - kind: guidelines
@@ -60,6 +90,11 @@ sections:
     items:
       - level: must
         statement: Tooltip needs the entry-file setup in the `getting-started` guide. It is built on the Interest Invokers API, which is not yet in every browser, and without that setup tooltips do not show where it is missing.
+        example:
+          title: Import the polyfills in the entry file
+          ref:
+            href: ./tooltip.polyfill-entry.tsx
+            rel: source
       - level: must
         statement: Tooltip must appear on both hover and keyboard focus — not hover-only.
         tags: [accessibility]
@@ -71,29 +106,31 @@ sections:
         statement: The child must render an element that accepts interestfor — in practice a button or an anchor with href. Button and IconButton both work; a Box, Text, or bare Icon does not.
       - level: must
         statement: The label prop is called content. There is no text prop. Do not use `title` instead — it compiles, but it renders the browser's own tooltip, not this one.
+        example:
+          title: Pass the label as content
+          ref:
+            href: ./tooltip.basic.tsx
+            rel: source
       - level: should
         statement: Set portal only when an ancestor clips or misplaces the label.
       - id: nest-inside-popover-trigger
         level: may
         statement: Nest a Tooltip inside `Popover.Trigger` to attach both to one trigger. This is the canonical rule for sharing a trigger between a Tooltip and a Popover.
+        example:
+          title: Nest the Tooltip inside Popover.Trigger
+          ref:
+            href: ./tooltip.click-with-popover.tsx
+            rel: source
       - level: must-not
         statement: 'Using Tooltip for critical task information. Instead: Show necessary information inline — users should not be required to hover to find it.'
-  - kind: section
-    for: agent
-    freeform:
-      - title: How it works
-        body: |-
-          Tooltip renders its label as a popover hint and clones its child to attach `aria-describedby` and the `interestfor` attribute that shows it. Hover and focus handling comes from the Interest Invokers API rather than from React event handlers.
-
-          Clicking the trigger hides the label and suppresses it until the pointer leaves the trigger or focus moves away. This keeps a tooltip from covering whatever the click opened — a Popover on the same button, for example.
-
-          Positioning is CSS, not JavaScript. `placement` maps to a class that uses CSS anchor positioning, and viewport flipping comes from `position-try-fallbacks`.
-  - kind: section
+  - kind: examples
     for: all
-    freeform:
-      - title: Setup
-        body: |-
-          Tooltip is built on the Interest Invokers API (the `interestfor` attribute), which is not yet available in every browser. The entry-file setup in the `getting-started` guide loads a polyfill, only where the browser lacks native support. Without it, tooltips will not show in those browsers.
+    items:
+      - title: Basic use, an icon-only button with a Tooltip
+        description: The most common use. The Tooltip's content is the label, and the IconButton's aria-label names the action.
+        ref:
+          href: ./tooltip.basic.tsx
+          rel: source
 
 alternatives:
   - to: popover

@@ -1,7 +1,7 @@
 kind: component
 id: menu-button
 name: Menu.Button
-description: One action inside a contextual menu. It renders as a menu item with role="menuitem", and it sits inside Menu.Content.
+description: One action inside a contextual menu.
 metadata:
   tags: [menu, item, action, menu-item, menu-button, list-item]
   group: component.action
@@ -32,12 +32,32 @@ sections:
         statement: Place Menu.Button inside Menu.Content, so it has the menuitem role inside a menu.
       - level: should
         statement: Pass an icon as `start`, and a shortcut or status as `end`. Both take a rendered element, such as `start={<Icon icon={EditIcon} size={1} />}`. Pass the icon element, not the component. `start={EditIcon}` is a TypeScript error (TS2322). A string renders as text, not as an icon.
+        example:
+          title: Pass an element as end
+          ref:
+            href: ./menu-button.end-shortcut.tsx
+            rel: source
       - level: should-not
         statement: Don't use `subtext` unless the item needs extra context to be understood.
+        example:
+          title: Use subtext only when it adds context
+          ref:
+            href: ./menu-button.subtext.tsx
+            rel: source
       - level: should
         statement: If some items in a group have icons, give every item in that group an icon, so the labels align.
+        example:
+          title: Give every item in the group an icon
+          ref:
+            href: ./menu-button.icons-align.tsx
+            rel: source
       - level: must-not
         statement: Don't put a Button, Link or other interactive element inside Menu.Button. The item is already the press target.
+        example:
+          title: Keep the item free of nested controls
+          ref:
+            href: ./menu-button.no-nested-button.tsx
+            rel: source
       - refs:
           - to: color-guidelines#destructive-critical-tone
             rel: same-as
@@ -50,11 +70,21 @@ sections:
       - level: must
         statement: Menu.Button takes every prop of List.ItemButton, including `start`, `end`, `subtext`, `current`, `as` and `href`. Read the `list-item-button` entry for their types and defaults.
       - level: must-not
-        statement: Don't set `role` on Menu.Button. It sets role="menuitem" itself.
+        statement: Don't set `role` on Menu.Button. It sets `role="menuitem"` itself.
+        example:
+          title: Leave role unset on Menu.Button
+          ref:
+            href: ./menu-button.no-role.tsx
+            rel: source
       - level: must-not
         statement: "Don't pass an icon component to `start` or `end`, as in `start={EditIcon}`. Both are ReactNode props. Pass an element: `start={<Icon icon={EditIcon} size={1} />}`. This is the same rule as List.ItemButton."
       - level: must-not
         statement: Menu.Button defaults to `density="loose"`. Don't set `density="compact"` on it. The only other value is `regular`, as on List.ItemButton.
+        example:
+          title: Leave density at its default
+          ref:
+            href: ./menu-button.density-default.tsx
+            rel: source
   - kind: guidelines
     for: all
     title: Content
@@ -65,8 +95,11 @@ sections:
             rel: same-as
       - level: should
         statement: Keep labels to 1 to 3 words, and make each label distinct within its menu.
-      - level: should
-        statement: Lead an action label with a verb, such as 'Delete item' or 'Add user'.
+        refines:
+          - to: content-guidelines#label-length-by-element
+      - refs:
+          - to: content-guidelines#start-with-a-verb
+            rel: same-as
 traits:
   - traitType: variant
     kind: enum

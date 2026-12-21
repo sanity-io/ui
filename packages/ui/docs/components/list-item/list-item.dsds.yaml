@@ -62,7 +62,7 @@ sections:
 
           For a row the user can press, put a List.ItemButton inside the List.Item instead. See **List.ItemButton** for the density values and props.
         ref:
-          href: ./list-item.example-3.tsx
+          href: ./list-item.decorative-image.tsx
           rel: source
 
   - kind: examples
@@ -71,12 +71,12 @@ sections:
       - title: Examples (1 of 2)
         description: 'A non-interactive row, with a thumbnail and text:'
         ref:
-          href: ./list-item.example-1.tsx
+          href: ./list-item.image-with-title.tsx
           rel: source
       - title: Examples (2 of 2)
         description: 'A pressable row. The List.ItemButton is the only child, so the row has one press target:'
         ref:
-          href: ./list-item.example-2.tsx
+          href: ./list-item.button-with-subtext.tsx
           rel: source
 refs:
   - to: list

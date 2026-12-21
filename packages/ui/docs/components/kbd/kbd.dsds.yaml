@@ -55,7 +55,7 @@ sections:
 
           The type marks `text` as optional, but a KBD without `text` renders an empty key, so always pass it. Don't pass children. The type rejects them.
         ref:
-          href: ./kbd.example-1.tsx
+          href: ./kbd.shortcut-key.tsx
           rel: source
 
 alternatives:

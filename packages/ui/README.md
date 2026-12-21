@@ -30,7 +30,7 @@ Requires React 19.2+ and Node >=20.19 <22 || >=22.12.
 npx @sanity/ui@alpha init
 ```
 
-`init` detects your framework and package manager, checks your React and Node versions, then installs the package along with `@sanity/icons`, adds the stylesheet import to your entry file, reconciles `tsconfig.json`, and writes a `sanity-ui.json`. It prints a plan and asks before changing anything.
+`init` detects your framework and package manager, checks your React and Node versions, then installs the package along with `@sanity/icons`, adds the polyfills and stylesheet imports to your entry file, reconciles `tsconfig.json`, and writes a `sanity-ui.json`. It prints a plan and asks before changing anything.
 
 `@sanity/icons` is a dependency of this package, so your package manager installs it either way. `init` also adds it to your own `package.json` because you import icons directly to pass to components, and under pnpm an import that isn't declared in your project doesn't resolve.
 
@@ -44,13 +44,16 @@ npx @sanity/ui@alpha init
 pnpm add @sanity/ui@alpha
 ```
 
-Using npm or yarn? Use `npm add` or `yarn add` instead. (`init` above picks the right one for you.)
+Using npm or yarn? Use `npm install` or `yarn add` instead. (`init` above picks the right one for you.)
 
-Then import the stylesheet at your app entry point. Without it, components render as unstyled HTML.
+Then import the polyfills and the stylesheet at your app entry point. Put polyfills on the line above the stylesheet. Tooltip and Dialog need the polyfills; without the stylesheet, components render as unstyled HTML.
 
 ```tsx
+import '@sanity/ui/polyfills'
 import '@sanity/ui/styles.css'
 ```
+
+Polyfills are client-side side effects. In **Next.js App Router**, import them from a `'use client'` module and render that component from your root layout — `init` scaffolds `sanity-ui-polyfills.tsx` for you. In **Astro**, keep the stylesheet in frontmatter and put `import '@sanity/ui/polyfills'` in a bundled `<script>` block after the frontmatter.
 
 ### Usage
 
@@ -60,7 +63,7 @@ import {AddIcon} from '@sanity/icons/Add'
 
 export default function App() {
   return (
-    <Flex minHeight="100vh">
+    <Flex minHeight="100dvh">
       <Box as="nav" aria-label="Main" padding={3} borderRight width="240px">
         <Heading as="h2" size={1}>
           My App
@@ -95,7 +98,7 @@ Run `doctor` at any time to verify an install and get a one-line fix for anythin
 npx @sanity/ui@alpha doctor
 ```
 
-It checks that the package and `@sanity/icons` are installed, the stylesheet resolves and is imported, `tsconfig.json` has the options the components need, and your React and Node versions are supported.
+It checks that the package and `@sanity/icons` are installed, the polyfills and stylesheet are imported, the stylesheet resolves on disk, `tsconfig.json` has the options the components need, and your React and Node versions are supported.
 
 ### Scoped CSS (preview)
 
@@ -140,10 +143,11 @@ The alias name is yours to choose. `ui5` is what we use internally. npm, pnpm, a
 
 v5 has no `ThemeProvider`, and it does not read v3's theme. Keep your existing provider setup exactly as it is: v3 components still need it, and it has no effect on v5.
 
-With v5 installed under an alias, the stylesheet comes from the alias too.
+With v5 installed under an alias, the polyfills and stylesheet come from the alias too.
 
 ```tsx
 import {ThemeProvider, studioTheme, ToastProvider} from '@sanity/ui' // v3
+import 'ui5/polyfills' // v5
 import 'ui5/styles.css' // v5
 import App from './App'
 

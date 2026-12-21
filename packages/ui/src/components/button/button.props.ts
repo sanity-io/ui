@@ -1,4 +1,4 @@
-import type {ReactNode, ElementType} from 'react'
+import type {ElementType} from 'react'
 
 import {gapProps} from '../../props/gap'
 import {heightProps} from '../../props/height'
@@ -16,6 +16,7 @@ import type {InteractiveAs} from '../../types/Interactive'
 import type {Polymorphic} from '../../types/Polymorphic'
 import type {PropDef} from '../../types/PropDef'
 import type {Responsive} from '../../types/Responsive'
+import type {IconProps} from '../icon/icon.props'
 
 /** @public */
 export type ButtonProps<T extends ElementType = 'button'> = Polymorphic<
@@ -36,11 +37,11 @@ export type ButtonProps<T extends ElementType = 'button'> = Polymorphic<
     /**
      * Shows an icon in the start position (left side in left-to-right languages).
      */
-    iconStart?: ElementType | ReactNode
+    iconStart?: IconProps['icon']
     /**
      * Shows an icon in the end position (right side in left-to-right languages).
      */
-    iconEnd?: ElementType | ReactNode
+    iconEnd?: IconProps['icon']
     /**
      * Sets the importance of Button's action.
      */

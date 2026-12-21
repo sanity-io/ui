@@ -38,45 +38,32 @@ sections:
         statement: Wrap VStack with Box when padding or margin values are needed.
       - id: vstack-no-flex-props
         level: must-not
-        statement: "Don't use VStack when you need alignItems, justifyContent, flexWrap, or any other flex prop — use Flex with flexDirection='column'. VStack only accepts `as` and `gap`. Passing any other prop is a TypeScript error."
-        refines:
-          - to: v-stack#no-vstack-for-centering
+        statement: "Don't use VStack when you need `alignItems`, `justifyContent`, `flexWrap`, or any other flex prop. Use Flex with `flexDirection='column'`. VStack only accepts `as` and `gap` props."
+        example:
+          title: Use Flex for padding, alignment or distribution
+          ref:
+            href: ./v-stack.flex-for-padding.tsx
+            rel: source
       - level: must-not
         statement: Don't add margin to children for spacing — use gap.
-  - kind: guidelines
-    for: agent
-    framing: how-to-use
-    items:
-      - level: must-not
-        statement: "VStack accepts only as and gap. Don't pass any other prop directly as a JSX attribute (padding, tone, width/height, position, border, alignItems, justifyContent, flexGrow, overflowY)."
-      - id: no-vstack-for-centering
-        level: must-not
-        statement: 'Do not use VStack for centered or space-between layouts. Use `<Flex flexDirection="column" justifyContent="center">` instead. Instead: Use Flex with flexDirection=''column'' and the appropriate alignItems or justifyContent.'
+        example:
+          title: Use gap as the only spacing control
+          ref:
+            href: ./v-stack.gap-not-props.tsx
+            rel: source
 
   - kind: guidelines
     for: all
     title: Accessibility
     tags: [accessibility]
     items:
-      - level: should
-        statement: Using `as="ul"` or `as="ol"` with VStack needs extra setup. Children must be `<li>` elements and `role="list"` must be applied.
+      - refs:
+          - to: accessibility-guidelines#as-list-needs-li-children
+            rel: same-as
       - id: v-stack-dom-order-not-css-order
         refs:
           - to: semantics#dom-order-is-reading-order
             rel: same-as
-  - kind: examples
-    for: agent
-    items:
-      - title: VStack vs Flex column (1 of 2)
-        description: VStack only accepts `as` and `gap`. Passing any other prop directly is a TypeScript error.
-        ref:
-          href: ./v-stack.example-1.tsx
-          rel: source
-      - title: VStack vs Flex column (2 of 2)
-        description: 'When you need padding, alignment, or distribution, use `Flex`:'
-        ref:
-          href: ./v-stack.example-2.tsx
-          rel: source
 
 alternatives:
   - to: flex
