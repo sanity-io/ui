@@ -33,7 +33,7 @@
     "knip": "^6.52.0",
     "oxfmt": "^0.82.0",
     "oxlint": "^1.97.0",
-    "tsrs": "^0.25.0-ts7.1.0-beta",
+    "tsrs": "^7.1.0",
     "typescript": "catalog:"
   },
   "engines": {
