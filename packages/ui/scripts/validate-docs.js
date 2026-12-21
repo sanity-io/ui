@@ -43,7 +43,7 @@ function validateDsdsYamlFiles() {
 
   if (!stdout) {
     console.error('validate-docs: dsds-validate produced no output')
-    process.exit(result.status ?? 1)
+    process.exit(1)
   }
 
   let report
