@@ -26,7 +26,6 @@ export function TabList(
   const tabs = children.map((child, childIndex) =>
     cloneElement(child, {
       focused: focusedIndex === childIndex,
-      key: childIndex,
       onFocus: () => setFocusedIndex(childIndex),
     }),
   )
