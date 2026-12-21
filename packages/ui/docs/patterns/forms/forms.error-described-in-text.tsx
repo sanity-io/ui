@@ -1,4 +1,5 @@
-import {Text, TextInput, VStack} from '@sanity/ui'
+import {ErrorOutlineIcon} from '@sanity/icons/ErrorOutline'
+import {HStack, Icon, Text, TextInput, VStack} from '@sanity/ui'
 import type {ChangeEventHandler} from 'react'
 
 // @audit-ignore-start
@@ -34,9 +35,12 @@ export function Correct({
         value={value}
         onChange={onChange}
       />
-      <Text id="email-error" size={1} tone="critical">
-        Error: Enter an email address in the format name@example.com.
-      </Text>
+      <HStack gap={1}>
+        <Icon icon={ErrorOutlineIcon} size={1} tone="critical" />
+        <Text id="email-error" size={1} tone="critical">
+          Email address is missing an @ symbol. Use the format name@example.com.
+        </Text>
+      </HStack>
     </VStack>
   )
 }

@@ -212,7 +212,7 @@ sections:
       - id: placeholder-format
         level: should
         statement: >-
-          Show an example in a placeholder, not a description of the field, and keep it to one short format or phrase. Use sentence case, with no trailing punctuation unless the example includes it.
+          Show an example in a placeholder, not a description of the field, and keep it to one short format or phrase. Use sentence case, with no trailing punctuation unless the example includes it. This applies to form inputs such as TextInput and TextArea. SearchInput is not a form-specific input, so its placeholder follows its own entry.
         example:
           title: Placeholder examples
           description: Show a format or an example value, and avoid placeholders that restate the label.

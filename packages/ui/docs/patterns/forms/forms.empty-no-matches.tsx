@@ -7,7 +7,7 @@ export function NoMatches({query}: {query: string}) {
       <Text as="label" htmlFor="search-matches">
         Search
       </Text>
-      <TextInput id="search-matches" placeholder="Search" value={query} />
+      <TextInput id="search-matches" value={query} />
       <Box padding={2}>
         <Text size={1} muted>
           No results for "{query}".
@@ -24,7 +24,7 @@ export function NoMatchesShort() {
       <Text as="label" htmlFor="search-short">
         Search
       </Text>
-      <TextInput id="search-short" placeholder="Search" />
+      <TextInput id="search-short" />
       <Text size={1} muted>
         No matches found.
       </Text>

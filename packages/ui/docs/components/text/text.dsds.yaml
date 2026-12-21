@@ -74,7 +74,7 @@ sections:
             rel: source
       - id: text-tone-paired-with-icon-or-badge
         level: must-not
-        statement: 'Don''t give Text a non-neutral tone (suggest, positive, caution, critical) unless it leads with the state, as in "**Error:** Upload failed.", or sits beside a matching icon in the same UI region.'
+        statement: 'Don''t give Text a non-neutral tone (suggest, positive, caution, critical) unless it sits beside a matching icon in the same UI region. When an icon can''t be added, lead the text with the state, as in "**Error:** Upload failed.".'
         example:
           title: Pair a non-neutral tone with the state in words or an icon
           ref:
