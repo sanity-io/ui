@@ -24,17 +24,12 @@ sections:
         statement: To display an indeterminate state. Switch only has two options. Use Checkbox instead.
         alternatives:
           - to: checkbox
-  - kind: guidelines
-    for: agent
-    framing: when-to-use
-    title: When to use
-    items:
       - level: should-not
-        statement: Don't use Switch when changes are deferred until form submission, or when selection does not trigger an immediate reaction. Use Checkbox instead.
+        statement: Don't use when changes are deferred until form submission, or when selection does not trigger an immediate reaction. Use Checkbox instead.
         alternatives:
           - to: checkbox
       - level: should-not
-        statement: Don't use Switch for choosing between named options. Use Radio instead.
+        statement: Don't use for choosing between named options. Use Radio instead.
         alternatives:
           - to: radio
   - kind: guidelines
@@ -42,13 +37,14 @@ sections:
     framing: how-to-use
     items:
       - level: must
-        statement: Give every Switch an accessible name. Link a visible label element to it with id and htmlFor, or use aria-label or aria-labelledby when there is no visible text to link.
+        statement: Name the setting the switch controls, such as "Bluetooth" or "Archived items". Don't name the action, such as "Enable Bluetooth".
         refines:
-          - to: forms#pair-with-visible-label
-      - level: must-not
-        statement: Use Switch without an accessible name. A nameless switch is announced as an unlabeled switch.
-      - level: must
-        statement: The label should describe the on state using present-tense verb phrases. 'Enable feature flags', 'Show archived items'.
+          - to: content-guidelines#labels-are-noun-phrases
+        example:
+          title: Name the setting
+          ref:
+            href: ./switch.setting-label.tsx
+            rel: source
       - refs:
           - to: forms#pair-checked-with-onchange
             rel: same-as
@@ -60,6 +56,11 @@ sections:
             rel: same-as
       - level: must-not
         statement: Don't pair Switch with a confirm button or action. Toggling a switch should immediately trigger the action.
+        example:
+          title: Commit on toggle, with no Save button
+          ref:
+            href: ./switch.no-save-button.tsx
+            rel: source
       - refs:
           - to: forms#no-mixed-controlled-uncontrolled
             rel: same-as
@@ -67,18 +68,8 @@ sections:
     for: agent
     framing: how-to-use
     items:
-      - id: switch-has-accessible-name
-        level: must
-        statement: Every Switch has an accessible name from a linked label element, aria-label or aria-labelledby. Switch has no label prop.
-        checks:
-          - kind: manual
       - level: must
         statement: Changes commit on onChange. Don't defer them to a Save button, and don't add one beside a Switch.
-      - refs:
-          - to: forms#error-prop-needs-visible-message
-            rel: same-as
-      - level: must-not
-        statement: "Writing a label that describes the off state ('Hide notifications'). Instead: Write the label for the on state ('Enable notifications')."
   - kind: guidelines
     for: all
     title: Content
@@ -90,10 +81,6 @@ sections:
       - refs:
           - to: forms#label-short
             rel: same-as
-      - level: should
-        statement: Labels should use present-tense verbs. "Enable notifications" not "Notifications enabled". The label describes the action of turning it on.
-      - level: should
-        statement: Pair the on state with the positive outcome. ("Show archived items", not "Hide archived items".)
       - refs:
           - to: content-guidelines#no-trailing-punctuation-on-fragments
             rel: same-as
@@ -103,13 +90,24 @@ sections:
     description: 'Target conformance: WCAG Level AA.'
     tags: [accessibility]
     items:
-      - level: must
-        statement: The Switch has no name of its own. Name it through a linked label element, aria-label or aria-labelledby.
-        evidence:
-          - href: https://www.w3.org/WAI/WCAG22/Understanding/name-role-value.html
-            role: WCAG 4.1.2 Name, Role, Value (A)
+      - id: switch-has-accessible-name
+        refs:
+          - to: forms#programmatic-name-required
+            rel: same-as
+        example:
+          title: Give every Switch a name
+          ref:
+            href: ./switch.accessible-name.tsx
+            rel: source
       - level: should
-        statement: 'With hasError, the Switch sets aria-invalid on the input and shows error styling on the track. Pair it with a visible error message that the input describes.'
+        statement: 'With `hasError`, the Switch sets `aria-invalid` on the input and shows error styling on the track.'
+        refines:
+          - to: forms#error-prop-needs-visible-message
+        example:
+          title: Show a visible error message
+          ref:
+            href: ./switch.error-message.tsx
+            rel: source
       - refs:
           - to: forms#aria-label-overrides-name
             rel: same-as
