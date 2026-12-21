@@ -20,7 +20,11 @@ export function useDelayedState<S>(
       delayedAction.current = undefined
     }
 
-    if (!delay) return action()
+    if (!delay) {
+      action()
+
+      return
+    }
     delayedAction.current = setTimeout(action, delay)
   }, [])
 
