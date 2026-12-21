@@ -100,6 +100,16 @@ npx @sanity/ui@alpha doctor
 
 It checks that the package and `@sanity/icons` are installed, the polyfills and stylesheet are imported, the stylesheet resolves on disk, `tsconfig.json` has the options the components need, and your React and Node versions are supported.
 
+### Running several versions on one page (experimental)
+
+Two v5 versions on one page share `:root` tokens, utility classes and `@keyframes` names, so whichever stylesheet loads last wins. `vendor` writes a copy of this version into your repository, scoped to the element that wraps your app:
+
+```sh
+npx @sanity/ui@alpha vendor --out vendor/ui5 --scope .ui5-app
+```
+
+The copy's stylesheet wraps every rule in `@scope (.ui5-app)` and moves the `:root` tokens onto the wrapper. `@keyframes`, `@position-try` and anchor names get a suffix, and portaled content renders into a container that matches the scope. Add `--prefix <prefix>` to also rename the `sui-` classes and `--sui-` custom properties. Point your imports at the folder (for example as a workspace package), import its `styles.css`, and spread `scopeProps` from its `scope` entry onto the wrapper. `vendor --check --out vendor/ui5` fails when the folder no longer matches its `sanity-ui-vendor.json` manifest, so CI can keep it read-only.
+
 ## For apps using Sanity UI v3
 
 ### Install
