@@ -36,6 +36,7 @@ catalog:
   motion: ^15.0.3
   oxc-transform-react: ^0.158.0
   react: ^19.3.1
+  react-docgen: ^8.0.5
   react-dom: ^19.3.1
   react-is: ^19.3.1
   react-refractor: ^4.0.0
