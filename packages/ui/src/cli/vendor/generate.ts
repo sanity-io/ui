@@ -5,12 +5,16 @@ import {join} from 'node:path'
 import type {PackageJson} from '../types.js'
 import {scopeStylesheet, type StylesheetReport} from './css.js'
 import {SCOPE_MODULE, transformModule} from './js.js'
-import {hasUpstreamPrefix, replaceUpstreamPrefix, type VendorConfig} from './options.js'
+import {
+  hasUpstreamPrefix,
+  PORTAL_ATTRIBUTE,
+  replaceUpstreamPrefix,
+  type VendorConfig,
+} from './options.js'
 
 export const MANIFEST_FILE = 'sanity-ui-vendor.json'
 
 const PACKAGE_NAME = '@sanity/ui'
-const PORTAL_ATTRIBUTE = 'data-sanity-ui-portal'
 const SOURCE_MAP_COMMENT = /\n*\/\/# sourceMappingURL=\S*\s*$/
 const BARE_IMPORT = /(?:\bfrom|\bimport)\s*\(?\s*["']([^"'./][^"']*)["']/g
 
@@ -164,17 +168,14 @@ let portalContainer = null;
 
 /**
  * The element portaled content (\`portal\` on Popover, Tooltip and Menu) renders
- * into: a child of \`document.body\` that matches \`scopeSelector\`, so it gets
- * this copy's tokens and rules while still escaping overflow and stacking.
+ * into: a child of \`document.body\` tagged with its own portal attribute, so it
+ * gets this copy's tokens and rules without matching \`scopeSelector\` or
+ * inheriting app-wrapper styles.
  */
 export function getPortalContainer() {
   if (portalContainer?.isConnected) return portalContainer;
   portalContainer = document.createElement("div");
-  portalContainer.setAttribute(${JSON.stringify(PORTAL_ATTRIBUTE)}, "");
-  for (const [name, value] of Object.entries(scopeProps)) {
-    if (name === "className") portalContainer.className = value;
-    else portalContainer.setAttribute(name, value);
-  }
+  portalContainer.setAttribute(${JSON.stringify(PORTAL_ATTRIBUTE)}, ${JSON.stringify(config.hash)});
   document.body.append(portalContainer);
   return portalContainer;
 }

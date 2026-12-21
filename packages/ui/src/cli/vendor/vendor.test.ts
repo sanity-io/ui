@@ -19,6 +19,7 @@ import {afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi} fr
 import {selfPackageRoot} from '../selfPackage.js'
 import {MANIFEST_FILE, type VendorManifest} from './generate.js'
 import {runVendor} from './index.js'
+import {createVendorConfig, PORTAL_ATTRIBUTE} from './options.js'
 
 const packageRoot = selfPackageRoot()
 
@@ -212,6 +213,47 @@ describe.runIf(existsSync(join(packageRoot, 'dist/index.js')))('runVendor', () =
     expect(scope).toMatchObject({scopeSelector: '[data-ui5="b"]', scopeProps: {'data-ui5': 'b'}})
   })
 
+  it('gives the portal host its own portal attribute instead of app-wrapper scopeProps', async () => {
+    const scope = (await import(pathToFileURL(join(dir, 'ui5/scope.js')).href)) as {
+      getPortalContainer: () => {
+        className: string
+        attributes: Map<string, string>
+        isConnected: boolean
+      }
+    }
+    const appended: unknown[] = []
+    vi.stubGlobal('document', {
+      createElement: () => {
+        const attributes = new Map<string, string>()
+        return {
+          className: '',
+          attributes,
+          isConnected: false,
+          setAttribute(name: string, value: string) {
+            attributes.set(name, value)
+          },
+        }
+      },
+      body: {
+        append(node: {isConnected: boolean}) {
+          node.isConnected = true
+          appended.push(node)
+        },
+      },
+    })
+
+    try {
+      const container = scope.getPortalContainer()
+      expect(appended).toEqual([container])
+      expect(container.className).toBe('')
+      expect([...container.attributes]).toEqual([
+        [PORTAL_ATTRIBUTE, createVendorConfig('.ui5-app').hash],
+      ])
+    } finally {
+      vi.unstubAllGlobals()
+    }
+  })
+
   it('type-checks in a strict consumer, as a linked package', {timeout: 60_000}, () => {
     const app = join(dir, 'app')
     mkdirSync(join(app, 'node_modules'), {recursive: true})
@@ -249,9 +291,17 @@ describe.runIf(existsSync(join(packageRoot, 'dist/index.js')))('runVendor', () =
       const b = css('ui5b')
       const c = css('ui5c')
 
-      expect(scopes(a)).toEqual(new Set(['(.ui5-app)']))
-      expect(scopes(b)).toEqual(new Set(['([data-ui5="b"])']))
-      expect(scopes(c)).toEqual(new Set(['(.ui5-c)']))
+      expect(scopes(a)).toEqual(
+        new Set([`(.ui5-app, ${createVendorConfig('.ui5-app').portalSelector})`]),
+      )
+      expect(scopes(b)).toEqual(
+        new Set([
+          `([data-ui5="b"], ${createVendorConfig('[data-ui5="b"]', 'ui5b').portalSelector})`,
+        ]),
+      )
+      expect(scopes(c)).toEqual(
+        new Set([`(.ui5-c, ${createVendorConfig('.ui5-c').portalSelector})`]),
+      )
 
       // Unprefixed copies share class and custom property names, but only inside their own scope
       expect(classNames(a)).toEqual(classNames(c))

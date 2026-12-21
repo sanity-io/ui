@@ -5,6 +5,9 @@ import selectorParser from 'postcss-selector-parser'
 /** The prefix every class name, custom property and global CSS name in `@sanity/ui` starts with. */
 export const UPSTREAM_PREFIX = 'sui'
 
+/** Attribute placed on a vendored copy's portal container, keyed by its config hash. */
+export const PORTAL_ATTRIBUTE = 'data-sanity-ui-portal'
+
 export interface ScopeAttribute {
   name: string
   value: string
@@ -12,7 +15,7 @@ export interface ScopeAttribute {
 
 /**
  * The app-wrapper selector everything is scoped to. It is restricted to classes
- * and attributes so the vendored portal container can be made to match it.
+ * and attributes so `scopeProps` can be spread onto the app wrapper element.
  */
 export interface VendorScope {
   selector: string
@@ -26,6 +29,8 @@ export interface VendorConfig {
   prefix: string | null
   /** Short, stable hash of scope and prefix; suffixes global CSS names when there is no prefix. */
   hash: string
+  /** Selector matching this copy's portal container, scoped alongside `scope.selector`. */
+  portalSelector: string
 }
 
 const IDENT = /^[a-zA-Z_][\w-]*$/
@@ -111,7 +116,12 @@ export function createVendorConfig(scope: string, prefix?: string): VendorConfig
     .digest('hex')
     .slice(0, 6)
 
-  return {scope: parsedScope, prefix: parsedPrefix, hash}
+  return {
+    scope: parsedScope,
+    prefix: parsedPrefix,
+    hash,
+    portalSelector: `[${PORTAL_ATTRIBUTE}="${hash}"]`,
+  }
 }
 
 const UPSTREAM_NAME = new RegExp(`(?<![\\w-])(--)?${UPSTREAM_PREFIX}-`, 'g')

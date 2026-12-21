@@ -64,18 +64,24 @@ describe('scopeStylesheet', () => {
   const config = createVendorConfig('.ui5-app')
   const {css, globalNames, report} = scopeStylesheet(FIXTURE, config)
   const root = postcss.parse(css)
+  const expectedScope = `(.ui5-app, ${config.portalSelector})`
 
-  it('puts every style rule inside @scope for the wrapper selector', () => {
+  it('puts every style rule inside @scope for the wrapper and portal selectors', () => {
     const rules = styleRules(root)
     expect(rules.length).toBeGreaterThan(0)
-    for (const rule of rules) expect(scopeOf(rule)).toBe('(.ui5-app)')
+    for (const rule of rules) expect(scopeOf(rule)).toBe(expectedScope)
   })
 
-  it('moves :root tokens and html/body rules onto the wrapper', () => {
+  it('moves :root tokens and html/body rules onto the wrapper, excluding body rules from the portal host', () => {
     const selectors = styleRules(root).map((rule) => rule.selector)
     expect(selectors.join('\n')).not.toMatch(/:root|\bhtml\b|\bbody\b/)
     expect(selectors).toEqual(
-      expect.arrayContaining([':scope', ':where(:scope)', ':where([class*=sui-])']),
+      expect.arrayContaining([
+        ':scope',
+        ':where(:scope)',
+        `:where(:scope:not(${config.portalSelector}))`,
+        ':where([class*=sui-])',
+      ]),
     )
     expect(tokens(root, ':scope')).toEqual(
       new Map([
@@ -87,7 +93,7 @@ describe('scopeStylesheet', () => {
   })
 
   it('keeps at-rules that cannot be scoped at their level, scoping the rules around them', () => {
-    expect(css).toMatch(/@layer sui;\n@layer sui\.global \{\n {2}@scope \(\.ui5-app\) \{/)
+    expect(css).toContain(`@layer sui;\n@layer sui.global {\n  @scope ${expectedScope} {`)
     const fontFace = root.nodes.find(
       (node) => node.type === 'atrule' && node.toString().includes('@font-face'),
     ) as AtRule
@@ -128,12 +134,13 @@ describe('scopeStylesheet', () => {
   })
 
   it('renames every upstream name when given a prefix', () => {
-    const prefixed = scopeStylesheet(FIXTURE, createVendorConfig('[data-ui5="a"]', 'ui5a'))
+    const prefixedConfig = createVendorConfig('[data-ui5="a"]', 'ui5a')
+    const prefixed = scopeStylesheet(FIXTURE, prefixedConfig)
     expect(prefixed.css).not.toMatch(/sui/)
     expect(prefixed.globalNames.size).toBe(0)
     expect(prefixed.css).toContain('@layer ui5a;')
     expect(prefixed.css).toContain('@layer ui5a.global {')
-    expect(prefixed.css).toContain('@scope ([data-ui5="a"]) {')
+    expect(prefixed.css).toContain(`@scope ([data-ui5="a"], ${prefixedConfig.portalSelector}) {`)
     expect(prefixed.css).toContain('.ui5a-p1 {\n    padding: var(--ui5a-gap);')
     expect(prefixed.css).toContain(':where([class*=ui5a-])')
     expect(prefixed.css).toContain('@keyframes ui5a-spin {')
@@ -154,7 +161,7 @@ describe.runIf(existsSync(join(selfPackageRoot(), 'dist/styles.css')))(
       const rules = styleRules(root)
       expect(rules).toHaveLength(styleRules(upstreamRoot).length)
       for (const rule of rules) {
-        expect(scopeOf(rule)).toBe('(.ui5-app)')
+        expect(scopeOf(rule)).toBe(`(.ui5-app, ${config.portalSelector})`)
         expect(rule.selector).not.toMatch(/:root|\bhtml\b|\bbody\b/)
       }
 

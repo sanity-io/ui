@@ -47,7 +47,15 @@ export function scopeStylesheet(css: string, config: VendorConfig): ScopedStyles
           (node.type === 'pseudo' && node.value === ':root') ||
           (node.type === 'tag' && DOCUMENT_ROOT_TAGS.has(node.value.toLowerCase()))
         ) {
-          node.replaceWith(selectorParser.pseudo({value: ':scope'}))
+          if (node.type === 'tag' && node.value.toLowerCase() === 'body') {
+            const portalNot = selectorParser.pseudo({
+              value: ':not',
+              nodes: [selectorParser().astSync(config.portalSelector).first],
+            })
+            node.replaceWith(selectorParser.pseudo({value: ':scope'}), portalNot)
+          } else {
+            node.replaceWith(selectorParser.pseudo({value: ':scope'}))
+          }
           report.rootSelectors++
         }
       })
@@ -58,7 +66,7 @@ export function scopeStylesheet(css: string, config: VendorConfig): ScopedStyles
     report.fontFaces++
   })
 
-  wrapInScope(root, config.scope.selector, report)
+  wrapInScope(root, `${config.scope.selector}, ${config.portalSelector}`, report)
 
   root.walkRules((rule) => {
     if (!isInsideKeyframes(rule) && !hasScopeAncestor(rule)) {
