@@ -1,5 +1,45 @@
 # @sanity/ui
 
+## 5.0.0-alpha.37
+
+### Patch Changes
+
+- 88d1e7d: Update `@sanity/design-tokens` to 0.1.0, which adds prefixes to ambiguously named tokens. The codemod now writes the new token names.
+
+  | Before                                                          | After                                                                                       |
+  | --------------------------------------------------------------- | ------------------------------------------------------------------------------------------- |
+  | `--sui-sans`, `--sui-mono`                                      | `--sui-font-sans`, `--sui-font-mono`                                                        |
+  | `--sui-regular`, `--sui-medium`, `--sui-semibold`, `--sui-bold` | `--sui-weight-regular`, `--sui-weight-medium`, `--sui-weight-semibold`, `--sui-weight-bold` |
+  | `--sui-body-{0-4}`                                              | `--sui-text-body-{0-4}`                                                                     |
+  | `--sui-code-{0-4}`                                              | `--sui-text-code-{0-4}`                                                                     |
+  | `--sui-eyebrow-{0-5}`                                           | `--sui-text-eyebrow-{0-5}`                                                                  |
+  | `--sui-heading-{0-5}`                                           | `--sui-text-heading-{0-5}`                                                                  |
+
+  `--sui-text-code-2`, `--sui-text-code-3` and `--sui-text-code-4` also change font size: 16px to 15px, 19px to 18px, and 22px to 21px.
+
+  The token docs now use the new token names as entry IDs and link to the 0.1.0 JSON files.
+
+- 42fc0b0: Updates docs for form-related components
+- 2073776: Docs refinements to avatar, avatarcounter, avatarstack, dialog, divider, hotkeys, kbd, link, list, skiptocontent, spinner, tabs, and visuallyhidden
+- c8752d6: add default type to press area if it is a button
+- 88d1e7d: Rename component CSS custom properties to follow the `--sui-{component}[-{part}]-{role}` pattern. Components no longer set generic properties such as `--sui-background-color`, `--sui-foreground-color`, `--sui-border-color` or `--sui-color`.
+
+  | Component                                | Old                                                                      | New                                                                                         |
+  | ---------------------------------------- | ------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------- |
+  | Button                                   | `--sui-background-color`, `--sui-foreground-color`, `--sui-border-color` | `--sui-button-background`, `--sui-button-color`, `--sui-button-border-color`                |
+  | Tabs (tab)                               | `--sui-background-color`, `--sui-foreground-color`                       | `--sui-tab-background`, `--sui-tab-color`                                                   |
+  | Checkbox, Radio, Switch                  | `--sui-background-color`, `--sui-border-color`                           | `--sui-{component}-background`, `--sui-{component}-border-color`                            |
+  | Switch                                   | `--sui-width`, `--sui-height`                                            | `--sui-switch-width`, `--sui-switch-height`                                                 |
+  | Select, TextInput, TextArea, SearchInput | `--sui-background-color`, `--sui-border-color`, `--sui-color`            | `--sui-{component}-background`, `--sui-{component}-border-color`, `--sui-{component}-color` |
+  | Select icon                              | `--sui-background-color`                                                 | `--sui-select-icon-background`                                                              |
+  | SearchInput icon and clear button        | `--sui-background-color`                                                 | `--sui-search-input-icon-background`                                                        |
+  | ListItemButton, MenuButton               | `--sui-background-color`                                                 | `--sui-list-background`                                                                     |
+  | Toast                                    | `--sui-background-color`, `--sui-progress-color`                         | `--sui-toast-background`, `--sui-toast-progress-color`                                      |
+
+  `{component}` is the kebab-case component name, e.g. `text-input`.
+
+- 8e62a8a: wrap `@starting-style` rules in `@supports (display: block)` to avoid a Chrome 117-121 reload crash on cached stylesheets
+
 ## 5.0.0-alpha.36
 
 ### Patch Changes
