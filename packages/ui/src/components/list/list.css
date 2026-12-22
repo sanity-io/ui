@@ -21,14 +21,14 @@
 }
 
 .sui-ListItemButton {
-  --sui-background-color: transparent;
-  background: var(--sui-background-color);
+  --sui-list-background: transparent;
+  background: var(--sui-list-background);
   transition: transform 100ms linear;
 }
 
 .sui-ListItemButton:hover,
 .sui-ListItemButton:focus-visible {
-  --sui-background-color: var(--sui-background-low);
+  --sui-list-background: var(--sui-background-low);
 }
 
 .sui-ListItemButton:disabled {
@@ -37,13 +37,13 @@
 }
 
 .sui-ListItemButton[aria-current="true"] {
-  --sui-background-color: var(--sui-active-background-emphasized);
+  --sui-list-background: var(--sui-active-background-emphasized);
   --sui-list-color: var(--sui-active-foreground-emphasized);
   --sui-list-color-muted: var(--sui-active-background-normal);
 }
 
 .sui-ListItemButton.sui-tone-critical[aria-current="true"] {
-  --sui-background-color: var(--sui-background-low-emphasized);
+  --sui-list-background: var(--sui-background-low-emphasized);
   --sui-list-color: var(--sui-foreground-low-emphasized);
   --sui-list-color-muted: var(--sui-foreground-low-emphasized);
 }

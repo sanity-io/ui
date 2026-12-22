@@ -55,7 +55,7 @@ defineInlineTest(
       flex: "1 1 auto",
       width: "40rem",
       maxWidth: "100%",
-      fontWeight: "var(--sui-bold)"
+      fontWeight: "var(--sui-weight-bold)"
     }}
     trim={true} />
   `,

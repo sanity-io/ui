@@ -43,7 +43,7 @@ defineInlineTest(
     style={{
       flex: "1 1 auto",
       color: "var(--sui-foreground-low)",
-      fontWeight: "var(--sui-bold)"
+      fontWeight: "var(--sui-weight-bold)"
     }}
     trim={true} />
   `,

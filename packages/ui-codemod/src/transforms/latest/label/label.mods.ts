@@ -56,10 +56,10 @@ export const LABEL_MODS: AttributeMods = {
     type: 'style-mapped',
     style: 'fontWeight',
     mapping: {
-      regular: 'var(--sui-regular)',
-      medium: 'var(--sui-medium)',
-      semibold: 'var(--sui-semibold)',
-      bold: 'var(--sui-bold)',
+      regular: 'var(--sui-weight-regular)',
+      medium: 'var(--sui-weight-medium)',
+      semibold: 'var(--sui-weight-semibold)',
+      bold: 'var(--sui-weight-bold)',
     },
   },
   width: {

@@ -50,7 +50,7 @@ export const Sizes: Story = {
       <>
         {TEXT_SIZE.map((size) => (
           <Text {...props} key={size} size={size}>
-            Text Size {size} ({['10px', '13px', '16px', '18px', '21px'][size]})
+            Text Size {size} ({['10px', '13px', '15px', '18px', '21px'][size]})
           </Text>
         ))}
       </>

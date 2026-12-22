@@ -144,7 +144,7 @@ sections:
         definition: |-
           The primary typeface. Sanity UI enables three font features on it.
         refs:
-          - to: sans
+          - to: font-sans
             rel: relates-to
             role: Sans
       - term: Disambiguation (`ss02`)
@@ -160,7 +160,7 @@ sections:
         definition: |-
           `Code` uses the operating system's default monospace: SF Mono on macOS, Consolas or Courier New on Windows, Ubuntu Mono on Ubuntu and GNOME, and DejaVu Sans Mono on Fedora and Debian.
         refs:
-          - to: mono
+          - to: font-mono
             rel: relates-to
             role: Mono
   - kind: definitions
@@ -173,40 +173,40 @@ sections:
         definition: |-
           `Heading` size `3`, bold.
         refs:
-          - to: heading-3
+          - to: text-heading-3
             rel: relates-to
             role: Heading 3
-          - to: bold
+          - to: weight-bold
             rel: relates-to
             role: Bold
       - term: Section title
         definition: |-
           `Heading` size `2`, bold.
         refs:
-          - to: heading-2
+          - to: text-heading-2
             rel: relates-to
             role: Heading 2
-          - to: bold
+          - to: weight-bold
             rel: relates-to
             role: Bold
       - term: Sidebar or inspector title
         definition: |-
           `Heading` size `1`, semibold.
         refs:
-          - to: heading-1
+          - to: text-heading-1
             rel: relates-to
             role: Heading 1
-          - to: semibold
+          - to: weight-semibold
             rel: relates-to
             role: Semibold
       - term: Dense panel title
         definition: |-
           `Heading` size `0`, semibold.
         refs:
-          - to: heading-0
+          - to: text-heading-0
             rel: relates-to
             role: Heading 0
-          - to: semibold
+          - to: weight-semibold
             rel: relates-to
             role: Semibold
       - term: Eyebrow
@@ -216,44 +216,44 @@ sections:
           - to: eyebrow
             rel: relates-to
             role: Eyebrow
-          - to: semibold
+          - to: weight-semibold
             rel: relates-to
             role: Semibold
       - term: Body copy
         definition: |-
           `Text` size `2`, regular.
         refs:
-          - to: body-2
+          - to: text-body-2
             rel: relates-to
             role: Body 2
-          - to: regular
+          - to: weight-regular
             rel: relates-to
             role: Regular
       - term: UI text
         definition: |-
           Buttons, menus and tabs. `Text` size `1`, medium.
         refs:
-          - to: body-1
+          - to: text-body-1
             rel: relates-to
             role: Body 1
-          - to: medium
+          - to: weight-medium
             rel: relates-to
             role: Medium
       - term: Caption or metadata
         definition: |-
           `Text` size `0`, medium.
         refs:
-          - to: body-0
+          - to: text-body-0
             rel: relates-to
             role: Body 0
-          - to: medium
+          - to: weight-medium
             rel: relates-to
             role: Medium
       - term: Form label
         definition: |-
           `Text` with `as="label"`, size `1`, which renders at body-1. No weight is set.
         refs:
-          - to: body-1
+          - to: text-body-1
             rel: relates-to
             role: Body 1
   - kind: guidelines
@@ -273,42 +273,42 @@ sections:
         definition: |-
           UI chrome: toolbars, sidebars and dense panels.
         refs:
-          - to: heading-0
+          - to: text-heading-0
             rel: relates-to
             role: Heading 0
       - term: Size 1
         definition: |-
           Sub-section titles.
         refs:
-          - to: heading-1
+          - to: text-heading-1
             rel: relates-to
             role: Heading 1
       - term: Size 2 (default)
         definition: |-
           Standard section headings.
         refs:
-          - to: heading-2
+          - to: text-heading-2
             rel: relates-to
             role: Heading 2
       - term: Size 3
         definition: |-
           Document titles in high-density layouts.
         refs:
-          - to: heading-3
+          - to: text-heading-3
             rel: relates-to
             role: Heading 3
       - term: Size 4
         definition: |-
           Document titles in medium-density layouts.
         refs:
-          - to: heading-4
+          - to: text-heading-4
             rel: relates-to
             role: Heading 4
       - term: Size 5
         definition: |-
           Document titles in low-density layouts.
         refs:
-          - to: heading-5
+          - to: text-heading-5
             rel: relates-to
             role: Heading 5
   - kind: definitions
@@ -321,35 +321,35 @@ sections:
         definition: |-
           Fine print and metadata.
         refs:
-          - to: body-0
+          - to: text-body-0
             rel: relates-to
             role: Body 0
       - term: Size 1
         definition: |-
           UI labels, buttons, menu items and tabs.
         refs:
-          - to: body-1
+          - to: text-body-1
             rel: relates-to
             role: Body 1
       - term: Size 2 (default)
         definition: |-
           Body copy.
         refs:
-          - to: body-2
+          - to: text-body-2
             rel: relates-to
             role: Body 2
       - term: Size 3
         definition: |-
           Display body: intros and lead paragraphs.
         refs:
-          - to: body-3
+          - to: text-body-3
             rel: relates-to
             role: Body 3
       - term: Size 4
         definition: |-
           Display body: hero and empty-state text.
         refs:
-          - to: body-4
+          - to: text-body-4
             rel: relates-to
             role: Body 4
   - kind: definitions
@@ -360,38 +360,38 @@ sections:
         definition: |-
           Sizes `0` through `4`, defaulting to `2`.
         refs:
-          - to: code-0
+          - to: text-code-0
             rel: relates-to
             role: Code 0
-          - to: code-1
+          - to: text-code-1
             rel: relates-to
             role: Code 1
-          - to: code-2
+          - to: text-code-2
             rel: relates-to
             role: Code 2
-          - to: code-3
+          - to: text-code-3
             rel: relates-to
             role: Code 3
-          - to: code-4
+          - to: text-code-4
             rel: relates-to
             role: Code 4
       - term: Eyebrow
         definition: |-
           Sizes `0` through `4`.
         refs:
-          - to: eyebrow-0
+          - to: text-eyebrow-0
             rel: relates-to
             role: Eyebrow 0
-          - to: eyebrow-1
+          - to: text-eyebrow-1
             rel: relates-to
             role: Eyebrow 1
-          - to: eyebrow-2
+          - to: text-eyebrow-2
             rel: relates-to
             role: Eyebrow 2
-          - to: eyebrow-3
+          - to: text-eyebrow-3
             rel: relates-to
             role: Eyebrow 3
-          - to: eyebrow-4
+          - to: text-eyebrow-4
             rel: relates-to
             role: Eyebrow 4
   - kind: guidelines
@@ -415,40 +415,40 @@ sections:
         definition: |-
           Line height for `Text` sizes `0` to `4`.
         refs:
-          - to: body-0
+          - to: text-body-0
             rel: relates-to
             role: Body 0
-          - to: body-4
+          - to: text-body-4
             rel: relates-to
             role: Body 4
       - term: Code (1.5×)
         definition: |-
           Line height for `Code` sizes `0` to `4`.
         refs:
-          - to: code-0
+          - to: text-code-0
             rel: relates-to
             role: Code 0
-          - to: code-4
+          - to: text-code-4
             rel: relates-to
             role: Code 4
       - term: Heading (1.25×)
         definition: |-
           Line height for `Heading` sizes `0` to `5`.
         refs:
-          - to: heading-0
+          - to: text-heading-0
             rel: relates-to
             role: Heading 0
-          - to: heading-5
+          - to: text-heading-5
             rel: relates-to
             role: Heading 5
       - term: Eyebrow (1.15×)
         definition: |-
           Line height for `Eyebrow` sizes `0` to `4`. Headings and eyebrows use a tighter line height at every size.
         refs:
-          - to: eyebrow-0
+          - to: text-eyebrow-0
             rel: relates-to
             role: Eyebrow 0
-          - to: eyebrow-4
+          - to: text-eyebrow-4
             rel: relates-to
             role: Eyebrow 4
   - kind: guidelines
@@ -476,28 +476,28 @@ sections:
         definition: |-
           The default weight for body copy.
         refs:
-          - to: regular
+          - to: weight-regular
             rel: relates-to
             role: Regular
       - term: Medium
         definition: |-
           UI text and metadata.
         refs:
-          - to: medium
+          - to: weight-medium
             rel: relates-to
             role: Medium
       - term: Semibold
         definition: |-
           Sidebar, inspector and dense panel titles, and eyebrows.
         refs:
-          - to: semibold
+          - to: weight-semibold
             rel: relates-to
             role: Semibold
       - term: Bold
         definition: |-
           Page and section titles.
         refs:
-          - to: bold
+          - to: weight-bold
             rel: relates-to
             role: Bold
   - kind: guidelines

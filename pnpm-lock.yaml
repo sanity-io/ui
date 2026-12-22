@@ -440,8 +440,8 @@ importers:
   packages/ui:
     dependencies:
       '@sanity/design-tokens':
-        specifier: 0.0.3
-        version: 0.0.3
+        specifier: 0.1.0
+        version: 0.1.0
       '@sanity/icons':
         specifier: ^5.2.1
         version: 5.2.2(react@19.2.6)
@@ -2699,8 +2699,8 @@ packages:
     resolution: {integrity: sha512-MBQ082q7GRvzSH7Xzx4ul1Kxm/AEKDgwTz5cd13oXIlenl3VAM0Un0QpeTjkC5IZTC7SHbnhwkgoVHTZDz9WKQ==}
     engines: {node: '>=18.0.0'}
 
-  '@sanity/design-tokens@0.0.3':
-    resolution: {integrity: sha512-Wovzl/kmhL3A7ydC+KlIBqhJxytnEzLosfOAQ7lo7xZZkXhysPocig/YEfwaJIGM2HJvWfxoGxm1YaK2K84AQg==}
+  '@sanity/design-tokens@0.1.0':
+    resolution: {integrity: sha512-DyWqLk7JuY7Ns+bX8YrCdHlgj7k2uod9lGJWUouo//aHuVyFploHJqrgJaRz0oHBVFSz3iYjnk3sKI0rpQSEyQ==}
 
   '@sanity/icons@3.7.4':
     resolution: {integrity: sha512-O9MnckiDsphFwlRS8Q3kj3n+JYUZ0UzKRujnSikMZOKI0dayucRe4U2XvxikRhJnFhcEJXW2RkWJoBaCoup9Sw==}
@@ -8926,7 +8926,7 @@ snapshots:
 
   '@sanity/color@3.0.8': {}
 
-  '@sanity/design-tokens@0.0.3': {}
+  '@sanity/design-tokens@0.1.0': {}
 
   '@sanity/icons@3.7.4(react@19.2.6)':
     dependencies:
