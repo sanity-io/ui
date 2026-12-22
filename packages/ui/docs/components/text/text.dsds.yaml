@@ -80,6 +80,8 @@ sections:
           ref:
             href: ./text.tone-with-state.tsx
             rel: source
+        refines:
+          - to: accessibility-guidelines#second-channel-required
       - id: text-no-emojis
         level: must-not
         statement: Never place an emoji in a Text run, inline or as a bullet, leading or trailing accent. The emoji rule and its reasons are in content guidelines. When a visual symbol is required, use Icon beside the Text.

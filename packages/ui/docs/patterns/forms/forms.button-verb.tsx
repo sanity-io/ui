@@ -1,13 +1,12 @@
 import {Button, Flex} from '@sanity/ui'
 
 // @audit-ignore-start
-// ✗ Submit, OK and Done do not say what will happen
-export function Wrong() {
+// ✗ A creating verb on a rename, and a saving verb on a delete
+export function Wrong({onRename, onDelete}: {onRename: () => void; onDelete: () => void}) {
   return (
     <Flex gap={2}>
-      <Button text="Submit" level="primary" />
-      <Button text="OK" />
-      <Button text="Done" />
+      <Button text="Create project" onClick={onRename} />
+      <Button text="Save changes" tone="critical" onClick={onDelete} />
     </Flex>
   )
 }

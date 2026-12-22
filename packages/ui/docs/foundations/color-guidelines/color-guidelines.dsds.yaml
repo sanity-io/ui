@@ -68,8 +68,6 @@ sections:
         statement: Prefer a `tone` prop over a CSS custom property when one exists. Tone remaps the same variables across the whole subtree. The surface, its text and its separators then stay in step.
       - level: must-not
         statement: Do not hard-code a hex value for a surface, separator or text color. Use the closest semantic token. As a last resort, base tokens with light-dark() can be used
-      - level: must-not
-        statement: Do not use color as the only differentiator for states such as error, success, or selection.
   - kind: guidelines
     for: all
     framing: how-to-use
@@ -82,7 +80,7 @@ sections:
           **Be purposeful:** Don't choose a color arbitrarily. Color in Sanity UI is functional. It supports semantic meaning, visual contrast, and hierarchy.
       - level: should
         statement: >-
-          **Treat color as supportive:** Color is best used to reinforce meaning. Color alone leaves people with low vision behind.
+          **Treat color as supportive:** Color is best used to reinforce meaning.
       - level: should
         statement: >-
           **Start with the semantic color:** Sanity UI's semantic palette covers most use cases. For edge cases the semantic set does not cover, pull from the full Base palette.

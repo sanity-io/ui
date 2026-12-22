@@ -58,11 +58,11 @@ sections:
     tags: [accessibility]
     items:
       - level: should
-        statement: 'It renders a `ul`, with each Avatar in an `li`. Screen readers announce how many people it holds.'
+        statement: 'AvatarStack renders a `ul`, with each Avatar in an `li`. Screen readers announce how many people it holds.'
       - level: should
         statement: 'Stacking Avatars does not change the rules in the Avatar doc. Name each one the way you would a standalone Avatar.'
       - level: should
-        statement: 'It labels the count, for example "+ 3 more users". With no children it shows 0, labelled "No users".'
+        statement: 'Label the count, for example "+ 3 more users". With no children, AvatarStack shows 0 and labels it "No users".'
   - kind: definitions
     for: all
     context: anatomy

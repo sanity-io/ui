@@ -20,8 +20,13 @@ sections:
         statement: 'Start with a verb for action tooltips. For example: "Edit profile," not "Profile editor."'
         refines:
           - to: content-guidelines#start-with-a-verb
-      - level: must-not
-        statement: Don't restate visible text. If the button says "Delete," the tooltip adds detail, not a repeat.
+      - id: tooltip-no-restating-visible-text
+        level: must-not
+        statement: Don't restate visible text. If the button says "Delete," the tooltip adds detail, not a repeat. An icon-only control has no visible text, so its tooltip gives its name.
+        checks:
+          - kind: discriminative
+            role: classifier
+            href: ../../evals/cases.yaml
   - kind: guidelines
     for: all
     framing: how-to-use

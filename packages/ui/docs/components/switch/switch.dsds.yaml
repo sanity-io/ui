@@ -36,8 +36,13 @@ sections:
     for: all
     framing: how-to-use
     items:
-      - level: must
+      - id: switch-names-the-setting
+        level: must
         statement: Name the setting the switch controls, such as "Bluetooth" or "Archived items". Don't name the action, such as "Enable Bluetooth".
+        checks:
+          - kind: discriminative
+            role: classifier
+            href: ../../evals/cases.yaml
         refines:
           - to: content-guidelines#labels-are-noun-phrases
         example:

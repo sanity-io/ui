@@ -49,6 +49,7 @@ sections:
         statement: Name the resolved consequence on the confirm button itself once it''s known (for example, "Delete (3 refs)"), instead of leaving a generic "Confirm" label. "Delete (3 refs)" tells the user what they''re about to do; "Confirm" doesn''t. The confirm button must repeat the action verb, per the content rule on naming the action (`content-guidelines#name-the-action`) — even though the number in the label wasn''t known a moment ago.
         refines:
           - to: content-guidelines#name-the-action
+          - to: dialog#dialog-buttons-reinforce-the-action
       - level: must-not
         statement: Never let one confirmation shape lose a dismissal path that another shape has. If the popover version of a confirm closes on Escape, click-outside, and Cancel, the Dialog version of that same confirm must close the same three ways. Consistency here isn't cosmetic — it's what a keyboard user learns to expect from every confirm in the product.
       - level: must-not

@@ -72,9 +72,13 @@ sections:
           ref:
             href: ./spinner.aria-busy.tsx
             rel: source
-      - id: aria-label
+      - id: spinner-aria-label
         level: must
         statement: "Pass your own aria-label for a specific state, such as 'Loading documents'. Spinner has a built-in role='status' and aria-label='Loading...', so a bare Spinner is announced as 'Loading...'. Don't wrap it in another status region."
+        checks:
+          - kind: discriminative
+            role: classifier
+            href: ../../evals/cases.yaml
 
 alternatives:
   - to: button

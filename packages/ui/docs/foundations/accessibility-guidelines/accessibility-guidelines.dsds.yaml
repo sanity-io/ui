@@ -61,6 +61,10 @@ sections:
       - id: second-channel-required
         level: must
         statement: Use of color or tone to convey meaning must be reinforced with an icon and/or text.
+        checks:
+          - kind: discriminative
+            role: classifier
+            href: ../../evals/cases.yaml
   - kind: guidelines
     for: all
     framing: how-to-use
@@ -81,6 +85,10 @@ sections:
       - id: icon-number-names-count
         level: must
         statement: 'When an icon shows a number, label the icon with what the number counts, such as "comments". Put the number in the control''s name too: "3 comments", not "Open comments".'
+        checks:
+          - kind: discriminative
+            role: classifier
+            href: ../../evals/cases.yaml
         evidence:
           - href: https://www.w3.org/WAI/WCAG22/Understanding/non-text-content.html
             role: WCAG 1.1.1 Non-text Content (A)

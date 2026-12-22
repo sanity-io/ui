@@ -23,8 +23,9 @@ sections:
         statement: To contain interactive elements such as buttons. Use Popover instead.
         alternatives:
           - to: popover
-      - level: should-not
-        statement: When you are restating text that is already visible on the screen.
+      - refs:
+          - to: messaging#tooltip-no-restating-visible-text
+            rel: same-as
       - id: tooltip-interactive-only
         level: must-not
         statement: Never use Tooltip on a non-interactive element (text, a Badge, a status dot, an Avatar, a bare Icon, or a Box or Card). Its trigger must be a button, a link, or a PressArea. Either put the information in visible text or wrap the non-interactive element in a PressArea.
@@ -56,6 +57,8 @@ sections:
             rel: source
       - level: should
         statement: Omit the Tooltip entirely when the label text is already visible next to the trigger.
+        refines:
+          - to: messaging#tooltip-no-restating-visible-text
         example:
           title: Skip the Tooltip when the label is visible
           ref:

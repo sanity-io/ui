@@ -610,6 +610,19 @@ cases:
         export function SyncDot({ ok }) {
           return <Icon icon={CircleIcon} tone={ok ? 'positive' : 'critical'} />
         }
+      # Review state shown by surface tone alone. The row text says nothing about it.
+      - |
+        import { Card, Text } from '@sanity/ui-v5'
+        export function ReviewRow({ item, flagged }) {
+          return <Card tone={flagged ? 'caution' : 'default'}><Text>{item.title}</Text></Card>
+        }
+      # A tone-only marker with no text beside it.
+      - |
+        import { Icon } from '@sanity/ui-v5'
+        import { CircleIcon } from '@sanity/icons/Circle'
+        export function ReviewMarker({ approved }) {
+          return <Icon icon={CircleIcon} tone={approved ? 'positive' : 'caution'} />
+        }
   # Tone on Text with no icon beside it, and no state led in words.
   - kind: violates
     guidelines: ['text-tone-paired-with-icon-or-badge']
@@ -1306,4 +1319,664 @@ cases:
               </Box>
             </Flex>
           )
+        }
+
+  # ── error copy → state-next-step, dont-blame-the-user ────────────────────
+  # The violating next-step case names the failure but leaves the user stuck.
+  # The conforming one names a step the user can take. The last case is a
+  # failure the user can't fix, so it names no step. A judge that wants a step
+  # there is wrong.
+  - kind: violates
+    guidelines: ['state-next-step']
+    code:
+      - |
+        import { Text } from '@sanity/ui-v5'
+        export function UploadError() {
+          return <Text size={1}>The image failed to upload.</Text>
+        }
+      - |
+        import { Text } from '@sanity/ui-v5'
+        export function PublishError() {
+          return <Text size={1}>This document could not be published.</Text>
+        }
+  - kind: conforms
+    guidelines: ['state-next-step']
+    code:
+      - |
+        import { Text } from '@sanity/ui-v5'
+        export function UploadError() {
+          return <Text size={1}>The image failed to upload. Try a file under 10 MB.</Text>
+        }
+      - |
+        import { Text } from '@sanity/ui-v5'
+        export function PublishError() {
+          return <Text size={1}>This document could not be published. Fill in the required title and try again.</Text>
+        }
+      - |
+        import { Text } from '@sanity/ui-v5'
+        export function SaveRetry() {
+          return <Text size={1}>This didn't save. We're retrying. Your work is safe.</Text>
+        }
+  - kind: violates
+    guidelines: ['dont-blame-the-user']
+    code:
+      - |
+        import { Text } from '@sanity/ui-v5'
+        export function FileError() {
+          return <Text size={1}>You sent a bad file.</Text>
+        }
+      - |
+        import { Text } from '@sanity/ui-v5'
+        export function EmailError() {
+          return <Text size={1}>Sorry, that email looks wrong.</Text>
+        }
+      - |
+        import { Text } from '@sanity/ui-v5'
+        export function NameError() {
+          return <Text size={1}>You forgot to enter a name.</Text>
+        }
+  - kind: conforms
+    guidelines: ['dont-blame-the-user']
+    code:
+      - |
+        import { Text } from '@sanity/ui-v5'
+        export function FileError() {
+          return <Text size={1}>This file type is not allowed.</Text>
+        }
+      - |
+        import { Text } from '@sanity/ui-v5'
+        export function EmailError() {
+          return <Text size={1}>Email address must include an @ symbol.</Text>
+        }
+      - |
+        import { Text } from '@sanity/ui-v5'
+        export function NameError() {
+          return <Text size={1}>Name is required.</Text>
+        }
+
+  # ── forms copy ───────────────────────────────────────────────────────────
+  # One violating and one conforming entry per rule, each a pair of snippets.
+  - kind: violates
+    guidelines: ['placeholder-format']
+    code:
+      - |
+        import { TextInput } from '@sanity/ui-v5'
+        export function NameField() {
+          return <TextInput id="name" placeholder="Name" />
+        }
+      - |
+        import { TextInput } from '@sanity/ui-v5'
+        export function EmailField() {
+          return <TextInput id="email" placeholder="Enter your email address here." />
+        }
+  - kind: conforms
+    guidelines: ['placeholder-format']
+    code:
+      - |
+        import { TextInput } from '@sanity/ui-v5'
+        export function NameField() {
+          return <TextInput id="name" placeholder="Jane Cooper" />
+        }
+      - |
+        import { TextInput } from '@sanity/ui-v5'
+        export function PhoneField() {
+          return <TextInput id="phone" placeholder="(555) 123-4567" />
+        }
+  - kind: violates
+    guidelines: ['helper-text-no-filler']
+    code:
+      - |
+        import { Text, TextInput, VStack } from '@sanity/ui-v5'
+        export function EmailField() {
+          return (
+            <VStack gap={2}>
+              <Text as="label" htmlFor="email">Email address</Text>
+              <Text size={1} muted>Enter your email address.</Text>
+              <TextInput id="email" placeholder="name@example.com" />
+            </VStack>
+          )
+        }
+      - |
+        import { Text, TextInput, VStack } from '@sanity/ui-v5'
+        export function TitleField({ error }) {
+          return (
+            <VStack gap={2}>
+              <Text as="label" htmlFor="title">Title</Text>
+              <TextInput id="title" hasError />
+              <Text size={1} muted>{error}</Text>
+              <Text size={1} muted>{error}</Text>
+            </VStack>
+          )
+        }
+  - kind: conforms
+    guidelines: ['helper-text-no-filler']
+    code:
+      - |
+        import { Text, TextInput, VStack } from '@sanity/ui-v5'
+        export function HandleField() {
+          return (
+            <VStack gap={2}>
+              <Text as="label" htmlFor="handle">Handle</Text>
+              <TextInput id="handle" />
+              <Text size={1} muted>Letters and numbers only. Shown on your public profile.</Text>
+            </VStack>
+          )
+        }
+      - |
+        import { Text, TextInput, VStack } from '@sanity/ui-v5'
+        export function NameField() {
+          return (
+            <VStack gap={2}>
+              <Text as="label" htmlFor="name">Name</Text>
+              <TextInput id="name" />
+            </VStack>
+          )
+        }
+  - kind: violates
+    guidelines: ['helper-text-not-for-irreversible']
+    code:
+      - |
+        import { Button, Flex, Text } from '@sanity/ui-v5'
+        export function SlugForm() {
+          return (
+            <Flex direction="column" gap={2}>
+              <Text as="label" htmlFor="slug">Document slug</Text>
+              <Text id="slug-help" size={1} muted>Choose carefully. This can't be changed later.</Text>
+              <Button text="Save slug" level="primary" />
+            </Flex>
+          )
+        }
+      - |
+        import { Text, TextInput, VStack } from '@sanity/ui-v5'
+        export function ProjectIdField() {
+          return (
+            <VStack gap={2}>
+              <Text as="label" htmlFor="project-id">Project ID</Text>
+              <TextInput id="project-id" />
+              <Text size={1} muted>The project ID is permanent and can't be reset.</Text>
+            </VStack>
+          )
+        }
+  - kind: conforms
+    guidelines: ['helper-text-not-for-irreversible']
+    code:
+      - |
+        import { Button, Card, Flex, Text } from '@sanity/ui-v5'
+        export function SlugForm() {
+          return (
+            <Flex direction="column" gap={2}>
+              <Card tone="caution" density="compact">
+                <Text size={1}>This slug can't be changed later.</Text>
+              </Card>
+              <Button text="Save slug" level="primary" />
+            </Flex>
+          )
+        }
+      # Helper text for a reversible detail is fine.
+      - |
+        import { Text, TextInput, VStack } from '@sanity/ui-v5'
+        export function NicknameField() {
+          return (
+            <VStack gap={2}>
+              <Text as="label" htmlFor="nickname">Nickname</Text>
+              <TextInput id="nickname" />
+              <Text size={1} muted>Shown next to your comments. You can change it any time.</Text>
+            </VStack>
+          )
+        }
+  # The confirmation Dialog's body states the consequence next to the action.
+  # This is the pattern the rule asks for, and it flagged four times on real files.
+  - kind: conforms
+    guidelines: ['helper-text-not-for-irreversible']
+    code: |
+      import { Button, Dialog, Flex, Text } from '@sanity/ui-v5'
+      export function DeleteDialog({ title, onCancel, onDelete }) {
+        return (
+          <Dialog open>
+            <Text>This permanently deletes "{title}". This action cannot be undone.</Text>
+            <Flex gap={2}>
+              <Button text="Cancel" onClick={onCancel} />
+              <Button text="Delete document" tone="critical" onClick={onDelete} />
+            </Flex>
+          </Dialog>
+        )
+      }
+  # Specific labels that name the wrong kind of action. name-the-action passes
+  # all of these, so a hit here is not a generic-label hit.
+  - kind: violates
+    guidelines: ['button-verb-matches-action']
+    code:
+      - |
+        import { Button } from '@sanity/ui-v5'
+        export function RenameProject({ onRename }) {
+          return <Button text="Create project" level="primary" onClick={onRename} />
+        }
+      - |
+        import { Button } from '@sanity/ui-v5'
+        export function DeleteMember({ onDelete }) {
+          return <Button text="Save changes" tone="critical" onClick={onDelete} />
+        }
+  - kind: conforms
+    guidelines: ['button-verb-matches-action']
+    code:
+      - |
+        import { Button, Flex } from '@sanity/ui-v5'
+        export function ProjectActions({ onCreate, onSave }) {
+          return (
+            <Flex gap={2}>
+              <Button text="Create project" level="primary" onClick={onCreate} />
+              <Button text="Save changes" onClick={onSave} />
+            </Flex>
+          )
+        }
+      - |
+        import { Button } from '@sanity/ui-v5'
+        import { TrashIcon } from '@sanity/icons/Trash'
+        export function RemoveMember({ onRemove }) {
+          return <Button text="Remove member" tone="critical" iconStart={TrashIcon} onClick={onRemove} />
+        }
+  - kind: violates
+    guidelines: ['empty-no-matches']
+    code:
+      - |
+        import { Stack, Text } from '@sanity/ui-v5'
+        export function Results({ results }) {
+          return <Stack>{results.map((r) => <Text key={r.id}>{r.title}</Text>)}</Stack>
+        }
+      - |
+        import { Stack, Text } from '@sanity/ui-v5'
+        export function Results({ results }) {
+          if (results.length === 0) {
+            return <Text size={1}>Oops! We looked everywhere but could not find a single thing that matches what you typed. Maybe check your spelling, try other keywords, or broaden your filters?</Text>
+          }
+          return <Stack>{results.map((r) => <Text key={r.id}>{r.title}</Text>)}</Stack>
+        }
+  - kind: conforms
+    guidelines: ['empty-no-matches']
+    code:
+      - |
+        import { Stack, Text } from '@sanity/ui-v5'
+        export function Results({ query, results }) {
+          if (results.length === 0) {
+            return <Text size={1} muted>No results for "{query}".</Text>
+          }
+          return <Stack>{results.map((r) => <Text key={r.id}>{r.title}</Text>)}</Stack>
+        }
+      - |
+        import { Stack, Text } from '@sanity/ui-v5'
+        export function Results({ results }) {
+          if (results.length === 0) {
+            return <Text size={1} muted>No matches found.</Text>
+          }
+          return <Stack>{results.map((r) => <Text key={r.id}>{r.title}</Text>)}</Stack>
+        }
+  - kind: violates
+    guidelines: ['mark-optional-fields']
+    code:
+      - |
+        import { Text, TextInput, VStack } from '@sanity/ui-v5'
+        export function ContactForm() {
+          return (
+            <VStack gap={3}>
+              <VStack gap={2}>
+                <Text as="label" htmlFor="name">Name *</Text>
+                <TextInput id="name" />
+              </VStack>
+              <VStack gap={2}>
+                <Text as="label" htmlFor="phone">Phone number</Text>
+                <TextInput id="phone" />
+              </VStack>
+            </VStack>
+          )
+        }
+      - |
+        import { Text, TextInput, VStack } from '@sanity/ui-v5'
+        export function ContactForm() {
+          return (
+            <VStack gap={3}>
+              <VStack gap={2}>
+                <Text as="label" htmlFor="name">Name (required)</Text>
+                <TextInput id="name" />
+              </VStack>
+              <VStack gap={2}>
+                <Text as="label" htmlFor="phone">Phone number</Text>
+                <TextInput id="phone" />
+              </VStack>
+            </VStack>
+          )
+        }
+  - kind: conforms
+    guidelines: ['mark-optional-fields']
+    code:
+      - |
+        import { Text, TextInput, VStack } from '@sanity/ui-v5'
+        export function ContactForm() {
+          return (
+            <VStack gap={3}>
+              <VStack gap={2}>
+                <Text as="label" htmlFor="name">Name</Text>
+                <TextInput id="name" />
+              </VStack>
+              <VStack gap={2}>
+                <Text as="label" htmlFor="phone">Phone number (optional)</Text>
+                <TextInput id="phone" />
+              </VStack>
+            </VStack>
+          )
+        }
+      # Every field is required, so nothing needs a mark.
+      - |
+        import { Text, TextInput, VStack } from '@sanity/ui-v5'
+        export function SignInForm() {
+          return (
+            <VStack gap={3}>
+              <VStack gap={2}>
+                <Text as="label" htmlFor="email">Email address</Text>
+                <TextInput id="email" />
+              </VStack>
+              <VStack gap={2}>
+                <Text as="label" htmlFor="password">Password</Text>
+                <TextInput id="password" type="password" />
+              </VStack>
+            </VStack>
+          )
+        }
+
+  # ── image alt ────────────────────────────────────────────────────────────
+  - kind: violates
+    guidelines: ['list-item-image-alt-always-required']
+    code:
+      - |
+        import { List, Flex, Text } from '@sanity/ui-v5'
+        export function DocRow({ doc }) {
+          return (
+            <List.Item>
+              <Flex alignItems="center" gap={3}>
+                <List.ItemImage src={doc.thumb} />
+                <Text size={1}>{doc.title}</Text>
+              </Flex>
+            </List.Item>
+          )
+        }
+      - |
+        import { List, Flex, Text } from '@sanity/ui-v5'
+        export function AuthorRow({ author }) {
+          return (
+            <List.Item>
+              <Flex alignItems="center" gap={3}>
+                <List.ItemImage src={author.photo} />
+                <Text size={1}>{author.name}</Text>
+              </Flex>
+            </List.Item>
+          )
+        }
+  - kind: conforms
+    guidelines: ['list-item-image-alt-always-required']
+    code:
+      - |
+        import { List, Flex, Text } from '@sanity/ui-v5'
+        export function DocRow({ doc }) {
+          return (
+            <List.Item>
+              <Flex alignItems="center" gap={3}>
+                <List.ItemImage src={doc.thumb} alt="" />
+                <Text size={1}>{doc.title}</Text>
+              </Flex>
+            </List.Item>
+          )
+        }
+      - |
+        import { List, Flex, Text } from '@sanity/ui-v5'
+        export function CoverRow({ book }) {
+          return (
+            <List.Item>
+              <Flex alignItems="center" gap={3}>
+                <List.ItemImage src={book.cover} alt={`Cover of ${book.title}`} />
+                <Text size={1}>{book.title}</Text>
+              </Flex>
+            </List.Item>
+          )
+        }
+  - kind: violates
+    guidelines: ['decorative-image-not-named']
+    code:
+      - |
+        import { List, Flex, Text } from '@sanity/ui-v5'
+        export function DocRow({ doc }) {
+          return (
+            <List.Item>
+              <Flex alignItems="center" gap={3}>
+                <List.ItemImage src={doc.thumb} alt={doc.title} />
+                <Text size={1}>{doc.title}</Text>
+              </Flex>
+            </List.Item>
+          )
+        }
+      - |
+        import { List, Flex, Text } from '@sanity/ui-v5'
+        export function DocRow() {
+          return (
+            <List.Item>
+              <Flex alignItems="center" gap={3}>
+                <List.ItemImage src="/thumb.jpg" alt="My document" />
+                <Text size={1}>My document</Text>
+              </Flex>
+            </List.Item>
+          )
+        }
+  - kind: conforms
+    guidelines: ['decorative-image-not-named']
+    code:
+      - |
+        import { List, Flex, Text } from '@sanity/ui-v5'
+        export function DocRow({ doc }) {
+          return (
+            <List.Item>
+              <Flex alignItems="center" gap={3}>
+                <List.ItemImage src={doc.thumb} alt="" />
+                <Text size={1}>{doc.title}</Text>
+              </Flex>
+            </List.Item>
+          )
+        }
+      # The image shows something the row title does not, so it gets its own alt.
+      - |
+        import { List, Flex, Text } from '@sanity/ui-v5'
+        export function ProductRow({ product }) {
+          return (
+            <List.Item>
+              <Flex alignItems="center" gap={3}>
+                <List.ItemImage src={product.photo} alt={`${product.color} ${product.title}, front view`} />
+                <Text size={1}>{product.title}</Text>
+              </Flex>
+            </List.Item>
+          )
+        }
+
+  # ── Tier 2: labels and names ─────────────────────────────────────────────
+  # Toggle rule applies to toggle buttons only. A Switch is judged by its own rule.
+  - kind: violates
+    guidelines: ['toggle-labels-show-next-action']
+    code:
+      - |
+        import { Button } from '@sanity/ui-v5'
+        export function SidebarToggle({ open, onToggle }) {
+          return <Button text="Toggle sidebar" onClick={onToggle} />
+        }
+      - |
+        import { Button } from '@sanity/ui-v5'
+        export function NavToggle({ shown, onToggle }) {
+          return <Button text={shown ? 'Show nav' : 'Hide nav'} onClick={onToggle} />
+        }
+  - kind: conforms
+    guidelines: ['toggle-labels-show-next-action']
+    code:
+      - |
+        import { Button } from '@sanity/ui-v5'
+        export function NavToggle({ shown, onToggle }) {
+          return <Button text={shown ? 'Hide nav' : 'Show nav'} onClick={onToggle} />
+        }
+      # A Switch names the setting, so the toggle rule does not apply.
+      - |
+        import { Switch } from '@sanity/ui-v5'
+        export function BluetoothSwitch({ on, onChange }) {
+          return <Switch label="Bluetooth" checked={on} onChange={onChange} />
+        }
+  - kind: violates
+    guidelines: ['switch-names-the-setting']
+    code:
+      - |
+        import { Switch } from '@sanity/ui-v5'
+        export function BluetoothSwitch({ on, onChange }) {
+          return <Switch label="Enable Bluetooth" checked={on} onChange={onChange} />
+        }
+      - |
+        import { Switch } from '@sanity/ui-v5'
+        export function ArchiveSwitch({ on, onChange }) {
+          return <Switch label="Show archived items" checked={on} onChange={onChange} />
+        }
+  - kind: conforms
+    guidelines: ['switch-names-the-setting']
+    code:
+      - |
+        import { Switch } from '@sanity/ui-v5'
+        export function BluetoothSwitch({ on, onChange }) {
+          return <Switch label="Bluetooth" checked={on} onChange={onChange} />
+        }
+      - |
+        import { Switch } from '@sanity/ui-v5'
+        export function ArchiveSwitch({ on, onChange }) {
+          return <Switch label="Archived items" checked={on} onChange={onChange} />
+        }
+  - kind: violates
+    guidelines: ['spinner-aria-label']
+    code:
+      - |
+        import { Spinner } from '@sanity/ui-v5'
+        export function DocsLoading() {
+          return <Spinner />
+        }
+      - |
+        import { Spinner, Text } from '@sanity/ui-v5'
+        export function DocsLoading() {
+          return <div role="status"><Spinner /><Text>Loading documents</Text></div>
+        }
+  - kind: conforms
+    guidelines: ['spinner-aria-label']
+    code:
+      - |
+        import { Spinner } from '@sanity/ui-v5'
+        export function DocsLoading() {
+          return <Spinner aria-label="Loading documents" />
+        }
+      - |
+        import { Spinner } from '@sanity/ui-v5'
+        export function UploadProgress() {
+          return <Spinner aria-label="Uploading image" />
+        }
+  - kind: violates
+    guidelines: ['popover-trigger-names-content']
+    code:
+      - |
+        import { Popover, Button } from '@sanity/ui-v5'
+        export function Filters() {
+          return (
+            <Popover>
+              <Popover.Trigger><Button text="Click here" /></Popover.Trigger>
+              <Popover.Content>Filter options</Popover.Content>
+            </Popover>
+          )
+        }
+      - |
+        import { Popover, IconButton } from '@sanity/ui-v5'
+        import { FilterIcon } from '@sanity/icons/Filter'
+        export function Filters() {
+          return (
+            <Popover>
+              <Popover.Trigger><IconButton icon={FilterIcon} aria-label="Open" /></Popover.Trigger>
+              <Popover.Content>Filter options</Popover.Content>
+            </Popover>
+          )
+        }
+  - kind: conforms
+    guidelines: ['popover-trigger-names-content']
+    code:
+      - |
+        import { Popover, Button } from '@sanity/ui-v5'
+        export function Filters() {
+          return (
+            <Popover>
+              <Popover.Trigger><Button text="Filters" /></Popover.Trigger>
+              <Popover.Content>Filter options</Popover.Content>
+            </Popover>
+          )
+        }
+      - |
+        import { Popover, IconButton } from '@sanity/ui-v5'
+        import { FilterIcon } from '@sanity/icons/Filter'
+        export function Filters() {
+          return (
+            <Popover>
+              <Popover.Trigger><IconButton icon={FilterIcon} aria-label="Filters" /></Popover.Trigger>
+              <Popover.Content>Filter options</Popover.Content>
+            </Popover>
+          )
+        }
+  - kind: violates
+    guidelines: ['icon-number-names-count']
+    code:
+      - |
+        import { Button } from '@sanity/ui-v5'
+        import { CommentIcon } from '@sanity/icons/Comment'
+        export function Comments({ count }) {
+          return <Button iconStart={CommentIcon} text={String(count)} aria-label="Open comments" />
+        }
+      - |
+        import { Button } from '@sanity/ui-v5'
+        import { BellIcon } from '@sanity/icons/Bell'
+        export function Alerts({ count }) {
+          return <Button iconStart={BellIcon} text={String(count)} />
+        }
+  - kind: conforms
+    guidelines: ['icon-number-names-count']
+    code:
+      - |
+        import { Button } from '@sanity/ui-v5'
+        import { CommentIcon } from '@sanity/icons/Comment'
+        export function Comments({ count }) {
+          return <Button iconStart={CommentIcon} text={String(count)} aria-label={`${count} comments`} />
+        }
+      - |
+        import { Button } from '@sanity/ui-v5'
+        import { BellIcon } from '@sanity/icons/Bell'
+        export function Alerts({ count }) {
+          return <Button iconStart={BellIcon} text={String(count)} aria-label={`${count} unread alerts`} />
+        }
+  - kind: violates
+    guidelines: ['tooltip-no-restating-visible-text']
+    code:
+      - |
+        import { Button, Tooltip } from '@sanity/ui-v5'
+        export function DeleteButton({ onDelete }) {
+          return <Tooltip content="Delete"><Button text="Delete" onClick={onDelete} /></Tooltip>
+        }
+      - |
+        import { Button, Tooltip } from '@sanity/ui-v5'
+        export function SaveButton({ onSave }) {
+          return <Tooltip content="Save changes"><Button text="Save changes" onClick={onSave} /></Tooltip>
+        }
+  - kind: conforms
+    guidelines: ['tooltip-no-restating-visible-text']
+    code:
+      - |
+        import { Button, Tooltip } from '@sanity/ui-v5'
+        export function DeleteButton({ onDelete }) {
+          return <Tooltip content="Permanently removes this document"><Button text="Delete" onClick={onDelete} /></Tooltip>
+        }
+      # An icon-only button has no visible text, so its tooltip gives the name.
+      - |
+        import { IconButton, Tooltip } from '@sanity/ui-v5'
+        import { TrashIcon } from '@sanity/icons/Trash'
+        export function DeleteIconButton({ onDelete }) {
+          return <Tooltip content="Delete document"><IconButton icon={TrashIcon} aria-label="Delete document" onClick={onDelete} /></Tooltip>
         }

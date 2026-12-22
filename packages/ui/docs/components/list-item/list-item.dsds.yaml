@@ -52,8 +52,13 @@ sections:
     title: Accessibility
     tags: [accessibility]
     items:
-      - level: should
+      - id: decorative-image-not-named
+        level: should
         statement: Mark a decorative preview image (`List.ItemImage`) as decorative. Don't give it an `alt` that repeats the row's name, or screen readers announce the name twice.
+        checks:
+          - kind: discriminative
+            role: classifier
+            href: ../../evals/cases.yaml
   - kind: examples
     for: agent
     items:

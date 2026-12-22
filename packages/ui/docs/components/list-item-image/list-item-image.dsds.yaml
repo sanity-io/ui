@@ -41,6 +41,10 @@ sections:
       - id: list-item-image-alt-always-required
         level: must
         statement: Always pass `alt`. The component renders a native `<img>` with no implicit accessible name. Use blank alt text (`alt=""`) only when the image is decorative and the row title already describes the item.
+        checks:
+          - kind: discriminative
+            role: classifier
+            href: ../../evals/cases.yaml
   - kind: examples
     for: agent
     items:

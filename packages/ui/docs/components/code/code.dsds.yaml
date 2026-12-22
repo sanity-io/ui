@@ -73,7 +73,7 @@ sections:
         level: must-not
         statement: Don't rely on syntax highlighting colors to convey meaning. Screen readers announce the text inside `<code>` but not its token colors.
         refines:
-          - to: accessibility-guidelines#status-not-color-alone
+          - to: accessibility-guidelines#second-channel-required
       - level: must-not
         statement: Don't add `onClick` or `tabIndex` to Code. It has no keyboard handling or focus management. Wrap it in PressArea if the code needs a copy or select action.
         refines:

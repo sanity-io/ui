@@ -57,6 +57,10 @@ sections:
       - id: mark-optional-fields
         level: should
         statement: Mark optional fields as optional in the label, as `Phone number (optional)`, rather than marking required ones.
+        checks:
+          - kind: discriminative
+            role: classifier
+            href: ../../evals/cases.yaml
       - id: label-no-trailing-period
         refs:
           - to: content-guidelines#no-trailing-punctuation-on-fragments
@@ -213,6 +217,10 @@ sections:
         level: should
         statement: >-
           Show an example in a placeholder, not a description of the field, and keep it to one short format or phrase. Use sentence case, with no trailing punctuation unless the example includes it. This applies to form inputs such as TextInput and TextArea. SearchInput is not a form-specific input, so its placeholder follows its own entry.
+        checks:
+          - kind: discriminative
+            role: classifier
+            href: ../../evals/cases.yaml
         example:
           title: Placeholder examples
           description: Show a format or an example value, and avoid placeholders that restate the label.
@@ -242,6 +250,10 @@ sections:
       - id: helper-text-no-filler
         level: should-not
         statement: Don't write helper text that repeats the label, the placeholder, or the error, or that adds no information. Omit instead.
+        checks:
+          - kind: discriminative
+            role: classifier
+            href: ../../evals/cases.yaml
         example:
           title: Helper text that adds nothing
           description: Leave out helper text that repeats the label or the error.
@@ -250,7 +262,11 @@ sections:
             rel: source
       - id: helper-text-not-for-irreversible
         level: should-not
-        statement: Don't use helper text for an irreversible decision. Use a caution callout near the action instead.
+        statement: Don't put the warning for an irreversible decision in helper text under a field. Put a caution callout beside the action, or state the consequence in the confirmation Dialog.
+        checks:
+          - kind: discriminative
+            role: classifier
+            href: ../../evals/cases.yaml
         example:
           title: Irreversible decisions
           description: Put a caution beside the action, not in helper text.
@@ -290,6 +306,10 @@ sections:
       - id: empty-no-matches
         level: should
         statement: When a search has no matches, say so briefly. Echo the query back when it helps.
+        checks:
+          - kind: discriminative
+            role: classifier
+            href: ../../evals/cases.yaml
         example:
           title: No search matches
           description: Say so briefly, and echo the query back when it helps.
@@ -303,10 +323,16 @@ sections:
     items:
       - id: button-verb-matches-action
         level: should
-        statement: 'Match the button verb to the action: `Create` for creating, `Save changes` or `Update` for editing, and a destructive verb such as `Delete`, `Remove`, or `Cancel subscription` for destructive actions.'
+        statement: "Pick the verb for the kind of action the button performs: `Create` for creating, `Save changes` or `Update` for editing, and a destructive verb such as `Delete`, `Remove`, or `Cancel subscription` for destructive actions. Don't use a creating or saving verb for a destructive action, or the other way round."
+        checks:
+          - kind: discriminative
+            role: classifier
+            href: ../../evals/cases.yaml
+        refines:
+          - to: content-guidelines#name-the-action
         example:
           title: Button verbs
-          description: Name what the button will do, with a verb.
+          description: Use the verb that matches what the button does.
           ref:
             href: ./forms.button-verb.tsx
             rel: source
