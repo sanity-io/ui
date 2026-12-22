@@ -34,7 +34,7 @@ catalog:
   '@types/react-is': ^19.3.0
   '@vitejs/plugin-react': ^6.3.1
   motion: ^15.0.3
-  oxc-transform-react: ^0.158.0
+  oxc-transform-react: ^0.163.0
   react: ^19.3.1
   react-docgen: ^8.0.5
   react-dom: ^19.3.1
