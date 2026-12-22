@@ -18,7 +18,7 @@
     "@sanity/icons": "catalog:",
     "@sanity/logos": "catalog:",
     "@sanity/ui": "workspace:*",
-    "@sanity/vision": "^6.27.0",
+    "@sanity/vision": "^7.1.0",
     "react": "catalog:",
     "react-dom": "catalog:",
     "sanity": "catalog:",
