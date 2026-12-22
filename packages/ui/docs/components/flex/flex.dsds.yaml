@@ -62,7 +62,7 @@ sections:
             rel: same-as
       - id: flex-start-alignment-default
         level: should
-        statement: Use start-aligned content over center alignment for most interface elements. A Flex container should use start alignment (`alignItems='flex-start'` or `justifyContent='flex-start'`) except in rare cases like empty states.
+        statement: Don’t center content. Use the default `stretch` or `flex-start` when children differ in height and should sit at the start.
         example:
           title: Start-aligned content, with only the button row centered
           ref:

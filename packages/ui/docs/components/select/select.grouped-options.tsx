@@ -11,10 +11,13 @@ export function Example() {
       </Text>
       <Select id="region" value={region} onChange={(e) => setRegion(e.currentTarget.value)}>
         <optgroup label="Europe">
-          <option value="eu-west">Ireland</option>
           <option value="eu-central">Frankfurt</option>
+          <option value="eu-west">Ireland</option>
+          <option value="eu-london">London</option>
         </optgroup>
         <optgroup label="North America">
+          <option value="ca-central">Montreal</option>
+          <option value="us-west">Oregon</option>
           <option value="us-east">Virginia</option>
         </optgroup>
       </Select>

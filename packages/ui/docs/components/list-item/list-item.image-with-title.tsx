@@ -4,8 +4,8 @@ export function Example() {
   return (
     <List>
       <List.Item>
-        <Flex alignItems="center" gap={3}>
-          <List.ItemImage src="/thumb.jpg" alt="Document thumbnail" />
+        <Flex gap={3}>
+          <List.ItemImage src="/thumb.jpg" alt="" />
           <Text size={1}>My document</Text>
         </Flex>
       </List.Item>

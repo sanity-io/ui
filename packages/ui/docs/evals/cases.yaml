@@ -176,7 +176,7 @@ cases:
         return <Button ref={buttonRef} text="Save" onClick={onSave} />
       }
   - kind: violates
-    guidelines: ['card-no-layout-props']
+    guidelines: ['no-layout-props']
     code:
       - |
         import { Card, Text } from '@sanity/ui-v5'
@@ -184,25 +184,25 @@ cases:
           return <Card flexGrow={1} minWidth={0} radius={2} padding={3}><Text>{title}</Text></Card>
         }
   - kind: conforms
-    guidelines: ['card-no-layout-props']
+    guidelines: ['no-layout-props']
     code: |
       import { Box, Card, Text } from '@sanity/ui-v5'
       export function Tile({ title }) {
         return <Box flexGrow={1} minWidth={0}><Card density="compact"><Text>{title}</Text></Card></Box>
       }
   - kind: violates
-    guidelines: ['checkbox-label-required']
+    guidelines: ['programmatic-name-required']
     code: |
       import { Checkbox, Flex, Text } from '@sanity/ui-v5'
       export function SelectRow({ checked, onChange }) {
         return <Flex gap={2}><Checkbox checked={checked} onChange={onChange} /><Text>Select</Text></Flex>
       }
   - kind: conforms
-    guidelines: ['checkbox-label-required']
+    guidelines: ['programmatic-name-required']
     code: |
       import { Checkbox } from '@sanity/ui-v5'
       export function SelectRow({ checked, onChange }) {
-        return <Checkbox label="Select row" checked={checked} onChange={onChange} />
+        return <Checkbox aria-label="Select row" checked={checked} onChange={onChange} />
       }
   - kind: violates
     guidelines: ['icon-import-from-subpath']
@@ -226,7 +226,7 @@ cases:
   # TypographyProps extends MarginProps. That snippet is now a conforming case
   # below; these two still break the rule.
   - kind: violates
-    guidelines: ['no-layout-props-on-typography-or-actions']
+    guidelines: ['no-layout-props-actions']
     code:
       - |
         import { Text } from '@sanity/ui-v5'
@@ -239,7 +239,7 @@ cases:
           return <Flex gap={2}><Button text="Save" onClick={onSave} width="fill" marginTop={2} /></Flex>
         }
   - kind: conforms
-    guidelines: ['no-layout-props-on-typography-or-actions']
+    guidelines: ['no-layout-props-actions']
     code:
       # Margins are props on Text and Heading. A judgment that fires here is wrong.
       - |
@@ -313,11 +313,12 @@ cases:
         }
   # The `no-emojis` family. The shared rule and its three component
   # refinements are labelled together on the same case wherever a snippet
-  # breaks both: an emoji in a Heading violates `heading-no-emojis` and
-  # `no-emojis` at once, the same refines-chain shape as the icon-only cases
-  # above. Fixtures necessarily contain the emojis the rule forbids.
+  # breaks both, the same refines-chain shape as the icon-only cases above.
+  # Heading has no emoji rule of its own, so its cases carry `no-emojis`, and
+  # `heading-no-icons` where an icon is the issue. Fixtures necessarily
+  # contain the emojis the rule forbids.
   - kind: violates
-    guidelines: ['heading-no-emojis', 'no-emojis']
+    guidelines: ['no-emojis']
     code:
       - |
         import { Heading } from '@sanity/ui-v5'
@@ -331,7 +332,7 @@ cases:
         }
 
   - kind: conforms
-    guidelines: ['heading-no-emojis', 'heading-no-icons', 'no-emojis']
+    guidelines: ['heading-no-icons', 'no-emojis']
     code:
       - |
         import { Heading } from '@sanity/ui-v5'
@@ -479,7 +480,7 @@ cases:
             </Flex>
           )
         }
-  # `prefer-component-over-native-element`. The most-violated rule in the
+  # `prefer-component-over-native`. The most-violated rule in the
   # mined corpus that had no question: 332 of 2,176 real generated files
   # (15%) trip `sanity-ui/no-native-html-elements`.
   #
@@ -488,7 +489,7 @@ cases:
   # positively requires native `<table>` markup (see the data-table and
   # sortable-data-table chunks). A judgment that fires on a table is wrong.
   - kind: violates
-    guidelines: ['prefer-component-over-native-element']
+    guidelines: ['prefer-component-over-native']
     code:
       - |
         import { Text } from '@sanity/ui-v5'
@@ -512,7 +513,7 @@ cases:
           )
         }
   - kind: conforms
-    guidelines: ['prefer-component-over-native-element']
+    guidelines: ['prefer-component-over-native']
     code:
       - |
         import { Box, Divider, Heading, Text } from '@sanity/ui-v5'
@@ -597,9 +598,9 @@ cases:
 
   # ── color-alone → second-channel-required ────────────────────────────────
   # Meaning carried by one channel only. The status dot is color and nothing
-  # else, so it breaks both rules. Tone plus descriptive text is the pairing
-  # rule's concern alone: the broad rule accepts any visible text, so those
-  # cases are labelled for tone-paired-with-second-channel only.
+  # else, so it breaks the broad rule. Tone on Text with no icon beside it is
+  # the Text rule's concern alone: the broad rule accepts any visible text, so
+  # those cases are labelled for text-tone-paired-with-icon-or-badge only.
   - kind: violates
     guidelines: ['second-channel-required']
     code:
@@ -609,15 +610,10 @@ cases:
         export function SyncDot({ ok }) {
           return <Icon icon={CircleIcon} tone={ok ? 'positive' : 'critical'} />
         }
-  # Tone and text, no icon. The text describes the event but never names the state.
+  # Tone on Text with no icon beside it, and no state led in words.
   - kind: violates
-    guidelines: ['tone-paired-with-second-channel']
+    guidelines: ['text-tone-paired-with-icon-or-badge']
     code:
-      - |
-        import { Badge } from '@sanity/ui-v5'
-        export function ErrorMarker() {
-          return <Badge tone="critical" text="Failed" />
-        }
       - |
         import { Text } from '@sanity/ui-v5'
         export function SuccessMessage() {
@@ -655,6 +651,31 @@ cases:
           return <Flex gap={1}><Icon icon={CheckmarkIcon} tone="positive" aria-hidden={true} /><Text tone="positive">Process complete</Text></Flex>
         }
       # No icon, but the text names the state outright, so text is enough.
+      - |
+        import { Text } from '@sanity/ui-v5'
+        export function TimeoutMessage() {
+          return (
+            <Text tone="critical">
+              <strong>Error:</strong> Process timed out. Restart the process to try again.
+            </Text>
+          )
+        }
+  # The Text rule, conforming side: tone beside a matching icon, or the state led
+  # in words when an icon can't be added.
+  - kind: conforms
+    guidelines: ['text-tone-paired-with-icon-or-badge']
+    code:
+      - |
+        import { Flex, Icon, Text } from '@sanity/ui-v5'
+        import { ErrorOutlineIcon } from '@sanity/icons/ErrorOutline'
+        export function UploadStatus() {
+          return (
+            <Flex gap={2} alignItems="center">
+              <Icon icon={ErrorOutlineIcon} tone="critical" aria-hidden={true} />
+              <Text tone="critical">Upload failed</Text>
+            </Flex>
+          )
+        }
       - |
         import { Text } from '@sanity/ui-v5'
         export function TimeoutMessage() {
@@ -1012,7 +1033,7 @@ cases:
         }
   # The button repeats the verb; only the title is vague.
   - kind: violates
-    guidelines: ['destructive-dialog-title-names-target']
+    guidelines: ['destructive-title-names-target']
     code:
       - |
         import { Button, Dialog, Flex, Text } from '@sanity/ui-v5'
@@ -1046,7 +1067,7 @@ cases:
         }
 
   - kind: conforms
-    guidelines: ['destructive-dialog-title-names-target', 'dialog-buttons-reinforce-the-action']
+    guidelines: ['destructive-title-names-target', 'dialog-buttons-reinforce-the-action']
     code:
       - |
         import { Button, Dialog, Flex, Text } from '@sanity/ui-v5'
@@ -1079,9 +1100,9 @@ cases:
           )
         }
 
-  # ── destructive-tone → destructive-actions-use-critical-tone ─────────────
+  # ── destructive-tone → destructive-critical-tone ─────────────────────────
   - kind: violates
-    guidelines: ['destructive-actions-use-critical-tone']
+    guidelines: ['destructive-critical-tone']
     code:
       - |
         import { Button } from '@sanity/ui-v5'
@@ -1112,7 +1133,7 @@ cases:
           )
         }
   - kind: conforms
-    guidelines: ['destructive-actions-use-critical-tone']
+    guidelines: ['destructive-critical-tone']
     code:
       - |
         import { Button } from '@sanity/ui-v5'
@@ -1255,7 +1276,7 @@ cases:
           )
         }
   - kind: conforms
-    guidelines: ['no-layout-props-on-typography-or-actions']
+    guidelines: ['no-layout-props-actions']
     code:
       # Layout props sit on the Box; fullWidth is Button's own prop.
       - |

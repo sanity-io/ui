@@ -1,3 +1,4 @@
+import {CheckmarkIcon} from '@sanity/icons/Checkmark'
 import {Badge, Flex, Text} from '@sanity/ui'
 
 // @audit-ignore-start
@@ -8,7 +9,7 @@ export function Example() {
   return (
     <Flex alignItems="center" gap={2}>
       <Text size={0}>Spring campaign</Text>
-      <Badge density="compact" tone="positive" text="Published" />
+      <Badge density="compact" tone="positive" iconStart={CheckmarkIcon} text="Published" />
     </Flex>
   )
 }

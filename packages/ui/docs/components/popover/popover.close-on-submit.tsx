@@ -38,7 +38,7 @@ export function Example({name, onRename}: {name: string; onRename: (next: string
               value={value}
               onChange={(e) => setValue(e.currentTarget.value)}
             />
-            <Button type="submit" text="Save" />
+            <Button type="submit" text="Save name" />
           </VStack>
         </form>
       </Popover.Content>
