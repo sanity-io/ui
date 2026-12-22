@@ -1,5 +1,13 @@
 # @sanity/ui
 
+## 4.4.17
+
+### Patch Changes
+
+- [#3503](https://github.com/sanity-io/ui/pull/3503) [`ad48218`](https://github.com/sanity-io/ui/commit/ad48218a3fad48aec400fb06b4bca2301ae8830c) Thanks [@squiggler-app](https://github.com/apps/squiggler-app)! - fix(deps): update dependency motion to ^15.0.3
+
+- [#3511](https://github.com/sanity-io/ui/pull/3511) [`5fbbb2b`](https://github.com/sanity-io/ui/commit/5fbbb2b4b4f7e1e3cf6f5cc62c3d74c730f6e890) Thanks [@squiggler-app](https://github.com/apps/squiggler-app)! - fix(deps): update dependency @floating-ui/react-dom to ^2.1.10
+
 ## 4.4.16
 
 ### Patch Changes
