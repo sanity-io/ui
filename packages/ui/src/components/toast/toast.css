@@ -1,10 +1,10 @@
 .sui-Toast {
-  --sui-background-color: var(--sui-background-low);
-  background-color: var(--sui-background-color);
+  --sui-toast-background: var(--sui-background-low);
+  background-color: var(--sui-toast-background);
 }
 
 .sui-Toast .sui-IconButton {
-  --sui-background-color: transparent;
+  --sui-button-background: transparent;
 }
 
 .sui-Toast .sui-Text {
@@ -12,8 +12,8 @@
 }
 
 .sui-Toast-Progress {
-  --sui-progress-color: var(--sui-foreground-low);
-  background-color: var(--sui-progress-color);
+  --sui-toast-progress-color: var(--sui-foreground-low);
+  background-color: var(--sui-toast-progress-color);
   inset: auto 0 0;
   height: 2px;
   transform-origin: left;

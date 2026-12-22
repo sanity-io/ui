@@ -1,8 +1,8 @@
 .sui-Checkbox {
-  --sui-background-color: var(--sui-backdrop);
-  --sui-border-color: var(--sui-separator-high);
-  background-color: var(--sui-background-color);
-  border: 1px solid var(--sui-border-color);
+  --sui-checkbox-background: var(--sui-backdrop);
+  --sui-checkbox-border-color: var(--sui-separator-high);
+  background-color: var(--sui-checkbox-background);
+  border: 1px solid var(--sui-checkbox-border-color);
   color: transparent;
   font-size: 16px;
   transition: var(--sui-hover-transition);
@@ -20,15 +20,15 @@
   */
 .sui-Checkbox:has(.sui-CheckboxInput:hover)  {
   border-color: light-dark(
-    oklch(from var(--sui-border-color) calc(l - var(--sui-hover-lightness-delta)) c h),
-    oklch(from var(--sui-border-color) calc(l + var(--sui-hover-lightness-delta)) c h)
+    oklch(from var(--sui-checkbox-border-color) calc(l - var(--sui-hover-lightness-delta)) c h),
+    oklch(from var(--sui-checkbox-border-color) calc(l + var(--sui-hover-lightness-delta)) c h)
   );
 }
 
 .sui-Checkbox:has(.sui-CheckboxInput:hover:is(:checked, :indeterminate)) {
   background-color: light-dark(
-    oklch(from var(--sui-background-color) calc(l - var(--sui-hover-lightness-delta)) c h),
-    oklch(from var(--sui-background-color) calc(l + var(--sui-hover-lightness-delta)) c h)
+    oklch(from var(--sui-checkbox-background) calc(l - var(--sui-hover-lightness-delta)) c h),
+    oklch(from var(--sui-checkbox-background) calc(l + var(--sui-hover-lightness-delta)) c h)
   );
 }
 
@@ -44,8 +44,8 @@
   * Checked/indeterminate
   */
 .sui-Checkbox:has(.sui-CheckboxInput:is(:checked, :indeterminate)) {
-  --sui-background-color: var(--sui-active-background-emphasized);
-  --sui-border-color: transparent;
+  --sui-checkbox-background: var(--sui-active-background-emphasized);
+  --sui-checkbox-border-color: transparent;
   color: var(--sui-active-foreground-emphasized);
 }
 
@@ -53,8 +53,8 @@
   * Disabled
   */
 .sui-Checkbox:has(.sui-CheckboxInput:disabled) {
-  --sui-background-color: var(--sui-inert-background);
-  --sui-border-color: var(--sui-separator-low);
+  --sui-checkbox-background: var(--sui-inert-background);
+  --sui-checkbox-border-color: var(--sui-separator-low);
 }
 
 .sui-CheckboxInput:disabled {
@@ -65,7 +65,7 @@
   * Disabled, but checked/indeterminate
   */
 .sui-Checkbox:has(.sui-CheckboxInput:is(:checked, :indeterminate):disabled) {
-  --sui-border-color: var(--sui-separator-low);
+  --sui-checkbox-border-color: var(--sui-separator-low);
   color: var(--sui-inert-foreground);
 }
 
@@ -73,14 +73,14 @@
   * Error
   */
 .sui-Checkbox:has(.sui-CheckboxInput[aria-invalid="true"]) {
-  --sui-border-color: var(--sui-error-separator);
+  --sui-checkbox-border-color: var(--sui-error-separator);
 }
 
 /**
   * Error, checked/indeterminate
   */
 .sui-Checkbox:has(.sui-CheckboxInput:is(:checked, :indeterminate)[aria-invalid="true"]) {
-  --sui-background-color: var(--sui-error-background-emphasized);
+  --sui-checkbox-background: var(--sui-error-background-emphasized);
 }
 
 /**

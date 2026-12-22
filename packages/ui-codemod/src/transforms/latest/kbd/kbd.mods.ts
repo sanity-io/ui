@@ -6,11 +6,11 @@ export const KBD_MODS: AttributeMods = {
     type: 'style-mapped',
     style: 'font',
     mapping: {
-      0: 'var(--sui-body-0)',
-      1: 'var(--sui-body-1)',
-      2: 'var(--sui-body-2)',
-      3: 'var(--sui-body-3)',
-      4: 'var(--sui-body-4)',
+      0: 'var(--sui-text-body-0)',
+      1: 'var(--sui-text-body-1)',
+      2: 'var(--sui-text-body-2)',
+      3: 'var(--sui-text-body-3)',
+      4: 'var(--sui-text-body-4)',
     },
   },
   padding: {

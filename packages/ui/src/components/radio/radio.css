@@ -1,8 +1,8 @@
 .sui-Radio {
-  --sui-background-color: var(--sui-backdrop);
-  --sui-border-color: var(--sui-separator-high);
-  background-color: var(--sui-background-color);
-  border: 1px solid var(--sui-border-color);
+  --sui-radio-background: var(--sui-backdrop);
+  --sui-radio-border-color: var(--sui-separator-high);
+  background-color: var(--sui-radio-background);
+  border: 1px solid var(--sui-radio-border-color);
   transition: var(--sui-hover-transition);
 }
 
@@ -32,15 +32,15 @@
   */
 .sui-Radio:has(.sui-RadioInput:hover) {
   border-color: light-dark(
-    oklch(from var(--sui-border-color) calc(l - var(--sui-hover-lightness-delta)) c h),
-    oklch(from var(--sui-border-color) calc(l + var(--sui-hover-lightness-delta)) c h)
+    oklch(from var(--sui-radio-border-color) calc(l - var(--sui-hover-lightness-delta)) c h),
+    oklch(from var(--sui-radio-border-color) calc(l + var(--sui-hover-lightness-delta)) c h)
   );
 }
 
 .sui-Radio:has(.sui-RadioInput:is(:checked):hover) {
   background-color: light-dark(
-    oklch(from var(--sui-background-color) calc(l - var(--sui-hover-lightness-delta)) c h),
-    oklch(from var(--sui-background-color) calc(l + var(--sui-hover-lightness-delta)) c h)
+    oklch(from var(--sui-radio-background) calc(l - var(--sui-hover-lightness-delta)) c h),
+    oklch(from var(--sui-radio-background) calc(l + var(--sui-hover-lightness-delta)) c h)
   );
 }
 
@@ -56,8 +56,8 @@
   * Checked
   */
 .sui-Radio:has(.sui-RadioInput:checked) {
-  --sui-background-color: var(--sui-active-background-emphasized);
-  --sui-border-color: transparent;
+  --sui-radio-background: var(--sui-active-background-emphasized);
+  --sui-radio-border-color: transparent;
 }
 
 .sui-Radio:has(.sui-RadioInput:checked):before {
@@ -69,8 +69,8 @@
   * Disabled
   */
 .sui-Radio:has(.sui-RadioInput:disabled) {
-  --sui-background-color: var(--sui-inert-background);
-  --sui-border-color: var(--sui-separator-low);
+  --sui-radio-background: var(--sui-inert-background);
+  --sui-radio-border-color: var(--sui-separator-low);
 }
 
 .sui-Radio:has(.sui-RadioInput:disabled):before {

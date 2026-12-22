@@ -1,21 +1,21 @@
 .sui-Tabs [role="tab"] {
-  --sui-background-color: transparent;
-  --sui-foreground-color: var(--sui-foreground-low);
+  --sui-tab-background: transparent;
+  --sui-tab-color: var(--sui-foreground-low);
   --sui-hover-blend-color: var(--sui-foreground-low);
-  background-color: var(--sui-background-color);
-  color: var(--sui-foreground-color);
+  background-color: var(--sui-tab-background);
+  color: var(--sui-tab-color);
   transition: var(--sui-hover-transition);
 }
 
 .sui-Tabs [role="tab"] .sui-Icon {
-  color: var(--sui-foreground-color);
+  color: var(--sui-tab-color);
 }
 
 .sui-Tabs [role="tab"]:hover {
   background: color-mix(
     in srgb,
     var(--sui-hover-blend-color) 12%,
-    var(--sui-background-color)
+    var(--sui-tab-background)
   );
 }
 
@@ -29,6 +29,6 @@
 }
 
 .sui-Tabs [role="tab"][aria-selected="true"] {
-  --sui-background-color: var(--sui-background-high);
-  --sui-foreground-color: var(--sui-foreground-high);
+  --sui-tab-background: var(--sui-background-high);
+  --sui-tab-color: var(--sui-foreground-high);
 }

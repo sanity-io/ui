@@ -1,23 +1,23 @@
 .sui-TextArea {
-  --sui-background-color: var(--sui-backdrop);
-  --sui-border-color: var(--sui-separator-high);
-  --sui-color: var(--sui-foreground-high);
-  background-color: var(--sui-background-color);
-  border: 1px solid var(--sui-border-color);
-  color: var(--sui-color);
+  --sui-text-area-background: var(--sui-backdrop);
+  --sui-text-area-border-color: var(--sui-separator-high);
+  --sui-text-area-color: var(--sui-foreground-high);
+  background-color: var(--sui-text-area-background);
+  border: 1px solid var(--sui-text-area-border-color);
+  color: var(--sui-text-area-color);
   resize: none;
 }
 
 .sui-TextArea::placeholder {
-  color: oklch(from var(--sui-color) l c h / var(--sui-placeholder-opacity));
+  color: oklch(from var(--sui-text-area-color) l c h / var(--sui-placeholder-opacity));
 }
 
 /**
   * Error
   */
 .sui-TextArea[aria-invalid="true"] {
-  --sui-border-color: var(--sui-error-separator);
-  --sui-color: var(--sui-error-foreground);
+  --sui-text-area-border-color: var(--sui-error-separator);
+  --sui-text-area-color: var(--sui-error-foreground);
 }
 
 /**
@@ -25,8 +25,8 @@
   */
 .sui-TextArea:hover {
   border-color: light-dark(
-    oklch(from var(--sui-border-color) calc(l - var(--sui-hover-lightness-delta)) c h),
-    oklch(from var(--sui-border-color) calc(l + var(--sui-hover-lightness-delta)) c h)
+    oklch(from var(--sui-text-area-border-color) calc(l - var(--sui-hover-lightness-delta)) c h),
+    oklch(from var(--sui-text-area-border-color) calc(l + var(--sui-hover-lightness-delta)) c h)
   );
 }
 
@@ -34,15 +34,15 @@
   * Disabled, read-only
   */
 .sui-TextArea:is(:disabled, :read-only) {
-  --sui-background-color: var(--sui-inert-background);
-  --sui-border-color: var(--sui-separator-low);
+  --sui-text-area-background: var(--sui-inert-background);
+  --sui-text-area-border-color: var(--sui-separator-low);
 }
 
 /**
   * Disabled
   */
 .sui-TextArea:disabled {
-  --sui-color: var(--sui-inert-foreground);
+  --sui-text-area-color: var(--sui-inert-foreground);
   pointer-events: none;
 }
 
