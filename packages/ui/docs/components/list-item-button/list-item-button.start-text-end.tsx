@@ -10,7 +10,7 @@ export function Example() {
           start={<Icon icon={SearchIcon} size={1} />}
           text="Search results"
           subtext="12 documents"
-          end={<Badge>New</Badge>}
+          end={<Badge text="New" />}
         />
       </List.Item>
     </List>

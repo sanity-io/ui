@@ -2,7 +2,7 @@ import {Button, Menu} from '@sanity/ui'
 import {useRef} from 'react'
 
 // @audit-ignore-start
-// ✗ <Menu.Content ref={contentRef} role="listbox"> replaces the role="menu" that Menu sets
+// ✗ <Menu.Content role="listbox"> replaces the role="menu" that Menu sets
 // @audit-ignore-end
 // ✓ leave role alone. The inner surface sets role="menu"
 export function Example({onEdit, onDuplicate}: {onEdit: () => void; onDuplicate: () => void}) {
@@ -19,7 +19,7 @@ export function Example({onEdit, onDuplicate}: {onEdit: () => void; onDuplicate:
       <Menu.Trigger>
         <Button text="Options" />
       </Menu.Trigger>
-      <Menu.Content aria-label="Options">
+      <Menu.Content ref={contentRef} aria-label="Options">
         <Menu.Button text="Edit" onClick={() => choose(onEdit)} />
         <Menu.Button text="Duplicate" onClick={() => choose(onDuplicate)} />
       </Menu.Content>

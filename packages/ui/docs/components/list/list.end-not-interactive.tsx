@@ -18,7 +18,7 @@ export function Example() {
   return (
     <List>
       <List.Item>
-        <List.ItemButton text="Report" end={<Badge tone="caution">Draft</Badge>} />
+        <List.ItemButton text="Report" end={<Badge text="Draft" tone="caution" />} />
       </List.Item>
     </List>
   )

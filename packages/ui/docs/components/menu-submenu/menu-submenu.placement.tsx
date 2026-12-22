@@ -3,7 +3,7 @@ import {useRef} from 'react'
 
 // @audit-ignore-start
 // ✗ a nested Menu.Content with no placement, which uses right-start by default and can run off the edge of a narrow **panel**
-// @audit-ignore-end 
+// @audit-ignore-end
 // ✓ placement and portal on the nested Menu.Content
 export function Example({
   onAddImage,
