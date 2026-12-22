@@ -10,6 +10,7 @@ export function Example() {
   )
 }
 
+// @audit-ignore-start
 // wrong — TS2322: padding and alignItems do not exist on VStack
 export function Wrong() {
   return (
@@ -20,3 +21,4 @@ export function Wrong() {
     </VStack>
   )
 }
+// @audit-ignore-end

@@ -31,8 +31,13 @@ sections:
     for: all
     framing: how-to-use
     items:
-      - level: must
+      - id: popover-trigger-names-content
+        level: must
         statement: Give the trigger a clear accessible name that describes what the Popover reveals.
+        checks:
+          - kind: discriminative
+            role: classifier
+            href: ../../evals/cases.yaml
         example:
           title: Name the trigger with its text
           ref:
@@ -84,7 +89,7 @@ sections:
       - level: must
         statement: The child of `Popover.Trigger` must be a single React element (not a string, fragment, or array). `Popover.Trigger` clones it.
       - level: must
-        statement: That child must render a button element. The popovertarget attribute is only honored on buttons. Use Button, IconButton, or a bare button. For any other trigger, such as a row or a card, wrap its content in PressArea, which renders a button. A Box, Text, or div renders but never opens.
+        statement: The child of `Popover.Trigger` must render a button element. The popovertarget attribute is only honored on buttons. Use Button, IconButton, or a bare button. For any other trigger, such as a row or a card, wrap its content in PressArea, which renders a button. A Box, Text, or div renders but never opens.
         example:
           title: Wrap a non-button trigger in PressArea
           ref:

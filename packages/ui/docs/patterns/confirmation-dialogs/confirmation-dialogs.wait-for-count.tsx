@@ -1,9 +1,12 @@
+import {TrashIcon} from '@sanity/icons/Trash'
 import {Button} from '@sanity/ui'
 
+// @audit-ignore-start
 // ✗ Confirm is available before the reference count resolves.
 export function ConfirmImmediately({onConfirm}: {onConfirm: () => void}) {
   return <Button text="Confirm" tone="critical" onClick={onConfirm} />
 }
+// @audit-ignore-end
 
 // ✓ Confirm waits for the count, and names the consequence directly. The button
 // stays focusable while it is blocked: aria-disabled blocks the action, and the
@@ -21,6 +24,8 @@ export function ConfirmAfterCount({
     <Button
       text={ready ? `Delete (${referenceCount} refs)` : 'Checking references…'}
       tone="critical"
+      level="primary"
+      iconStart={TrashIcon}
       aria-disabled={!ready}
       onClick={ready ? onConfirm : undefined}
     />

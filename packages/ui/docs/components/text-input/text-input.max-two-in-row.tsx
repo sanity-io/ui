@@ -1,6 +1,8 @@
 import {Flex, Text, TextInput} from '@sanity/ui'
 
+// @audit-ignore-start
 // ✗ four TextInputs side by side in one row
+// @audit-ignore-end
 // ✓ at most two TextInputs in a row. Stack the rest vertically
 export function Example() {
   return (

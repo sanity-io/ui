@@ -13,6 +13,15 @@ metadata:
 sections:
   - kind: guidelines
     for: all
+    framing: when-to-use
+    title: When to use
+    items:
+      - level: must-not
+        statement: In new code. Use HStack instead.
+        alternatives:
+          - to: h-stack
+  - kind: guidelines
+    for: all
     framing: how-to-use
     items:
       - id: inline-new-code-hstack-instead

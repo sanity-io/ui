@@ -1,17 +1,19 @@
-import {Checkbox} from '@sanity/ui'
+import {Checkbox, HStack, Text} from '@sanity/ui'
 import {useState} from 'react'
 
 export function Example() {
   const [subscribed, setSubscribed] = useState(false)
 
   return (
-    <>
+    <HStack gap={2}>
       <Checkbox
         id="newsletter"
         checked={subscribed}
         onChange={(e) => setSubscribed(e.currentTarget.checked)}
       />
-      <label htmlFor="newsletter">Subscribe to the newsletter</label>
-    </>
+      <Text as="label" htmlFor="newsletter">
+        Subscribe to the newsletter
+      </Text>
+    </HStack>
   )
 }

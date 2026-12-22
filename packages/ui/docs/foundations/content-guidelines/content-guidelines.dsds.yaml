@@ -73,7 +73,11 @@ sections:
         statement: Overflow menu labels must stand alone. No icon or tooltip in overflow menus. The label has to be self-sufficient.
       - id: toggle-labels-show-next-action
         level: must
-        statement: Toggle labels show the next action. Sidebar shown → "Hide nav." Sidebar hidden → "Show nav."
+        statement: Toggle button labels show the next action. Sidebar shown → "Hide nav." Sidebar hidden → "Show nav." This does not apply to Switch, which names the setting.
+        checks:
+          - kind: discriminative
+            role: classifier
+            href: ../../evals/cases.yaml
       - level: should
         statement: Labels tell users what happens before they act. Every label must be honest, brief, and clear.
       - id: group-labels-name-the-group

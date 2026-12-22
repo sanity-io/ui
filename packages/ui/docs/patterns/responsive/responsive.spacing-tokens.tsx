@@ -2,10 +2,12 @@
 
 import {Box, Flex} from '@sanity/ui'
 
+// @audit-ignore-start
 // ✗ Undiscoverable pixel values via inline style
 export function Wrong() {
   return <Box style={{padding: '12px', gap: '8px'}} />
 }
+// @audit-ignore-end
 
 // ✓ Token-based — scales with user font-size settings
 export function Correct() {

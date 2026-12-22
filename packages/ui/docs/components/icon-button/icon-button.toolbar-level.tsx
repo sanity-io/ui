@@ -3,8 +3,10 @@ import {EditIcon} from '@sanity/icons/Edit'
 import {TrashIcon} from '@sanity/icons/Trash'
 import {Flex, IconButton, Tooltip} from '@sanity/ui'
 
+// @audit-ignore-start
 // ✗ every IconButton at the default level, which gives the toolbar a loud, uniform weight
-// ✓ tertiary for toolbar actions, with the level left out only on the most critical action
+// @audit-ignore-end
+// ✓ tertiary for toolbar actions. Add, the single most important action in the group, keeps the default level
 export function Example({
   onAdd,
   onEdit,

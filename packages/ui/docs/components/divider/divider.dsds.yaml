@@ -23,26 +23,23 @@ sections:
         statement: As a spacing tool. Use VStack gap prop for vertical spacing instead.
         alternatives:
           - to: v-stack
-      - level: should-not
-        statement: To add a border to the bottom of a container like a toolbar. Use borderBottom on Box instead.
-        alternatives:
-          - to: box
-      - level: should-not
-        statement: When the line is purely decorative. Use a CSS border on Box instead.
-        alternatives:
-          - to: box
   - kind: guidelines
     for: all
     framing: how-to-use
     items:
       - level: should
-        statement: Place Divider between distinct content groups — it renders a semantic hr that screen readers announce as a thematic break.
+        statement: Place Divider between distinct content groups. It renders a semantic hr that screen readers announce as a thematic break. Don't place one between every item; if items need spacing, use VStack gap.
       - level: should
         statement: Use Divider inside a VStack so spacing on either side is consistent.
       - level: must-not
-        statement: "Don't use Divider at the top or bottom of a container (toolbars, nav headers) to create an edge border — use borderTop or borderBottom on Box instead."
+        statement: "Don't use Divider at the top or bottom of a container (toolbars, nav headers) to create an edge border. Use borderTop or borderBottom on Box instead."
       - level: must-not
-        statement: Don't add multiple Dividers in a row — use VStack with a larger gap value instead.
+        statement: Don't add multiple Dividers in a row. Use VStack with a larger gap value instead.
+        example:
+          title: 'Keep one Divider between groups'
+          ref:
+            href: ./divider.stacked-sections.tsx
+            rel: source
   - kind: guidelines
     for: all
     title: Content
@@ -50,13 +47,16 @@ sections:
     tags: [content]
     items:
       - level: should
-        statement: Place a Divider between groups of related content, not between every item. If each item needs spacing, use VStack `gap` instead.
-      - level: should
         statement: A Divider signals that two sections are different. The content on each side should make that clear without relying on the line itself.
       - level: should
         statement: In long lists (nav, settings panels), use a heading or label above each group. This lets users find sections without reading every item. The Divider marks the boundary; the heading names it.
       - level: should
         statement: A label followed by a Divider followed by a field creates a false thematic break. Use VStack `gap={1}` to pair a label with its field.
+        example:
+          title: 'Pair a label with its field'
+          ref:
+            href: ./divider.label-field.tsx
+            rel: source
 
   - kind: guidelines
     for: all
@@ -64,12 +64,12 @@ sections:
     tags: [accessibility]
     items:
       - level: should
-        statement: Divider renders as `<hr>`, which carries the implicit ARIA role `separator`. Screen readers announce it as a thematic break. Use it only when the content on either side is distinct — not for visual spacing alone.
+        statement: Use Divider only when the content on either side is distinct, not for visual spacing alone. It renders as `<hr>`, which carries the implicit ARIA role `separator`, so screen readers announce it as a thematic break.
       - id: divider-not-focusable
         level: should
-        statement: Divider is not focusable and has no keyboard interaction. Do not add `onClick` or other event handlers to it.
+        statement: Don't add `onClick` or other event handlers to Divider. It is not focusable and has no keyboard interaction.
       - level: should
-        statement: Unlike `<section>` or `<nav>`, `<hr>` does not create an ARIA landmark. Screen reader users who navigate by landmarks will not stop at a Divider. Use it for in-flow separation only, not as a navigation aid.
+        statement: Use Divider for in-flow separation only, not as a navigation aid. Unlike `<section>` or `<nav>`, `<hr>` creates no ARIA landmark, so screen reader users who navigate by landmarks won't stop at it.
       - level: must-not
         statement: Do not override the `<hr>` role with `role="presentation"` or `aria-hidden="true"` unless the line is decorative. If it is decorative, use a CSS border or Box with `borderBottom` instead of Divider.
 

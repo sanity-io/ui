@@ -9,5 +9,5 @@ export function Example() {
     ref.current?.focus()
   }, [])
 
-  return <Button ref={ref} text="Continue" />
+  return <Button ref={ref} text="Continue to checkout" />
 }

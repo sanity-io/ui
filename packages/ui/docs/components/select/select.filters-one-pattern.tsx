@@ -1,6 +1,8 @@
 import {HStack, Select} from '@sanity/ui'
 
+// @audit-ignore-start
 // ✗ a Select for status beside a Popover option list for author, in one filter bar
+// @audit-ignore-end
 // ✓ every filter in the group uses the same pattern
 export function Example() {
   return (

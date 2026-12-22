@@ -32,18 +32,17 @@ sections:
       - level: should
         statement: Make the full list of people available, for example in a Popover.
   - kind: guidelines
-    for: agent
-    framing: how-to-use
-    items:
-      - level: must-not
-        statement: Don't add AvatarCounter as a child of AvatarStack. Set `maxLength` on the stack instead.
-  - kind: guidelines
     for: all
     title: Accessibility
     tags: [accessibility]
     items:
       - level: should
-        statement: '**Say what the number counts.** Without an `aria-label`, screen readers announce AvatarCounter as "+ 3 more". Set one that names the people, such as "3 more reviewers".'
+        statement: 'Say what the number counts. Without an `aria-label`, screen readers announce AvatarCounter as "+ 3 more". Set one that names the people, such as "3 more reviewers".'
+        example:
+          title: 'Name what the count holds'
+          ref:
+            href: ./avatar-counter.labelled.tsx
+            rel: source
 alternatives:
   - to: badge
 refs:

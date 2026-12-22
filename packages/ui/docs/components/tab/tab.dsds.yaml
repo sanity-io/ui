@@ -10,10 +10,26 @@ metadata:
 sections:
   - kind: guidelines
     for: all
+    framing: when-to-use
+    title: When to use
+    items:
+      - level: should
+        statement: To select one panel in a set of related views, inside Tabs.List.
+      - level: must-not
+        statement: To navigate to another page. Use Link instead.
+        alternatives:
+          - to: link
+  - kind: guidelines
+    for: all
     framing: how-to-use
     items:
       - level: must
         statement: When `tone` is not set to neutral, use the `icon` prop to visually reinforce the state of a tab.
+        example:
+          title: 'Tone with an icon'
+          ref:
+            href: ./tab.tone-icon.tsx
+            rel: source
         refines:
           - to: accessibility-guidelines#second-channel-required
       - level: should

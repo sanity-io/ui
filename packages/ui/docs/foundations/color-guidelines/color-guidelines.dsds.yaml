@@ -4,24 +4,26 @@ name: Color guidelines
 description: Explains Sanity UI's color principles, token layers, semantic tone system, interaction states, and practical rules for applying color in interface design.
 metadata:
   tags:
-    - concept
-    - color
-    - tokens
-    - semantic
-    - accessibility
-    - theming
-    - contrast
-    - tones
-    - design-foundations
-    - semantic-tokens
-    - base-palette
-    - emphasis
-    - intensity
-    - interaction-states
-    - error
-    - critical
-    - inert
-    - active
+    [
+      concept,
+      color,
+      tokens,
+      semantic,
+      accessibility,
+      theming,
+      contrast,
+      tones,
+      design-foundations,
+      semantic-tokens,
+      base-palette,
+      emphasis,
+      intensity,
+      interaction-states,
+      error,
+      critical,
+      inert,
+      active,
+    ]
   status:
     status: stable
 sections:
@@ -66,8 +68,6 @@ sections:
         statement: Prefer a `tone` prop over a CSS custom property when one exists. Tone remaps the same variables across the whole subtree. The surface, its text and its separators then stay in step.
       - level: must-not
         statement: Do not hard-code a hex value for a surface, separator or text color. Use the closest semantic token. As a last resort, base tokens with light-dark() can be used
-      - level: must-not
-        statement: Do not use color as the only differentiator for states such as error, success, or selection.
   - kind: guidelines
     for: all
     framing: how-to-use
@@ -80,7 +80,7 @@ sections:
           **Be purposeful:** Don't choose a color arbitrarily. Color in Sanity UI is functional. It supports semantic meaning, visual contrast, and hierarchy.
       - level: should
         statement: >-
-          **Treat color as supportive:** Color is best used to reinforce meaning. Color alone leaves people with low vision behind.
+          **Treat color as supportive:** Color is best used to reinforce meaning.
       - level: should
         statement: >-
           **Start with the semantic color:** Sanity UI's semantic palette covers most use cases. For edge cases the semantic set does not cover, pull from the full Base palette.
@@ -393,7 +393,7 @@ sections:
           rel: source
       - title: Light and dark (3 of 3)
         description: |-
-          For a user-facing toggle, write that property from React. Nothing else is needed — every component re-resolves its colors from the same variables:
+          For a user-facing toggle, write that property from React. Leave it unset until the reader picks a scheme, so Sanity UI follows their system setting until then. Nothing else is needed — every component re-resolves its colors from the same variables:
 
           `color-scheme` also applies to a subtree. A single panel can be inverted without touching the rest of the page.
 

@@ -5,18 +5,20 @@ description: >-
   This tutorial walks through building a three-region admin interface with Sanity UI: a sidebar, a toolbar, and a content list, the same layout used in Sanity Studio. It follows documented accessibility, heading hierarchy, and responsive reflow patterns.
 metadata:
   tags:
-    - tutorial
-    - example
-    - react
-    - typescript
-    - vite
-    - layout
-    - app shell
-    - sidebar
-    - navigation
-    - props
-    - accessibility
-    - responsive
+    [
+      tutorial,
+      example,
+      react,
+      typescript,
+      vite,
+      layout,
+      app shell,
+      sidebar,
+      navigation,
+      props,
+      accessibility,
+      responsive,
+    ]
   status:
     status: stable
 sections:

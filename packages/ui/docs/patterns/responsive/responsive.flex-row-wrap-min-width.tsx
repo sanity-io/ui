@@ -1,5 +1,6 @@
 import {Box, Button, Flex, Heading} from '@sanity/ui'
 
+// @audit-ignore-start
 // ✗ minWidth="0" lets the title squash to nothing and overlap the actions
 export function Wrong() {
   return (
@@ -12,6 +13,7 @@ export function Wrong() {
     </Flex>
   )
 }
+// @audit-ignore-end
 
 // ✓ minWidth="200px" forces the row to wrap when content can't fit
 export function Correct() {

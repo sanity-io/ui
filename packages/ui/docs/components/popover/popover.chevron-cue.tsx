@@ -1,7 +1,9 @@
 import {ChevronDownIcon} from '@sanity/icons/ChevronDown'
 import {Button, Popover, Text} from '@sanity/ui'
 
+// @audit-ignore-start
 // ✗ <Button text="Filter results" /> gives no sign that it opens a Popover
+// @audit-ignore-end
 // ✓ an end-aligned ChevronDownIcon shows the trigger opens a panel
 export function Example() {
   return (

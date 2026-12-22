@@ -6,8 +6,6 @@ metadata:
   tags: [dialog, modal, overlay, confirmation, form, alert, popup, destructive, blocking]
   status:
     status: beta
-    since: 5.0.0-alpha.7
-    note: Shipped as Modal in @sanity/ui@5.0.0-alpha.5 and renamed to Dialog in 5.0.0-alpha.7. There is no Modal alias. Still marked @beta — the API may change before it's stable.
   group: component.disclosure
   aliases: [Modal]
 sections:
@@ -43,28 +41,70 @@ sections:
       - level: should-not
         statement: As a way to disclose a non-essential feature or display secondary content. Navigate to a new screen or display in an end-aligned column instead.
   - kind: guidelines
-    for: agent
-    framing: when-to-use
-    title: When to use
-    items:
-      - level: should-not
-        statement: Don't use Dialog for non-blocking status messages. Use Popover instead.
-        alternatives:
-          - to: popover
-      - level: should-not
-        statement: Don't use Dialog for brief hover labels. Use Tooltip instead.
-        alternatives:
-          - to: tooltip
-  - kind: guidelines
     for: all
     framing: how-to-use
     items:
       - level: must
         statement: Dialog must be cancelable or dismissible. Users should not be trapped into agreeing or initiating an action.
         tags: [interaction]
+      - level: should
+        statement: >-
+          Set `topAnchor` when the Dialog's content can grow taller, so the Dialog does not shift as it grows. It takes a CSS length, the distance from the top of the viewport, such as `topAnchor="10vh"`. The Dialog docks at that distance, and its height is capped at the viewport height minus twice the distance.
+        example:
+          title: 'Dock with topAnchor'
+          ref:
+            href: ./dialog.top-anchor.tsx
+            rel: source
+      - level: should
+        statement: Use Dialog only in cases where a decision must be made to proceed. If the user can carry on without answering, it is not a Dialog.
+        tags: [interaction]
+      - level: should
+        statement: Choose a size that matches the content. The default suits a confirmation; a form needs 1 or 2.
+      - level: must-not
+        statement: Never interrupt the user with upsells or marketing moments through a Dialog.
+        tags: [interaction]
+      - level: must-not
+        statement: Don't make Dialog a shortcut to presenting a new page.
+        tags: [interaction]
+  - kind: guidelines
+    for: agent
+    framing: how-to-use
+    items:
+      - level: must
+        statement: Import `@sanity/ui/polyfills` once in the app's entry file. Without it, backdrop-click dismissal fails in Safari. Escape and the close button still work.
+        example:
+          title: 'Import the polyfills'
+          description: Import the polyfills before anything renders. This is the only setup Dialog needs for backdrop-click dismissal.
+          ref:
+            href: ./dialog.entry-polyfills.tsx
+            rel: source
+      - level: must
+        statement: Use Dialog, not Modal. Modal, Modal.Content, Modal.Footer and ModalProps no longer exist, and there is no alias.
+      - level: must
+        statement: Look up the props of Dialog.Content and Dialog.Footer in the Anatomy section before you write them.
+      - level: must
+        statement: Pass `onClose`. It is required, and it fires for every close cause because it binds to the native close event.
+      - level: should
+        statement: Keep Dialog mounted and drive it with `open`. Conditional mounting skips the open and close transitions.
+      - level: must-not
+        statement: Don't pass a `width` prop. Set the width with `size`, or compose a Container inside Dialog.Content.
+      - level: must-not
+        statement: Don't add a focus trap, an Escape handler or backdrop-click handling. The native dialog element provides all three.
+      - level: must-not
+        statement: Don't focus the destructive action when a destructive Dialog opens. Focus Cancel or the dialog container, so an accidental Enter doesn't confirm the action.
+  - kind: guidelines
+    for: all
+    title: Content
+    tags: [content]
+    items:
       - id: destructive-title-names-target
         level: must
-        statement: 'Destructive-action Dialogs must name the action and its target in the title — for example, "Delete [PAGE NAME]?", not a vague title like "Delete?". The consequence goes in the body, not the title: what will be lost and whether it can be recovered.'
+        statement: 'Destructive-action Dialogs must name the action and its target in the title. For example, "Delete [PAGE NAME]?", not a vague title like "Delete?". The consequence goes in the body, not the title: what will be lost and whether it can be recovered.'
+        example:
+          title: 'Name the action and its target'
+          ref:
+            href: ./dialog.destructive-confirm.tsx
+            rel: source
         checks:
           - kind: discriminative
             href: ../../evals/cases.yaml
@@ -78,65 +118,16 @@ sections:
           - to: color-guidelines#destructive-critical-tone
             rel: same-as
       - level: should
-        statement: >-
-          Set `topAnchor` when the Dialog's content can grow taller, so the Dialog does not shift as it grows. It takes a CSS length, the distance from the top of the viewport, such as `topAnchor="10vh"`. The Dialog docks at that distance, and its height is capped at the viewport height minus twice the distance.
-      - level: should
-        statement: Use Dialog only in cases where a decision must be made to proceed. If the user can carry on without answering, it is not a Dialog.
-        tags: [interaction]
-      - level: should
-        statement: Choose a size that matches the content. The default suits a confirmation; a form needs 1 or 2.
-      - level: should
         statement: Treat each Dialog as a mini, self-contained surface. Include everything the user needs in the Dialog itself, repeating information from the surrounding page when needed for understanding.
         tags: [content]
-      - level: must-not
-        statement: Never interrupt the user with upsells or marketing moments through a Dialog.
-        tags: [interaction]
-      - level: must-not
-        statement: Don't make Dialog a shortcut to presenting a new page.
-        tags: [interaction]
-  - kind: guidelines
-    for: agent
-    framing: how-to-use
-    items:
-      - level: must
-        statement: >-
-          Dialog needs the entry-file setup in the `getting-started` guide. Without it, backdrop-click dismissal does not work in Safari; Escape and the close button still do.
-      - level: must
-        statement: The component is called Dialog as of @sanity/ui@5.0.0-alpha.7. Modal, Modal.Content, Modal.Footer, and ModalProps no longer exist and there is no alias.
-      - level: must
-        statement: Dialog has two parts, Dialog.Content and Dialog.Footer. Look up their props in the Anatomy section of this entry before you write them.
-      - level: must
-        statement: onClose is required. It binds to the native close event and fires for every close cause.
-      - level: should
-        statement: Keep Dialog mounted and drive it with the open prop. Conditional mounting works but skips the open and close transitions.
-      - level: should
-        statement: For destructive confirmations, do not focus the destructive button on open — focus Cancel or the container. showModal() focuses the first focusable element, which is the close button by default.
-      - level: should
-        statement: Set a width by choosing a size value, or by composing a Container inside Dialog.Content. There is no width prop.
-        uses:
-          - to: container
-      - level: must-not
-        statement: Dialog has no `width` prop. Set the width with `size`, or compose a Container inside Dialog.Content.
-      - level: must-not
-        statement: Do not implement a focus trap, an Escape handler, or backdrop-click handling. The native dialog element provides all three.
-      - level: must-not
-        statement: 'Do not use Dialog for non-essential information, upsells, marketing or feature announcements. Use Popover or Tooltip for non-blocking content.'
-      - level: must-not
-        statement: 'Focusing the destructive action button when a destructive Dialog opens. Instead: Focus the Cancel button or the dialog container. An accidental Enter must not confirm the destructive action.'
-  - kind: guidelines
-    for: all
-    title: Content
-    tags: [content]
-    items:
-      - level: should
-        statement: Dialogs should be treated as a mini, self-contained surface. All necessary information should be included in the Dialog's content. Repeat information from the surrounding page when necessary.
-      - level: should
-        statement: Dialogs for destructive actions should name the action and its target in the title. For example, a dialog for deleting a document should be titled, "Delete \[PAGE NAME\]?". Do not use vague titles, such as "Delete?". Put the consequence in the body, not the title.
-      - level: should
-        statement: Dialog body text should present the full details for what action will take place. For example, listing out all what exactly will be deleted (if multiple items are being deleted), if/how the data is recoverable, etc.
       - id: dialog-buttons-reinforce-the-action
         level: should
         statement: Dialog buttons should reinforce the action. The confirmation button for a dialog to delete 2 items should be labeled, "Delete 2 items". The cancel button should be labeled, "Do not delete". Do not use vague button labels, such as "Yes"/"No".
+        example:
+          title: 'Button labels repeat the action'
+          ref:
+            href: ./dialog.destructive-confirm.tsx
+            rel: source
         checks:
           - kind: discriminative
             href: ../../evals/cases.yaml
@@ -163,24 +154,27 @@ sections:
         ref:
           href: ./dialog.publish-page.tsx
           rel: source
-  - kind: section
+  - kind: examples
     for: agent
-    freeform:
-      - title: How it works
-        body: |-
-          Dialog renders a native `<dialog>`. An effect calls `showModal()` when `open` becomes true and `close()` when it becomes false, and closes the dialog on unmount. Because it is opened as modal, the browser makes the rest of the document inert, renders it in the top layer, and traps focus — no focus-trap library is needed.
-
-          `onClose` is bound to the element's native `close` event, so it fires for every close cause: Escape, the close button, a backdrop click, or a programmatic `close()`.
-
-          `closedby="any"` is what makes a backdrop click dismiss the dialog. That attribute is not yet in Safari. v5 ships `dialog-closedby-polyfill` and applies it as part of the entry-file setup in the `getting-started` guide.
-
-          `size` maps to the shared container class, setting `max-width` only. The dialog's width is `calc(100dvw - 2rem)` and its height is capped at `calc(100dvh - 2rem)`.
-  - kind: section
+    title: How it works
+    items:
+      - title: Control the dialog with open and onClose
+        description: >-
+          Dialog renders a native `<dialog>`. `open` set to true calls `showModal()`, and set to false calls `close()`. While it is open, the browser traps focus and makes the rest of the page inert.
+          `onClose` fires for every close cause: Escape, the close button, a backdrop click, or a programmatic `close()`. `size` sets only the max width.
+        ref:
+          href: ./dialog.controlled-open.tsx
+          rel: source
+  - kind: examples
     for: all
-    freeform:
-      - title: Setup
-        body: |-
-          Dialog sets `closedby="any"` on the element so the browser dismisses it on a backdrop click. That attribute is not yet in Safari. v5 ships `dialog-closedby-polyfill` as a dependency and applies it through the entry-file setup in the `getting-started` guide, only where the attribute is missing. Without it, backdrop clicks will not dismiss the dialog in Safari; Escape and the close button still work.
+    title: Setup
+    items:
+      - title: Import the polyfills in the entry file
+        description: >-
+          Import the polyfills once in the app's entry file, before anything renders. Dialog sets `closedby="any"` so a backdrop click dismisses it. Safari doesn't support that attribute yet, and the polyfills in `@sanity/ui/polyfills` fill the gap. Without them, backdrop clicks don't dismiss the dialog in Safari.
+        ref:
+          href: ./dialog.entry-polyfills.tsx
+          rel: source
 alternatives:
   - to: popover
     note: Use for non-essential secondary content that should not block the page

@@ -2,6 +2,7 @@ import {Heading, Text, VStack} from '@sanity/ui'
 
 type Doc = {title: string; bodyPreview: string; author: string; updatedAt: string}
 
+// @audit-ignore-start
 // ✗ Inline overflow styles bypass the spacing scale and break in flex containers
 export function Wrong1() {
   return (
@@ -10,6 +11,7 @@ export function Wrong1() {
     </Heading>
   )
 }
+// @audit-ignore-end
 
 // ✓ Single-line truncation
 export function Correct1() {
@@ -29,6 +31,7 @@ export function Correct2({doc}: {doc: Doc}) {
   )
 }
 
+// @audit-ignore-start
 // ✗ Clamped body text. The preview cuts the sentence mid-thought.
 export function Wrong2({doc}: {doc: Doc}) {
   return (
@@ -37,6 +40,7 @@ export function Wrong2({doc}: {doc: Doc}) {
     </Text>
   )
 }
+// @audit-ignore-end
 
 // ✓ The row shows the title and metadata. The body stays in the detail view.
 export function Correct3({doc}: {doc: Doc}) {

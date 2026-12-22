@@ -10,6 +10,17 @@ metadata:
 sections:
   - kind: guidelines
     for: all
+    framing: when-to-use
+    title: When to use
+    items:
+      - level: should
+        statement: To hold the Tab buttons of a Tabs component.
+      - level: must-not
+        statement: For a plain list of items with no tab behavior. Use List instead.
+        alternatives:
+          - to: list
+  - kind: guidelines
+    for: all
     framing: how-to-use
     items:
       - id: pre-select-default-tab-user

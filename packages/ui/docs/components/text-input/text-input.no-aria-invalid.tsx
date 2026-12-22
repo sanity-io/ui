@@ -1,6 +1,8 @@
 import {Text, TextInput, VStack} from '@sanity/ui'
 
+// @audit-ignore-start
 // ✗ <TextInput aria-invalid="true" />. TextInput overwrites it from hasError
+// @audit-ignore-end
 // ✓ set hasError instead
 export function Example() {
   return (

@@ -1,6 +1,8 @@
 import {Checkbox, HStack, Text} from '@sanity/ui'
 
+// @audit-ignore-start
 // ✗ <Checkbox indeterminate /> to mean "no preference" on a form option.
+// @audit-ignore-end
 //   indeterminate is a mixed group state, not a value
 // ✓ a form option is checked or unchecked. Keep indeterminate for a "select all"
 //   parent (see checkbox.row-selection.tsx)

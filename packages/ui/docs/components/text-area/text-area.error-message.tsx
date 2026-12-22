@@ -1,6 +1,8 @@
 import {Text, TextArea, VStack} from '@sanity/ui'
 
+// @audit-ignore-start
 // ✗ <TextArea hasError /> with no message
+// @audit-ignore-end
 // ✓ add the error text and link it with aria-describedby
 export function Example() {
   return (

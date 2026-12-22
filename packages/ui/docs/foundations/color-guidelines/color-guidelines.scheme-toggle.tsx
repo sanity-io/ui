@@ -1,17 +1,23 @@
 import {Button} from '@sanity/ui'
 import {useEffect, useState} from 'react'
 
+function systemScheme(): 'light' | 'dark' {
+  return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+}
+
 export function SchemeToggle() {
-  const [scheme, setScheme] = useState<'light' | 'dark'>('light')
+  // null means no override, so Sanity UI follows the reader's system setting.
+  // color-scheme is only written once the reader picks a scheme.
+  const [scheme, setScheme] = useState<'light' | 'dark' | null>(null)
 
   useEffect(() => {
-    document.documentElement.style.colorScheme = scheme
+    if (scheme) document.documentElement.style.colorScheme = scheme
   }, [scheme])
 
   return (
     <Button
-      text={scheme === 'light' ? 'Dark mode' : 'Light mode'}
-      onClick={() => setScheme(scheme === 'light' ? 'dark' : 'light')}
+      text="Switch color scheme"
+      onClick={() => setScheme((scheme ?? systemScheme()) === 'dark' ? 'light' : 'dark')}
     />
   )
 }

@@ -29,31 +29,29 @@ sections:
         alternatives:
           - to: v-stack
       - level: should-not
-        statement: Changing how one view presents the content it already shows. Examples include a density toggle, a sort order, a chart time range. Use Select instead.
+        statement: Changing how one view presents the content it already shows. Examples include a density toggle, a sort order, a chart time range. Use Select or Radio instead.
         alternatives:
           - to: select
-  - kind: guidelines
-    for: agent
-    framing: when-to-use
-    title: When to use
-    items:
-      - level: should-not
-        statement: "Don't use Tabs when the selection changes how a single view renders. Use Select or Radio instead."
-        alternatives:
-          - to: select
-          - to: radio
   - kind: guidelines
     for: all
     framing: how-to-use
     items:
       - level: must
         statement: Render Tabs with a value and an onValueChange handler. Tabs is controlled. The parent holds the selected value.
+        example:
+          title: 'Controlled Tabs'
+          ref:
+            href: ./tabs.controlled.tsx
+            rel: source
       - level: must
         statement: Give each Tabs.Tab and each Tabs.Panel the value of the tab it pairs with.
       - level: must
-        statement: Keep each value unique within one Tabs. Tabs uses value to link each tab to its panel. A repeated value links the wrong pair.
-      - level: must-not
-        statement: 'Don''t use two values that differ only in spaces, such as "Draft notes" and "Draft-notes". Tabs turns spaces into hyphens in the ids it builds. Both values produce the same id.'
+        statement: Keep each value unique within one Tabs. Tabs uses value to link each tab to its panel. A repeated value links the wrong pair. Values that differ only in spaces collide too. Tabs turns spaces into hyphens in the ids it builds, so "Draft notes" and "Draft-notes" produce the same id.
+        example:
+          title: 'Give each tab a distinct value'
+          ref:
+            href: ./tabs.unique-values.tsx
+            rel: source
       - level: must-not
         statement: "Don't render Tabs.Tab or Tabs.Panel outside Tabs. They read the selected value from Tabs and throw an error without it."
       - level: must-not

@@ -1,6 +1,8 @@
 import {Badge, PressArea, Tooltip} from '@sanity/ui'
 
+// @audit-ignore-start
 // ✗ <Tooltip content="Upload failed"><Badge tone="critical" text="Failed" /></Tooltip>
+// @audit-ignore-end
 //    A Badge is not a button, a link or a PressArea, so the Tooltip cannot attach to it.
 // ✓ wrap the Badge in a PressArea, so it becomes the trigger.
 //    Or put the information in visible text instead.

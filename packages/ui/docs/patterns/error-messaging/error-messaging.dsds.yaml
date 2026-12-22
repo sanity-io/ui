@@ -4,16 +4,18 @@ name: Error messaging
 description: Guidelines for writing clear, actionable error messages that name the problem and direct users to the next step.
 metadata:
   tags:
-    - tutorial
-    - errors
-    - messaging
-    - copy
-    - feedback
-    - error
-    - error message
-    - validation
-    - field error
-    - critical
+    [
+      tutorial,
+      errors,
+      messaging,
+      copy,
+      feedback,
+      error,
+      error message,
+      validation,
+      field error,
+      critical,
+    ]
   status:
     status: stable
 sections:
@@ -24,12 +26,20 @@ sections:
       - id: name-what-failed
         level: must
         statement: 'Name what failed: the thing, and what went wrong with it. Use plain words, with no error codes or stack traces. Use "Something went wrong" only as a last resort, when the cause is unknown.'
+        checks:
+          - kind: discriminative
+            role: classifier
+            href: ../../evals/cases.yaml
         refines:
           - to: content-guidelines#plain-language
           - to: content-guidelines#status-message-specificity
       - id: state-next-step
         level: must
         statement: 'State the next step when the user can act. Example: "The image failed to upload. Try a file under 10 MB."'
+        checks:
+          - kind: discriminative
+            role: classifier
+            href: ../../evals/cases.yaml
       - level: must
         statement: 'For errors the user can''t fix, say what happened. Never invent a step the user can''t take. Name who to contact instead. Example: "This didn''t save. We''re retrying — your work is safe."'
       - id: field-error-names-field
@@ -48,6 +58,10 @@ sections:
       - id: dont-blame-the-user
         level: must-not
         statement: Frame errors as states, not faults. Use "This file type is not allowed," not "You sent a bad file."
+        checks:
+          - kind: discriminative
+            role: classifier
+            href: ../../evals/cases.yaml
         refines:
           - to: content-guidelines#voice-kind
   - kind: guidelines
@@ -55,7 +69,7 @@ sections:
     framing: how-to-use
     items:
       - level: must
-        statement: 'Lead an error message with the state ("**Error:** …") or pair tone="critical" with ErrorOutlineIcon.'
+        statement: 'Pair tone="critical" with ErrorOutlineIcon, so the message does not rely on color alone. Lead the message with the state in words ("**Error:** …") only when an icon can''t be added.'
         refines:
           - to: accessibility-guidelines#second-channel-required
   - kind: section

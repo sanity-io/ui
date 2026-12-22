@@ -1,3 +1,4 @@
+import {TrashIcon} from '@sanity/icons/Trash'
 import {Button, Dialog, Flex, Text} from '@sanity/ui'
 
 // A confirmation as a Dialog. A Dialog is a gating decision: it blocks the page until
@@ -19,7 +20,13 @@ export function DeleteDialog({
       <Dialog.Footer>
         <Flex gap={3} justifyContent="flex-end">
           <Button text="Cancel" level="secondary" onClick={onCancel} />
-          <Button text="Delete" tone="critical" onClick={onConfirm} />
+          <Button
+            text="Delete"
+            tone="critical"
+            level="primary"
+            iconStart={TrashIcon}
+            onClick={onConfirm}
+          />
         </Flex>
       </Dialog.Footer>
     </Dialog>

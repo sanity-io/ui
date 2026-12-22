@@ -10,6 +10,15 @@ metadata:
 sections:
   - kind: guidelines
     for: all
+    framing: when-to-use
+    title: When to use
+    items:
+      - level: should
+        statement: To show a thumbnail or preview image at the start of a List row.
+      - level: must-not
+        statement: For images outside a List row.
+  - kind: guidelines
+    for: all
     framing: how-to-use
     items:
       - level: should
@@ -31,10 +40,11 @@ sections:
     items:
       - id: list-item-image-alt-always-required
         level: must
-        statement: Always pass `alt`. The component renders a native `<img>` with no implicit accessible name.
-      - id: only-image-decorative-row-title
-        level: must
-        statement: Use `alt=""` only when the image is decorative and the row title already describes the item.
+        statement: Always pass `alt`. The component renders a native `<img>` with no implicit accessible name. Use blank alt text (`alt=""`) only when the image is decorative and the row title already describes the item.
+        checks:
+          - kind: discriminative
+            role: classifier
+            href: ../../evals/cases.yaml
   - kind: examples
     for: agent
     items:

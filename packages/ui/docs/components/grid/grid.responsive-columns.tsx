@@ -4,7 +4,7 @@ import {Grid} from '@sanity/ui'
 export function Example() {
   return (
     <Grid
-      gridTemplateColumns={['1fr', '1fr', '1fr 1fr', '1fr 1fr', 'repeat(3, 1fr)']}
+      gridTemplateColumns={['1fr', null, '1fr 1fr', null, 'repeat(3, 1fr)']}
       gap={[2, null, 3]}
     />
   )

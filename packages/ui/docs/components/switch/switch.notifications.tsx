@@ -1,4 +1,4 @@
-import {Switch} from '@sanity/ui'
+import {HStack, Switch, Text} from '@sanity/ui'
 
 export function Example({
   settings,
@@ -8,13 +8,15 @@ export function Example({
   save: (next: {notifications: boolean}) => void
 }) {
   return (
-    <>
+    <HStack gap={2}>
       <Switch
         id="notifications"
         checked={settings.notifications}
         onChange={(e) => save({notifications: e.currentTarget.checked})}
       />
-      <label htmlFor="notifications">Notifications</label>
-    </>
+      <Text as="label" htmlFor="notifications">
+        Notifications
+      </Text>
+    </HStack>
   )
 }

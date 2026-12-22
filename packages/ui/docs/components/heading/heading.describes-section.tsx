@@ -1,6 +1,8 @@
 import {Card, Heading, Text, VStack} from '@sanity/ui'
 
+// @audit-ignore-start
 // ✗ <Heading as="h2" size={2}>Section 2</Heading> tells the reader nothing about the content
+// @audit-ignore-end
 // ✓ the heading names what the section contains
 export function Example() {
   return (

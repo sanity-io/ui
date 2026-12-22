@@ -1,6 +1,8 @@
 import {HStack, Switch, Text, VStack} from '@sanity/ui'
 
+// @audit-ignore-start
 // ✗ <Switch hasError /> with no message
+// @audit-ignore-end
 // ✓ show a visible message and link it with aria-describedby
 export function Example() {
   return (

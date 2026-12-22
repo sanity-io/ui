@@ -74,12 +74,14 @@ sections:
             rel: source
       - id: text-tone-paired-with-icon-or-badge
         level: must-not
-        statement: 'Don''t give Text a non-neutral tone (suggest, positive, caution, critical) unless it leads with the state, as in "**Error:** Upload failed.", or sits beside a matching icon in the same UI region.'
+        statement: 'Don''t give Text a non-neutral tone (suggest, positive, caution, critical) unless it sits beside a matching icon in the same UI region. When an icon can''t be added, lead the text with the state, as in "**Error:** Upload failed.".'
         example:
           title: Pair a non-neutral tone with the state in words or an icon
           ref:
             href: ./text.tone-with-state.tsx
             rel: source
+        refines:
+          - to: accessibility-guidelines#second-channel-required
       - id: text-no-emojis
         level: must-not
         statement: Never place an emoji in a Text run, inline or as a bullet, leading or trailing accent. The emoji rule and its reasons are in content guidelines. When a visual symbol is required, use Icon beside the Text.

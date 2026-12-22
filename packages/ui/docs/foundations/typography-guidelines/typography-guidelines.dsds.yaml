@@ -4,23 +4,25 @@ name: Typography guidelines
 description: Rules and conventions for applying Sanity UI's type scale, components, hierarchy, and reading mechanics across product interfaces.
 metadata:
   tags:
-    - concept
-    - typography
-    - type scale
-    - hierarchy
-    - readability
-    - heading
-    - text
-    - eyebrow
-    - code
-    - weight
-    - alignment
-    - Heading
-    - Text
-    - Code
-    - FontWeight
-    - line height
-    - measure
+    [
+      concept,
+      typography,
+      type scale,
+      hierarchy,
+      readability,
+      heading,
+      text,
+      eyebrow,
+      code,
+      weight,
+      alignment,
+      Heading,
+      Text,
+      Code,
+      FontWeight,
+      line height,
+      measure,
+    ]
   status:
     status: stable
 sections:

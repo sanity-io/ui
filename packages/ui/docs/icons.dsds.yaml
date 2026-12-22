@@ -12,8 +12,7 @@ entries:
       - kind: guidelines
         for: all
         title: Accessibility
-        tags:
-          - accessibility
+        tags: [accessibility]
         items:
           - id: icon-accessible-name
             level: must

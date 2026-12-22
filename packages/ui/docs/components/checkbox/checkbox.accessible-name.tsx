@@ -1,6 +1,8 @@
 import {Checkbox, HStack, Text, VStack} from '@sanity/ui'
 
+// @audit-ignore-start
 // ✗ <Checkbox />. With no name, it is announced as an unlabeled checkbox
+// @audit-ignore-end
 // ✓ link a visible label with id and htmlFor
 // ✓ or use aria-label when there is no visible text
 // ✓ or point aria-labelledby at text that already names it

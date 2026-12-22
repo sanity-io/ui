@@ -4,22 +4,24 @@ name: Flex
 description: The lowest-level building block for laying out UI elements along a single axis.
 metadata:
   tags:
-    - layout
-    - flex
-    - alignment
-    - row
-    - column
-    - responsive
-    - flexbox
-    - gap
-    - wrap
-    - direction
-    - justify
-    - align
-    - alignItems
-    - justifyContent
-    - flexDirection
-    - flexWrap
+    [
+      layout,
+      flex,
+      alignment,
+      row,
+      column,
+      responsive,
+      flexbox,
+      gap,
+      wrap,
+      direction,
+      justify,
+      align,
+      alignItems,
+      justifyContent,
+      flexDirection,
+      flexWrap,
+    ]
   status:
     status: stable
   group: component.layout
@@ -60,9 +62,9 @@ sections:
             rel: same-as
       - id: flex-start-alignment-default
         level: should
-        statement: Use start-aligned content over center alignment for most interface elements. A Flex container should use start alignment (`alignItems='flex-start'` or `justifyContent='flex-start'`) except in rare cases like empty states.
+        statement: Don’t center content. Use the default `stretch` or `flex-start` when children differ in height and should sit at the start.
         example:
-          title: Start-aligned content, with only the button row centered
+          title: Start-aligned content
           ref:
             href: ./flex.start-alignment.tsx
             rel: source
@@ -136,7 +138,7 @@ sections:
           - to: accessibility-guidelines#as-list-needs-li-children
             rel: same-as
       - refs:
-          - to: responsive#responsive-array-null-css
+          - to: responsive#responsive-array-null-keyword
             rel: same-as
       - refs:
           - to: accessibility-guidelines#layout-primitive-no-behavior

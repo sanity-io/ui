@@ -24,7 +24,7 @@ sections:
     framing: how-to-use
     items:
       - level: must
-        statement: Always set the placeholder that describes the action and its subject. Examples include, "Search documents" and "Filter results by name".
+        statement: Always set the placeholder that describes the action and its subject. Examples include, "Search documents" and "Filter results by name". SearchInput is not a form-specific input, so the forms rule that placeholders show an example, not a description, does not apply.
         example:
           title: Set a descriptive placeholder
           ref:

@@ -10,6 +10,17 @@ metadata:
 sections:
   - kind: guidelines
     for: all
+    framing: when-to-use
+    title: When to use
+    items:
+      - level: should
+        statement: To hold the actions of a contextual menu, opened from a trigger.
+      - level: should-not
+        statement: For content that is not a list of actions. Use Popover instead.
+        alternatives:
+          - to: popover
+  - kind: guidelines
+    for: all
     framing: how-to-use
     items:
       - level: must

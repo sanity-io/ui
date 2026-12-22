@@ -1,7 +1,9 @@
 import {ErrorOutlineIcon} from '@sanity/icons/ErrorOutline'
 import {Button, Flex} from '@sanity/ui'
 
+// @audit-ignore-start
 // ✗ an IconButton as the cancel action in a dialog, where the meaning is not visible
+// @audit-ignore-end
 // ✓ Button with a visible label for each dialog action
 export function Example({
   count,

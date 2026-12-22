@@ -6,7 +6,6 @@ metadata:
   tags: [textinput, form, input, text, single-line, text field, name, title, search]
   status:
     status: beta
-    note: Added in 5.0.0-alpha.13.
   group: component.input
 sections:
   - kind: guidelines

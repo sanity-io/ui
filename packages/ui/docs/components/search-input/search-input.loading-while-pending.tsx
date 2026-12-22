@@ -14,6 +14,7 @@ export function Example({
   return (
     <SearchInput
       aria-label="Search orders"
+      placeholder="Search orders"
       value={query}
       onChange={(event) => onQueryChange(event.currentTarget.value)}
       loading={pending}

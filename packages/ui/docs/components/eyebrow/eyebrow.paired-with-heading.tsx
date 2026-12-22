@@ -1,6 +1,8 @@
 import {Eyebrow, Heading, VStack} from '@sanity/ui'
 
+// @audit-ignore-start
 // ✗ <Eyebrow> alone, with no Heading that it categorizes
+// @audit-ignore-end
 // ✓ the Eyebrow sits directly above its Heading, in an hgroup with a small gap
 export function Example() {
   return (

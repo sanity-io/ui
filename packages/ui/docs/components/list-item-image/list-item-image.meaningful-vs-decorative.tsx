@@ -10,7 +10,9 @@ export function Decorative() {
   return <List.ItemImage src="/thumb.jpg" alt="" />
 }
 
+// @audit-ignore-start
 // ✗ — do not override dimensions
 export function OverriddenSize() {
   return <List.ItemImage src="/thumb.jpg" alt="" style={{width: 80, height: 80}} />
 }
+// @audit-ignore-end

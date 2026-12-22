@@ -4,15 +4,17 @@ name: VisuallyHidden
 description: Hides content from sighted users while keeping it in the accessibility tree.
 metadata:
   tags:
-    - accessibility
-    - screen-reader
-    - hidden
-    - visually-hidden
-    - ARIA
-    - accessible-name
-    - sr-only
-    - clip
-    - aria-label
+    [
+      accessibility,
+      screen-reader,
+      hidden,
+      visually-hidden,
+      ARIA,
+      accessible-name,
+      sr-only,
+      clip,
+      aria-label,
+    ]
   status:
     status: stable
   group: component.layout
@@ -39,9 +41,9 @@ sections:
         alternatives:
           - to: box
       - level: should-not
-        statement: To hide decorative imagery — use aria-hidden='true' on the visual instead.
+        statement: To hide decorative imagery. Use aria-hidden='true' on the visual instead.
       - level: should-not
-        statement: For collapsible UI — use hidden on the wrapping element or conditional rendering.
+        statement: For collapsible UI. Use hidden on the wrapping element or conditional rendering.
   - kind: guidelines
     for: agent
     framing: when-to-use
@@ -56,23 +58,24 @@ sections:
     framing: how-to-use
     items:
       - level: should
-        statement: 'Pair VisuallyHidden with content that must reach assistive technology but not sighted users: per-row context on a control that already has a visible label, or status text backing a color-only indicator. For an icon-only control, use IconButton instead.'
+        statement: 'Pair VisuallyHidden with content that must reach assistive technology but not sighted users: per-row context on a control that already has a visible label, or status text backing a color-only indicator.'
       - level: should
         statement: Use sentence-case, action-describing text. 'Close dialog' not 'Close'.
       - level: must-not
         statement: Don't use VisuallyHidden to hide content you'll show later — use conditional rendering or hidden.
       - level: must-not
         statement: Don't put interactive elements (button, a) inside VisuallyHidden — they remain keyboard-reachable and the user sees a focus ring on invisible content.
+        example:
+          title: 'Keep actions out of VisuallyHidden'
+          ref:
+            href: ./visually-hidden.no-interactive.tsx
+            rel: source
   - kind: guidelines
     for: agent
     framing: how-to-use
     items:
       - level: must
         statement: Use a visible label element (Text as='label', linked with htmlFor) for form labels. Use VisuallyHidden with as='label' when a visible label is not possible.
-      - level: must-not
-        statement: 'Do not use VisuallyHidden for content that should be fully hidden — use display: none.'
-      - level: must-not
-        statement: "Putting a button inside VisuallyHidden to hide an action from sighted users. Instead: Use display='none' or conditional rendering — VisuallyHidden keeps content focusable."
 
   - kind: guidelines
     for: all
@@ -80,10 +83,15 @@ sections:
     tags: [accessibility]
     items:
       - level: should
-        statement: VisuallyHidden does not make its children non-focusable. If you put a `<button>` or `<a>` inside, it stays keyboard-reachable — and users get a focus ring on something they can't see. Avoid putting focusable elements inside VisuallyHidden. If you need a hidden control, use `tabIndex={-1}`.
+        statement: VisuallyHidden does not make its children non-focusable. If you put a `<button>` or `<a>` inside, it stays keyboard-reachable — and users get a focus ring on something they can't see. If you need a hidden control, use `tabIndex={-1}`.
       - id: visuallyhidden-not-label
         level: should
         statement: VisuallyHidden does not replace `aria-label`. Prefer `aria-label` for short, fixed strings (`aria-label="Close"`). Prefer VisuallyHidden when the content includes dynamic data, formatting, or multiple elements (`<VisuallyHidden>Sort by date, descending</VisuallyHidden>`).
+        example:
+          title: 'Use VisuallyHidden for dynamic text'
+          ref:
+            href: ./visually-hidden.dynamic-label.tsx
+            rel: source
 
 refs:
   - to: icon-button

@@ -4,25 +4,27 @@ name: Accessibility guidelines
 description: Rules, requirements and the review checklist for accessible color, content, iconography, motion, spacing, and typography in Sanity UI.
 metadata:
   tags:
-    - concept
-    - accessibility
-    - WCAG
-    - color
-    - contrast
-    - motion
-    - typography
-    - spacing
-    - iconography
-    - content
-    - aria-label
-    - prefers-reduced-motion
-    - color vision
-    - target size
-    - reflow
-    - text spacing
-    - icon contrast
-    - checklist
-    - review
+    [
+      concept,
+      accessibility,
+      WCAG,
+      color,
+      contrast,
+      motion,
+      typography,
+      spacing,
+      iconography,
+      content,
+      aria-label,
+      prefers-reduced-motion,
+      color vision,
+      target size,
+      reflow,
+      text spacing,
+      icon contrast,
+      checklist,
+      review,
+    ]
   status:
     status: stable
 sections:
@@ -59,6 +61,10 @@ sections:
       - id: second-channel-required
         level: must
         statement: Use of color or tone to convey meaning must be reinforced with an icon and/or text.
+        checks:
+          - kind: discriminative
+            role: classifier
+            href: ../../evals/cases.yaml
   - kind: guidelines
     for: all
     framing: how-to-use
@@ -79,6 +85,10 @@ sections:
       - id: icon-number-names-count
         level: must
         statement: 'When an icon shows a number, label the icon with what the number counts, such as "comments". Put the number in the control''s name too: "3 comments", not "Open comments".'
+        checks:
+          - kind: discriminative
+            role: classifier
+            href: ../../evals/cases.yaml
         evidence:
           - href: https://www.w3.org/WAI/WCAG22/Understanding/non-text-content.html
             role: WCAG 1.1.1 Non-text Content (A)
@@ -165,7 +175,7 @@ sections:
             role: WCAG 1.4.10 Reflow (AA)
       - id: flex-wrap-for-reflow
         level: must
-        statement: Set `flexWrap="wrap"` on every `Flex` with two or more children, so the children reflow at a 320px viewport instead of overflowing.
+        statement: Set `flexWrap="wrap"` on a `Flex` whose children should flow onto the next line at a 320px viewport instead of overflowing, such as a row of actions or tags. A row where one child should shrink and truncate does not need it.
       - id: target-size-minimum
         level: must
         statement: "Tight spacing must not shrink hit targets. A dense layout may use the 2.5.8 spacing exception: a target under 24px passes when a 24px-diameter circle centered on it does not overlap a neighboring target's circle."
@@ -234,8 +244,7 @@ sections:
       - id: aria-pressed-toggle
         level: must
         statement: Set `aria-pressed` on a two-state toggle button (favorite, mute, follow). Keep the button's label — its `text` or `aria-label` — describing the action, not the state, and keep it the same in every state. Screen readers announce the pressed state on their own.
-        tags:
-          - accessibility
+        tags: [accessibility]
       - id: status-live-region
         level: must
         statement: Status copy must reach screen reader users through a live region (`aria-live`). Never show status visually only.

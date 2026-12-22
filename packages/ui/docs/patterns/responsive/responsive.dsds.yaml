@@ -3,12 +3,7 @@ id: responsive
 name: Responsive
 description: A complete reference for building responsive Sanity UI layouts using spacing tokens, breakpoint arrays, reflow patterns, grid columns, sizing props, text overflow, and overflow portal rules.
 metadata:
-  tags:
-    - tutorial
-    - responsive
-    - layout
-    - breakpoints
-    - Responsive<T>
+  tags: [tutorial, responsive, layout, breakpoints, 'Responsive<T>']
   status:
     status: stable
 sections:
@@ -17,7 +12,7 @@ sections:
     framing: how-to-use
     items:
       - level: must
-        statement: Add `flexWrap="wrap"` to every horizontal `Flex` row (toolbar, action bar, card actions) so layouts reflow at 320px without horizontal scrolling.
+        statement: Add `flexWrap="wrap"` to a horizontal `Flex` row of content that should flow onto the next line when space runs out, such as a toolbar, action bar or card actions, so it reflows at 320px without horizontal scrolling. Leave it off a row where one child should shrink and truncate instead, such as a heading beside a close button. Give that child `minWidth="0"`.
       - level: must
         statement: Add `minWidth="0"` to any flex child that contains text. Without it the child cannot shrink below its content size, causing overflow past the viewport.
       - id: top-layer-in-scroll
@@ -47,7 +42,7 @@ sections:
       - level: must
         statement: Sanity UI experiences should work across all devices. A Sanity interface isn't done until it's responsive.
       - level: should
-        statement: Use `gridTemplateColumns={['1fr', '1fr', '1fr 1fr', 'repeat(3, 1fr)']}` for responsive card grids, or `repeat(auto-fill, minmax(240px, 1fr))` for fluid grids.
+        statement: Use `gridTemplateColumns={['1fr', null, '1fr 1fr', 'repeat(3, 1fr)']}` for responsive card grids, or `repeat(auto-fill, minmax(240px, 1fr))` for fluid grids.
       - level: must-not
         statement: "Do not use `style={{ overflow: 'hidden', whiteSpace: 'nowrap', textOverflow: 'ellipsis' }}` — use `truncate={1}` on `Heading` or `Text` instead."
       - level: must-not
@@ -77,11 +72,7 @@ sections:
       - id: responsive-array-null-keyword
         level: must
         statement: >-
-          On props that take a named value or a spacing step, such as `padding`, `gap`, `flexDirection` or `align`, `null` keeps the previous breakpoint's value. Use it to skip a breakpoint.
-      - id: responsive-array-null-css
-        level: must
-        statement: >-
-          On props that take a CSS value, such as `flexBasis`, `width`, `height` or `gridTemplateColumns`, `null` resets the prop to its default instead of keeping the previous value. Don't use `null` in an array entry.
+          Use `null` to skip a breakpoint. The prop keeps the previous breakpoint's value. This works on every responsive prop, including CSS values such as `width` and `flexBasis`. For example, `gap={[2, null, 4]}` is 2 from 320px and 4 from 600px.
       - id: responsive-array-truncate
         level: should
         statement: >-
@@ -207,7 +198,6 @@ sections:
       - title: Container
         description: |-
           - [ ] Outer layout uses `minHeight="100dvh"` when the page scrolls as a whole, or `height="100dvh"` when a child region scrolls inside a viewport-locked shell
-          - [ ] Outer layout Flex has `flexWrap="wrap"`
       - title: Sidebar
         description: |-
           - [ ] A fixed sidebar width applies only from the desktop breakpoint up
@@ -218,9 +208,9 @@ sections:
           - [ ] `flexGrow={1} flexShrink={1} flexBasis="0"` to fill remaining space
           - [ ] `minWidth="0"` to prevent text overflow
           - [ ] `overflow="hidden"` to contain long words and headings
-      - title: Every horizontal Flex row (toolbar, action bar, card actions)
+      - title: Horizontal Flex rows of content (toolbar, action bar, card actions)
         description: |-
-          - [ ] `flexWrap="wrap"` present
+          - [ ] `flexWrap="wrap"` present, unless one child should shrink and truncate instead
           - [ ] `gap={2}` or higher present (wrapping without gap creates collapsed-looking rows)
       - title: Typography
         description: |-

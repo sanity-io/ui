@@ -3,6 +3,7 @@ import {FilterIcon} from '@sanity/icons/Filter'
 import {TrashIcon} from '@sanity/icons/Trash'
 import {Button, Flex, IconButton, Popover} from '@sanity/ui'
 
+// @audit-ignore-start
 // ✗ Five labeled buttons overflow at 375px, even with flexWrap
 export function Wrong() {
   return (
@@ -15,6 +16,7 @@ export function Wrong() {
     </Flex>
   )
 }
+// @audit-ignore-end
 
 // ✓ On mobile, primary actions are icon-only with an aria-label, and secondary actions sit in a Popover
 export function Correct({isDesktop}: {isDesktop: boolean}) {

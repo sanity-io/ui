@@ -3,6 +3,7 @@ import {EditIcon} from '@sanity/icons/Edit'
 import {TrashIcon} from '@sanity/icons/Trash'
 import {IconButton, Tooltip, TooltipGroup} from '@sanity/ui'
 
+// @audit-ignore-start
 // ✗ one group around controls spread across the page. A group is for a row the
 // user scans across, not for controls in separate parts of the page.
 export function Wrong() {
@@ -28,6 +29,7 @@ export function Wrong() {
     </>
   )
 }
+// @audit-ignore-end
 
 // ✓ a group for each row, with the rows apart. The footer's single action
 // has no group, because one tooltip needs no group.

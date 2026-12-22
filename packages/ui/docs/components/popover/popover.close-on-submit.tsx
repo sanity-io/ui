@@ -1,3 +1,4 @@
+import {ChevronDownIcon} from '@sanity/icons/ChevronDown'
 import {Button, Popover, Text, TextInput, VStack} from '@sanity/ui'
 import {type ToggleEvent, useRef, useState} from 'react'
 
@@ -18,7 +19,7 @@ export function Example({name, onRename}: {name: string; onRename: (next: string
   return (
     <Popover>
       <Popover.Trigger>
-        <Button level="secondary" text="Rename" />
+        <Button level="secondary" text="Rename" iconEnd={ChevronDownIcon} />
       </Popover.Trigger>
       <Popover.Content ref={popoverRef} onToggle={focusFirstControl}>
         <form
@@ -37,7 +38,7 @@ export function Example({name, onRename}: {name: string; onRename: (next: string
               value={value}
               onChange={(e) => setValue(e.currentTarget.value)}
             />
-            <Button type="submit" text="Save" />
+            <Button type="submit" text="Save name" />
           </VStack>
         </form>
       </Popover.Content>

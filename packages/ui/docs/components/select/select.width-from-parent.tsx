@@ -1,6 +1,8 @@
 import {Box, Select} from '@sanity/ui'
 
+// @audit-ignore-start
 // ✗ <Select style={{width: 240}} />. Select fills its container
+// @audit-ignore-end
 // ✓ size it from a wrapping Box or a grid cell
 export function Example() {
   return (

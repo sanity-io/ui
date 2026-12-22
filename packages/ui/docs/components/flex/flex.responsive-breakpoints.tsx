@@ -6,7 +6,7 @@ export function Example() {
     <Flex
       flexDirection={['column', null, 'row']}
       gap={[2, null, 3]}
-      alignItems={['flex-start', null, 'center']}
+      alignItems={['stretch', null, 'flex-start']}
     />
   )
 }

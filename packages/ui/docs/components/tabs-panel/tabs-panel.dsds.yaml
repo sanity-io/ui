@@ -10,17 +10,33 @@ metadata:
 sections:
   - kind: guidelines
     for: all
+    framing: when-to-use
+    title: When to use
+    items:
+      - level: should
+        statement: To hold the content for one tab, inside Tabs.
+      - level: must-not
+        statement: For content that should show all at once. Use VStack instead.
+        alternatives:
+          - to: v-stack
+  - kind: guidelines
+    for: all
     framing: how-to-use
     items:
       - id: tabpanel-tabindex
         level: must
-        statement: Tab.Panel has a default tabindex of 0 to enable focusing when there is no focusable content. Tab panels with focusable content should unset the panel’s tabindex so that the panel’s first focusable component receives focus instead.
+        statement: "Leave Tabs.Panel's default tabindex of 0 when the panel has no focusable content, so it can receive focus. When the panel has focusable content, unset its tabindex so the first focusable element receives focus instead."
       - id: tabpanel-value-matches-tab
         level: must
         statement: Give Tabs.Panel the same value as its Tabs.Tab.
       - id: panel-no-conditional-render
         level: must-not
         statement: "Don't render Tabs.Panel conditionally. Unselected panels stay mounted with display none. Their content keeps its state."
+        example:
+          title: 'Keep panels mounted'
+          ref:
+            href: ./tabs-panel.always-mounted.tsx
+            rel: source
       - level: should
         statement: Use layout props such as padding on Tabs.Panel for spacing inside the panel.
   - kind: guidelines

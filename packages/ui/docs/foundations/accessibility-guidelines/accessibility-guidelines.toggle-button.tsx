@@ -12,7 +12,7 @@ export function Example() {
         aria-expanded={open}
         iconEnd={ChevronDownIcon}
         onClick={() => setOpen(!open)}
-        text="Details"
+        text="Document details"
       />
       {open && (
         <Box id="details-panel" padding={3}>

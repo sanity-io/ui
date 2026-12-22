@@ -30,7 +30,7 @@ sections:
         statement: Lay out the row's children yourself, for example with Flex, when the row holds an image and text. List.Item adds no padding and no density.
       - id: don-place-more-one-interactive
         level: must-not
-        statement: Don't place an interactive element, such as a button or link, inside List.Item. Use List.ItemButton for the row's action, so it has one press target.
+        statement: Don't place an interactive element, such as a button or link, inside List.Item, other than its one List.ItemButton. Use List.ItemButton for the row's action, so the row has one press target.
   - kind: guidelines
     for: agent
     framing: how-to-use
@@ -39,9 +39,12 @@ sections:
           - to: list#subcomponents-not-named-exports
             rel: same-as
       - level: must-not
-        statement: Do not use List.Item for an interactive row. Use List.ItemButton, which takes `density`, `start`, `end`, `text` and `subtext`. List.Item has none of these props.
-      - level: must-not
         statement: Do not pass paddingX, paddingY, padding or margin to List.Item. Those props are not part of its API.
+        example:
+          title: 'List.Item has no spacing props'
+          ref:
+            href: ./list-item.no-padding-props.tsx
+            rel: source
       - level: must-not
         statement: Don't pass `trailing` to List.Item. Use `end` on List.ItemButton.
   - kind: guidelines
@@ -49,18 +52,21 @@ sections:
     title: Accessibility
     tags: [accessibility]
     items:
-      - level: should
-        statement: A decorative preview image (`List.ItemImage`) whose `alt` repeats the row's own name announces that name twice. Mark it decorative instead.
-      - level: must-not
-        statement: '`List.Item` renders as `<li>`. Do not use it outside a `<ul>` or `<ol>`.'
+      - id: decorative-image-not-named
+        level: should
+        statement: Mark a decorative preview image (`List.ItemImage`) as decorative. Don't give it an `alt` that repeats the row's name, or screen readers announce the name twice.
+        checks:
+          - kind: discriminative
+            role: classifier
+            href: ../../evals/cases.yaml
   - kind: examples
     for: agent
     items:
       - title: Composition pattern
         description: |-
-          List.Item is always a direct child of List. Its children render as the row's content. It has no start or end props, because those belong to List.ItemButton.
+          List.Item is a direct child of List and renders the row's content. It has no `start` or `end` props; those belong to List.ItemButton.
 
-          For a row the user can press, put a List.ItemButton inside the List.Item instead. See **List.ItemButton** for the density values and props.
+          For a pressable row, put a List.ItemButton inside List.Item.
         ref:
           href: ./list-item.decorative-image.tsx
           rel: source

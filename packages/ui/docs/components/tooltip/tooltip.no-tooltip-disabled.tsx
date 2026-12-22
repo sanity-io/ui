@@ -8,7 +8,7 @@ export function Example({canPublish}: {canPublish: boolean}) {
   }
 
   return (
-    <Tooltip content="Publish this document">
+    <Tooltip content="Publishes the page to your live site">
       <Button text="Publish" />
     </Tooltip>
   )

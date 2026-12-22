@@ -1,6 +1,8 @@
 import {Text, TextInput, VStack} from '@sanity/ui'
 
+// @audit-ignore-start
 // ✗ <TextInput hasError /> with no message. hasError colors the field and sets
+// @audit-ignore-end
 //   aria-invalid, but it renders no text
 // ✓ add the error text yourself and link it with aria-describedby
 export function Example() {
