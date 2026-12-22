@@ -50,13 +50,6 @@ sections:
             href: ./menu.row-actions.tsx
             rel: source
       - level: must
-        statement: Close the menu yourself after an item is chosen. Menu has no open or close prop and doesn't close on its own. In the item's handler, call `hidePopover()` on a ref to `Menu.Content`, or unmount the Menu.
-        example:
-          title: Close the menu from an item's handler
-          ref:
-            href: ./menu.close-on-select.tsx
-            rel: source
-      - level: must
         statement: Put only Menu.Button, Menu.Submenu and Menu.Divider inside Menu.Content. Any other element breaks the ARIA tree.
         example:
           title: Group actions in a Submenu
