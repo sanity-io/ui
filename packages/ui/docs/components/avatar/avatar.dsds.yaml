@@ -34,7 +34,7 @@ sections:
       - level: should
         statement: When space permits, display the full name of the person or agent next to Avatar.
       - level: should
-        statement: When space is not available, still give the full name as text  with VisuallyHidden. If the name must appear in a Tooltip, wrap Avatar in PressArea for Tooltip to target.
+        statement: When space is not available, still give the full name as text with VisuallyHidden. If the name must appear in a Tooltip, wrap Avatar in PressArea for Tooltip to target.
       - level: should
         statement: Rotate `color` values when more than one Avatar is visible at a time.
       - level: must-not
