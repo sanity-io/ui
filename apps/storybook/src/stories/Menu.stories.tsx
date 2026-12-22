@@ -117,7 +117,9 @@ export const MenuDefaultControls: Story = {
     await userEvent.click(trigger)
     const menu = await canvas.findByLabelText('Menu')
     await waitFor(async () => await expect(menu).toBeVisible(), {timeout: 500})
-    await userEvent.click(trigger)
+    const firstItem = await canvas.findByRole('menuitem', {name: 'Menu Item 1'})
+    await userEvent.click(firstItem)
+    await expect(menu).not.toBeVisible()
     trigger.blur()
   },
 }
