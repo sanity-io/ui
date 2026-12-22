@@ -30,7 +30,7 @@
     "@types/react-dom": "catalog:",
     "@vitejs/plugin-react": "catalog:",
     "@vitest/browser-playwright": "^5.1.2",
-    "chrome-devtools-mcp": "^1.14.0",
+    "chrome-devtools-mcp": "^1.17.0",
     "oxc-transform-react": "catalog:",
     "playwright": "^1.66.1",
     "react": "catalog:",
