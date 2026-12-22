@@ -305,3 +305,6 @@ refs:
   - href: ./icons.dsds.yaml
     rel: file
     role: Sanity icon library (@sanity/icons)
+  - href: ./overview/styling/styling.dsds.yaml
+    rel: file
+    role: Styling
