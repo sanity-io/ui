@@ -29,10 +29,10 @@
     "@changesets/changelog-github": "^2.0.1",
     "@changesets/cli": "^3.2.0",
     "@types/node": "catalog:",
-    "eslint-plugin-storybook": "^11.0.7",
+    "eslint-plugin-storybook": "^11.1.0",
     "knip": "^6.57.0",
-    "oxfmt": "^0.83.0",
-    "oxlint": "^1.98.0",
+    "oxfmt": "^0.84.0",
+    "oxlint": "^1.99.0",
     "tsrs": "^7.1.0",
     "typescript": "catalog:"
   },
