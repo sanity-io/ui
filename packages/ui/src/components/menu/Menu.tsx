@@ -131,6 +131,22 @@ const handlePopoverKeyDownClose = (
   }
 }
 
+function handleItemClick(e: MouseEvent<HTMLButtonElement>) {
+  const menu = e.currentTarget.closest<HTMLElement>('[popover]:popover-open')
+
+  if (e.currentTarget.popoverTargetElement) {
+    return
+  }
+
+  for (
+    let popover: HTMLElement | null = menu;
+    popover?.matches(':popover-open');
+    popover = getTrigger(popover)?.closest<HTMLElement>('[popover]:popover-open') || null
+  ) {
+    popover.hidePopover()
+  }
+}
+
 function handleItemPointerEnterCloseActive(e: PointerEvent<HTMLButtonElement>) {
   const menu = e.currentTarget.closest('[role="menu"]')
 
@@ -251,6 +267,10 @@ function MenuButton<T extends ElementType = 'button'>({...props}: MenuButtonProp
       role="menuitem"
       tabIndex={-1}
       className={clsx(menuButtonClassName, 'sui-text-body1 sui-weight-medium', props['className'])}
+      onClick={(e: MouseEvent<HTMLButtonElement>) => {
+        handleItemClick(e)
+        props['onClick']?.(e)
+      }}
       onPointerEnter={(e: PointerEvent<HTMLButtonElement>) => {
         handleItemPointerEnterCloseActive(e)
         handleItemPointerEnterFocus(e)
