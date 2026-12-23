@@ -47,6 +47,7 @@ export * from './components/v-stack/VStack'
 export * from './components/visually-hidden/VisuallyHidden'
 
 export * from './hooks/useIsClient'
+export {PortalProvider, type PortalProviderProps} from './portal/PortalProvider'
 
 export type {FlexParentProps} from './props/flexParent'
 export type {GapProps} from './props/gap'
