@@ -39,6 +39,33 @@ function getTrigger(menu: HTMLElement) {
   return null
 }
 
+function closePopovers(from: HTMLElement | null) {
+  for (let popover: HTMLElement | null = from; popover;) {
+    const componentName = popover.getAttribute('data-ui')
+
+    if (
+      (componentName !== 'Menu' && componentName !== 'MenuSubmenu') ||
+      !popover.matches(':popover-open')
+    ) {
+      break
+    }
+
+    popover.hidePopover()
+
+    const parent = getTrigger(popover)?.closest<HTMLElement>('[popover]:popover-open')
+    const parentComponentName = parent?.getAttribute('data-ui')
+
+    if (
+      !(parent instanceof HTMLElement) ||
+      (parentComponentName !== 'Menu' && parentComponentName !== 'MenuSubmenu')
+    ) {
+      break
+    }
+
+    popover = parent
+  }
+}
+
 const handleTriggerClick = (e: MouseEvent<HTMLButtonElement>, shouldFocus?: boolean) => {
   const menu = e.currentTarget.popoverTargetElement
 
@@ -121,14 +148,16 @@ const handlePopoverKeyDownClose = (
   }
 
   if (e.key === 'Tab') {
-    for (
-      let popover: HTMLElement | null = menu;
-      popover?.matches(':popover-open');
-      popover = getTrigger(popover)?.closest<HTMLElement>('[popover]:popover-open') || null
-    ) {
-      popover.hidePopover()
-    }
+    closePopovers(menu)
   }
+}
+
+function handleItemClick(e: MouseEvent<HTMLButtonElement>) {
+  if (e.currentTarget.popoverTargetElement) {
+    return
+  }
+
+  closePopovers(e.currentTarget.closest<HTMLElement>('[popover]:popover-open'))
 }
 
 function handleItemPointerEnterCloseActive(e: PointerEvent<HTMLButtonElement>) {
@@ -251,6 +280,10 @@ function MenuButton<T extends ElementType = 'button'>({...props}: MenuButtonProp
       role="menuitem"
       tabIndex={-1}
       className={clsx(menuButtonClassName, 'sui-text-body1 sui-weight-medium', props['className'])}
+      onClick={(e: MouseEvent<HTMLButtonElement>) => {
+        handleItemClick(e)
+        props['onClick']?.(e)
+      }}
       onPointerEnter={(e: PointerEvent<HTMLButtonElement>) => {
         handleItemPointerEnterCloseActive(e)
         handleItemPointerEnterFocus(e)
