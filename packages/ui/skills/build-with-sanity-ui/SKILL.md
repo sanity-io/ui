@@ -75,7 +75,7 @@ grep -m1 "^description:" node_modules/@sanity/ui/docs/components/*/*.dsds.yaml
 
 Read each candidate's "when to use" guidance. It names the alternatives.
 
-Check `metadata.status` in the component's doc. `stable` and `beta` are ready to use. `experimental` can change without notice. `deprecated` means don't use it. The doc names the replacement, such as `HStack` for `Inline`.
+Check `metadata.status` in the component's doc. `stable` is ready to use. `beta` is approaching `stable` but may change. `experimental` is likely to change without notice. `deprecated` means don't use it. The doc names the replacement, such as `HStack` for `Inline`.
 
 ### Check what your copy exports
 
@@ -109,4 +109,4 @@ Type checks catch wrong props, not wrong behavior. Run these after each screen.
 ## When something goes wrong
 
 - Build errors, import errors, and failures that give no error: `references/common-issues.md`
-- Porting v3 code: `references/migrating-from-v3.md`
+- Porting Sanity UI v4 code: `references/migrating-from-v4.md`

@@ -16,13 +16,13 @@ Don't edit `tsconfig.json` to fix a build error, unless `doctor` asks for an opt
 
 ## Import errors
 
-| Error or symptom                                        | Fix                                                                        |
-| ------------------------------------------------------- | -------------------------------------------------------------------------- |
-| `has no exported member`, such as `ListItem`            | Import the parent and use dot access: `List.Item`                          |
-| `has no exported member` for a documented name          | Check what your copy exports. See `SKILL.md`. Upgrade, or build a stand-in |
-| `has no exported member` for a v3 name, such as `Stack` | Use the v5 name. See `migrating-from-v3.md`                                |
-| `Toast` isn't exported                                  | Render `Toaster` once near the root, and push toasts with `useToast()`     |
-| A name is missing right after an upgrade                | Restart the dev server. Getting started lists the caches to clear          |
+| Error or symptom                                        | Fix                                                                                                                 |
+| ------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------- |
+| `has no exported member`, such as `ListItem`            | Import the parent and use dot access: `List.Item`                                                                   |
+| `has no exported member` for a documented name          | Check what your copy exports. See `SKILL.md`. Update Sanity UI to see if it's been added, or build custom component |
+| `has no exported member` for a v3 name, such as `Stack` | Use the v5 name. See `migrating-from-v3.md`                                                                         |
+| `Toast` isn't exported                                  | Render `Toaster` once near the root, and push toasts with `useToast()`                                              |
+| A name is missing right after an upgrade                | Restart the dev server. Getting started lists the caches to clear                                                   |
 
 ## Something's wrong but there's no error
 
