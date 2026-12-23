@@ -1,5 +1,14 @@
 # @sanity/ui
 
+## 5.0.0-alpha.38
+
+### Patch Changes
+
+- 877dab6: update menu.button to close menus on click if not a submenu trigger
+- 0f6865f: Refined agent skills and llms.txt file
+- 48ecc9a: adds documentation for styling
+- 2a44845: update surface tokens with new gray swatches
+
 ## 5.0.0-alpha.37
 
 ### Patch Changes
