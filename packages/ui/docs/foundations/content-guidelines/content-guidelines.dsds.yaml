@@ -12,17 +12,17 @@ sections:
     framing: how-to-use
     items:
       - level: must
-        statement: Say what you mean. Cut the rest. Every word earns its place. "Buttons trigger actions." Not "Buttons are interactive elements that allow users to initiate a variety of actions."
+        statement: Say what you mean. Cut the rest. Every word earns its place.
       - id: plain-language
         level: must-not
-        statement: "Don't use jargon, internal vocabulary or industry-speak in user-facing copy. Spell out acronyms the first time it appears. Use short, common words and short sentences. Plain language is an accessibility rule: it serves screen reader users, non-native readers and anyone reading under stress. When a technical term is the only accurate word, explain it in plain words beside it."
+        statement: "Don't use jargon, internal vocabulary or industry-speak in copy. Spell out acronyms the first time it appears. Use short, common words and short sentences. When a technical term is the only accurate word, explain it in plain words beside it."
         checks:
           - kind: discriminative
             href: ../../evals/cases.yaml
             role: classifier
       - id: no-emojis
         level: must-not
-        statement: Never use emojis in UI text, headings, labels, or a visual symbol, except as a user's own reaction. Screen readers announce each emoji by its description, which breaks reading flow, and emojis render differently on every platform. Use Icon when a visual symbol is needed.
+        statement: Never use emojis in UI text, headings, labels, or a visual symbol, except as a user's own reaction. Screen readers announce each emoji by its description, which hampers readings. Use Icon when a visual symbol is needed.
         checks:
           - kind: discriminative
             href: ../../evals/cases.yaml

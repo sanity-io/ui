@@ -122,13 +122,13 @@ sections:
           Read `metadata.status` on each `docs/components/<id>/<id>.dsds.yaml` you plan to use. The meanings of stable, beta, deprecated, and experimental are in **Component status** above.
       - level: must-not
         statement: >-
-          Do not import a name listed under **Not exported yet** in `skills/sanity-ui-5/references/components.md`, or any name absent from the installed package export list. Each such import fails the build.
+          Do not import a name listed under **Not exported yet** in `skills/build-with-sanity-ui/SKILL.md`, or any name absent from the installed package export list. Each such import fails the build.
       - level: must
         statement: >-
-          Confirm each name exports from the installed package. Follow **Check what your copy exports** in `skills/sanity-ui-5/references/setup.md`. When a doc and the package disagree, the package wins.
+          Confirm each name exports from the installed package. Follow **Check what your copy exports** in `skills/build-with-sanity-ui/SKILL.md`. When a doc and the package disagree, the package wins.
       - level: should
         statement: >-
-          For a full status table and job-based component choices, read `skills/sanity-ui-5/references/components.md`.
+          To find a component by job, read `skills/build-with-sanity-ui/SKILL.md`.
 
   # ------------------------------------------------------------------- Setup
   - kind: steps
