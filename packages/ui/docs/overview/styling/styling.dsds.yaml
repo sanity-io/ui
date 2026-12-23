@@ -1,0 +1,132 @@
+kind: sanity.guide
+id: styling
+name: Styling
+description: Configuring and authoring styles in Sanity UI
+metadata:
+  tags:
+    - styles
+  status:
+    status: beta
+sections:
+  - kind: section
+    for: all
+    freeform:
+      - title: Overview
+        body: |-
+          Sanity UI 5 is styled with native CSS, with different stylistic expressions exposed via props on React components. There is no styling library to learn or configure.
+
+          Each Sanity UI component incorporates various aspects of the Sanity design system in its styling. This means that, in general, component styles are designed to be configured within a fixed set of parametric values. Styles can be extended and overridden by including your own CSS, but for optimal results, we recommend adhering to each component’s styling API as much as possible.
+
+  - kind: section
+    for: all
+    freeform:
+      - title: Style props
+        body: |-
+          Most components in Sanity UI expose a range of props for configuring their styles within a fixed range of expression. This allows components to remain flexible to a range of contexts and applications, while ensuring adherence to the Sanity design language as a whole.
+
+          Lower level building blocks such as [Box](dsds:box), [Flex](dsds:flex), and [Grid](dsds:grid) expose a wide range of style props, such as `width`/`height`, `margin`/`padding`, `border`, `radius`, and `tone`, which enable fine grained control.
+
+          Higher level components such as [Card](dsds:card) may feature some general purpose style props, but typically expose correspondingly higher level props, like `density` (which applies fixed padding, gap, and border radius styles in three different configurations: `compact`, `regular`, and `loose`).
+
+          Other components with highly specific use cases, such as [TextInput](dsds:text-input), may offer little to no styling props (in the case of TextInput, `density` is the only prop available which affects styles). This ensures that components with specific use cases are not easily modified in ways that would challenge end users’ recognition and expectations of those components.
+
+          Many style props also accept an array of values, one per breakpoint. See the [responsive guide](dsds:responsive) for details.
+
+          Each component’s props are documented both in the API section of its documentation page and via TypeScript. Best practices for using these props and styling each component are included in each component’s documentation as well.
+
+  - kind: guidelines
+    for: all
+    framing: how-to-use
+    title: Before overriding styles
+    items:
+      - level: must
+        statement: Import `@sanity/ui/styles.css` before your own stylesheets.
+      - level: should
+        statement: Use a component’s style props to adjust its styles before you write CSS.
+      - level: should
+        statement: Set responsive values with a style prop’s array syntax instead of writing your own media queries.
+      - level: must
+        statement: Keep any styles that override Sanity UI out of cascade layers. Sanity UI’s reset styles are wrapped in a cascade layer, but all other styles are unlayered, and take precedence over any layered styles.
+      - level: should
+        statement: Check each state after making changes. Styles for states such as hover, checked, and disabled have higher specificity than default styles.
+      - level: must-not
+        statement: Target `.sui-*` component classes. These are intentionally unstable selectors that will change between versions. Target components with the `data-ui` attribute or your own class instead.
+
+  - kind: section
+    for: all
+    freeform:
+      - title: CSS
+        body: |-
+          In situations where style props do not offer the styling affordances you’re looking for, there are three injection points available for customization via CSS.
+        items:
+          - title: Custom properties
+            body: |-
+              Use Sanity UI’s [CSS custom properties](https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Cascading_variables/Using_custom_properties) for visual overrides. Many of them derive from the Sanity design system’s tokens, and you can override them for a single component or across your whole app.
+
+              If you override colors, make sure they work in both light and dark mode. See the [color guidelines](dsds:color-guidelines).
+
+              Documentation of all the custom properties defined by Sanity UI will be available soon. For now, see the [semantic tokens](dsds:semantic-tokens) and the [color palette](dsds:color-palette) for the custom properties you can override across your app. For component-specific custom properties, refer to the CSS files for [each component](https://github.com/sanity-io/ui/tree/v5-alpha/packages/ui/src/components).
+            examples:
+              - title: Override one component
+                description: |-
+                  The [Radio](dsds:radio) component uses `--sui-radio-background` for its default background color. To change it for every Radio in your app, set the property on the component itself with `data-ui`. A value set on a parent element has no effect, because the component sets its own default.
+
+                  ```css
+                  .my-app [data-ui='Radio'] {
+                    --sui-radio-background: var(--my-radio-background);
+                  }
+                  ```
+              - title: Override a shared token
+                description: |-
+                  `--sui-backdrop` sets the shared background color on most Sanity UI surfaces, including the default background of Radio. To change it throughout your app, set the property at the root of your app.
+
+                  ```css
+                  .my-app {
+                    --sui-backdrop: var(--my-backdrop-color);
+                  }
+                  ```
+          - title: Classes
+            body: |-
+              When customizing the values of the available custom properties doesn’t suffice, you can override Sanity UI’s styles via custom classes and inline styles.
+
+              Components can be customized by passing your own CSS class to the `className` prop. For example, define a class that blurs the page behind a [Dialog](dsds:dialog):
+
+              ```css
+              .blurred-backdrop::backdrop {
+                backdrop-filter: blur(20px);
+              }
+              ```
+
+              Then pass the class to `className`:
+
+              ```jsx
+              <Dialog className="blurred-backdrop" />
+              ```
+          - title: Inline styles
+            body: |-
+              While not usually recommended, each component does accept the `style` prop should you choose to use inline styles. This can be useful if you need to apply arbitrary styles based on data only known at runtime. For example, you might choose to set a component’s style based on data:
+
+              ```jsx
+              <Text as="ol">
+                {colors.map(color => (
+                  <Text
+                    key={color.name}
+                    as="li"
+                    style={{color: color.hex}}
+                  >
+                    {color.name}
+                  </Text>
+                ))}
+              </Text>
+              ```
+
+  - kind: section
+    for: all
+    freeform:
+      - title: Third party libraries and extending styles
+        body: |-
+          Because Sanity UI is entirely styled with native CSS, it should be amenable to use with a variety of third party styling libraries. Some of these libraries may work more successfully with our components and styles than others, as no affordances have been made under the hood which would optimize for one third party solution over another. As such, and by design, there are no particular recommendations for integrations with third party styling libraries.
+
+          We always recommend that, when you encounter the need to customize a component’s styles, you begin by leveraging whatever style props it exposes. If you find yourself composing the same style props repeatedly, consider creating a wrapper component which emits those prop compositions by default. For further customization, try adjusting the CSS custom properties a component uses under the hood, or extend components further via the `className` and `style` props. This should generally provide all the flexibility that is required for customizing Sanity UI components.
+
+          If you find yourself frequently or drastically overriding Sanity UI component styles, it could be that Sanity UI is not the right system for your needs. Our components and design language are tuned for the specific task of creating performant, accessible, consistent interfaces that look and feel familiar within the Sanity content operating system. As such, they are not unopinionated components intended for general use and broad extension. If using the methodologies given here proves unsuccessful, it may be that your project is better served by another design system or component library.
