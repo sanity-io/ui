@@ -1,6 +1,7 @@
 /* Untoned surface */
 :root {
-  --sui-backdrop: light-dark(var(--sui-white), var(--sui-black));
+  --sui-backdrop: light-dark(var(--sui-gray-0), var(--sui-gray-975));
+  --sui-shell: light-dark(var(--sui-gray-25), var(--sui-gray-1000));
   --sui-background-high: light-dark(var(--sui-gray-100), var(--sui-gray-900));
   --sui-background-high-emphasized: light-dark(var(--sui-gray-800), var(--sui-gray-200));
   --sui-background-low: light-dark(var(--sui-gray-50), var(--sui-gray-950));
