@@ -39,12 +39,12 @@ sections:
     framing: how-to-use
     title: Before overriding styles
     items:
+      - level: must
+        statement: Import `@sanity/ui/styles.css` before your own stylesheets.
       - level: should
         statement: Use a component’s style props to adjust its styles before you write CSS.
       - level: should
         statement: Set responsive values with a style prop’s array syntax instead of writing your own media queries.
-      - level: must
-        statement: Import `@sanity/ui/styles.css` before your own stylesheets.
       - level: must
         statement: Keep any styles that override Sanity UI out of cascade layers. Sanity UI’s reset styles are wrapped in a cascade layer, but all other styles are unlayered, and take precedence over any layered styles.
       - level: should
