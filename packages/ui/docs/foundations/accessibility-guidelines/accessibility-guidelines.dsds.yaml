@@ -71,7 +71,7 @@ sections:
     items:
       - id: icon-only-control-needs-name
         level: must
-        statement: 'Give every icon-only control an `aria-label` and keep it in every state. Use IconButton for icon-only controls.'
+        statement: 'Give every icon-only control an `aria-label` and keep it in every state. Use `IconButton` for icon-only controls.'
         checks:
           - kind: discriminative
             href: ../../evals/cases.yaml
@@ -102,7 +102,7 @@ sections:
             role: WCAG 1.1.1 Non-text Content (A)
       - id: icon-not-sole-content-of-control
         level: must-not
-        statement: Don't use Icon inside an interactive element. Use Button, with `iconStart` if it needs an icon, or IconButton when the icon is the only content.
+        statement: "Don't use `Icon` inside an interactive element. Use `Button`, with `iconStart` if it needs an icon, or `IconButton` when the icon is the only content."
         checks:
           - kind: discriminative
             href: ../../evals/cases.yaml
@@ -135,7 +135,7 @@ sections:
           - href: https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html
             role: WCAG 2.5.8 Target Size (Minimum) (AA)
       - level: must-not
-        statement: Never put `aria-selected` on a `<div>`, `<button>` or `<a>`. It is valid only on the option, row, tab, gridcell and treeitem roles. Use `aria-current` on those elements instead.
+        statement: Don't put `aria-selected` on a `<div>`, `<button>` or `<a>`. It is valid only on the option, row, tab, gridcell and treeitem roles. Use `aria-current` on those elements instead.
   - kind: guidelines
     for: all
     framing: how-to-use
@@ -156,7 +156,7 @@ sections:
         statement: "Don't use motion as the only sign of a state change. Pair it with a change that stays after the motion ends, such as a color, icon or text change."
       - id: no-flashing
         level: must-not
-        statement: No content flashes more than three times per second to avoid risks of seizure. This applies to any rapid change in brightness or color, including pulsing attention cues and loading shimmers.
+        statement: "Don't flash content more than three times per second to avoid risks of seizure. This applies to any rapid change in brightness or color, including pulsing attention cues and loading shimmers."
         evidence:
           - href: https://www.w3.org/WAI/WCAG22/Understanding/three-flashes.html
             role: WCAG 2.3.1 Three Flashes (A)
@@ -187,7 +187,7 @@ sections:
     framing: how-to-use
     items:
       - level: must
-        statement: 'Text must resize and reflow. Set text in the `px` tokens. Text must resize to 200% without loss of content or function, and reflow at a 320px viewport with no horizontal scroll. The consuming app must not ship `user-scalable=no` or `maximum-scale=1`.'
+        statement: '`Text` must resize and reflow. Set text in the `px` tokens. `Text` must resize to 200% without loss of content or function, and reflow at a 320px viewport with no horizontal scroll. The consuming app must not ship `user-scalable=no` or `maximum-scale=1`.'
         evidence:
           - href: https://www.w3.org/WAI/WCAG22/Understanding/resize-text.html
             role: WCAG 1.4.4 Resize Text (AA)
@@ -211,7 +211,7 @@ sections:
             role: WCAG 2.4.1 Bypass Blocks (A)
       - id: heading-hierarchy
         level: must
-        statement: Use one `<h1>` per page for its title, and never skip a heading level. Set the level with `as` on Heading in accordance with the page outline rather than visual size.
+        statement: 'Use one `<h1>` per page for its title, and never skip a heading level. Set the level with `as` on `Heading` in accordance with the page outline rather than visual size.'
         evidence:
           - href: https://www.w3.org/WAI/WCAG22/Understanding/info-and-relationships.html
             role: WCAG 1.3.1 Info and Relationships (A)
@@ -223,10 +223,10 @@ sections:
             role: WCAG 3.1.1 Language of Page (A)
       - id: layout-primitive-as-not-behavioral
         level: must-not
-        statement: Do not use `as` to render `<button>`, `<dialog>`, `<select>`, `<details>`, `<summary>`, or `<fieldset>` on a layout primitive. Box, Container, Flex and Grid do not fulfil the keyboard, focus, or ARIA contracts those elements require. Use the matching Sanity UI component instead.
+        statement: "Don't use `as` to render `<button>`, `<dialog>`, `<select>`, `<details>`, `<summary>`, or `<fieldset>` on a layout primitive. `Box`, `Container`, `Flex` and `Grid` do not fulfil the keyboard, focus, or ARIA contracts those elements require. Use the matching Sanity UI component instead."
       - id: layout-primitive-no-behavior
         level: should
-        statement: Box, Container, Flex and Grid are layout only. They add no keyboard handling, focus management, or ARIA role or state, and no onClick. If you render one as a semantic element with `as`, you own the behavior that element requires.
+        statement: '`Box`, `Container`, `Flex` and `Grid` are layout only. They add no keyboard handling, focus management, or ARIA role or state, and no onClick. If you render one as a semantic element with `as`, you own the behavior that element requires.'
       - id: as-list-needs-li-children
         level: must
         statement: When `as` renders a `ul` or `ol`, every child must be an `li` element. Add `role="list"` when the list style is removed, since WebKit drops list semantics without it.
@@ -489,7 +489,7 @@ sections:
     ordered: false
     title: 'Checklist: form errors'
     items:
-      - title: Link error messages with `aria-describedby`
+      - title: '`Link` error messages with `aria-describedby`'
         description: An input's error state links its message through `aria-describedby`, not color or an icon alone.
         refs:
           - href: https://www.w3.org/WAI/WCAG22/Understanding/error-identification.html
@@ -520,7 +520,7 @@ sections:
     ordered: false
     items:
       - title: Use the reset inside `sui-` trees
-        description: "Inside a `sui-` tree, the reset handles reduced motion. Under `prefers-reduced-motion: reduce`, it cuts CSS animations and transitions to `0.01ms` and runs each animation once. That includes looping animations such as Spinner's rotation. Outside a `sui-` tree, write the rule yourself, as this `.panel` does."
+        description: "Inside a `sui-` tree, the reset handles reduced motion. Under `prefers-reduced-motion: reduce`, it cuts CSS animations and transitions to `0.01ms` and runs each animation once. That includes looping animations such as `Spinner`'s rotation. Outside a `sui-` tree, write the rule yourself, as this `.panel` does."
         examples:
           - title: Motion (1 of 2)
             ref:

@@ -31,7 +31,7 @@ sections:
     items:
       - id: use-shadow-tokens
         level: must
-        statement: 'Use a shadow token, {shadow-0} to {shadow-5}, never an inline shadow. Pass `shadow={0}` to `shadow={5}` on Box, Flex, Grid or Container.'
+        statement: 'Use a shadow token, {shadow-0} to {shadow-5}, never an inline shadow. Pass `shadow={0}` to `shadow={5}` on `Box`, `Flex`, `Grid` or `Container`.'
         uses:
           - to: shadow
       - id: choose-level-by-role
@@ -40,7 +40,7 @@ sections:
       - id: z-index-follows-elevation
         level: must
         statement: z-index follows the elevation level. A higher level always stacks above a lower one.
-      - id: use-lowest-level
+      - id: elevation-lowest-level
         level: should
         statement: Use the lowest level that separates the surfaces. If everything is raised, nothing is.
       - id: reserve-high-levels-for-transient

@@ -19,6 +19,10 @@ sections:
       - level: should
         statement: To indicate an external link
       - level: should-not
-        statement: For internal navigation with the current Studio or application. Use ArrowRightIcon instead.
+        statement: 'Not to represent internal navigation with the current Studio or application. Use ArrowRightIcon instead.'
+        alternatives:
+          - to: icon-arrow-right
       - level: should-not
-        statement: For navigation to a different Studio or application. Use ArrowTopRightIcon instead.
+        statement: 'Not to represent navigation to a different Studio or application. Use ArrowTopRightIcon instead.'
+        alternatives:
+          - to: icon-arrow-top-right

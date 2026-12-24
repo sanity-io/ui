@@ -19,4 +19,4 @@ sections:
       - level: should
         statement: To represent a table view or tabular data
       - level: should-not
-        statement: To represent a general list. Use ListIcon instead.
+        statement: 'Not to represent a general list. Use ListIcon instead.'

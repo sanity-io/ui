@@ -1,7 +1,7 @@
 kind: component
 id: button
 name: Button
-description: Used to trigger an action — like submitting a form, starting a dialog, or running a command.
+description: 'Triggers an action — like submitting a form, starting a dialog, or running a command.'
 metadata:
   tags: [action, form, interactive, trigger, button, submit, primary, secondary, tertiary, CTA]
   status:
@@ -14,24 +14,24 @@ sections:
     title: When to use
     items:
       - level: should
-        statement: "To trigger an action within the app (for example, 'Publish', 'Delete', 'Save')."
+        statement: 'To trigger an action within the app (for example, "Publish", "Delete", "Save").'
       - level: should
-        statement: To submit data in a form context.
+        statement: 'To submit data in a form context.'
       - level: should-not
-        statement: To send the user to a new URL, including a link within a line of text or paragraph. Use Link instead.
+        statement: 'Not to send the user to a new URL, including a link within a line of text or paragraph. Use `Link` instead.'
         alternatives:
           - to: link
       - level: should-not
-        statement: As items within a sidebar or menu. Use List.ItemButton or Menu.Button respectively.
+        statement: 'Not for items within a sidebar or menu. Use `List.ItemButton` or `Menu.Button` respectively.'
         alternatives:
           - to: list-item-button
           - to: menu-button
       - level: must-not
-        statement: To switch views on a screen. Use Tab instead.
+        statement: 'Not to switch views on a screen. Use Tab instead.'
         alternatives:
           - to: tabs
       - level: must-not
-        statement: To toggle a boolean form value (on/off). Use Switch or Checkbox instead.
+        statement: 'Not to toggle a boolean form value (on/off). Use `Switch` or `Checkbox` instead.'
         alternatives:
           - to: switch
           - to: checkbox
@@ -40,31 +40,28 @@ sections:
             rel: relates-to
       - id: buttons-only-display-icon-text
         level: must-not
-        statement: For buttons that only display an icon with no text label. Use IconButton instead.
+        statement: 'Not for a control that only displays an icon with no text label. Use `IconButton` instead.'
         alternatives:
           - to: icon-button
   - kind: guidelines
     for: all
     framing: how-to-use
     items:
-      - refs:
-          - to: content-guidelines#name-the-action
-            rel: same-as
       - level: should
-        statement: Limit the number of level='primary' buttons on the screen. Display one primary action per logical section.
+        statement: 'Limit the number of level="primary" buttons on the screen. Display one primary action per logical section.'
       - level: should
-        statement: Set iconEnd to ChevronDownIcon when a Button opens a Popover.
+        statement: 'Set iconEnd to ChevronDownIcon when a `Button` opens a `Popover`.'
         example:
-          title: Use a chevron to show a Button opens a Popover
+          title: 'Use a chevron to show a `Button` opens a `Popover`'
           ref:
             href: ./button.chevron-opens-popover.tsx
             rel: source
       - level: should
-        statement: 'Button labels should begin with a verb that describes the action followed by its subject. For example: "Publish release" or "Delete 3 items".'
+        statement: '`Button` labels should begin with a verb that describes the action followed by its subject. For example: "Publish release" or "Delete 3 items".'
         refines:
           - to: content-guidelines#name-the-action
       - level: should
-        statement: Use iconStart in Button for visual emphasis. Only when it doesn't hurt scannability. Keep icon/text button pairing to one button per group.
+        statement: "Use iconStart in `Button` for visual emphasis. Only when it doesn't hurt scannability. Keep icon/text button pairing to one button per group."
       - level: must-not
         statement: "Don't place a tooltip on a disabled or loading button. Add visible text adjacent to a disabled or loading button when an explanation is needed."
         evidence:
@@ -77,22 +74,22 @@ sections:
         refines:
           - to: accessibility-guidelines#disabled-control-no-tooltip
         example:
-          title: Keep a loading Button free of a Tooltip
+          title: 'Keep a loading `Button` free of a `Tooltip`'
           ref:
             href: ./button.loading-no-tooltip.tsx
             rel: source
       - id: text-label-required
         level: must-not
-        statement: Don't use Button with only an icon and no `text`. Use IconButton with `aria-label` for an icon-only control.
+        statement: "Don't use `Button` with only an icon and no `text`. Use `IconButton` with `aria-label` for an icon-only control."
         refines:
           - to: accessibility-guidelines#icon-not-sole-content-of-control
         example:
-          title: Use IconButton for an icon-only control
+          title: 'Use `IconButton` for an icon-only control'
           ref:
             href: ./button.icon-only-use-icon-button.tsx
             rel: source
       - level: must
-        statement: Button defaults to `type="button"`. To submit a form, set `type="submit"` explicitly.
+        statement: '`Button` defaults to `type="button"`. To submit a form, set `type="submit"` explicitly.'
         example:
           title: Set type submit to submit a form
           ref:
@@ -101,7 +98,7 @@ sections:
       - level: must-not
         statement: Don't disable buttons as a blocking function for incomplete form fields. People may not know what caused the button to be disabled. Allow submission and show feedback instead.
         example:
-          title: Explain a missing field after the Button is pressed
+          title: 'Explain a missing field after the `Button` is pressed'
           ref:
             href: ./button.disabled-with-feedback.tsx
             rel: source
@@ -113,7 +110,7 @@ sections:
         refines:
           - to: color-guidelines#destructive-critical-tone
         example:
-          title: Pair a critical Button with an icon
+          title: 'Pair a critical `Button` with an icon'
           ref:
             href: ./button.critical-with-icon.tsx
             rel: source
@@ -123,7 +120,7 @@ sections:
     items:
       - id: most-buttons-tertiary
         level: should
-        statement: Most buttons should be level='tertiary'. The default, primary, is only for a section's single most important action.
+        statement: 'Most buttons should be level="tertiary". The default, primary, is only for a section''s single most important action.'
         example:
           title: Give one button the primary level per section
           ref:
@@ -137,24 +134,24 @@ sections:
             href: ./button.text-prop-label.tsx
             rel: source
       - level: should
-        statement: Pass `ref` straight to Button when you need the rendered element — to move focus to it, or to anchor a Popover to its trigger. It reaches the underlying element; there is no wrapper to add and no forwardRef to wait for.
+        statement: 'Pass `ref` straight to `Button` when you need the rendered element — to move focus to it, or to anchor a `Popover` to its trigger. It reaches the underlying element; there is no wrapper to add and no forwardRef to wait for.'
         example:
-          title: Pass a ref to move focus to a Button
+          title: 'Pass a ref to move focus to a `Button`'
           ref:
             href: ./button.ref-for-focus.tsx
             rel: source
       - level: must-not
-        statement: Do not use `mode` in Button—it's not a valid prop. `level` is the equivalent v5 prop. Refer to the `level` prop for what values it accepts.
+        statement: "Don't use `mode` in `Button`—it's not a valid prop. `level` is the equivalent v5 prop. Refer to the `level` prop for what values it accepts."
       - level: must-not
-        statement: Button does not accept Box layout props. Props like `flexShrink`, `flexGrow`, `width`, `margin`, and `padding` are not valid on Button and cause a TypeScript error. Wrap Button in Box to control layout.
+        statement: "Don't pass `Box` layout props to `Button`, such as `flexShrink`, `flexGrow`, `width`, `margin` or `padding`. They are not valid on `Button` and cause a TypeScript error. Wrap `Button` in `Box` to control layout."
         example:
-          title: Wrap Button in Box to control layout
+          title: 'Wrap `Button` in `Box` to control layout'
           ref:
             href: ./button.box-for-layout.tsx
             rel: source
       - id: button-not-hand-written-native
         level: must-not
-        statement: Interactive controls use the Button component rather than a hand-written native `<button>`; standard DOM attributes and handlers pass through Button.
+        statement: "Don't hand-write a native `<button>` for an interactive control. Use the `Button` component. Standard DOM attributes and handlers pass through `Button`."
         checks:
           - kind: discriminative
             href: ../../evals/cases.yaml
@@ -207,7 +204,7 @@ traits:
   - traitType: state
     kind: boolean
     id: enabled
-    description: Button's standard state (default). Represents that a button is clickable.
+    description: "`Button`'s standard state (default). Represents that a button is clickable."
   - traitType: state
     kind: boolean
     id: hovered

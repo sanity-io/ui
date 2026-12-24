@@ -17,16 +17,16 @@ sections:
     title: When to use
     items:
       - level: should
-        statement: Code block formatting in rich text
+        statement: 'To format code blocks in rich text'
       - level: should-not
-        statement: To represent inline code. Use CodeIcon instead.
+        statement: 'Not to represent inline code. Use CodeIcon instead.'
         alternatives:
           - to: icon-code
       - level: should-not
-        statement: For general API references. Use PlugIcon instead.
+        statement: 'Not to represent general API references. Use PlugIcon instead.'
         alternatives:
           - to: icon-plug
       - level: should-not
-        statement: To represent JSON. Use JsonIcon instead.
+        statement: 'Not to represent JSON. Use JsonIcon instead.'
         alternatives:
           - to: icon-json

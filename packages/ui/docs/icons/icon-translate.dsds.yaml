@@ -17,10 +17,10 @@ sections:
     title: When to use
     items:
       - level: should
-        statement: For representing translation or localization features.
+        statement: 'To represent translation or localization features.'
       - level: should
-        statement: For language settings/switching.
+        statement: 'To represent language settings/switching.'
       - level: should-not
-        statement: For representing global or international concepts. Use EarthGlobeIcon instead.
+        statement: 'Not to represent global or international concepts. Use EarthGlobeIcon instead.'
         alternatives:
           - to: icon-earth-globe

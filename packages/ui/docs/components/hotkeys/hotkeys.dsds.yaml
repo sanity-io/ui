@@ -1,7 +1,7 @@
 kind: component
 id: hotkeys
 name: Hotkeys
-description: Presents multi-key keyboard shortcuts.
+description: 'Presents multi-key keyboard shortcuts.'
 metadata:
   tags: [keyboard, shortcut, hotkey, keycap, display, hotkeys, keyboard shortcut, modifier]
   status:
@@ -15,13 +15,13 @@ sections:
     title: When to use
     items:
       - level: should
-        statement: To show keyboard shortcuts next to menu items or toolbar actions.
+        statement: 'To show keyboard shortcuts next to menu items or toolbar actions.'
       - level: should
-        statement: For help dialogs or keyboard shortcut cheat sheets.
+        statement: 'To present keyboard shortcuts in help dialogs or cheat sheets.'
       - level: should
-        statement: Within Tooltips that reveal the shortcut for an action.
+        statement: 'To reveal the shortcut for an action in a Tooltip.'
       - level: should-not
-        statement: For inline references to a single key within running text. Use KBD instead.
+        statement: 'Not for inline references to a single key within running text. Use `KBD` instead.'
         alternatives:
           - to: kbd
   - kind: guidelines
@@ -45,9 +45,13 @@ sections:
             href: ./hotkeys.platform-keys.tsx
             rel: source
       - level: must-not
-        statement: Don't rely on the Hotkeys display as the only way to discover a feature. Shortcuts supplement visible UI and never gate functionality.
+        statement: "Don't rely on the `Hotkeys` display as the only way to discover a feature. Shortcuts supplement visible UI and never gate functionality."
 alternatives:
   - to: kbd
 source:
   - platform: react
     href: packages/ui/src/components/hotkeys/Hotkeys.tsx
+imports:
+  - platform: react
+    code: import { Hotkeys } from '@sanity/ui'
+    package: '@sanity/ui'

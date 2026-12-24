@@ -17,14 +17,16 @@ sections:
     title: When to use
     items:
       - level: should
-        statement: For help sections
+        statement: 'To represent help sections'
       - level: should
-        statement: For links to Support
+        statement: 'To represent links to Support'
       - level: should
-        statement: For any link/affordance in which the primary purpose is help
+        statement: 'To represent any link/affordance in which the primary purpose is help'
       - level: should-not
-        statement: For contextual information in UI. Use InfoOutlineIcon instead.
+        statement: 'Not to represent contextual information in UI. Use InfoOutlineIcon instead.'
         alternatives:
           - to: icon-info-outline
       - level: should-not
-        statement: For documentation. Use BookIcon instead.
+        statement: 'Not to represent documentation. Use BookIcon instead.'
+        alternatives:
+          - to: icon-book

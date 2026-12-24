@@ -1,7 +1,7 @@
 kind: component
 id: grid
 name: Grid
-description: Renders a CSS grid layout container. Supports named props for all CSS grid properties with responsive arrays.
+description: 'Renders a CSS grid layout container. It supports named props for all CSS grid properties, with responsive arrays.'
 metadata:
   tags: [layout, grid, columns, rows, two-axis, responsive, dashboard, card-grid, CSS grid]
   status:
@@ -14,23 +14,23 @@ sections:
     title: When to use
     items:
       - level: should
-        statement: To display non-tabular content in multiple rows and columns.
+        statement: 'To display non-tabular content in multiple rows and columns.'
       - level: should
-        statement: To build fixed-column layouts where items should align on a shared grid (dashboards, card grids, settings panels).
+        statement: 'To build fixed-column layouts where items should align on a shared grid (dashboards, card grids, settings panels).'
       - level: should
-        statement: When you need precise control over row and column sizing, spanning, or placement.
+        statement: 'To control row and column sizing, spanning, or placement precisely.'
       - level: should-not
-        statement: When content flows in a single direction. Use Flex, VStack, or HStack instead.
+        statement: 'Not to use it when content flows in a single direction. Use `Flex`, `VStack`, or `HStack` instead.'
         alternatives:
           - to: flex
           - to: v-stack
           - to: h-stack
       - level: should-not
-        statement: When you need wrapping rows of variable-width items. Use Flex with `flexWrap='wrap'` instead.
+        statement: "Not for wrapping rows of variable-width items. Use `Flex` with `flexWrap='wrap'` instead."
         alternatives:
           - to: flex
       - level: should-not
-        statement: When you need to constrain and center content at a max width. Use Container instead.
+        statement: 'Not to constrain and center content at a max width. Use `Container` instead.'
         alternatives:
           - to: container
   - kind: guidelines
@@ -52,7 +52,7 @@ sections:
           - kind: manual
       - id: gap-used-not-child-margin
         level: should
-        statement: Use `gap`, `columnGap`, or `rowGap` on the Grid component to control the gap between grid cells instead of `padding` or `margin` on child elements.
+        statement: 'Use `gap`, `columnGap`, or `rowGap` on the `Grid` component to control the gap between grid cells instead of `padding` or `margin` on child elements.'
         example:
           title: Space cells with gap, not child margin
           ref:
@@ -66,7 +66,7 @@ sections:
             rel: same-as
       - id: grid-no-visual-reorder
         refs:
-          - to: semantics#dom-order-is-reading-order
+          - to: semantics#reading-order-follows-dom
             rel: same-as
       - id: grid-no-hardcoded-px
         level: must-not
@@ -84,7 +84,7 @@ sections:
     tags: [accessibility]
     items:
       - level: must
-        statement: If Grid is used for an interactive widget (calendar, data grid, color picker), you must implement the WAI-ARIA grid pattern yourself. This means `role="grid"` with `role="row"` and `role="gridcell"` children, roving tabindex, and full keyboard navigation. Grid the component provides none of this. See the WAI-ARIA Authoring Practices Guide for the `grid` pattern.
+        statement: 'If `Grid` is used for an interactive widget (calendar, data grid, color picker), you must implement the WAI-ARIA grid pattern yourself. This means `role="grid"` with `role="row"` and `role="gridcell"` children, roving tabindex, and full keyboard navigation. `Grid` the component provides none of this. See the WAI-ARIA Authoring Practices Guide for the `grid` pattern.'
       - refs:
           - to: semantics#landmark-requirements
             rel: same-as
@@ -97,7 +97,7 @@ sections:
       - level: should
         statement: '`gridAutoFlow: "row dense"` and `"column dense"` fill holes in the grid by pulling later items forward. This can produce a visual order that diverges from DOM order. Only use dense packing for purely decorative or non-interactive content (for example, image mosaics) where reading order does not matter.'
       - level: should
-        statement: Take Grid gap values from the spacing scale. Do not use fixed `px` values for gap where a step exists — a fixed value drifts from the scale when the token values change.
+        statement: 'Take `Grid` gap values from the spacing scale. Do not use fixed `px` values for gap where a step exists — a fixed value drifts from the scale when the token values change.'
       - refs:
           - to: accessibility-guidelines#layout-primitive-as-not-behavioral
             rel: same-as
@@ -110,7 +110,7 @@ sections:
           href: ./grid.responsive-columns.tsx
           rel: source
       - title: gridTemplateColumns templates
-        description: Grid uses CSS string syntax for columns. There is no numeric columns prop.
+        description: '`Grid` uses CSS string syntax for columns. There is no numeric columns prop.'
         ref:
           href: ./grid.column-count-presets.tsx
           rel: source

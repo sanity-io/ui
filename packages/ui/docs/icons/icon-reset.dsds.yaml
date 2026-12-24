@@ -17,18 +17,18 @@ sections:
     title: When to use
     items:
       - level: should
-        statement: For resetting or clearing all saved values for an item.
+        statement: 'To represent resetting or clearing all saved values for an item.'
       - level: should
-        statement: For restoring an item to its original state.
+        statement: 'To restore an item to its original state.'
       - level: should-not
-        statement: For undo a single action. Use UndoIcon instead.
+        statement: 'Not to represent undo a single action. Use UndoIcon instead.'
         alternatives:
           - to: icon-undo
       - level: should-not
-        statement: To represent the history or activity log for an item. Use RestoreIcon instead.
+        statement: 'Not to represent the history or activity log for an item. Use RestoreIcon instead.'
         alternatives:
           - to: icon-restore
       - level: should-not
-        statement: To represent an error in history. Use ErrorOutlineIcon instead.
+        statement: 'Not to represent an error in history. Use ErrorOutlineIcon instead.'
         alternatives:
           - to: icon-error-outline

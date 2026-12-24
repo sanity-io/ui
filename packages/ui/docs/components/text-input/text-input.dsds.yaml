@@ -1,7 +1,7 @@
 kind: component
 id: text-input
 name: TextInput
-description: Used to accept a single line of text like names, titles, zip codes.
+description: 'Accepts a single line of text like names, titles, zip codes.'
 metadata:
   tags: [textinput, form, input, text, single-line, text field, name, title, search]
   status:
@@ -14,13 +14,13 @@ sections:
     title: When to use
     items:
       - level: should
-        statement: 'For freeform input of short text: names, titles, search queries.'
+        statement: 'To enter freeform short text, such as names, titles, or search queries.'
       - level: should-not
-        statement: For longer form, multi-line text where spell check is expected. Use TextArea instead.
+        statement: 'Not for longer, multi-line text where spell check is expected. Use `TextArea` instead.'
         alternatives:
           - to: text-area
       - level: should-not
-        statement: For selecting an option from a fixed list. Use Select instead.
+        statement: 'Not to select an option from a fixed list. Use `Select` instead.'
         alternatives:
           - to: select
   - kind: guidelines
@@ -29,7 +29,7 @@ sections:
     title: When to use
     items:
       - level: should-not
-        statement: Don't use TextInput to pick from a fixed set of options. Use Select or Radio instead.
+        statement: 'Not to pick from a fixed set of options. Use `Select` or `Radio` instead.'
         alternatives:
           - to: select
           - to: radio
@@ -99,7 +99,7 @@ sections:
         statement: >-
           Don't pass layout or spacing props to TextInput. It takes the native input attributes plus `density` and `hasError`, so `margin`, `padding`, `flexGrow` and the like are TypeScript errors. TextInput always fills its container's width. Size it and space it from a wrapping Box or Flex. The native `width` attribute compiles but has no effect on a text field.
         example:
-          title: Space the field from a Box
+          title: 'Space the field from a `Box`'
           ref:
             href: ./text-input.no-layout-props.tsx
             rel: source

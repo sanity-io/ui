@@ -17,8 +17,8 @@ sections:
     title: When to use
     items:
       - level: should
-        statement: As an indicator for text-based files, such as .txt, .rtf, or Markdown
+        statement: 'To indicate text-based files, such as .txt, .rtf, or Markdown'
       - level: should-not
-        statement: Don't use for rich text. Use BlockContentIcon instead.
+        statement: 'Not to represent rich text. Use BlockContentIcon instead.'
         alternatives:
           - to: icon-block-content

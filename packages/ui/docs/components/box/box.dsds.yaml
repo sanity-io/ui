@@ -1,7 +1,7 @@
 kind: component
 id: box
 name: Box
-description: The lowest-level building block for containing UI elements. Provides spacing, borders, shadows, and semantic tone without adding flex or grid layout behavior.
+description: 'Contains UI elements. It is the lowest-level building block, and it provides spacing, borders, shadows and semantic tone without adding flex or grid layout behavior.'
 metadata:
   tags: [layout, container, spacing, structure, box, div, wrapper, padding, margin]
   status:
@@ -14,27 +14,27 @@ sections:
     title: When to use
     items:
       - level: should
-        statement: As a container for child elements.
+        statement: 'To contain child elements.'
       - level: should
-        statement: To apply padding or margin to a group of elements.
+        statement: 'To apply padding or margin to a group of elements.'
       - level: should
-        statement: To create basic visual styling (background, border, shadow) when composing a custom component.
+        statement: 'To create basic visual styling (background, border, shadow) when composing a custom component.'
       - level: should-not
-        statement: As an interactive element. Box is not intended to act as a button.
+        statement: "Not to make it interactive. It isn't meant to act as a button."
         alternatives:
           - to: button
       - level: should-not
-        statement: As a way to stack or align child elements. Use Flex, VStack, or HStack instead.
+        statement: 'Not to stack or align child elements with it. Use `Flex`, `VStack`, or `HStack` instead.'
         alternatives:
           - to: flex
           - to: v-stack
           - to: h-stack
       - level: should-not
-        statement: As a way to display children in a grid layout. Use Grid instead.
+        statement: 'Not to lay out children in a grid. Use `Grid` instead.'
         alternatives:
           - to: grid
       - level: should-not
-        statement: To center content at a max width. Use Container instead.
+        statement: 'Not to center content at a max width. Use `Container` instead.'
         alternatives:
           - to: container
   - kind: guidelines
@@ -43,7 +43,7 @@ sections:
     title: When to use
     items:
       - level: should-not
-        statement: Don't use Box for content surfaces with a distinct visual surface (background + border). Use Card instead.
+        statement: 'Not to build surfaces with a distinct background and border. Use `Card` instead.'
         alternatives:
           - to: card
   - kind: guidelines
@@ -55,9 +55,9 @@ sections:
             rel: same-as
       - id: box-styling-props
         level: must-not
-        statement: Don't set a style through the style prop when Box has a prop for it, such as tone, padding, width, height, or radius. Use the Box’s props.
+        statement: "Don't set a style through the style prop when `Box` has a prop for it, such as tone, padding, width, height, or radius. Use the `Box`’s props."
         example:
-          title: Set Box styles with props, not inline style
+          title: 'Set `Box` styles with props, not inline style'
           ref:
             href: ./box.styling-props.tsx
             rel: source
@@ -79,11 +79,11 @@ sections:
             rel: same-as
       - id: box-no-as-button
         level: must-not
-        statement: 'No Box element should have `as="button"` or `onClick` set. Use Button or wrap Box in PressArea instead.'
+        statement: 'Don''t set `as="button"` or `onClick` on `Box`. Use `Button`, or wrap `Box` in `PressArea`, instead.'
         refines:
           - to: accessibility-guidelines#layout-primitive-as-not-behavioral
         example:
-          title: Use Button, not Box as=button
+          title: 'Use `Button`, not `Box` as=button'
           ref:
             href: ./box.button-not-as.tsx
             rel: source
@@ -94,9 +94,9 @@ sections:
           - kind: manual
       - id: box-no-display-grid-or-flex
         level: must-not
-        statement: "Don't use Box for flex or grid layouts. Use Flex for flex layouts and Grid for grid layouts."
+        statement: "Don't use `Box` for flex or grid layouts. Use `Flex` for flex layouts and `Grid` for grid layouts."
         example:
-          title: Use Flex or Grid, not Box display
+          title: 'Use `Flex` or `Grid`, not `Box` display'
           ref:
             href: ./box.flex-or-grid-not-display.tsx
             rel: source
@@ -110,13 +110,13 @@ sections:
     framing: how-to-use
     items:
       - level: must-not
-        statement: "Box has no `backgroundColor` prop. Do not pass `style={{backgroundColor: '...'}}`. For semantic surface colors use `tone` on Box or on a wrapping Card."
+        statement: "Don't pass `backgroundColor` to `Box`, or `style={{backgroundColor: '...'}}`. `Box` has no such prop. For semantic surface colors, use `tone` on `Box` or on a wrapping `Card`."
       - level: must-not
-        statement: "Box has no `borderColor` prop. The `borderTop`, `borderRight`, `borderBottom`, `borderLeft`, and `border` boolean props apply the design-system border style and do not accept a custom color value. Do not add `style={{borderColor: '...'}}`. For colored borders, use `tone` on a parent Card instead."
+        statement: "Don't pass `borderColor` to `Box`, or `style={{borderColor: '...'}}`. The `borderTop`, `borderRight`, `borderBottom`, `borderLeft` and `border` props apply the design-system border style and don't accept a custom color. For colored borders, use `tone` on a parent `Card` instead."
       - level: must-not
-        statement: Box has no `textAlign` prop. To align text, use the `align` prop on `Text` or `Heading` directly.
+        statement: "Don't pass `textAlign` to `Box`. To align text, use the `align` prop on `Text` or `Heading` directly."
       - level: must-not
-        statement: "Box has no `borderRadius` prop. Use the `radius` prop instead (integer 0–6 or `'full'`). Do not pass `style={{borderRadius: ...}}`."
+        statement: "Don't pass `borderRadius` to `Box`, or `style={{borderRadius: ...}}`. Use the `radius` prop instead (integer 0–6 or `'full'`)."
   - kind: guidelines
     for: all
     title: Accessibility
@@ -131,15 +131,12 @@ sections:
       - refs:
           - to: accessibility-guidelines#layout-reflows-at-320px
             rel: same-as
-      - refs:
-          - to: accessibility-guidelines#layout-primitive-as-not-behavioral
-            rel: same-as
       - level: must-not
-        statement: Do not use `as` to render `<ul>` or `<ol>`. Use VStack instead.
+        statement: "Don't use `as` to render `<ul>` or `<ol>`. Use `VStack` instead."
         alternatives:
           - to: v-stack
       - refs:
-          - to: semantics#dom-order-is-reading-order
+          - to: semantics#reading-order-follows-dom
             rel: same-as
 
 alternatives:

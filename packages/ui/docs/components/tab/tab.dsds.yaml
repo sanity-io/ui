@@ -1,7 +1,7 @@
 kind: component
 id: tab
 name: Tabs.Tab
-description: A button that selects one Tabs.Panel. Use it inside Tabs.List.
+description: 'Selects one `Tabs.Panel`. It is a button that goes inside `Tabs.List`.'
 metadata:
   tags: [tabs, tablist, tabpanel, navigation, views, tab, sections]
   status:
@@ -14,9 +14,9 @@ sections:
     title: When to use
     items:
       - level: should
-        statement: To select one panel in a set of related views, inside Tabs.List.
+        statement: 'To select one panel in a set of related views, inside `Tabs.List`.'
       - level: must-not
-        statement: To navigate to another page. Use Link instead.
+        statement: 'Not to use Tab to navigate to another page. Use `Link` instead.'
         alternatives:
           - to: link
   - kind: guidelines
@@ -35,7 +35,7 @@ sections:
       - level: should
         statement: Keep tab labels short, 1 to 3 words.
       - level: should-not
-        statement: Don't use icon unless it's necessary to communicate the content related to that tab. Tabs.Tab renders icon before label.
+        statement: "Don't use icon unless it's necessary to communicate the content related to that tab. `Tabs.Tab` renders icon before label."
       - refs:
           - to: color-guidelines#tone-signals-state
             rel: same-as
@@ -44,7 +44,7 @@ sections:
     framing: how-to-use
     items:
       - level: must-not
-        statement: Don't set id or aria-controls on Tabs.Tab. It builds both from value.
+        statement: "Don't set id or aria-controls on `Tabs.Tab`. It builds both from value."
 
   - kind: examples
     for: agent

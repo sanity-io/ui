@@ -17,8 +17,10 @@ sections:
     title: When to use
     items:
       - level: should
-        statement: For undo operations
+        statement: 'To undo operations'
       - level: should-not
-        statement: For reverting changes. Use RevertIcon instead.
+        statement: 'Not to represent reverting changes. Use RevertIcon instead.'
       - level: should-not
-        statement: For going backward in history. Use ArrowLeftIcon instead.
+        statement: 'Not to represent going backward in history. Use ArrowLeftIcon instead.'
+        alternatives:
+          - to: icon-arrow-left

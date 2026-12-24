@@ -74,7 +74,7 @@ entries:
   - kind: token
     id: foreground-high-emphasized
     name: foreground-high-emphasized
-    description: 'Text and icons on a `background-high-emphasized` fill. CSS variable `--sui-foreground-high-emphasized`.'
+    description: '`Text` and icons on a `background-high-emphasized` fill. CSS variable `--sui-foreground-high-emphasized`.'
     metadata:
       status:
         status: stable
@@ -94,7 +94,7 @@ entries:
   - kind: token
     id: foreground-low-emphasized
     name: foreground-low-emphasized
-    description: 'Text and icons on a `background-low-emphasized` fill. CSS variable `--sui-foreground-low-emphasized`.'
+    description: '`Text` and icons on a `background-low-emphasized` fill. CSS variable `--sui-foreground-low-emphasized`.'
     metadata:
       status:
         status: stable
@@ -124,7 +124,7 @@ entries:
   - kind: token
     id: brand-foreground
     name: brand-foreground
-    description: 'Text and marks on the brand color. CSS variable `--sui-brand-foreground`.'
+    description: '`Text` and marks on the brand color. CSS variable `--sui-brand-foreground`.'
     metadata:
       status:
         status: stable
@@ -164,7 +164,7 @@ entries:
   - kind: token
     id: active-foreground-normal
     name: active-foreground-normal
-    description: 'Text and icons on `active-background-normal`. CSS variable `--sui-active-foreground-normal`.'
+    description: '`Text` and icons on `active-background-normal`. CSS variable `--sui-active-foreground-normal`.'
     metadata:
       status:
         status: stable
@@ -184,7 +184,7 @@ entries:
   - kind: token
     id: active-foreground-emphasized
     name: active-foreground-emphasized
-    description: 'Text and icons on `active-background-emphasized`. CSS variable `--sui-active-foreground-emphasized`.'
+    description: '`Text` and icons on `active-background-emphasized`. CSS variable `--sui-active-foreground-emphasized`.'
     metadata:
       status:
         status: stable
@@ -368,12 +368,12 @@ entries:
               Inside an element with a `tone`, the surface properties follow that tone: `--background-*`, `--foreground-*` and `--separator-*` switch to the tone's ramp. Read them there instead of choosing a tone color by hand.
           - level: must-not
             statement: >-
-              Do not use the names `--card-border-color`, `--card-bg-color`, `--card-fg-color` or `--card-muted-bg-color`, and do not invent names like `--token-color-border`. They do not exist, so the declaration does nothing.
+              Don't use the names `--card-border-color`, `--card-bg-color`, `--card-fg-color` or `--card-muted-bg-color`, or invent names like `--token-color-border`. They don't exist, so the declaration does nothing.
             checks:
               - kind: manual
           - level: must-not
             statement: >-
-              Do not use these properties to restyle a design system component. They let custom markup match the system; a component takes its color from `tone`.
+              Don't use these properties to restyle a design system component. They let custom markup match the system. A component takes its color from `tone`.
             checks:
               - kind: manual
       - kind: section

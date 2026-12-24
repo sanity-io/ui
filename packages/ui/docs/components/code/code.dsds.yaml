@@ -1,7 +1,7 @@
 kind: component
 id: code
 name: Code
-description: Used for inline code snippets and multi-line code blocks.
+description: 'Shows inline code snippets and multi-line code blocks.'
 metadata:
   tags: [code, monospace, syntax, snippet, pre, file path, API, terminal]
   status:
@@ -14,21 +14,21 @@ sections:
     title: When to use
     items:
       - level: should
-        statement: Multi-line code blocks in documentation, changelogs, or developer-facing content.
+        statement: 'To show multi-line code blocks in documentation, changelogs, or developer-facing content.'
       - level: should
-        statement: Short inline code snippets in tooltips or descriptions.
+        statement: 'To show short inline code snippets in tooltips or descriptions.'
       - level: should
-        statement: Displaying API responses, file paths, or user-entered code strings.
+        statement: 'To display API responses, file paths, or user-entered code strings.'
       - level: should-not
-        statement: For body copy, captions, or UI labels. Use Text instead.
+        statement: 'Not for body copy, captions, or UI labels. Use `Text` instead.'
         alternatives:
           - to: text
       - level: must-not
-        statement: For keyboard shortcuts. Use KBD instead.
+        statement: 'Not for keyboard shortcuts. Use `KBD` instead.'
         alternatives:
           - to: kbd
       - level: must-not
-        statement: As an editable input. Code is display-only.
+        statement: 'Not to use it as an editable input. `Code` is display-only.'
   - kind: guidelines
     for: all
     framing: how-to-use
@@ -49,18 +49,18 @@ sections:
             rel: source
       - id: code-no-monospace-box
         level: must-not
-        statement: Don't wrap Code in a Box with `fontFamily` style. Code already uses a system monospace stack.
+        statement: "Don't wrap `Code` in a `Box` with `fontFamily` style. `Code` already uses a system monospace stack."
         example:
-          title: Use Code, not a monospace Box
+          title: 'Use `Code`, not a monospace `Box`'
           ref:
             href: ./code.no-monospace-box.tsx
             rel: source
       - level: must-not
-        statement: Don't add `onClick` or `tabIndex` to Code. Wrap Code in PressArea when necessary.
+        statement: "Don't add `onClick` or `tabIndex` to `Code`. Wrap `Code` in `PressArea` when necessary."
       - level: must-not
-        statement: Don't set `maxWidth` with inline styles. Wrap Code in Box with `maxWidth` instead.
+        statement: "Don't set `maxWidth` with inline styles. Wrap `Code` in `Box` with `maxWidth` instead."
         example:
-          title: Set `maxWidth` on a Box that wraps Code
+          title: 'Set `maxWidth` on a `Box` that wraps `Code`'
           ref:
             href: ./code.max-width-in-box.tsx
             rel: source
@@ -75,7 +75,7 @@ sections:
         refines:
           - to: accessibility-guidelines#second-channel-required
       - level: must-not
-        statement: Don't add `onClick` or `tabIndex` to Code. It has no keyboard handling or focus management. Wrap it in PressArea if the code needs a copy or select action.
+        statement: "Don't add `onClick` or `tabIndex` to `Code`. It has no keyboard handling or focus management. Wrap it in `PressArea` if the code needs a copy or select action."
         refines:
           - to: accessibility-guidelines#layout-primitive-as-not-behavioral
 alternatives:

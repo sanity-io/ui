@@ -17,20 +17,20 @@ sections:
     title: When to use
     items:
       - level: should
-        statement: For representing trending indicators in data.
+        statement: 'To represent trending indicators in data.'
       - level: should-not
-        statement: To represent a general data visualization or a line chart. Use BarChartIcon instead.
+        statement: 'Not to represent a general data visualization or a line chart. Use BarChartIcon instead.'
         alternatives:
           - to: icon-bar-chart
       - level: should-not
-        statement: To represent usage or a general line chart. Use ChartUpwardIcon instead.
+        statement: 'Not to represent usage or a general line chart. Use ChartUpwardIcon instead.'
         alternatives:
           - to: icon-chart-upward
       - level: should-not
-        statement: To represent usage overages. Use OverageIcon instead.
+        statement: 'Not to represent usage overages. Use OverageIcon instead.'
         alternatives:
           - to: icon-overage
       - level: should-not
-        statement: To represent activity or health metrics. Use ActivityIcon instead.
+        statement: 'Not to represent activity or health metrics. Use ActivityIcon instead.'
         alternatives:
           - to: icon-activity

@@ -1,7 +1,7 @@
 kind: component
 id: press-area
 name: PressArea
-description: PressArea wraps a non-interactive element (Card, Box, Avatar) into an interactive target.
+description: 'Wraps a non-interactive element (`Card`, `Box`, `Avatar`) into an interactive target.'
 metadata:
   tags: [interactive, press, click, clickable, navigation, anchor, button, press-area]
   status:
@@ -14,35 +14,35 @@ sections:
     title: When to use
     items:
       - level: should
-        statement: To make a non-Button interactive surface (such as a whole Card, or an avatar that opens a profile).
+        statement: 'To make a non-Button interactive surface, such as a whole `Card` or an avatar that opens a profile.'
       - level: should
-        statement: To wrap a complex layout (icon + title + description + badge) in a single press target without rebuilding Button's chrome.
+        statement: "To wrap a complex layout (icon + title + description + badge) in a single press target without rebuilding `Button`'s chrome."
       - level: should-not
-        statement: "Don't use for standard labeled actions like 'Save', 'Cancel', or 'Publish'. Use Button instead. For an icon-only control, use IconButton with `aria-label` on it."
+        statement: 'Not for standard labeled actions like "Save", "Cancel", or "Publish". Use `Button` instead. For an icon-only control, use `IconButton` with `aria-label` on it.'
         alternatives:
           - to: button
           - to: icon-button
       - level: should-not
-        statement: Don't use for a clickable text link inside a paragraph. Use Link instead.
+        statement: 'Not for a clickable text link inside a paragraph. Use `Link` instead.'
         alternatives:
           - to: link
       - level: should-not
-        statement: Don't use for tabbed interfaces or switching between views. Use Tabs instead.
+        statement: 'Not for tabbed interfaces or switching between views. Use `Tabs` instead.'
         alternatives:
           - to: tabs
       - level: should-not
-        statement: To wrap another interactive element (Button inside PressArea, PressArea inside PressArea). Nested interactives fail screen reader expectations.
+        statement: 'Not to wrap another interactive element (`Button` inside `PressArea`, `PressArea` inside `PressArea`). Nested interactives fail screen reader expectations.'
         evidence:
           - href: https://www.w3.org/WAI/WCAG22/Understanding/name-role-value.html
             role: WCAG 4.1.2 Name, Role, Value (A)
         example:
-          title: Keep Button outside the press surface
+          title: 'Keep `Button` outside the press surface'
           ref:
             href: ./press-area.button-outside-press-area.tsx
             rel: source
       - id: press-area-no-backdrop
         level: must-not
-        statement: "Don't use as a non-interactive backdrop, dialog overlay, or plain layout wrapper. Use Box instead."
+        statement: 'Not to use it as a non-interactive backdrop, dialog overlay, or plain layout wrapper. Use `Box` instead.'
         alternatives:
           - to: box
   - kind: guidelines
@@ -51,31 +51,31 @@ sections:
     items:
       - id: press-area-constrained-as
         level: must
-        statement: Set `as` to `button`, `a`, or a React component. Use Box for anything that isn't interactive.
+        statement: "Set `as` to `button`, `a`, or a React component. Use `Box` for anything that isn't interactive."
       - level: should
-        statement: Set as='a' with href when the press changes the URL; omit as when the press performs an action. Real anchors give middle-click and 'Open in new tab' for free.
+        statement: 'Set as="a" with href when the press changes the URL; omit as when the press performs an action. Real anchors give middle-click and "Open in new tab" for free.'
         example:
           title: Choose as by what the press does
           ref:
             href: ./press-area.as-button-or-anchor.tsx
             rel: source
       - level: must-not
-        statement: "Don't style PressArea directly. It takes no padding, margin, background, radius, loading, icon, or other layout/visual props (passing them is a type error), and it sets no cursor. Put padding, background, tone, and border on the child Card or Box."
+        statement: "Don't style `PressArea` directly. It takes no padding, margin, background, radius, loading, icon, or other layout/visual props (passing them is a type error), and it sets no cursor. Put padding, background, tone, and border on the child `Card` or `Box`."
         example:
-          title: Put padding and tone on the child, not PressArea
+          title: 'Put padding and tone on the child, not `PressArea`'
           ref:
             href: ./press-area.visual-props-on-child.tsx
             rel: source
       - level: must-not
-        statement: Don't nest interactive elements — Button inside PressArea, PressArea inside Button, or PressArea inside another PressArea. Screen readers and keyboard users can't reach the inner control reliably (WCAG 4.1.2 A).
+        statement: "Don't nest interactive elements — `Button` inside `PressArea`, `PressArea` inside `Button`, or `PressArea` inside another `PressArea`. Screen readers and keyboard users can't reach the inner control reliably (WCAG 4.1.2 A)."
         example:
-          title: Keep Button outside the press surface
+          title: 'Keep `Button` outside the press surface'
           ref:
             href: ./press-area.button-outside-press-area.tsx
             rel: source
       - level: must-not
-        statement: Don't add role='button' to PressArea — it already renders a real <button>; overriding role breaks the native semantics.
-      - id: don-add-custom-onkeydown-handle
+        statement: 'Don''t add role="button" to `PressArea` — it already renders a real <button>; overriding role breaks the native semantics.'
+      - id: no-custom-enter-space-handler
         level: must-not
         statement: Don't add a custom onKeyDown to handle Enter/Space — the native <button> and <a> already activate on those keys.
         evidence:
@@ -88,18 +88,18 @@ sections:
     tags: [accessibility]
     items:
       - level: must
-        statement: Give every PressArea an accessible name. Visible child text serves as the name. For purely visual content, such as a captionless Avatar, set an aria-label that describes the action.
+        statement: 'Give every `PressArea` an accessible name. Visible child text serves as the name. For purely visual content, such as a captionless `Avatar`, set an aria-label that describes the action.'
         example:
-          title: Name a captionless Avatar PressArea with aria-label
+          title: 'Name a captionless `Avatar` `PressArea` with aria-label'
           ref:
             href: ./press-area.avatar-aria-label.tsx
             rel: source
-      - id: aria-label
+      - id: press-area-aria-label-visual-children
         level: must
-        statement: "Set `aria-label` on a PressArea whose children are purely visual (a captionless Avatar). Describe the action — 'Open recipe details' — not the layout."
+        statement: 'Set `aria-label` on a `PressArea` whose children are purely visual (a captionless `Avatar`). Describe the action — "Open recipe details" — not the layout.'
         refines:
           - to: content-guidelines#name-the-action
-      - id: aria-current
+      - id: press-area-aria-current-page
         level: must
         statement: 'Set `aria-current="page"` on the rendered `<a>` to mark the active item in a navigation list.'
         example:
@@ -113,14 +113,14 @@ sections:
         refines:
           - to: accessibility-guidelines#aria-disabled-keeps-focus
         example:
-          title: Disable an anchor PressArea with aria-disabled
+          title: 'Disable an anchor `PressArea` with aria-disabled'
           ref:
             href: ./press-area.anchor-aria-disabled.tsx
             rel: source
   - kind: examples
     for: agent
     items:
-      - title: Shrink a PressArea to its content
+      - title: 'Shrink a `PressArea` to its content'
         ref:
           href: ./press-area.shrink-to-content.tsx
           rel: source
@@ -128,7 +128,7 @@ sections:
         ref:
           href: ./press-area.clickable-card-row.tsx
           rel: source
-      - title: Keep Button outside the press surface
+      - title: 'Keep `Button` outside the press surface'
         ref:
           href: ./press-area.button-outside-press-area.tsx
           rel: source
@@ -157,11 +157,11 @@ traits:
   - traitType: state
     kind: boolean
     id: enabled
-    description: Included in the tab order; onClick/href is active. PressArea sets no cursor, so the element's native cursor applies — pointer on <a href>, the default arrow on <button>.
+    description: "Included in the tab order; onClick/href is active. `PressArea` sets no cursor, so the element's native cursor applies — pointer on <a href>, the default arrow on <button>."
   - traitType: state
     kind: boolean
     id: hovered
-    description: Unstyled by default. Apply any visual hover through the child (for example, Card's tone change).
+    description: "Unstyled by default. Apply any visual hover through the child (for example, `Card`'s tone change)."
   - traitType: state
     kind: boolean
     id: focused
@@ -173,4 +173,4 @@ traits:
   - traitType: state
     kind: boolean
     id: disabled-link
-    description: "On the <a> form: no native disabled exists. Use aria-disabled='true' and suppress navigation in onClick."
+    description: 'On the <a> form: no native disabled exists. Use aria-disabled="true" and suppress navigation in onClick.'

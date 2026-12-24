@@ -17,16 +17,16 @@ sections:
     title: When to use
     items:
       - level: should
-        statement: Toggling the visibility, docking or locking a left sidebar/panel
+        statement: 'To toggle the visibility, docking or locking of a left sidebar or panel'
       - level: should-not
-        statement: Don't use for navigation. Use MenuIcon instead.
+        statement: 'Not to represent navigation. Use MenuIcon instead.'
         alternatives:
           - to: icon-menu
       - level: should-not
-        statement: "Don't use to indicate closing the PanelRightIcon. Use PanelLeftIcon instead. Best practices:"
+        statement: 'Not to indicate closing the PanelRightIcon. Use PanelLeftIcon instead. Best practices:'
         alternatives:
           - to: icon-panel-right
       - level: should-not
-        statement: Consider RTL languages when using panel left/right.
+        statement: 'Not to use panel left or right icons without considering RTL languages.'
       - level: should-not
-        statement: 'Make sure to reinforce which toggle action will occur in the label (ex: "Open the navigation panel")'
+        statement: 'Not to use it without naming the toggle action in the label, for example "Open the navigation panel".'

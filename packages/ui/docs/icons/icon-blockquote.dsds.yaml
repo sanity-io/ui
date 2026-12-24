@@ -17,10 +17,10 @@ sections:
     title: When to use
     items:
       - level: should
-        statement: For toggling text as a blockquote within a text editing feature.
+        statement: 'To toggle text as a blockquote within a text editing feature.'
       - level: should-not
-        statement: Outside text editing. This icon is intended for formatting toolsets.
+        statement: 'Not to use it outside text editing. This icon is intended for formatting toolsets.'
       - level: should-not
-        statement: To represent a general text block. Use BlockContentIcon instead.
+        statement: 'Not to represent a general text block. Use BlockContentIcon instead.'
         alternatives:
           - to: icon-block-content

@@ -19,10 +19,10 @@ sections:
       - level: should
         statement: To represent public content
       - level: should-not
-        statement: To select a geo-region or timezone. Use EarthAmericasIcon instead.
+        statement: 'Not to select a geo-region or timezone. Use EarthAmericasIcon instead.'
         alternatives:
           - to: icon-earth-americas
       - level: should-not
-        statement: To represent language. Use TranslateIcon instead.
+        statement: 'Not to represent language. Use TranslateIcon instead.'
         alternatives:
           - to: icon-translate

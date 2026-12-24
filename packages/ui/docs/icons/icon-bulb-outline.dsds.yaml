@@ -19,6 +19,6 @@ sections:
       - level: should
         statement: To represent product tips/suggestions for user onboarding or revealing new features
       - level: should-not
-        statement: For deeper learning or to represent documentation. Use BookIcon instead.
+        statement: 'Not to represent deeper learning or to represent documentation. Use BookIcon instead.'
         alternatives:
           - to: icon-book

@@ -17,6 +17,6 @@ sections:
     title: When to use
     items:
       - level: should
-        statement: Used exclusively for sortable lists or draggable items
+        statement: 'To mark sortable lists or draggable items'
       - level: should-not
-        statement: For non- draggable items.
+        statement: 'Not to represent non- draggable items.'

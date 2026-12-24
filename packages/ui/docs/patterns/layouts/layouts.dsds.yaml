@@ -37,7 +37,7 @@ sections:
           Place the regions in a fixed order along the inline axis: Navigation at inline-start, Content in the center, and Inspection at inline-end. Keep the DOM in the same order.
         tags: [visual-design]
         refines:
-          - to: semantics#dom-order-is-reading-order
+          - to: semantics#reading-order-follows-dom
       - level: must-not
         statement: >-
           Don't give a structural region a dark or inverted surface. Sidebars, toolbars and the content area all use the default surface, and Card has no `inverted` prop. A design that needs a dark sidebar or header is outside this pattern.
@@ -168,7 +168,7 @@ sections:
           href: ../../overview/quick-start/step-2-toolbar.tsx
           rel: source
       - title: The navigation sidebar
-        description: Navigation items built with List.ItemButton as links, and a labelled hide control with a tooltip.
+        description: 'Navigation items built with `List.ItemButton` as links, and a labelled hide control with a tooltip.'
         ref:
           href: ../../overview/quick-start/step-3-sidebar.tsx
           rel: source
@@ -178,12 +178,12 @@ traits:
     kind: boolean
     id: sidebar-visible
     name: Sidebar visible
-    description: The sidebar (Navigation or Inspection) is shown. Its toggle IconButton reflects the pressed state via `aria-pressed={true}` (for the Inspection sidebar toggle) or shows a close icon (for the Navigation sidebar toggle). The aria-label and tooltip read "Hide [sidebar name]."
+    description: 'The sidebar (Navigation or Inspection) is shown. Its toggle `IconButton` reflects the pressed state via `aria-pressed={true}` (for the Inspection sidebar toggle) or shows a close icon (for the Navigation sidebar toggle). The aria-label and tooltip read "Hide [sidebar name]."'
   - traitType: state
     kind: boolean
     id: sidebar-hidden
     name: Sidebar hidden
-    description: The sidebar (Navigation or Inspection) is hidden and its contents are removed from the tab order. Its toggle IconButton shows a menu/hamburger icon (Navigation) or an inspector/panel icon (Inspection). The aria-label and tooltip read "Show [sidebar name]."
+    description: 'The sidebar (Navigation or Inspection) is hidden and its contents are removed from the tab order. Its toggle `IconButton` shows a menu/hamburger icon (Navigation) or an inspector/panel icon (Inspection). The aria-label and tooltip read "Show [sidebar name]."'
 uses:
   - to: button
     note: Required part.

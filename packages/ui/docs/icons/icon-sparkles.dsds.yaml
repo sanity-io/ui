@@ -17,10 +17,10 @@ sections:
     title: When to use
     items:
       - level: should
-        statement: As a general purpose representation for AI-powered features
+        statement: 'To represent a general purpose representation for AI-powered features'
       - level: should-not
-        statement: When there are more specific AI icons. For AI-writing features, use ComposeSparklesIcon instead.
+        statement: 'Not to use it when more specific AI icons exist. For AI-writing features, use ComposeSparklesIcon instead.'
         alternatives:
           - to: icon-compose-sparkles
       - level: should-not
-        statement: For in-product celebrations or announcements. Use ConfettiIcon instead.
+        statement: 'Not to represent in-product celebrations or announcements. Use ConfettiIcon instead.'

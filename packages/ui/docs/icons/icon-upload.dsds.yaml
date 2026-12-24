@@ -21,14 +21,14 @@ sections:
       - level: should
         statement: To indicate imports or importing actions.
       - level: should-not
-        statement: For downloads or downloading actions. Use DownloadIcon instead.
+        statement: 'Not to represent downloads or downloading actions. Use DownloadIcon instead.'
         alternatives:
           - to: icon-download
       - level: should-not
-        statement: For exports or exporting actions. Use DownloadIcon instead.
+        statement: 'Not to represent exports or exporting actions. Use DownloadIcon instead.'
         alternatives:
           - to: icon-download
       - level: should-not
-        statement: For actions associated with publishing. Use PublishIcon instead.
+        statement: 'Not to represent actions associated with publishing. Use PublishIcon instead.'
         alternatives:
           - to: icon-publish

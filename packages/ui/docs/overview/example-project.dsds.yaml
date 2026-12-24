@@ -210,7 +210,7 @@ sections:
   - kind: guidelines
     for: agent
     framing: how-to-use
-    title: Inline styles
+    title: '`Inline` styles'
     items:
       - id: inline-style-replace-with-prop
         level: must-not

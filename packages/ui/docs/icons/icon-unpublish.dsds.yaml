@@ -17,14 +17,16 @@ sections:
     title: When to use
     items:
       - level: should
-        statement: For unpublishing or taking content offline
+        statement: 'To unpublish or taking content offline'
       - level: should-not
-        statement: For publishing content. Use PublishIcon instead.
+        statement: 'Not to publish content. Use PublishIcon instead.'
         alternatives:
           - to: icon-publish
       - level: should-not
-        statement: For downloading content. Use DownloadIcon instead.
+        statement: 'Not to download content. Use DownloadIcon instead.'
         alternatives:
           - to: icon-download
       - level: should-not
-        statement: For expanding content vertically. Use ChevronDownIcon instead.
+        statement: 'Not to expand content vertically. Use ChevronDownIcon instead.'
+        alternatives:
+          - to: icon-chevron-down

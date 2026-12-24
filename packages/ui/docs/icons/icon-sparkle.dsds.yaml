@@ -17,4 +17,4 @@ sections:
       - level: should
         statement: To represent Sanity's Content Agent feature
       - level: should-not
-        statement: For any purpose other than representing Sanity's Content Agent feature
+        statement: "Not to represent any purpose other than representing Sanity's Content Agent feature"

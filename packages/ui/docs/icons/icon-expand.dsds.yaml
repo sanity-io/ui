@@ -17,12 +17,14 @@ sections:
     title: When to use
     items:
       - level: should
-        statement: For entering full screen mode in the interface
+        statement: 'To represent entering full screen mode in the interface'
       - level: should
-        statement: For entering focus mode in the interface
+        statement: 'To represent entering focus mode in the interface'
       - level: should-not
-        statement: For expanding UI elements. Use ChevronDownIcon instead.
+        statement: 'Not to expand UI elements. Use ChevronDownIcon instead.'
+        alternatives:
+          - to: icon-chevron-down
       - level: should-not
-        statement: For making UI elements visible. Use EyeOpenIcon instead.
+        statement: 'Not to represent making UI elements visible. Use EyeOpenIcon instead.'
         alternatives:
           - to: icon-eye-open

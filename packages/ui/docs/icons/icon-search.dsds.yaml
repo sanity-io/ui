@@ -17,10 +17,12 @@ sections:
     title: When to use
     items:
       - level: should
-        statement: Used to represent any form of search or text-input filtering
+        statement: 'To represent any form of search or text-input filtering'
       - level: should-not
-        statement: For code inspection. Use JsonIcon instead.
+        statement: 'Not to represent code inspection. Use JsonIcon instead.'
+        alternatives:
+          - to: icon-json
       - level: should-not
-        statement: For non-text-input filtering of list items or table rows. Use FilterIcon instead.
+        statement: 'Not to represent non-text-input filtering of list items or table rows. Use FilterIcon instead.'
         alternatives:
           - to: icon-filter

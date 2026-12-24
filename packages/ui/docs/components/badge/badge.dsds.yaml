@@ -1,7 +1,7 @@
 kind: component
 id: badge
 name: Badge
-description: A label used to communicate status, category, count, or other metadata inline.
+description: 'Communicates status, category, count, or other metadata inline.'
 metadata:
   tags: [badge, status, label, tag, count, indicator, chip, published, draft]
   status:
@@ -14,13 +14,13 @@ sections:
     title: When to use
     items:
       - level: should
-        statement: Communicating status (Published, Draft, Deprecated, In Review).
+        statement: 'To communicate status (Published, Draft, Deprecated, In Review).'
       - level: should
-        statement: Labeling categories, tags, or types inline within a list or table.
+        statement: 'To label categories, tags, or types inline within a list or table.'
       - level: should
-        statement: Showing counts or numeric indicators.
+        statement: 'To show counts or numeric indicators.'
       - level: must-not
-        statement: Triggering actions. Use Button instead.
+        statement: 'Not for triggering actions. Use `Button` instead.'
         alternatives:
           - to: button
   - kind: guidelines
@@ -28,7 +28,7 @@ sections:
     framing: how-to-use
     items:
       - level: must
-        statement: 'A Badge that represents an important state (such as success, error, or warning) must use the relevant `tone` and include an icon in `iconStart` for visual refinforcement.'
+        statement: 'A `Badge` that represents an important state (such as success, error, or warning) must use the relevant `tone` and include an icon in `iconStart` for visual refinforcement.'
         refines:
           - to: accessibility-guidelines#second-channel-required
         example:
@@ -37,7 +37,7 @@ sections:
             href: ./badge.leads-with-state.tsx
             rel: source
       - level: should
-        statement: Use `text` as the primary way to add a Badge label. Don't use `children` for text unless custom typographic styling is required.
+        statement: "Use `text` as the primary way to add a `Badge` label. Don't use `children` for text unless custom typographic styling is required."
         example:
           title: Set the label with the text prop
           ref:
@@ -48,14 +48,14 @@ sections:
             rel: same-as
       - id: badge-density-matches-context
         level: should
-        statement: Use `density` to match the layout around the Badge. Set `compact` in a high-density list or table row, or beside size 0 text. Leave it at the default `regular` elsewhere.
+        statement: 'Use `density` to match the layout around the `Badge`. Set `compact` in a high-density list or table row, or beside size 0 text. Leave it at the default `regular` elsewhere.'
         example:
           title: Match compact density to size 0 text
           ref:
             href: ./badge.density-matches-text-size.tsx
             rel: source
       - level: must-not
-        statement: Don't nest an Icon as a child of Badge. Use the `iconStart` prop for adding an icon.
+        statement: "Don't nest an `Icon` as a child of `Badge`. Use the `iconStart` prop for adding an icon."
         example:
           title: Pass a leading icon to iconStart
           ref:
@@ -63,7 +63,7 @@ sections:
             rel: source
       - id: badge-no-emojis
         level: must-not
-        statement: Never put an emoji in a Badge's `text` or `children`. If the badge needs a symbol, use `iconStart` instead.
+        statement: "Don't put an emoji in a `Badge`'s `text` or `children`. If the badge needs a symbol, use `iconStart` instead."
         checks:
           - kind: discriminative
             href: ../../evals/cases.yaml
@@ -80,16 +80,16 @@ sections:
     framing: how-to-use
     items:
       - level: must
-        statement: "Size a Badge with `density`: `compact` or `regular`, which is the default. Don't add a `size`, `padding` or `fontSize` prop, or override its spacing with `style`."
+        statement: "Size a `Badge` with `density`: `compact` or `regular`, which is the default. Don't add a `size`, `padding` or `fontSize` prop, or override its spacing with `style`."
         example:
           title: Set the size with density, not style
           ref:
             href: ./badge.density-not-style.tsx
             rel: source
       - level: must-not
-        statement: 'Using Badge as a clickable element without keyboard handling. Instead: Use Button for any interactive control.'
+        statement: "Don't use `Badge` as a clickable element without keyboard handling. Use `Button` for any interactive control instead."
         example:
-          title: Use Button for an action
+          title: 'Use `Button` for an action'
           ref:
             href: ./badge.not-for-actions.tsx
             rel: source
@@ -140,4 +140,4 @@ traits:
       - id: compact
         description: Size 0 text, padding {space-1} on every side. For high-density lists and table rows.
       - id: regular
-        description: Size 1 text, padding {space-1} above and below and {space-2} at the sides. Default. A Badge with `iconStart` uses {space-1} padding on every side at either density.
+        description: 'Size 1 text, padding {space-1} above and below and {space-2} at the sides. Default. A `Badge` with `iconStart` uses {space-1} padding on every side at either density.'

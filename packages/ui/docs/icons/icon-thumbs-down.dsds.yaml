@@ -18,4 +18,4 @@ sections:
       - level: should
         statement: To represent a negative vote on a yes/no question.
       - level: should-not
-        statement: For any purpose other than a negative vote on a yes/no question.
+        statement: 'Not to represent any purpose other than a negative vote on a yes/no question.'

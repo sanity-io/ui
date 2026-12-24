@@ -17,6 +17,6 @@ sections:
       - level: should
         statement: To indicate a debugging action, mode, or process.
       - level: should-not
-        statement: To represent user-facing errors. Use ErrorOutlineIcon instead.
+        statement: 'Not to represent user-facing errors. Use ErrorOutlineIcon instead.'
         alternatives:
           - to: icon-error-outline

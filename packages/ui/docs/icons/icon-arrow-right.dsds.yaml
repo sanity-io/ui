@@ -17,10 +17,10 @@ sections:
     title: When to use
     items:
       - level: should
-        statement: Navigating forward to a new page
+        statement: 'To navigate forward to a new page'
       - level: should
-        statement: Paginating forward/next
+        statement: 'To paginate forward, to the next page'
       - level: should-not
-        statement: To move, resize or reveal elements within a page. Use ChevronRightIcon instead.
+        statement: 'Not to move, resize or reveal elements within a page. Use ChevronRightIcon instead.'
         alternatives:
           - to: icon-chevron-right

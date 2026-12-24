@@ -17,6 +17,6 @@ sections:
       - level: should
         statement: To represent an item that has been pinned to a view
       - level: should-not
-        statement: To represent favorited or saved content. Use StarFilledIcon instead.
+        statement: 'Not to represent favorited or saved content. Use StarFilledIcon instead.'
         alternatives:
           - to: icon-star-filled

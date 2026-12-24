@@ -17,14 +17,14 @@ sections:
     title: When to use
     items:
       - level: should
-        statement: For schema editors or data models
+        statement: 'To represent schema editors or data models'
       - level: should
         statement: To represent general hierarchical structure of content
       - level: should-not
-        statement: For general representation of data queries. Use DatabaseIcon instead.
+        statement: 'Not to represent general representation of data queries. Use DatabaseIcon instead.'
         alternatives:
           - to: icon-database
       - level: should-not
-        statement: For GROQ-specific features or queries. Use GroqIcon instead.
+        statement: 'Not to represent GROQ-specific features or queries. Use GroqIcon instead.'
         alternatives:
           - to: icon-groq

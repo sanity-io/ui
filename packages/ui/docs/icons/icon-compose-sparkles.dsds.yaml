@@ -15,16 +15,16 @@ sections:
     title: When to use
     items:
       - level: should
-        statement: For creating new written content or documents with AI assistance.
+        statement: 'To create new written content or documents with AI assistance.'
       - level: should-not
-        statement: To represent an AI-powered feature. Use SparklesIcon instead.
+        statement: 'Not to represent an AI-powered feature. Use SparklesIcon instead.'
         alternatives:
           - to: icon-sparkles
       - level: should-not
-        statement: To represent Sanity's Content Agent feature. Use SparkleIcon instead.
+        statement: "Not to represent Sanity's Content Agent feature. Use SparkleIcon instead."
         alternatives:
           - to: icon-sparkle
       - level: should-not
-        statement: For manual creation of new written content. Use ComposeIcon instead.
+        statement: 'Not to represent manual creation of new written content. Use ComposeIcon instead.'
         alternatives:
           - to: icon-compose

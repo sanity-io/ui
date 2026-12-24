@@ -19,8 +19,8 @@ sections:
       - level: should
         statement: To represent content that is displayed as a block element (taking the full width of its parent and starting a new line).
       - level: should-not
-        statement: To represent the size or aspect ratio of an element.
+        statement: 'Not to represent the size or aspect ratio of an element.'
       - level: should-not
-        statement: For spliting a layout vertically. Use SplitVerticalIcon instead.
+        statement: 'Not to represent spliting a layout vertically. Use SplitVerticalIcon instead.'
         alternatives:
           - to: icon-split-vertical

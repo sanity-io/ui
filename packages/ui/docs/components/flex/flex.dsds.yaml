@@ -1,7 +1,7 @@
 kind: component
 id: flex
 name: Flex
-description: The lowest-level building block for laying out UI elements along a single axis.
+description: 'Lays out UI elements along a single axis. It is the lowest-level building block for layout.'
 metadata:
   tags:
     [
@@ -32,25 +32,25 @@ sections:
     title: When to use
     items:
       - level: should
-        statement: To stack items vertically or horizontally. Flex defaults to horizontal.
+        statement: 'To stack items vertically or horizontally. It defaults to horizontal.'
       - level: should
-        statement: To manage alignment of child elements, space them apart, or push one to the end.
+        statement: 'To manage alignment of child elements, space them apart, or push one to the end.'
       - level: should
-        statement: To create responsive layouts that change direction at breakpoints.
+        statement: 'To create responsive layouts that change direction at breakpoints.'
       - level: should-not
-        statement: To stack items in a simple vertical column with even spacing. Use VStack instead.
+        statement: 'Not to stack items in a simple vertical column with even spacing. Use `VStack` instead.'
         alternatives:
           - to: v-stack
       - level: should-not
-        statement: To group a few items in a horizontal row with even spacing. Use HStack instead.
+        statement: 'Not to group a few items in a horizontal row with even spacing. Use `HStack` instead.'
         alternatives:
           - to: h-stack
       - level: should-not
-        statement: To create a two-axis grid. Use Grid instead.
+        statement: 'Not to create a two-axis grid. Use `Grid` instead.'
         alternatives:
           - to: grid
       - level: should-not
-        statement: To wrap a single child with spacing or visual styling. Use Box instead.
+        statement: 'Not to wrap a single child with spacing or visual styling. Use `Box` instead.'
         alternatives:
           - to: box
   - kind: guidelines
@@ -86,11 +86,11 @@ sections:
             rel: same-as
       - id: flex-no-inline-styles
         level: must-not
-        statement: Don't use the `style` attribute for anything a Flex prop or a dedicated component already provides.
+        statement: "Don't use the `style` attribute for anything a `Flex` prop or a dedicated component already provides."
         refines:
           - to: box#box-styling-props
         example:
-          title: Flex layout from props, not an inline style
+          title: '`Flex` layout from props, not an inline style'
           ref:
             href: ./flex.no-inline-styles.tsx
             rel: source
@@ -100,15 +100,15 @@ sections:
             role: classifier
       - id: flex-reverse-order
         refs:
-          - to: semantics#dom-order-is-reading-order
+          - to: semantics#reading-order-follows-dom
             rel: same-as
       - id: flex-no-onclick
         level: must-not
-        statement: 'Flex carries no `onClick` handler; it is a layout element, not an interactive one. Wrap the Flex in a PressArea to make the whole container clickable.'
+        statement: "Don't put `onClick` on `Flex`. It is a layout element, not an interactive one. Wrap `Flex` in a `PressArea` to make the whole container clickable."
         refines:
           - to: accessibility-guidelines#layout-primitive-no-behavior
         example:
-          title: A PressArea makes the Flex container clickable
+          title: 'A `PressArea` makes the `Flex` container clickable'
           ref:
             href: ./flex.clickable-container.tsx
             rel: source
@@ -122,9 +122,9 @@ sections:
     items:
       - level: must-not
         statement: >-
-          Do not use `align` or `justify` as prop names. Use `alignItems` and `justifyContent`.
+          Don't use `align` or `justify` as prop names. Use `alignItems` and `justifyContent`.
       - level: must-not
-        statement: Do not use `direction` or `wrap` as prop names. Use `flexDirection` and `flexWrap`.
+        statement: Don't use `direction` or `wrap` as prop names. Use `flexDirection` and `flexWrap`.
 
   - kind: guidelines
     for: all
@@ -141,13 +141,10 @@ sections:
           - to: responsive#responsive-array-null-keyword
             rel: same-as
       - refs:
-          - to: accessibility-guidelines#layout-primitive-no-behavior
-            rel: same-as
-      - refs:
           - to: accessibility-guidelines#layout-primitive-as-not-behavioral
             rel: same-as
       - refs:
-          - to: semantics#dom-order-is-reading-order
+          - to: semantics#reading-order-follows-dom
             rel: same-as
   - kind: examples
     for: agent

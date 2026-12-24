@@ -1,7 +1,7 @@
 kind: sanity.pattern
 id: confirmation-dialogs
 name: Confirmation & action dialogs
-description: 'Sanity UI has one modal overlay (Dialog) and one floating layer (Popover), and no built-in lightweight inline confirm. This pattern shows how to choose between a full Dialog and a Popover-based inline confirm, and the rules every confirmation surface must follow regardless of which shape is used: an informed confirm button, and a guaranteed way to close.'
+description: 'Sanity UI has one modal overlay (`Dialog`) and one floating layer (`Popover`), and no built-in lightweight inline confirm. This pattern shows how to choose between a full `Dialog` and a Popover-based inline confirm, and the rules every confirmation surface must follow regardless of which shape is used: an informed confirm button, and a guaranteed way to close.'
 metadata:
   tags:
     [
@@ -51,11 +51,11 @@ sections:
           - to: content-guidelines#name-the-action
           - to: dialog#dialog-buttons-reinforce-the-action
       - level: must-not
-        statement: Never let one confirmation shape lose a dismissal path that another shape has. If the popover version of a confirm closes on Escape, click-outside, and Cancel, the Dialog version of that same confirm must close the same three ways. Consistency here isn't cosmetic — it's what a keyboard user learns to expect from every confirm in the product.
+        statement: "Don't let one confirmation shape lose a dismissal path that another shape has. If the popover version of a confirm closes on Escape, click-outside, and Cancel, the `Dialog` version of that same confirm must close the same three ways. Consistency here isn't cosmetic — it's what a keyboard user learns to expect from every confirm in the product."
       - level: must-not
-        statement: 'Do not hand-build a confirmation surface — a fixed-position `div` with a manual backdrop — instead of composing `Dialog`. A hand-built modal reproduces what `Dialog` already provides, and usually drops the parts that are easy to forget: focus trapping, Escape handling, and returning focus to the trigger on close.'
+        statement: "Don't hand-build a confirmation surface, such as a fixed-position `div` with a manual backdrop. Compose `Dialog` instead. A hand-built modal reproduces what `Dialog` already provides, and usually drops the parts that are easy to forget: focus trapping, Escape handling, and returning focus to the trigger on close."
         example:
-          title: Hand-built confirmation vs. Dialog
+          title: 'Hand-built confirmation vs. `Dialog`'
           ref:
             href: ./confirmation-dialogs.hand-rolled-dialog.tsx
             rel: source
@@ -64,7 +64,7 @@ sections:
     framing: how-to-use
     items:
       - level: must
-        statement: Use a full Dialog for destructive actions with rich content to show; use an inline Popover confirm, anchored to the trigger, for a single row's action.
+        statement: "Use a full `Dialog` for destructive actions with rich content to show; use an inline `Popover` confirm, anchored to the trigger, for a single row's action."
   - kind: steps
     for: all
     ordered: false
@@ -73,7 +73,7 @@ sections:
       - title: Focus lands on Cancel (or the container), never on the destructive confirm button, when the surface opens.
       - title: Escape, click-outside, and an explicit Cancel/close control all resolve to the same close behavior.
       - title: The confirm button is disabled, not styled to look disabled, while an async impact check is pending.
-      - title: The confirm button's label meets the Button content rule for confirm labels. It names the action and, when known, its scale, not a bare "Confirm."
+      - title: 'The confirm button''s label meets the `Button` content rule for confirm labels. It names the action and, when known, its scale, not a bare "Confirm."'
   - kind: section
     for: all
     freeform:
@@ -117,8 +117,8 @@ traits:
         name: Full Dialog
         description: Use for a destructive action with rich content — a document, or what else it references. Centered, blocks the whole page, and traps focus so nothing behind it is reachable. Body content can include a heading, body text, and a list or preview of affected items.
         examples:
-          - title: Confirmation built on Dialog
-            description: Dialog handles the backdrop, focus trap, and Escape for a full confirmation.
+          - title: 'Confirmation built on `Dialog`'
+            description: '`Dialog` handles the backdrop, focus trap, and Escape for a full confirmation.'
             ref:
               href: ./confirmation-dialogs.dialog-confirm.tsx
               rel: source
@@ -126,8 +126,8 @@ traits:
         name: Inline confirm popover
         description: Use for a small, local action — one row's delete button, an inline discard. Anchored beside the trigger that opened it, does not trap focus, and the rest of the page stays interactive. Body content is one line of consequence text.
         examples:
-          - title: Popover + Button composing an inline confirm
-            description: Popover and Button compose the whole thing. Anchor the popover to the row's own trigger element.
+          - title: '`Popover` + `Button` composing an inline confirm'
+            description: "`Popover` and `Button` compose the whole thing. Anchor the popover to the row's own trigger element."
             ref:
               href: ./confirmation-dialogs.focus-cancel-on-open.tsx
               rel: source

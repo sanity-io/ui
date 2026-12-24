@@ -17,14 +17,14 @@ sections:
     title: When to use
     items:
       - level: should
-        statement: "For collapsing a group of elements' content in a top-to-bottom direction (example: all accordion sections)"
+        statement: "To collapse a group of elements' content in a top-to-bottom direction (example: all accordion sections)"
       - level: should
-        statement: For expanding a group of elements' content in a bottom-to-top direction
+        statement: "To expand a group of elements' content in a bottom-to-top direction"
       - level: should-not
-        statement: For moving, resizing, or expanding/collapsing a single element. Use ChevronUpIcon instead.
+        statement: 'Not to move, resize, or expand or collapse a single element. Use ChevronUpIcon instead.'
         alternatives:
           - to: icon-chevron-up
       - level: should-not
-        statement: To scroll up within a page. Use ArrowUpIcon instead.
+        statement: 'Not to scroll up within a page. Use ArrowUpIcon instead.'
         alternatives:
           - to: icon-arrow-up

@@ -14,7 +14,7 @@ entries:
   - kind: token
     id: font-mono
     name: font-mono
-    description: The monospace stack. Code, identifiers, and tabular data.
+    description: 'The monospace stack. `Code`, identifiers, and tabular data.'
     metadata:
       status:
         status: stable
@@ -46,7 +46,7 @@ entries:
         framing: how-to-use
         items:
           - level: must
-            statement: Render code with the Code component (`font-mono`) and UI text with Text or Heading (`font-sans`).
+            statement: 'Render code with the `Code` component (`font-mono`) and UI text with `Text` or `Heading` (`font-sans`).'
       - kind: section
         for: all
         freeform:

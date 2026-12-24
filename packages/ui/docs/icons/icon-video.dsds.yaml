@@ -15,12 +15,12 @@ sections:
       - level: should
         statement: To represent a video
       - level: should
-        statement: As a placeholder for an video before it's loaded
+        statement: "To represent a placeholder for an video before it's loaded"
       - level: should-not
-        statement: To represent a video file. Use DocumentVideoIcon instead.
+        statement: 'Not to represent a video file. Use DocumentVideoIcon instead.'
         alternatives:
           - to: icon-document-video
       - level: should-not
-        statement: To represent playback. Use PlayIcon instead.
+        statement: 'Not to represent playback. Use PlayIcon instead.'
         alternatives:
           - to: icon-play

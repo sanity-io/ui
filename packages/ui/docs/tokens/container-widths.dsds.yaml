@@ -86,9 +86,9 @@ entries:
         framing: how-to-use
         items:
           - level: must
-            statement: The Container `size` prop takes an integer step (0–5), not a px value or a string.
+            statement: 'The `Container` `size` prop takes an integer step (0–5), not a px value or a string.'
           - level: must-not
-            statement: Do not use container widths as viewport breakpoints; the responsive-array breakpoints are separate.
+            statement: Don't use container widths as viewport breakpoints; the responsive-array breakpoints are separate.
       - kind: section
         for: all
         freeform:

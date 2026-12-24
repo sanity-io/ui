@@ -17,17 +17,17 @@ sections:
     title: When to use
     items:
       - level: should
-        statement: For expanding/collapsing items within a hierarchical tree view.
+        statement: 'To expand or collapse items within a hierarchical tree view.'
       - level: should-not
-        statement: To expand or collapse content within an accordion view. Use ChevronUpIcon and ChevronDownIcon instead.
+        statement: 'Not to expand or collapse content within an accordion view. Use ChevronUpIcon and ChevronDownIcon instead.'
         alternatives:
           - to: icon-chevron-up
           - to: icon-chevron-down
       - level: should-not
-        statement: For playing media or starting a process. Use PlayIcon instead.
+        statement: 'Not to play media or starting a process. Use PlayIcon instead.'
         alternatives:
           - to: icon-play
       - level: should-not
-        statement: For navigating forward to a new page or drilling in through nested content in a column view. Use ChevronRightIcon instead.
+        statement: 'Not to navigate forward to a new page or drilling in through nested content in a column view. Use ChevronRightIcon instead.'
         alternatives:
           - to: icon-chevron-right

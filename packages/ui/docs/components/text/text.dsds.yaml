@@ -1,7 +1,7 @@
 kind: component
 id: text
 name: Text
-description: Displays body paragraphs, captions, and metadata.
+description: 'Displays body paragraphs, captions, and metadata.'
 metadata:
   tags: [typography, text, body, caption, label, copy, paragraph, metadata, font]
   status:
@@ -14,23 +14,23 @@ sections:
     title: When to use
     items:
       - level: should
-        statement: Body copy, descriptions, captions, and metadata — any text that is not a heading.
+        statement: "To show body copy, descriptions, captions, and metadata, or any text that isn't a heading."
       - level: should-not
-        statement: Don't use Text to label a section in a Menu or above headings. Use Eyebrow instead.
+        statement: 'Not to label a section in a `Menu` or above headings. Use `Eyebrow` instead.'
         alternatives:
           - to: eyebrow
       - level: should-not
-        statement: Don't use Text without as='label' to name a TextInput, Select or other input. Set as='label' and link it with htmlFor.
+        statement: 'Not to name a `TextInput`, `Select` or other input without `as="label"`. Set `as="label"` and link it with `htmlFor`.'
       - level: should-not
-        statement: Don't use Text to denote a keyboard shortcut. Use KBD instead.
+        statement: 'Not to show a keyboard shortcut. Use `KBD` instead.'
         alternatives:
           - to: kbd
       - level: should-not
-        statement: Don't use Text for inline or block code samples. Use Code instead.
+        statement: 'Not for inline or block code samples. Use `Code` instead.'
         alternatives:
           - to: code
       - level: must-not
-        statement: Don't use Text for structural headings. Use Heading instead.
+        statement: 'Not for structural headings. Use `Heading` instead.'
         alternatives:
           - to: heading
   - kind: guidelines
@@ -42,7 +42,7 @@ sections:
             rel: same-as
       - id: text-body-start-aligned
         level: should
-        statement: "Start-align body copy and descriptive Text instances by default. Sanity's typographic system prefers start alignment unless a specific layout (for example, a centered hero) justifies a different one."
+        statement: "Start-align body copy and descriptive `Text` instances by default. Sanity's typographic system prefers start alignment unless a specific layout (for example, a centered hero) justifies a different one."
         example:
           title: Body copy starts aligned by default
           ref:
@@ -58,7 +58,7 @@ sections:
             rel: source
       - id: text-single-line-uses-truncate
         level: should
-        statement: Set truncate={1} when a Text instance is intentionally limited to one visible line — an ellipsis appears once the content overflows.
+        statement: 'Set truncate={1} when a `Text` instance is intentionally limited to one visible line — an ellipsis appears once the content overflows.'
         example:
           title: Truncate single-line text with an ellipsis
           ref:
@@ -66,7 +66,7 @@ sections:
             rel: source
       - id: text-no-center-aligned-paragraphs
         level: must-not
-        statement: Don't center-align long blocks of paragraph text — this disrupts reading flow. Multi-line paragraph Text instances (three or more lines at the default viewport) should stay start-aligned.
+        statement: "Don't center-align long blocks of paragraph text — this disrupts reading flow. Multi-line paragraph `Text` instances (three or more lines at the default viewport) should stay start-aligned."
         example:
           title: Keep multi-line paragraphs start-aligned
           ref:
@@ -74,7 +74,7 @@ sections:
             rel: source
       - id: text-tone-paired-with-icon-or-badge
         level: must-not
-        statement: 'Don''t give Text a non-neutral tone (suggest, positive, caution, critical) unless it sits beside a matching icon in the same UI region. When an icon can''t be added, lead the text with the state, as in "**Error:** Upload failed.".'
+        statement: 'Don''t give `Text` a non-neutral tone (suggest, positive, caution, critical) unless it sits beside a matching icon in the same UI region. When an icon can''t be added, lead the text with the state, as in "**Error:** Upload failed.".'
         example:
           title: Pair a non-neutral tone with the state in words or an icon
           ref:
@@ -84,7 +84,7 @@ sections:
           - to: accessibility-guidelines#second-channel-required
       - id: text-no-emojis
         level: must-not
-        statement: Never place an emoji in a Text run, inline or as a bullet, leading or trailing accent. The emoji rule and its reasons are in content guidelines. When a visual symbol is required, use Icon beside the Text.
+        statement: "Don't place an emoji in a `Text` run, inline or as a bullet, leading or trailing accent. The emoji rule and its reasons are in content guidelines. When a visual symbol is required, use `Icon` beside the `Text`."
         checks:
           - kind: discriminative
             href: ../../evals/cases.yaml
@@ -96,7 +96,7 @@ sections:
     framing: how-to-use
     items:
       - level: must-not
-        statement: Don't use inline font-size or color styles on Text. Use the size, weight, and tone props instead.
+        statement: "Don't use inline font-size or color styles on `Text`. Use the size, weight, and tone props instead."
   - kind: guidelines
     for: all
     title: Content
@@ -121,9 +121,9 @@ sections:
           - href: https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html
             role: WCAG 1.4.3 Contrast (Minimum) (AA)
       - level: must
-        statement: Text must remain legible at 200% browser zoom. Avoid fixed pixel units in overrides.
+        statement: '`Text` must remain legible at 200% browser zoom. Avoid fixed pixel units in overrides.'
       - level: should
-        statement: Text defaults to `<span>`. Use `as="p"` when the text should serve as a paragraph. Use `as="li"` inside lists.
+        statement: '`Text` defaults to `<span>`. Use `as="p"` when the text should serve as a paragraph. Use `as="li"` inside lists.'
   - kind: section
     for: all
     freeform:

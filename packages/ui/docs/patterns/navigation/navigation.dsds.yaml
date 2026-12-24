@@ -44,7 +44,7 @@ sections:
         statement: Mark the active row with `List.ItemButton`'s `current` prop, as `current={isActive}`. It sets `aria-current="true"`, which the active style keys on. Don't set `aria-current` yourself.
         tags: [accessibility]
       - level: must-not
-        statement: Never use a native `<button>` or `<Box as="button">` Use List/List.ItemButton instead.
+        statement: 'Don''t use a native `<button>` or `<Box as="button">` Use `List`/List.ItemButton instead.'
         alternatives:
           - to: list
           - to: list-item-button
@@ -55,7 +55,7 @@ sections:
         tags: [visual-design]
       - level: must-not
         statement: >-
-          Keep filters, sorting, search and in-view tabs out of the navigation sidebar. Filters, sorting and search for one view go in its Content toolbar.
+          Don't put filters, sorting, search or in-view tabs in the navigation sidebar. Filters, sorting and search for one view go in its Content toolbar.
         tags: [interaction]
       - level: must
         statement: >-
@@ -65,7 +65,7 @@ sections:
   - kind: examples
     for: all
     items:
-      - title: List + List.ItemButton
+      - title: '`List` + `List.ItemButton`'
         description: |-
           Use `List` with a `List.Item` per row, and a `List.ItemButton` inside each one. Pass `as="a"` and `href`: each row then renders a real link, and middle-click, "Open in new tab" and bookmarking work.
 

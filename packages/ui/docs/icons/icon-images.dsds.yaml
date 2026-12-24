@@ -19,10 +19,10 @@ sections:
       - level: should
         statement: To represent multiple images or media files
       - level: should-not
-        statement: To represent a single image. Use ImageIcon instead.
+        statement: 'Not to represent a single image. Use ImageIcon instead.'
         alternatives:
           - to: icon-image
       - level: should-not
-        statement: To represent a general collection. Use PackageIcon instead.
+        statement: 'Not to represent a general collection. Use PackageIcon instead.'
         alternatives:
           - to: icon-package

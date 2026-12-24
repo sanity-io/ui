@@ -1,7 +1,7 @@
 kind: component
 id: dialog
 name: Dialog
-description: Presents a gating task or decision that blocks other interaction until completed. Use it only in cases where a decision must be made to proceed.
+description: 'Presents a gating task or decision that blocks other interaction until completed. Use it only in cases where a decision must be made to proceed.'
 metadata:
   tags: [dialog, modal, overlay, confirmation, form, alert, popup, destructive, blocking]
   status:
@@ -14,38 +14,35 @@ sections:
     framing: when-to-use
     title: When to use
     items:
-      - level: must
-        statement: Give every Dialog an accessible name via a header (aria-labelledby) or aria-label.
-        tags: [accessibility]
       - level: should
-        statement: To confirm a destructive action before it occurs (deleting a file, removing a user).
+        statement: 'To confirm a destructive action before it occurs (deleting a file, removing a user).'
       - level: should
-        statement: To request specific input needed for a critical task to complete.
+        statement: 'To request specific input needed for a critical task to complete.'
       - level: should
-        statement: To display an error that needs direct user input to proceed.
+        statement: 'To display an error that needs direct user input to proceed.'
       - level: should
-        statement: To display terms or legal agreements that require explicit consent.
+        statement: 'To display terms or legal agreements that require explicit consent.'
       - level: should-not
-        statement: To display a system update that doesn't need user input. Use Popover instead.
+        statement: "Not to display a system update that doesn't need user input. Use `Popover` instead."
         alternatives:
           - to: popover
       - level: should-not
-        statement: To display non-essential contextual information. Use Popover or Tooltip instead.
+        statement: 'Not to display non-essential contextual information. Use `Popover` or `Tooltip` instead.'
         alternatives:
           - to: popover
           - to: tooltip
       - level: should-not
-        statement: To highlight a new feature or brand moment. Use Popover instead.
+        statement: 'Not to highlight a new feature or brand moment. Use `Popover` instead.'
         alternatives:
           - to: popover
       - level: should-not
-        statement: As a way to disclose a non-essential feature or display secondary content. Navigate to a new screen or display in an end-aligned column instead.
+        statement: 'Not to disclose a non-essential feature or display secondary content. Navigate to a new screen or display in an end-aligned column instead.'
   - kind: guidelines
     for: all
     framing: how-to-use
     items:
       - level: must
-        statement: Dialog must be cancelable or dismissible. Users should not be trapped into agreeing or initiating an action.
+        statement: '`Dialog` must be cancelable or dismissible. Users should not be trapped into agreeing or initiating an action.'
         tags: [interaction]
       - level: should
         statement: >-
@@ -56,15 +53,15 @@ sections:
             href: ./dialog.top-anchor.tsx
             rel: source
       - level: should
-        statement: Use Dialog only in cases where a decision must be made to proceed. If the user can carry on without answering, it is not a Dialog.
+        statement: 'Use `Dialog` only in cases where a decision must be made to proceed. If the user can carry on without answering, it is not a `Dialog`.'
         tags: [interaction]
       - level: should
         statement: Choose a size that matches the content. The default suits a confirmation; a form needs 1 or 2.
       - level: must-not
-        statement: Never interrupt the user with upsells or marketing moments through a Dialog.
+        statement: "Don't interrupt the user with upsells or marketing moments through a `Dialog`."
         tags: [interaction]
       - level: must-not
-        statement: Don't make Dialog a shortcut to presenting a new page.
+        statement: "Don't make `Dialog` a shortcut to presenting a new page."
         tags: [interaction]
   - kind: guidelines
     for: agent
@@ -74,24 +71,24 @@ sections:
         statement: Import `@sanity/ui/polyfills` once in the app's entry file. Without it, backdrop-click dismissal fails in Safari. Escape and the close button still work.
         example:
           title: 'Import the polyfills'
-          description: Import the polyfills before anything renders. This is the only setup Dialog needs for backdrop-click dismissal.
+          description: 'Import the polyfills before anything renders. This is the only setup `Dialog` needs for backdrop-click dismissal.'
           ref:
             href: ./dialog.entry-polyfills.tsx
             rel: source
       - level: must
-        statement: Use Dialog, not Modal. Modal, Modal.Content, Modal.Footer and ModalProps no longer exist, and there is no alias.
+        statement: 'Use `Dialog`, not Modal. Modal, Modal.Content, Modal.Footer and ModalProps no longer exist, and there is no alias.'
       - level: must
-        statement: Look up the props of Dialog.Content and Dialog.Footer in the Anatomy section before you write them.
+        statement: 'Look up the props of `Dialog.Content` and `Dialog.Footer` in the Anatomy section before you write them.'
       - level: must
         statement: Pass `onClose`. It is required, and it fires for every close cause because it binds to the native close event.
       - level: should
-        statement: Keep Dialog mounted and drive it with `open`. Conditional mounting skips the open and close transitions.
+        statement: 'Keep `Dialog` mounted and drive it with `open`. Conditional mounting skips the open and close transitions.'
       - level: must-not
-        statement: Don't pass a `width` prop. Set the width with `size`, or compose a Container inside Dialog.Content.
+        statement: "Don't pass a `width` prop. Set the width with `size`, or compose a `Container` inside `Dialog.Content`."
       - level: must-not
         statement: Don't add a focus trap, an Escape handler or backdrop-click handling. The native dialog element provides all three.
       - level: must-not
-        statement: Don't focus the destructive action when a destructive Dialog opens. Focus Cancel or the dialog container, so an accidental Enter doesn't confirm the action.
+        statement: "Don't focus the destructive action when a destructive `Dialog` opens. Focus Cancel or the dialog container, so an accidental Enter doesn't confirm the action."
   - kind: guidelines
     for: all
     title: Content
@@ -111,20 +108,20 @@ sections:
             role: classifier
         tags: [content]
       - level: must
-        statement: Dialog body text must present the full details of what will happen — for example, listing every item being deleted and whether the data is recoverable.
+        statement: '`Dialog` body text must present the full details of what will happen — for example, listing every item being deleted and whether the data is recoverable.'
         tags: [content]
       - tags: [content]
         refs:
           - to: color-guidelines#destructive-critical-tone
             rel: same-as
       - level: should
-        statement: Treat each Dialog as a mini, self-contained surface. Include everything the user needs in the Dialog itself, repeating information from the surrounding page when needed for understanding.
+        statement: 'Treat each `Dialog` as a mini, self-contained surface. Include everything the user needs in the `Dialog` itself, repeating information from the surrounding page when needed for understanding.'
         tags: [content]
       - id: dialog-buttons-reinforce-the-action
         level: should
-        statement: Dialog buttons should reinforce the action. The confirmation button for a dialog to delete 2 items should be labeled, "Delete 2 items". The cancel button should be labeled, "Do not delete". Do not use vague button labels, such as "Yes"/"No".
+        statement: '`Dialog` buttons should reinforce the action. The confirmation button for a dialog to delete 2 items should be labeled, "Delete 2 items". The cancel button should be labeled, "Do not delete". Do not use vague button labels, such as "Yes"/"No".'
         example:
-          title: 'Button labels repeat the action'
+          title: '`Button` labels repeat the action'
           ref:
             href: ./dialog.destructive-confirm.tsx
             rel: source
@@ -134,6 +131,13 @@ sections:
             role: classifier
         refines:
           - to: content-guidelines#name-the-action
+  - kind: guidelines
+    for: all
+    title: Accessibility
+    tags: [accessibility]
+    items:
+      - level: must
+        statement: 'Give every `Dialog` an accessible name via a header (aria-labelledby) or aria-label.'
   - kind: definitions
     for: all
     title: Anatomy

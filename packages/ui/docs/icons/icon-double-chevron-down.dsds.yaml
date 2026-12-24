@@ -17,16 +17,16 @@ sections:
     title: When to use
     items:
       - level: should
-        statement: As a general affordance for expanding content for a group of elements when direction is not explicitly known
+        statement: 'To represent a general affordance for expanding content for a group of elements when direction is not explicitly known'
       - level: should
-        statement: "For expanding a group of elements' content in a top- to-bottom direction (example: all accordion sections)"
+        statement: "To expand a group of elements' content in a top- to-bottom direction (example: all accordion sections)"
       - level: should
-        statement: For collapsing a group of elements' content in a bottom-to-top direction
+        statement: "To collapse a group of elements' content in a bottom-to-top direction"
       - level: should-not
-        statement: For moving, resizing, or expanding/collapsing a single element. Use ChevronDownIcon instead.
+        statement: 'Not to move, resize, or expand or collapse a single element. Use ChevronDownIcon instead.'
         alternatives:
           - to: icon-chevron-down
       - level: should-not
-        statement: To scroll down within a page. Use ArrowDownIcon instead.
+        statement: 'Not to scroll down within a page. Use ArrowDownIcon instead.'
         alternatives:
           - to: icon-arrow-down

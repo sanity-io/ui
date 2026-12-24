@@ -19,16 +19,18 @@ sections:
       - level: should
         statement: To represent the main navigational menu.
       - level: should-not
-        statement: For any menu that is not the primary navigation.
+        statement: 'Not to represent any menu that is not the primary navigation.'
       - level: should-not
-        statement: For filter menus, use FilterIcon instead.
+        statement: 'Not to represent filter menus. Use FilterIcon instead.'
         alternatives:
           - to: icon-filter
       - level: should-not
-        statement: For options menus, use EllipsisHorizontalIcon instead.
+        statement: 'Not to represent options menus. Use EllipsisHorizontalIcon instead.'
         alternatives:
           - to: icon-ellipsis-horizontal
       - level: should-not
-        statement: 'For secondary menus, use ChevronDown instead. Best practices:'
+        statement: 'Not to represent secondary menus. Use ChevronDown instead. Best practices:'
+        alternatives:
+          - to: icon-chevron-down
       - level: should-not
-        statement: MenuIcon should be used once in a screen. Avoid multiple menu affordances to represent different navigational elements.
+        statement: 'Not to use more than one menu icon on a screen. Avoid multiple menu affordances to represent different navigational elements.'

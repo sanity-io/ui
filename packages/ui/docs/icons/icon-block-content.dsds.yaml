@@ -21,4 +21,4 @@ sections:
       - level: should
         statement: To indicate rich text formatting.
       - level: should-not
-        statement: As a prompt for editing or composing content. Use EditIcon or ComposeIcon respectively.
+        statement: 'Not to represent prompt for editing or composing content. Use EditIcon or ComposeIcon respectively.'

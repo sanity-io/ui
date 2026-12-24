@@ -17,14 +17,14 @@ sections:
     title: When to use
     items:
       - level: should
-        statement: Use to indicate settings for an item or application
+        statement: 'To indicate settings for an item or application'
       - level: should-not
-        statement: For general tools or maintenance. Use WrenchIcon instead.
+        statement: 'Not to represent general tools or maintenance. Use WrenchIcon instead.'
       - level: should-not
-        statement: To represent local computer settings. Use DesktopIcon instead.
+        statement: 'Not to represent local computer settings. Use DesktopIcon instead.'
         alternatives:
           - to: icon-desktop
       - level: should-not
-        statement: To indicate configurations. Use ControlsIcon instead.
+        statement: 'Not to indicate configurations. Use ControlsIcon instead.'
         alternatives:
           - to: icon-controls

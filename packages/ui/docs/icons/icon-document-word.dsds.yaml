@@ -17,12 +17,12 @@ sections:
     title: When to use
     items:
       - level: should
-        statement: As an indicator for .doc, .docx, or other Word processor file formats
+        statement: 'To indicate .doc, .docx, or other Word processor file formats'
       - level: should-not
-        statement: For general documents or files. Use DocumentIcon instead.
+        statement: 'Not to represent general documents or files. Use DocumentIcon instead.'
         alternatives:
           - to: icon-document
       - level: should-not
-        statement: To represent a general text-based document. Use DocumentTextIcon instead.
+        statement: 'Not to represent a general text-based document. Use DocumentTextIcon instead.'
         alternatives:
           - to: icon-document-text

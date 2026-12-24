@@ -1,7 +1,7 @@
 kind: component
 id: text-area
 name: TextArea
-description: A multi-line text field for longer freeform text, like descriptions and comments.
+description: 'Enters longer freeform text, like descriptions and comments, in a multi-line field.'
 metadata:
   tags: [textarea, form, input, multiline, text, text input, description, comment]
   status:
@@ -14,13 +14,13 @@ sections:
     title: When to use
     items:
       - level: should
-        statement: For multi-line freeform text input — descriptions, comments, summaries.
+        statement: 'To enter multi-line freeform text, such as descriptions, comments, or summaries.'
       - level: should-not
-        statement: For single-line freeform text input. Use TextInput instead.
+        statement: 'Not for single-line freeform text input. Use `TextInput` instead.'
         alternatives:
           - to: text-input
       - level: should-not
-        statement: For rich text editing. Use a dedicated editor component.
+        statement: 'Not for rich text editing. Use a dedicated editor component.'
   - kind: guidelines
     for: all
     framing: how-to-use
@@ -68,9 +68,9 @@ sections:
           - to: forms#error-state-never-disabled
             rel: same-as
       - level: must-not
-        statement: Don't use `readOnly` for long text people need to read or copy. A read-only TextArea ignores the pointer and mouse users can't scroll or select its text. Show the text with Text instead.
+        statement: "Don't use `readOnly` for long text people need to read or copy. A read-only `TextArea` ignores the pointer and mouse users can't scroll or select its text. Show the text with `Text` instead."
         example:
-          title: Show long text with Text
+          title: 'Show long text with `Text`'
           ref:
             href: ./text-area.no-readonly-long-text.tsx
             rel: source
@@ -83,7 +83,7 @@ sections:
       - level: must-not
         statement: Don't set `rows` to give an `autoResize` field a starting height. The field sizes to its content and starts one line tall. Browsers without CSS `field-sizing` ignore `autoResize` and use `rows`.
       - level: must-not
-        statement: Don't set `aria-invalid` on TextArea by hand. TextArea writes `aria-invalid` from `hasError` after your props and overwrites a hand-set value. Use `hasError`.
+        statement: "Don't set `aria-invalid` on `TextArea` by hand. `TextArea` writes `aria-invalid` from `hasError` after your props and overwrites a hand-set value. Use `hasError`."
         example:
           title: Set hasError, not aria-invalid
           ref:
@@ -93,7 +93,7 @@ sections:
         statement: >-
           Don't pass layout or spacing props to TextArea. It takes the native textarea attributes plus `autoResize`, `density`, `hasError` and `maxHeight`. `margin`, `padding`, `flexGrow` and the like are TypeScript errors. TextArea always fills its container's width. Size it and space it from a wrapping Box or Flex.
         example:
-          title: Space the field from a Box
+          title: 'Space the field from a `Box`'
           ref:
             href: ./text-area.no-layout-props.tsx
             rel: source

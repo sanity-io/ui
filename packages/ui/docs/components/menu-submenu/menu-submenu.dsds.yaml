@@ -1,7 +1,7 @@
 kind: component
 id: menu-submenu
 name: Menu.Submenu
-description: A menu item that opens a nested contextual menu.
+description: 'Shows a menu item that opens a nested contextual menu.'
 metadata:
   tags: [menu, submenu, nested, group, menu-submenu, sub-actions]
   group: component.action
@@ -14,21 +14,21 @@ sections:
     title: When to use
     items:
       - level: should
-        statement: To group related sub-actions behind one item, such as 'Add' with 'Image' and 'Document' inside it.
+        statement: 'To group related sub-actions behind one item, such as "Add" with "Image" and "Document" inside it.'
       - level: should-not
-        statement: When the sub-actions fit as top-level items. Don't nest items only to group them.
+        statement: 'Not to use it when the sub-actions fit as top-level items. Not to nest items only to group them.'
       - level: should-not
-        statement: For a single sub-action. Use Menu.Button instead.
+        statement: 'Not for a single sub-action. Use `Menu.Button` instead.'
         alternatives:
           - to: menu-button
       - level: should-not
-        statement: When nesting would go more than two levels deep.
+        statement: 'Not to use it when nesting would go more than two levels deep.'
   - kind: guidelines
     for: all
     framing: how-to-use
     items:
       - level: must
-        statement: Use `Menu.Trigger` and `Menu.Content` as direct children of `Menu.Submenu` — the same compound pattern as Menu. Put a `Menu.Button` in `Menu.Trigger` for the submenu label, and the nested actions in `Menu.Content`.
+        statement: 'Use `Menu.Trigger` and `Menu.Content` as direct children of `Menu.Submenu` — the same compound pattern as `Menu`. Put a `Menu.Button` in `Menu.Trigger` for the submenu label, and the nested actions in `Menu.Content`.'
       - level: should
         statement: Keep the trigger label short.
         refines:
@@ -43,7 +43,7 @@ sections:
           Give the nested `Menu.Content` its own `aria-label` or `aria-labelledby`.
           Example: `<Menu.Submenu><Menu.Trigger><Menu.Button text="Add" /></Menu.Trigger><Menu.Content aria-label="Add">…</Menu.Content></Menu.Submenu>`.
       - level: must
-        statement: Set `placement` and `portal` on the nested `Menu.Content`. Without a placement, the content opens at `right-start`. Menu.Submenu accepts only an optional `id`, as Menu does.
+        statement: 'Set `placement` and `portal` on the nested `Menu.Content`. Without a placement, the content opens at `right-start`. `Menu.Submenu` accepts only an optional `id`, as `Menu` does.'
         example:
           title: Set placement and portal on the nested content
           ref:
@@ -52,7 +52,7 @@ sections:
       - level: should
         statement: Open a submenu by pointer enter, or with click, Enter, Space or ArrowRight on its trigger. Focus moves to the first item. Close it with ArrowLeft, which returns focus to the trigger. Moving the pointer to another item in the parent menu closes it.
       - level: must-not
-        statement: Don't add a chevron icon at the end of the trigger Menu.Button. Menu.Submenu renders one on its own.
+        statement: "Don't add a chevron icon at the end of the trigger `Menu.Button`. `Menu.Submenu` renders one on its own."
 uses:
   - to: menu-content
     note: The nested list this item opens.

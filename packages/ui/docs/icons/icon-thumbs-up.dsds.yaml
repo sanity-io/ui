@@ -17,8 +17,8 @@ sections:
       - level: should
         statement: To represent a positive vote on a yes/no question.
       - level: should-not
-        statement: For any purpose other than a positive vote on a yes/no question.
+        statement: 'Not to represent any purpose other than a positive vote on a yes/no question.'
       - level: should-not
-        statement: To favorite/save content. Use StarIcon instead.
+        statement: 'Not to favorite/save content. Use StarIcon instead.'
         alternatives:
           - to: icon-star

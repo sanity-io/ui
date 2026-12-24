@@ -1,7 +1,7 @@
 kind: component
 id: menu-button
 name: Menu.Button
-description: One action inside a contextual menu.
+description: 'Shows one action inside a contextual menu.'
 metadata:
   tags: [menu, item, action, menu-item, menu-button, list-item]
   group: component.action
@@ -14,13 +14,13 @@ sections:
     title: When to use
     items:
       - level: should
-        statement: For an action in a contextual menu, such as Edit, Duplicate or Delete.
+        statement: 'To show an action in a contextual menu, such as Edit, Duplicate or Delete.'
       - level: should-not
-        statement: For a standalone action outside a contextual menu. Use Button instead.
+        statement: 'Not for a standalone action outside a contextual menu. Use `Button` instead.'
         alternatives:
           - to: button
       - level: should-not
-        statement: For page or sidebar navigation links. Use List.ItemButton with `as="a"` and `href` instead.
+        statement: 'Not for page or sidebar navigation links. Use `List.ItemButton` with `as="a"` and `href` instead.'
         alternatives:
           - to: list-item-button
           - to: link
@@ -29,7 +29,7 @@ sections:
     framing: how-to-use
     items:
       - level: must
-        statement: Place Menu.Button inside Menu.Content, so it has the menuitem role inside a menu.
+        statement: 'Place `Menu.Button` inside `Menu.Content`, so it has the menuitem role inside a menu.'
       - level: should
         statement: Pass an icon as `start`, and a shortcut or status as `end`. Both take a rendered element, such as `start={<Icon icon={EditIcon} size={1} />}`. Pass the icon element, not the component. `start={EditIcon}` is a TypeScript error (TS2322). A string renders as text, not as an icon.
         example:
@@ -52,7 +52,7 @@ sections:
             href: ./menu-button.icons-align.tsx
             rel: source
       - level: must-not
-        statement: Don't put a Button, Link or other interactive element inside Menu.Button. The item is already the press target.
+        statement: "Don't put a `Button`, `Link` or other interactive element inside `Menu.Button`. The item is already the press target."
         example:
           title: Keep the item free of nested controls
           ref:
@@ -62,24 +62,24 @@ sections:
           - to: color-guidelines#destructive-critical-tone
             rel: same-as
       - level: should
-        statement: Place a critical Menu.Button after a Menu.Divider, so destructive actions form their own group, apart from edit actions.
+        statement: 'Place a critical `Menu.Button` after a `Menu.Divider`, so destructive actions form their own group, apart from edit actions.'
   - kind: guidelines
     for: agent
     framing: how-to-use
     items:
       - level: must
-        statement: Menu.Button takes every prop of List.ItemButton, including `start`, `end`, `subtext`, `current`, `as` and `href`. Read the `list-item-button` entry for their types and defaults.
+        statement: '`Menu.Button` takes every prop of `List.ItemButton`, including `start`, `end`, `subtext`, `current`, `as` and `href`. Read the `list-item-button` entry for their types and defaults.'
       - level: must-not
-        statement: Don't set `role` on Menu.Button. It sets `role="menuitem"` itself.
+        statement: 'Don''t set `role` on `Menu.Button`. It sets `role="menuitem"` itself.'
         example:
-          title: Leave role unset on Menu.Button
+          title: 'Leave role unset on `Menu.Button`'
           ref:
             href: ./menu-button.no-role.tsx
             rel: source
       - level: must-not
-        statement: "Don't pass an icon component to `start` or `end`, as in `start={EditIcon}`. Both are ReactNode props. Pass an element: `start={<Icon icon={EditIcon} size={1} />}`. This is the same rule as List.ItemButton."
+        statement: "Don't pass an icon component to `start` or `end`, as in `start={EditIcon}`. Both are ReactNode props. Pass an element: `start={<Icon icon={EditIcon} size={1} />}`. This is the same rule as `List.ItemButton`."
       - level: must-not
-        statement: Menu.Button defaults to `density="loose"`. Don't set `density="compact"` on it. The only other value is `regular`, as on List.ItemButton.
+        statement: 'Don''t set `density="compact"` on `Menu.Button`, which defaults to `density="loose"`. The only other value is `regular`, as on `List.ItemButton`.'
         example:
           title: Leave density at its default
           ref:

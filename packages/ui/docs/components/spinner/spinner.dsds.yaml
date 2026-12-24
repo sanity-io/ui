@@ -1,7 +1,7 @@
 kind: component
 id: spinner
 name: Spinner
-description: Displays a loading/processing indicator.
+description: 'Shows a loading or processing indicator.'
 metadata:
   tags: [spinner, loading, progress, async, indicator, busy, fetch]
   status:
@@ -14,22 +14,22 @@ sections:
     title: When to use
     items:
       - level: should
-        statement: Content loading into a region of the page.
+        statement: 'To show content loading into a region of the page.'
       - level: should
-        statement: Async operations in progress (fetching data, uploading files).
+        statement: 'To show async operations in progress, like fetching data or uploading files.'
       - level: should
-        statement: Form submissions or other actions that take a long time.
+        statement: 'To show form submissions or other actions that take a long time.'
       - level: should-not
-        statement: To fill in placeholder content prior to loading. Use a skeleton placeholder instead.
+        statement: 'Not to fill in placeholder content prior to loading. Use a skeleton placeholder instead.'
       - level: should-not
-        statement: When progress is known. Use a progress bar pattern instead.
+        statement: 'Not to use it when progress is known. Use a progress bar pattern instead.'
   - kind: guidelines
     for: agent
     framing: when-to-use
     title: When to use
     items:
       - level: should-not
-        statement: Button has a built-in loading prop; use that for button-level loading states instead of composing a Spinner inside a Button.
+        statement: 'Not to put it inside a `Button`. `Button` has a built-in loading prop for button-level loading states.'
         alternatives:
           - to: button
   - kind: guidelines
@@ -39,7 +39,7 @@ sections:
       - level: must
         statement: Pair with a visible text label explaining what's loading. A spinner alone does not tell the user what is happening.
         example:
-          title: 'Pair Spinner with a label'
+          title: 'Pair `Spinner` with a label'
           ref:
             href: ./spinner.with-label.tsx
             rel: source
@@ -57,16 +57,16 @@ sections:
     framing: how-to-use
     items:
       - level: must-not
-        statement: 'Using a tone or muted prop on Spinner.'
+        statement: "Don't use a tone or muted prop on `Spinner`."
   - kind: guidelines
     for: all
     title: Accessibility
     description: 'Target conformance: WCAG Level AA.'
     tags: [accessibility]
     items:
-      - id: aria-busy
+      - id: spinner-busy-while-loading
         level: must
-        statement: Set aria-busy='true' on the container that is loading. Remove it when loading completes.
+        statement: 'Set aria-busy="true" on the container that is loading. Remove it when loading completes.'
         example:
           title: 'Mark the loading region'
           ref:
@@ -74,7 +74,7 @@ sections:
             rel: source
       - id: spinner-aria-label
         level: must
-        statement: "Pass your own aria-label for a specific state, such as 'Loading documents'. Spinner has a built-in role='status' and aria-label='Loading...', so a bare Spinner is announced as 'Loading...'. Don't wrap it in another status region."
+        statement: 'Pass your own aria-label for a specific state, such as "Loading documents". `Spinner` has a built-in role="status" and aria-label="Loading...", so a bare `Spinner` is announced as "Loading...". Don''t wrap it in another status region.'
         checks:
           - kind: discriminative
             role: classifier

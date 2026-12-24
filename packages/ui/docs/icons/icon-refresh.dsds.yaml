@@ -15,16 +15,16 @@ sections:
     title: When to use
     items:
       - level: should
-        statement: For reloading or refreshing content
+        statement: 'To reload or refreshing content'
       - level: should
         statement: To mimic the browser's reload action
       - level: should-not
-        statement: To represent syncing data or as an action to sync data. Use SyncIcon instead.
+        statement: 'Not to represent syncing data or as an action to sync data. Use SyncIcon instead.'
         alternatives:
           - to: icon-sync
       - level: should-not
-        statement: To retry a process or operation. Use RetryIcon instead.
+        statement: 'Not to retry a process or operation. Use RetryIcon instead.'
       - level: should-not
-        statement: To redo or reapply an action. Use RedoIcon instead.
+        statement: 'Not to redo or reapply an action. Use RedoIcon instead.'
         alternatives:
           - to: icon-redo

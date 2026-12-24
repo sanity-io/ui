@@ -17,16 +17,16 @@ sections:
     title: When to use
     items:
       - level: should
-        statement: For active and indeterminate loading indicators or processing states.
+        statement: 'To represent active and indeterminate loading indicators or processing states.'
       - level: should-not
-        statement: When progress is known. Use a progress bar for determinate loading instead.
+        statement: 'Not to use it when progress is known. Use a progress bar for determinate loading instead.'
       - level: should-not
-        statement: To represent an action related to beginning a loading or processing activity.
+        statement: 'Not to represent an action related to beginning a loading or processing activity.'
       - level: should-not
-        statement: To represent syncing. Use SyncIcon instead.
+        statement: 'Not to represent syncing. Use SyncIcon instead.'
         alternatives:
           - to: icon-sync
       - level: should-not
-        statement: To represent a reload/refresh process. Use RefreshIcon instead.
+        statement: 'Not to represent a reload/refresh process. Use RefreshIcon instead.'
         alternatives:
           - to: icon-refresh

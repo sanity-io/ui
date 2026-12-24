@@ -17,12 +17,16 @@ sections:
     title: When to use
     items:
       - level: should
-        statement: For showing content in a view, such as passwords or content elements.
+        statement: 'To show content in a view, such as passwords or content elements.'
       - level: should-not
-        statement: For opening new content, such as tabs, windows, previews or applications. Use LaunchIcon instead.
+        statement: 'Not to open new content, such as tabs, windows, previews or applications. Use LaunchIcon instead.'
         alternatives:
           - to: icon-launch
       - level: should-not
-        statement: For exposing UI elements. Use ChevronDownIcon instead.
+        statement: 'Not to expose UI elements. Use ChevronDownIcon instead.'
+        alternatives:
+          - to: icon-chevron-down
       - level: should-not
-        statement: To represent public content or making something public. Use EarthGlobeIcon instead.
+        statement: 'Not to represent public content or making something public. Use EarthGlobeIcon instead.'
+        alternatives:
+          - to: icon-earth-globe

@@ -17,8 +17,8 @@ sections:
     title: When to use
     items:
       - level: should
-        statement: For document removal or deletion
+        statement: 'To represent document removal or deletion'
       - level: should-not
-        statement: For general removal. Use RemoveIcon instead.
+        statement: 'Not to represent general removal. Use RemoveIcon instead.'
         alternatives:
           - to: icon-remove

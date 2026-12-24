@@ -19,6 +19,8 @@ sections:
       - level: should
         statement: To represent media playback or starting media playback
       - level: should
-        statement: For initiating processes or actions
+        statement: 'To represent initiating processes or actions'
       - level: should-not
-        statement: For toggling visibility of items within a tree view. Use ToggleArrowRightIcon instead.
+        statement: 'Not to toggle visibility of items within a tree view. Use ToggleArrowRightIcon instead.'
+        alternatives:
+          - to: icon-toggle-arrow-right

@@ -17,16 +17,16 @@ sections:
     title: When to use
     items:
       - level: should
-        statement: For billing information or invoice management.
+        statement: 'To represent billing information or invoice management.'
       - level: should
         statement: To view payment history
       - level: should-not
-        statement: For general documents. Use DocumentIcon instead.
+        statement: 'Not to represent general documents. Use DocumentIcon instead.'
         alternatives:
           - to: icon-document
       - level: should-not
-        statement: For documentation. Use BookIcon instead.
+        statement: 'Not to represent documentation. Use BookIcon instead.'
         alternatives:
           - to: icon-book
       - level: should-not
-        statement: For payment actions. Use CreditCardIcon instead.
+        statement: 'Not to represent payment actions. Use CreditCardIcon instead.'

@@ -17,10 +17,10 @@ sections:
     title: When to use
     items:
       - level: should
-        statement: For stopping media playback
+        statement: 'To stop media playback'
       - level: should
-        statement: For terminating processes or actions
+        statement: 'To represent terminating processes or actions'
       - level: should-not
-        statement: Don't use for pausing playback temporarily or holding actions. Use PauseIcon instead.
+        statement: 'Not to represent pausing playback temporarily or holding actions. Use PauseIcon instead.'
         alternatives:
           - to: icon-pause

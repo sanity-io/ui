@@ -58,13 +58,13 @@ shared:
                 rel: same-as
           - id: card-not-for-structural-regions
             level: must-not
-            statement: Do not use `Card` for structural UI regions — toolbars, sidebars, nav headers, scroll wrappers. Card carries a visual surface (background, border, shadow); a structural region needs layout only. Use `Box` or `Flex` instead.
+            statement: "Don't use `Card` for structural UI regions — toolbars, sidebars, nav headers, scroll wrappers. `Card` carries a visual surface (background, border, shadow); a structural region needs layout only. Use `Box` or `Flex` instead."
           - id: layout-primitive-no-text-styles
             level: should
-            statement: Box, Container, Flex and Grid set no text styles. They set no font size, line height, weight or color, and take no inline text styles. Use Text or Heading for text.
+            statement: '`Box`, `Container`, `Flex` and `Grid` set no text styles. They set no font size, line height, weight or color, and take no inline text styles. Use `Text` or `Heading` for text.'
           - id: reset-scoped-to-sui-trees
             level: should
-            statement: Sanity UI's reset reaches only elements inside a `sui-` class. Box sizing, margins, padding, font family and font smoothing apply inside `sui-` trees and nowhere else, so set them yourself on any element outside one. The `color-scheme` set on `:root` still applies to the whole page.
+            statement: "Sanity UI's reset reaches only elements inside a `sui-` class. `Box` sizing, margins, padding, font family and font smoothing apply inside `sui-` trees and nowhere else, so set them yourself on any element outside one. The `color-scheme` set on `:root` still applies to the whole page."
       - kind: guidelines
         for: agent
         framing: how-to-use

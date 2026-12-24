@@ -21,10 +21,10 @@ sections:
       - level: should
         statement: To represent linking one item to another
       - level: should-not
-        statement: For unlinked items. Use LinkRemovedIcon instead.
+        statement: 'Not to represent unlinked items. Use LinkRemovedIcon instead.'
         alternatives:
           - to: icon-link-removed
       - level: should-not
-        statement: For broken links. Use UnlinkIcon instead.
+        statement: 'Not to represent broken links. Use UnlinkIcon instead.'
         alternatives:
           - to: icon-unlink

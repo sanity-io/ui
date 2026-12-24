@@ -17,10 +17,10 @@ sections:
       - level: should
         statement: To represent a sequence or timeline of events
       - level: should-not
-        statement: To represent tasks. Use TaskIcon instead.
+        statement: 'Not to represent tasks. Use TaskIcon instead.'
         alternatives:
           - to: icon-task
       - level: should-not
-        statement: To represent general dates. Use CalendarIcon instead.
+        statement: 'Not to represent general dates. Use CalendarIcon instead.'
         alternatives:
           - to: icon-calendar

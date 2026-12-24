@@ -21,10 +21,10 @@ sections:
       - level: should
         statement: To indicate editing a groupd of keywords/tags.
       - level: should-not
-        statement: For a single tag or keyword. Use TagIcon instead.
+        statement: 'Not to represent a single tag or keyword. Use TagIcon instead.'
         alternatives:
           - to: icon-tag
       - level: should-not
-        statement: To represent adding a tag. Use TagIcon instead.
+        statement: 'Not to represent adding a tag. Use TagIcon instead.'
         alternatives:
           - to: icon-tag

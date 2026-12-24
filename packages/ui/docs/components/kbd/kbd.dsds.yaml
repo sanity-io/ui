@@ -1,7 +1,7 @@
 kind: component
 id: kbd
 name: KBD
-description: Presents a single keyboard shortcut.
+description: 'Presents a single keyboard shortcut.'
 metadata:
   tags: [keyboard, key, shortcut, inline, kbD, kbd, hotkey, press]
   status:
@@ -15,17 +15,17 @@ sections:
     title: When to use
     items:
       - level: should
-        statement: "Inline key references in documentation or help text (for example, 'Press ⌘ to save')."
+        statement: 'To show inline key references in documentation or help text (for example, "Press ⌘ to save").'
       - level: should
-        statement: Building custom keyboard shortcut displays where Hotkeys is too opinionated.
+        statement: 'To build custom keyboard shortcut displays where `Hotkeys` is too opinionated.'
       - level: should
-        statement: Annotating UI elements with individual key labels.
+        statement: 'To annotate UI elements with individual key labels.'
       - level: should-not
-        statement: For full keyboard shortcuts with multiple keys. Use Hotkeys instead.
+        statement: 'Not for full keyboard shortcuts with multiple keys. Use `Hotkeys` instead.'
         alternatives:
           - to: hotkeys
       - level: should-not
-        statement: As a decorative badge or status indicator. Use Badge instead.
+        statement: 'Not to use it as a decorative badge or status indicator. Use `Badge` instead.'
         alternatives:
           - to: badge
   - kind: guidelines
@@ -40,9 +40,9 @@ sections:
             href: ./kbd.key-symbols.tsx
             rel: source
       - level: should
-        statement: Keep content to a single character or short label (Esc, Tab, F1). KBD is designed for single keys, so don't put long strings in it.
+        statement: "Keep content to a single character or short label (Esc, Tab, F1). `KBD` is designed for single keys, so don't put long strings in it."
       - level: should
-        statement: Pair with surrounding Text to provide context for what the key does.
+        statement: 'Pair with surrounding `Text` to provide context for what the key does.'
   - kind: examples
     for: agent
     items:
@@ -59,3 +59,7 @@ alternatives:
 source:
   - platform: react
     href: packages/ui/src/components/kbd/KBD.tsx
+imports:
+  - platform: react
+    code: import { KBD } from '@sanity/ui'
+    package: '@sanity/ui'

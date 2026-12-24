@@ -1,7 +1,7 @@
 kind: component
 id: container
 name: Container
-description: A wrapper to constrain content to a maximum width and horizontally center it.
+description: 'Constrains content to a maximum width and centers it horizontally.'
 metadata:
   tags: [layout, container, max-width, centering, responsive, page, width, constrain]
   status:
@@ -14,19 +14,19 @@ sections:
     title: When to use
     items:
       - level: should
-        statement: To display a content block that is horizontally centered and limited to a maximum width.
+        statement: 'To center a content block horizontally and limit it to a maximum width.'
       - level: should-not
-        statement: As a general container for content. Use Box, Flex, or Grid instead.
+        statement: 'Not to use it as a general container for content. Use `Box`, `Flex`, or `Grid` instead.'
         alternatives:
           - to: box
           - to: flex
           - to: grid
       - level: should-not
-        statement: As a visual container to group related content. Use Card instead.
+        statement: 'Not to use it as a visual container to group related content. Use `Card` instead.'
         alternatives:
           - to: card
       - level: should-not
-        statement: When the content should fill the full viewport width (application chrome, sticky headers). Use Box or Flex.
+        statement: 'Not to use it when the content should fill the full viewport width (application chrome, sticky headers). Use `Box` or `Flex` instead.'
         alternatives:
           - to: box
           - to: flex
@@ -39,7 +39,7 @@ sections:
             rel: same-as
       - id: content-size-prop-used
         level: should
-        statement: Use size to choose a max-width from the design scale instead of setting `maxWidth` manually. The rendered Container's max-width should come from the size prop, not from an inline style or utility class with a hardcoded max-width value.
+        statement: "Use size to choose a max-width from the design scale instead of setting `maxWidth` manually. The rendered `Container`'s max-width should come from the size prop, not from an inline style or utility class with a hardcoded max-width value."
         example:
           title: Set the max-width with size
           ref:
@@ -49,7 +49,7 @@ sections:
           - kind: manual
       - id: semantic-element-for-primary-region
         level: should
-        statement: Render Container as a semantic element via as when it represents the page's primary content region — typically `as='main'` or `as='article'`.
+        statement: "Render `Container` as a semantic element via as when it represents the page's primary content region — typically `as='main'` or `as='article'`."
         example:
           title: Render the primary region as main
           ref:
@@ -63,9 +63,9 @@ sections:
             rel: same-as
       - id: no-nested-containers
         level: must-not
-        statement: Don't nest Container components — the outer one already constrains the width.
+        statement: "Don't nest `Container` components — the outer one already constrains the width."
         example:
-          title: Use one Container for the page width
+          title: 'Use one `Container` for the page width'
           ref:
             href: ./container.no-nested.tsx
             rel: source
@@ -77,11 +77,11 @@ sections:
     items:
       - id: container-inside-scroll-box
         level: must
-        statement: Do not use `Container` to handle scrolling. Wrap it in a `Box` or `Flex` that manages scroll overflow inside the scroll `Box`. `Container` only constrains max-width.
+        statement: Don't use `Container` to handle scrolling. Wrap it in a `Box` or `Flex` that manages scroll overflow inside the scroll `Box`. `Container` only constrains max-width.
       - level: must
-        statement: 'Size Container with size — exactly one of 0 | 1 | 2 | 3 | 4 | 5. Do not size it with width: width takes a raw CSS string, so width={4} would be an invalid value, not a scale step.'
+        statement: 'Size `Container` with size — exactly one of 0 | 1 | 2 | 3 | 4 | 5. Do not size it with width: width takes a raw CSS string, so width={4} would be an invalid value, not a scale step.'
       - level: must-not
-        statement: 'Using Box with a manual maxWidth style to constrain content. Instead: Use Container with size from the design scale.'
+        statement: "Don't use `Box` with a manual maxWidth style to constrain content. Use `Container` with size from the design scale instead."
 
   - kind: guidelines
     for: all

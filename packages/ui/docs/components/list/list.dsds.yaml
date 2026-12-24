@@ -1,7 +1,7 @@
 kind: component
 id: list
 name: List
-description: A compound component for displaying structured rows.
+description: 'Displays structured rows. It is a compound component.'
 metadata:
   tags: [list, rows, item, compound, document, navigation]
   status:
@@ -14,54 +14,54 @@ sections:
     title: When to use
     items:
       - level: should
-        statement: To list documents in a navigational or summary context.
+        statement: 'To list documents in a navigational or summary context.'
       - level: should
-        statement: Any repeating vertical list of scannable rows.
+        statement: 'To display any repeating vertical list of scannable rows.'
       - level: should-not
-        statement: For simple stacked content with no row structure. Use VStack instead.
+        statement: 'Not for simple stacked content with no row structure. Use `VStack` instead.'
         alternatives:
           - to: v-stack
       - level: should-not
-        statement: For action menus or dropdown options. Use Menu instead.
+        statement: 'Not for action menus or dropdown options. Use `Menu` instead.'
         alternatives:
           - to: menu
       - level: should-not
-        statement: For table data with column headers. Use a table element directly.
+        statement: 'Not for table data with column headers. Use a table element directly.'
   - kind: guidelines
     for: all
     framing: how-to-use
     items:
       - level: should
-        statement: Set density on each List.ItemButton row. Use density='regular' (the default) in sidebars and panels, and density='loose' for touch-first UIs. List.ItemButton has no compact density.
+        statement: 'Set density on each `List.ItemButton` row. Use density="regular" (the default) in sidebars and panels, and density="loose" for touch-first UIs. `List.ItemButton` has no compact density.'
       - level: should
-        statement: Use `gap` on List to set the space between rows. It takes the Space scale (0–9) or `inherit`. Rows have no spacing of their own.
+        statement: 'Use `gap` on `List` to set the space between rows. It takes the Space scale (0–9) or `inherit`. Rows have no spacing of their own.'
       - level: should
-        statement: Use as='ol' when list order is meaningful (ranked results, step sequences).
+        statement: 'Use as="ol" when list order is meaningful (ranked results, step sequences).'
       - level: must-not
-        statement: "Don't place a button, link or other interactive element in the start or end props of List.ItemButton. The props render inside the row's own button, so the element would be nested inside another control. Keep start and end to one non-interactive element each, such as a thumbnail or icon for start, and a badge, icon or timestamp for end."
+        statement: "Don't place a button, link or other interactive element in the start or end props of `List.ItemButton`. The props render inside the row's own button, so the element would be nested inside another control. Keep start and end to one non-interactive element each, such as a thumbnail or icon for start, and a badge, icon or timestamp for end."
         example:
           title: 'Keep interactive controls out of end'
           ref:
             href: ./list.end-not-interactive.tsx
             rel: source
       - level: must-not
-        statement: Don't override List.ItemImage dimensions with inline styles. The 42px maximum width keeps rows visually even.
+        statement: "Don't override `List.ItemImage` dimensions with inline styles. The 42px maximum width keeps rows visually even."
   - kind: guidelines
     for: agent
     framing: how-to-use
     items:
       - level: must
-        statement: Read each subcomponent's entry before you write it. Use `list-item` for List.Item, `list-item-button` for List.ItemButton, and `list-item-image` for List.ItemImage. Their props are not listed here.
+        statement: "Read each subcomponent's entry before you write it. Use `list-item` for `List.Item`, `list-item-button` for `List.ItemButton`, and `list-item-image` for `List.ItemImage`. Their props are not listed here."
       - id: subcomponents-not-named-exports
         level: must
-        statement: "Access subcomponents with dot notation: List.Item, List.ItemButton, List.ItemImage. Don't import them as named exports."
+        statement: "Access subcomponents with dot notation: `List.Item`, `List.ItemButton`, `List.ItemImage`. Don't import them as named exports."
       - id: no-density-on-list
         level: must-not
-        statement: Don't set `density` on List. It has no `density` prop, and `<List density="compact">` is a TypeScript error. Set density on each List.ItemButton instead.
+        statement: 'Don''t set `density` on `List`. It has no `density` prop, and `<List density="compact">` is a TypeScript error. Set density on each `List.ItemButton` instead.'
       - level: must-not
-        statement: Don't pass `as` to List.Item. It always renders as `<li>`, and passing `as` is a TypeScript error.
+        statement: "Don't pass `as` to `List.Item`. It always renders as `<li>`, and passing `as` is a TypeScript error."
       - level: must-not
-        statement: Don't use a `trailing` prop. Use `end` on List.ItemButton instead.
+        statement: "Don't use a `trailing` prop. Use `end` on `List.ItemButton` instead."
   - kind: guidelines
     for: all
     title: Content
@@ -86,9 +86,9 @@ sections:
         level: must
         statement: Always pass `alt` on `List.ItemImage`. Use `alt=""` only if the image is decorative and the row's text already describes the item.
       - level: must
-        statement: Every List.ItemButton needs a visible name from `text` or its children. An image with `alt=""` does not name the row.
+        statement: 'Every `List.ItemButton` needs a visible name from `text` or its children. An image with `alt=""` does not name the row.'
       - level: must-not
-        statement: '`List.Item` renders as `<li>`. Do not use it outside a `<ul>` or `<ol>`.'
+        statement: "Don't use `List.Item` outside a `<ul>` or `<ol>`. It renders as `<li>`."
 
   - kind: definitions
     for: all

@@ -17,10 +17,10 @@ sections:
     title: When to use
     items:
       - level: should
-        statement: For image removal or deletion
+        statement: 'To represent image removal or deletion'
       - level: should-not
-        statement: For general removal. Use RemoveIcon instead.
+        statement: 'Not to represent general removal. Use RemoveIcon instead.'
         alternatives:
           - to: icon-remove
       - level: should-not
-        statement: For any actions associated with image editing.
+        statement: 'Not to represent any actions associated with image editing.'

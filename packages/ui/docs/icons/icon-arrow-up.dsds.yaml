@@ -17,22 +17,22 @@ sections:
     title: When to use
     items:
       - level: should
-        statement: Moving/scrolling up within a page
+        statement: 'To move or scroll up within a page'
       - level: should
-        statement: Scrolling back to the top of a page
+        statement: 'To scroll back to the top of a page'
       - level: should-not
-        statement: To represent uploads. Use UploadIcon instead.
+        statement: 'Not to represent uploads. Use UploadIcon instead.'
         alternatives:
           - to: icon-upload
       - level: should-not
-        statement: To represent publish actions. Use PublishIcon instead.
+        statement: 'Not to represent publish actions. Use PublishIcon instead.'
         alternatives:
           - to: icon-publish
       - level: should-not
-        statement: To move, transition or resize elements within a page. Use ChevronUpIcon instead.
+        statement: 'Not to move, transition or resize elements within a page. Use ChevronUpIcon instead.'
         alternatives:
           - to: icon-chevron-up
       - level: should-not
-        statement: To represent opening a new window or tab. Use LaunchIcon instead.
+        statement: 'Not to represent opening a new window or tab. Use LaunchIcon instead.'
         alternatives:
           - to: icon-launch

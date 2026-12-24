@@ -15,12 +15,12 @@ sections:
     title: When to use
     items:
       - level: should
-        statement: As an affordance for pinning an item to a view
+        statement: 'To represent an affordance for pinning an item to a view'
       - level: should-not
-        statement: For representing an actively pinned item. Use PinFilledIcon instead.
+        statement: 'Not to represent an actively pinned item. Use PinFilledIcon instead.'
         alternatives:
           - to: icon-pin-filled
       - level: should-not
-        statement: For favoriting or saving content. Use StarIcon instead.
+        statement: 'Not to represent favoriting or saving content. Use StarIcon instead.'
         alternatives:
           - to: icon-star

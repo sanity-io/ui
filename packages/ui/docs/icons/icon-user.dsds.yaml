@@ -19,10 +19,10 @@ sections:
       - level: should
         statement: To represent a person, role or profile
       - level: should-not
-        statement: To represent multiple users, a group, or a team. Use UsersIcon instead.
+        statement: 'Not to represent multiple users, a group, or a team. Use UsersIcon instead.'
         alternatives:
           - to: icon-users
       - level: should-not
-        statement: To add a user. Use AddUserIcon instead.
+        statement: 'Not to add a user. Use AddUserIcon instead.'
         alternatives:
           - to: icon-add-user

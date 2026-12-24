@@ -17,14 +17,14 @@ sections:
     title: When to use
     items:
       - level: should
-        statement: For JSON editors
+        statement: 'To represent JSON editors'
       - level: should
-        statement: For JSON data display
+        statement: 'To represent JSON data display'
       - level: should-not
-        statement: To represent inline code. Use CodeIcon instead.
+        statement: 'Not to represent inline code. Use CodeIcon instead.'
         alternatives:
           - to: icon-code
       - level: should-not
-        statement: To represent a code blocks. Use CodeBlockIcon instead.
+        statement: 'Not to represent a code blocks. Use CodeBlockIcon instead.'
         alternatives:
           - to: icon-code-block

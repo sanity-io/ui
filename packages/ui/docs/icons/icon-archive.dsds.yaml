@@ -17,20 +17,22 @@ sections:
     title: When to use
     items:
       - level: should
-        statement: For archival actions
+        statement: 'To represent archival actions'
       - level: should
-        statement: For stashing changes
+        statement: 'To represent stashing changes'
       - level: should-not
-        statement: For removal actions. Use RemoveIcon instead.
+        statement: 'Not to represent removal actions. Use RemoveIcon instead.'
         alternatives:
           - to: icon-remove
       - level: should-not
-        statement: For delete actions. Use TrashIcon instead.
+        statement: 'Not to represent delete actions. Use TrashIcon instead.'
         alternatives:
           - to: icon-trash
       - level: should-not
-        statement: To represent adding to a collection. Use PackageIcon instead.
+        statement: 'Not to represent adding to a collection. Use PackageIcon instead.'
+        alternatives:
+          - to: icon-package
       - level: should-not
-        statement: To represent download or export actions. Use DownloadIcon instead.
+        statement: 'Not to represent download or export actions. Use DownloadIcon instead.'
         alternatives:
           - to: icon-download

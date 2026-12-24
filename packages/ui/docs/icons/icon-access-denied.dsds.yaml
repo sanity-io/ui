@@ -17,16 +17,16 @@ sections:
     title: When to use
     items:
       - level: should
-        statement: Use when a user lacks permission to access content or features
+        statement: 'To show that a user lacks permission to access content or features'
       - level: should-not
-        statement: For errors that aren't related to user permissions. Use ErrorOutlineIcon or ErrorFilledIcon instead.
+        statement: "Not to represent errors that aren't related to user permissions. Use ErrorOutlineIcon or ErrorFilledIcon instead."
         alternatives:
           - to: icon-error-outline
       - level: should-not
-        statement: For warnings that aren't related to user permissions. Use WarningOutlineIcon or WarningFilledIcon instead.
+        statement: "Not to represent warnings that aren't related to user permissions. Use WarningOutlineIcon or WarningFilledIcon instead."
         alternatives:
           - to: icon-warning-outline
       - level: should-not
-        statement: To represent an action to gain access. Use LockIcon instead.
+        statement: 'Not to represent an action to gain access. Use LockIcon instead.'
         alternatives:
           - to: icon-lock

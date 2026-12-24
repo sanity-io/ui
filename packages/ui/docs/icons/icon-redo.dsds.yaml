@@ -17,12 +17,14 @@ sections:
     title: When to use
     items:
       - level: should
-        statement: For redo operations
+        statement: 'To represent redo operations'
       - level: should-not
-        statement: For retrying an operation. Use RetryIcon instead.
+        statement: 'Not to represent retrying an operation. Use RetryIcon instead.'
       - level: should-not
-        statement: For going forward in history. Use ArrowRightIcon instead.
+        statement: 'Not to represent going forward in history. Use ArrowRightIcon instead.'
+        alternatives:
+          - to: icon-arrow-right
       - level: should-not
-        statement: For refreshing content. Use RefreshIcon instead.
+        statement: 'Not to refresh content. Use RefreshIcon instead.'
         alternatives:
           - to: icon-refresh

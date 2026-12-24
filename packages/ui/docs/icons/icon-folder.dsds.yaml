@@ -17,14 +17,14 @@ sections:
     title: When to use
     items:
       - level: should
-        statement: For folder navigation or representing directory structures.
+        statement: 'To represent folder navigation or representing directory structures.'
       - level: should
-        statement: For grouping items in the context of a file system.
+        statement: 'To represent grouping items in the context of a file system.'
       - level: should-not
-        statement: For individual files. Use DocumentIcon instead.
+        statement: 'Not to represent individual files. Use DocumentIcon instead.'
         alternatives:
           - to: icon-document
       - level: should-not
-        statement: For representing packages or collections. Use PackageIcon instead.
+        statement: 'Not to represent packages or collections. Use PackageIcon instead.'
         alternatives:
           - to: icon-package

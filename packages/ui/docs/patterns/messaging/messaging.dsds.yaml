@@ -32,7 +32,7 @@ sections:
     framing: how-to-use
     items:
       - level: must
-        statement: 'The title names the action and the thing. For example: "Delete ''About us'' page?" Not "Are you sure?"'
+        statement: 'The title names the action and the thing. For example: "Delete "About us" page?" Not "Are you sure?"'
       - refs:
           - to: content-guidelines#name-the-action
             rel: same-as

@@ -1,7 +1,7 @@
 kind: component
 id: checkbox
 name: Checkbox
-description: Enables the selection of an item or option.
+description: 'Selects an item or option.'
 metadata:
   tags: [checkbox, form, input, selection, boolean, check, multi-select, toggle, indeterminate]
   status:
@@ -14,17 +14,17 @@ sections:
     title: When to use
     items:
       - level: should
-        statement: To select one or more items within a group in a multiselect context.
+        statement: 'To select one or more items within a group in a multiselect context.'
       - level: should
-        statement: As a way to select or deselect every item from a list or table.
+        statement: 'To select or deselect every item from a list or table.'
       - level: should
-        statement: To toggle one or more boolean options within a form context.
+        statement: 'To toggle one or more boolean options within a form context.'
       - level: should-not
-        statement: When selection triggers immediate feedback. Use Switch instead.
+        statement: 'Not to use it when selection triggers immediate feedback. Use `Switch` instead.'
         alternatives:
           - to: switch
       - level: should-not
-        statement: 'When only one item from a group can be selected. Use Radio or Select (5–20 options) instead.'
+        statement: 'Not to use it when only one item from a group can be selected. Use `Radio` or `Select` (5–20 options) instead.'
         alternatives:
           - to: radio
           - to: select
@@ -54,7 +54,7 @@ sections:
           - to: forms#error-state-never-disabled
             rel: same-as
       - level: must-not
-        statement: "Don't use indeterminate for form options. It represents a mixed group state, not a value. Use it only for a 'select all' parent."
+        statement: 'Don''t use indeterminate for form options. It represents a mixed group state, not a value. Use it only for a "select all" parent.'
         example:
           title: Keep indeterminate for select all
           ref:
@@ -99,12 +99,12 @@ sections:
           - to: forms#programmatic-name-required
             rel: same-as
         example:
-          title: Give every Checkbox a name
+          title: 'Give every `Checkbox` a name'
           ref:
             href: ./checkbox.accessible-name.tsx
             rel: source
       - level: should
-        statement: 'With hasError, the Checkbox sets aria-invalid on the input and shows error styling on the mark.'
+        statement: 'With hasError, the `Checkbox` sets aria-invalid on the input and shows error styling on the mark.'
         refines:
           - to: forms#error-prop-needs-visible-message
         example:
@@ -112,14 +112,8 @@ sections:
           ref:
             href: ./checkbox.error-message.tsx
             rel: source
-      - refs:
-          - to: forms#aria-label-overrides-name
-            rel: same-as
-      - refs:
-          - to: forms#aria-labelledby-references-name
-            rel: same-as
       - level: must
-        statement: In list rows, name each Checkbox with aria-labelledby pointing at the cell that names the row. Use aria-label for a header checkbox such as select all, which has no visible text beside it.
+        statement: 'In list rows, name each `Checkbox` with aria-labelledby pointing at the cell that names the row. Use aria-label for a header checkbox such as select all, which has no visible text beside it.'
         refines:
           - to: forms#aria-labelledby-references-name
           - to: forms#aria-label-overrides-name

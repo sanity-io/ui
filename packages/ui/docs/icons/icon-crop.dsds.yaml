@@ -19,8 +19,8 @@ sections:
       - level: should
         statement: To represent image cropping or cropping tools
       - level: should-not
-        statement: For image resizing
+        statement: 'Not to represent image resizing'
       - level: should-not
-        statement: For broader image or video editing features. Use ControlsIcon instead.
+        statement: 'Not to represent broader image or video editing features. Use ControlsIcon instead.'
         alternatives:
           - to: icon-controls

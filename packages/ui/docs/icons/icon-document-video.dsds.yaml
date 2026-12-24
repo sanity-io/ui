@@ -17,8 +17,8 @@ sections:
     title: When to use
     items:
       - level: should
-        statement: As an indicator for a video file
+        statement: 'To indicate a video file'
       - level: should-not
-        statement: For representing video playback or video in the interface. Use VideoIcon instead.
+        statement: 'Not to represent video playback or video in the interface. Use VideoIcon instead.'
         alternatives:
           - to: icon-video

@@ -19,12 +19,12 @@ sections:
       - level: should
         statement: To represent an image or image file.
       - level: should
-        statement: As a placeholder for an image before it's fully loaded
+        statement: "To represent a placeholder for an image before it's fully loaded"
       - level: should-not
-        statement: To represent multiple images. Use ImagesIcon instead.
+        statement: 'Not to represent multiple images. Use ImagesIcon instead.'
         alternatives:
           - to: icon-images
       - level: should-not
-        statement: To represent a video. Use VideoIcon instead.
+        statement: 'Not to represent a video. Use VideoIcon instead.'
         alternatives:
           - to: icon-video

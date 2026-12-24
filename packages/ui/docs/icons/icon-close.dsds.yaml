@@ -17,24 +17,27 @@ sections:
     title: When to use
     items:
       - level: should
-        statement: Closing a menu or popover.
+        statement: 'To close a menu or popover.'
       - level: should
-        statement: Dismissing a modal, panel, or sheet.
+        statement: 'To dismiss a modal, panel, or sheet.'
       - level: should
-        statement: Removing a Card from view.
+        statement: 'To remove a Card from view.'
       - level: should-not
-        statement: For deleting or removing items. Use RemoveIcon instead.
+        statement: 'Not to delete or removing items. Use RemoveIcon instead.'
         alternatives:
           - to: icon-remove
       - level: should-not
-        statement: For errors. Use ErrorOutlineIcon instead.
+        statement: 'Not to represent errors. Use ErrorOutlineIcon instead.'
         alternatives:
           - to: icon-error-outline
       - level: should-not
-        statement: For permission issues. Use AccessDeniedIcon instead.
+        statement: 'Not to represent permission issues. Use AccessDeniedIcon instead.'
         alternatives:
           - to: icon-access-denied
       - level: should-not
-        statement: For clearing content from an input. Use CloseCircleIcon instead.
+        statement: 'Not to represent clearing content from an input. Use CloseCircleIcon instead.'
       - level: should-not
-        statement: Concealing a panel. Use PanelLeftIcon/PanelRightIcon instead.
+        statement: Not to conceal a panel. Use PanelLeftIcon/PanelRightIcon instead.
+        alternatives:
+          - to: icon-panel-left
+          - to: icon-panel-right

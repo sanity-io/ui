@@ -13,12 +13,12 @@ sections:
     title: When to use
     items:
       - level: should
-        statement: When asking for feedback or to indicate that a feature is open for feedback
+        statement: 'To ask for feedback, or to indicate that a feature is open for feedback'
       - level: should-not
-        statement: To represent comments. Use CommentIcon instead.
+        statement: 'Not to represent comments. Use CommentIcon instead.'
         alternatives:
           - to: icon-comment
       - level: should-not
-        statement: To represent discussion threads. Use CommentIcon instead.
+        statement: 'Not to represent discussion threads. Use CommentIcon instead.'
         alternatives:
           - to: icon-comment

@@ -17,30 +17,35 @@ sections:
     title: When to use
     items:
       - level: should
-        statement: 'Adding/creating a new item that doesn''t benefit from the specificity of an icon with an "add" modifier (example: add-document)'
+        statement: 'To add a new item that doesn''t benefit from the specificity of an icon with an "add" modifier (for example, add-document)'
       - level: should
-        statement: As a button for the primary add/create action
+        statement: 'To represent a button for the primary add/create action'
       - level: should
-        statement: As a button when only one type of content can be added
+        statement: 'To represent a button when only one type of content can be added'
       - level: should
-        statement: As a menu button to display the options of what type of item to add
+        statement: 'To represent a menu button to display the options of what type of item to add'
       - level: should-not
-        statement: When there are multiple add actions on a page. Use a more specific icon is available like AddCommentIcon for comments
+        statement: 'Not to use it when there are multiple add actions on a page. Use a more specific icon, like AddCommentIcon for comments.'
       - level: should-not
-        statement: To indicate showing UI columns/rows in the UI. Use split-horizontal or split-vertical instead.
+        statement: 'Not to indicate showing UI columns/rows in the UI. Use split-horizontal or split-vertical instead.'
       - level: should-not
-        statement: To indicate inviting people/members to an organization or group. Use AddUserIcon instead.
+        statement: 'Not to indicate inviting people/members to an organization or group. Use AddUserIcon instead.'
+        alternatives:
+          - to: icon-add-user
       - level: should-not
-        statement: 'For adding content in a list where position does matters. Use InsertAboveIcon or InsertBelowIcon instead. Best practices:'
+        statement: 'Not to add content in a list where position does matters. Use InsertAboveIcon or InsertBelowIcon instead. Best practices:'
+        alternatives:
+          - to: icon-insert-above
+          - to: icon-insert-below
       - level: should-not
-        statement: Add a label with the icon when space permits.
+        statement: 'Not to leave out a label when space permits.'
       - level: should-not
-        statement: 'When creating a new item, use "New [ITEM TYPE]". Example: "New document"'
+        statement: 'Not to use it when creating a new item. Label the action "New [ITEM TYPE]", for example "New document".'
       - level: should-not
-        statement: 'When adding an existing item, use "Add [ITEM TYPE ]". Example: "Add tag".'
+        statement: 'Not to use it when adding an existing item. Label the action "Add [ITEM TYPE]", for example "Add tag".'
       - level: should-not
-        statement: In cases where a label is not used, add a tooltip.
+        statement: 'Not to use it without a label or a tooltip.'
       - level: should-not
-        statement: 'When creating a new item, use "Create a new [ITEM TYPE]". Example: "Create a new document"'
+        statement: 'Not to use it when creating a new item. Label the action "Create a new [ITEM TYPE]", for example "Create a new document".'
       - level: should-not
-        statement: 'When adding an existing item, use "Add a [ITEM TYPE ]". Example: "Add a tag".'
+        statement: 'Not to use it when adding an existing item. Label the action "Add a [ITEM TYPE]", for example "Add a tag".'

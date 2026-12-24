@@ -1,7 +1,7 @@
 kind: sanity.pattern
 id: forms
 name: Forms
-description: 'Shared guidance for form fields and their inputs (Checkbox, Radio, Switch, TextInput, TextArea, Select).'
+description: 'Shared guidance for form fields and their inputs (`Checkbox`, `Radio`, `Switch`, `TextInput`, `TextArea`, `Select`).'
 metadata:
   tags:
     [
@@ -26,7 +26,7 @@ sections:
   - kind: guidelines
     for: agent
     framing: when-to-use
-    title: Choosing a control
+    title: When to use
     items:
       - id: choose-control-by-option-count
         level: should
@@ -49,7 +49,7 @@ sections:
       - refs:
           - to: content-guidelines#sentence-case-all-system-set
             rel: same-as
-      - id: label-short
+      - id: forms-labels-short
         level: should
         statement: Keep labels short, descriptive, and noun phrases. Most fields need one to three words; go longer only when a shorter label would be ambiguous. A label names the field, not the action.
         refines:
@@ -78,10 +78,10 @@ sections:
         statement: Lay out form fields (defined as the paired composition of label + input) vertically. Place fields side by side only for a small group of closely related fields.
       - id: stack-options-vertically
         level: should
-        statement: Lay out a group of Checkbox or Radio options vertically for easier scanning.
+        statement: 'Lay out a group of `Checkbox` or `Radio` options vertically for easier scanning.'
       - id: density-matches-across-form
         level: should
-        statement: Give every field in a form the same `density`, including a Select beside a TextInput. Use `density="loose"` in forms with wide spacing. `regular` is the default.
+        statement: 'Give every field in a form the same `density`, including a `Select` beside a `TextInput`. Use `density="loose"` in forms with wide spacing. `regular` is the default.'
   - kind: guidelines
     for: all
     framing: how-to-use
@@ -89,13 +89,13 @@ sections:
     items:
       - id: pair-checked-with-onchange
         level: must
-        statement: Pair `checked` with `onChange` on every controlled Checkbox, Radio and Switch. A control with `checked` set and no `onChange` looks interactive but never updates
+        statement: 'Pair `checked` with `onChange` on every controlled `Checkbox`, `Radio` and `Switch`. A control with `checked` set and no `onChange` looks interactive but never updates'
       - id: no-mixed-controlled-uncontrolled
         level: must-not
-        statement: Don't set both `checked` and `defaultChecked` on the same Checkbox, Radio or Switch. Choose one pattern — controlled or uncontrolled — per instance; mixing them produces inconsistent behavior.
+        statement: "Don't set both `checked` and `defaultChecked` on the same `Checkbox`, `Radio` or `Switch`. Choose one pattern — controlled or uncontrolled — per instance; mixing them produces inconsistent behavior."
       - id: no-pressed-for-form-values
         level: must-not
-        statement: Don't use Button's `pressed` prop to toggle one or more values in a form. Use Checkbox or Radio instead.
+        statement: "Don't use `Button`'s `pressed` prop to toggle one or more values in a form. Use `Checkbox` or `Radio` instead."
         alternatives:
           - to: checkbox
           - to: radio
@@ -106,22 +106,22 @@ sections:
     items:
       - id: aria-label-overrides-name
         level: must
-        statement: "`aria-label` overrides the accessible name screen readers announce. Prefer wrapping a fully descriptive `label` in `VisuallyHidden` first, and use `aria-label` only when that isn't practical. Checkbox, Radio and Switch forward it directly to the underlying `<input>`."
+        statement: "`aria-label` overrides the accessible name screen readers announce. Prefer wrapping a fully descriptive `label` in `VisuallyHidden` first, and use `aria-label` only when that isn't practical. `Checkbox`, `Radio` and `Switch` forward it directly to the underlying `<input>`."
       - id: aria-labelledby-references-name
         level: must
-        statement: "`aria-labelledby` takes another element's `id` and uses that element's text as the control's accessible name, as an alternative to `aria-label`. Use it when the more specific descriptive text already exists elsewhere in the DOM. Checkbox, Radio and Switch forward it directly to the underlying `<input>`."
+        statement: "`aria-labelledby` takes another element's `id` and uses that element's text as the control's accessible name, as an alternative to `aria-label`. Use it when the more specific descriptive text already exists elsewhere in the DOM. `Checkbox`, `Radio` and `Switch` forward it directly to the underlying `<input>`."
       - id: form-aria-label-includes-visible-text
         level: should
-        statement: When setting `aria-label` on a Checkbox, Radio or Switch, include the visible `label` text inside it. This satisfies the Label in Name rule, so voice-control users can target the control by what they see on screen.
+        statement: 'When setting `aria-label` on a `Checkbox`, `Radio` or `Switch`, include the visible `label` text inside it. This satisfies the Label in Name rule, so voice-control users can target the control by what they see on screen.'
         evidence:
           - href: https://www.w3.org/WAI/WCAG22/Understanding/label-in-name.html
             role: WCAG 2.5.3 Label in Name (A)
       - id: label-available-to-screen-readers
         level: must
-        statement: Give every form field a label that screen readers can reach. Keep the label visible by default. Hide it with VisuallyHidden only where the layout already shows what the field is for, such as a row checkbox in a table.
+        statement: 'Give every form field a label that screen readers can reach. Keep the label visible by default. Hide it with `VisuallyHidden` only where the layout already shows what the field is for, such as a row checkbox in a table.'
       - id: programmatic-name-required
         level: should
-        statement: An input with no programmatic name is a critical violation. Link a visible label to the input with `id` and `htmlFor`, or have the input render its own `<label>`. Use `aria-label` or `aria-labelledby` only when there is no visible text to link.
+        statement: 'An input with no programmatic name is a critical violation. `Link` a visible label to the input with `id` and `htmlFor`, or have the input render its own `<label>`. Use `aria-label` or `aria-labelledby` only when there is no visible text to link.'
         evidence:
           - href: https://www.w3.org/WAI/WCAG22/Understanding/name-role-value.html
             role: WCAG 4.1.2 Name, Role, Value (A)
@@ -142,10 +142,10 @@ sections:
             role: WCAG 1.4.3 Contrast (Minimum) (AA)
       - id: field-group-name
         level: should
-        statement: '**A field inside a group still needs its own name.** A`legend` only names the group. Fields in a group require their own labels, or point at the legend with `aria-labelledby`.'
+        statement: 'A field inside a group still needs its own name. A`legend` only names the group. Fields in a group require their own labels, or point at the legend with `aria-labelledby`.'
       - id: error-state-never-disabled
         level: must-not
-        statement: Never disable an input that is in an error or critical state. A disabled control cannot receive focus. The user cannot reach the field to correct the problem. Assistive technology skips disabled inputs, which strands the error message without the element it describes. Keep the field enabled and carry the problem through tone, an accessible description, and visible text. When a field must stop accepting input, clear the error state first, or mark it read-only instead.
+        statement: Don't disable an input that is in an error or critical state. A disabled control cannot receive focus. The user cannot reach the field to correct the problem. Assistive technology skips disabled inputs, which strands the error message without the element it describes. Keep the field enabled and carry the problem through tone, an accessible description, and visible text. When a field must stop accepting input, clear the error state first, or mark it read-only instead.
       - id: form-aria-label-fallback
         level: should
         statement: Use `aria-label` or `aria-labelledby` only when the label content can't be restructured that way — for example, when the descriptive text already exists elsewhere in the DOM. Both attributes forward straight to the underlying `<input>`, but they create a second source of the accessible name that can drift out of sync with the visible label.
@@ -179,9 +179,6 @@ sections:
             rel: same-as
       - refs:
           - to: error-messaging#field-error-names-field
-            rel: same-as
-      - refs:
-          - to: content-guidelines#name-the-action
             rel: same-as
       - level: must
         statement: A destructive confirmation button must echo the action ("Delete project"), not read as a generic "Confirm."
@@ -262,7 +259,7 @@ sections:
             rel: source
       - id: helper-text-not-for-irreversible
         level: should-not
-        statement: Don't put the warning for an irreversible decision in helper text under a field. Put a caution callout beside the action, or state the consequence in the confirmation Dialog.
+        statement: "Don't put the warning for an irreversible decision in helper text under a field. Put a caution callout beside the action, or state the consequence in the confirmation `Dialog`."
         checks:
           - kind: discriminative
             role: classifier
@@ -302,7 +299,7 @@ sections:
     items:
       - id: empty-select-default
         level: should
-        statement: When a Select or combobox has nothing chosen yet, show `Select` or `Choose an option`. Don't decorate the placeholder with `-- Select --` or `[Choose]`.
+        statement: "When a `Select` or combobox has nothing chosen yet, show `Select` or `Choose an option`. Don't decorate the placeholder with `-- Select --` or `[Choose]`."
       - id: empty-no-matches
         level: should
         statement: When a search has no matches, say so briefly. Echo the query back when it helps.
@@ -319,7 +316,7 @@ sections:
   - kind: guidelines
     for: all
     framing: how-to-use
-    title: Button verbs
+    title: '`Button` verbs'
     items:
       - id: button-verb-matches-action
         level: should
@@ -331,7 +328,7 @@ sections:
         refines:
           - to: content-guidelines#name-the-action
         example:
-          title: Button verbs
+          title: '`Button` verbs'
           description: Use the verb that matches what the button does.
           ref:
             href: ./forms.button-verb.tsx

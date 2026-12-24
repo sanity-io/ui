@@ -19,6 +19,6 @@ sections:
       - level: should
         statement: To reference or represent the color of an individual element
       - level: should-not
-        statement: For targeting a color theme or creating a color palette. Use ColorWheelIcon instead.
+        statement: 'Not to represent targeting a color theme or creating a color palette. Use ColorWheelIcon instead.'
         alternatives:
           - to: icon-color-wheel

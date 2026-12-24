@@ -20,14 +20,14 @@ sections:
       - level: should
         statement: To represent a timestamp
       - level: should-not
-        statement: To represent specific dates. Use CalendarIcon instead.
+        statement: 'Not to represent specific dates. Use CalendarIcon instead.'
         alternatives:
           - to: icon-calendar
       - level: should-not
-        statement: To view the history or activity log of an item. Use RestoreIcon instead.
+        statement: 'Not to view the history or activity log of an item. Use RestoreIcon instead.'
         alternatives:
           - to: icon-restore
       - level: should-not
-        statement: To represent time-zones. Use EarthAmericasIcon instead.
+        statement: 'Not to represent time-zones. Use EarthAmericasIcon instead.'
         alternatives:
           - to: icon-earth-americas

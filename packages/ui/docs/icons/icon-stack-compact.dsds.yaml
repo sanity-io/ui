@@ -19,6 +19,6 @@ sections:
       - level: should
         statement: To set a higher viewing density for a stack of items
       - level: should-not
-        statement: To represent a stack with normal density. Use StackIcon instead.
+        statement: 'Not to represent a stack with normal density. Use StackIcon instead.'
         alternatives:
           - to: icon-stack

@@ -67,7 +67,7 @@ sections:
         level: should
         statement: Prefer a `tone` prop over a CSS custom property when one exists. Tone remaps the same variables across the whole subtree. The surface, its text and its separators then stay in step.
       - level: must-not
-        statement: Do not hard-code a hex value for a surface, separator or text color. Use the closest semantic token. As a last resort, base tokens with light-dark() can be used
+        statement: Don't hard-code a hex value for a surface, separator or text color. Use the closest semantic token. As a last resort, base tokens with light-dark() can be used
   - kind: guidelines
     for: all
     framing: how-to-use

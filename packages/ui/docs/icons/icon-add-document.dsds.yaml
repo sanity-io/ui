@@ -15,14 +15,14 @@ sections:
     title: When to use
     items:
       - level: should
-        statement: For adding a document to a group/collection/list
+        statement: 'To add a document to a group/collection/list'
       - level: should
-        statement: For creating a new document as a secondary action
+        statement: 'To create a new document as a secondary action'
       - level: should-not
-        statement: When adding/creating a document is the primary action. Use AddIcon instead.
+        statement: 'Not to use it when adding or creating a document is the primary action. Use AddIcon instead.'
         alternatives:
           - to: icon-add
       - level: should-not
-        statement: For general adding or creation. Use AddIcon instead.
+        statement: 'Not to represent general adding or creation. Use AddIcon instead.'
         alternatives:
           - to: icon-add

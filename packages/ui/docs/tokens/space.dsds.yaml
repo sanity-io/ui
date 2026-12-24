@@ -34,7 +34,7 @@ entries:
   - kind: token
     id: space-3
     name: space-3
-    description: Standard padding — buttons, fields, compact cards. Card's `compact` density.
+    description: "Standard padding — buttons, fields, compact cards. `Card`'s `compact` density."
     metadata:
       status:
         status: stable
@@ -44,7 +44,7 @@ entries:
   - kind: token
     id: space-4
     name: space-4
-    description: Generous padding — dashboard cards, form sections. Card's default (`regular`) density.
+    description: "Generous padding — dashboard cards, form sections. `Card`'s default (`regular`) density."
     metadata:
       status:
         status: stable
@@ -125,9 +125,9 @@ entries:
           - level: should
             statement: Prefer the parent's `gap` over a `margin` on each child.
           - level: must-not
-            statement: Do not use steps `6`–`9` inside a component interior. Reserve them for page-level layout.
+            statement: Don't use steps `6`–`9` inside a component interior. Reserve them for page-level layout.
           - level: must-not
-            statement: Do not hardcode the pixel values. Pass the step, so the value follows the token file when the scale changes.
+            statement: Don't hardcode the pixel values. Pass the step, so the value follows the token file when the scale changes.
       - kind: guidelines
         for: agent
         framing: how-to-use

@@ -19,14 +19,14 @@ sections:
       - level: should
         statement: To represent a critical or blocking error
       - level: should
-        statement: When an operation or process fails
+        statement: 'To show that an operation or process fails'
       - level: should
         statement: To visually demarcate an error message
       - level: should-not
-        statement: To represent issues that are neither critical nor blocking. Use WarningOutlineIcon instead.
+        statement: 'Not to represent issues that are neither critical nor blocking. Use WarningOutlineIcon instead.'
         alternatives:
           - to: icon-warning-outline
       - level: should-not
-        statement: To represent issues related to user permissions. Use AccessDeniedIcon instead.
+        statement: 'Not to represent issues related to user permissions. Use AccessDeniedIcon instead.'
         alternatives:
           - to: icon-access-denied

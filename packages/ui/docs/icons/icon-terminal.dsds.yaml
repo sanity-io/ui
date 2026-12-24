@@ -17,8 +17,8 @@ sections:
     title: When to use
     items:
       - level: should
-        statement: For CLI features/tools or console access
+        statement: 'To represent cLI features/tools or console access'
       - level: should-not
-        statement: For general code or code editing. Use CodeIcon instead.
+        statement: 'Not to represent general code or code editing. Use CodeIcon instead.'
         alternatives:
           - to: icon-code

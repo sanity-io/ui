@@ -1,7 +1,7 @@
 kind: component
 id: eyebrow
 name: Eyebrow
-description: Displays a small amount of text that contextualizes or categorizes a subject.
+description: 'Shows a small amount of text that contextualizes or categorizes a subject.'
 metadata:
   tags: [typography, eyebrow, label, category, kicker, uppercase, font]
   status:
@@ -14,22 +14,22 @@ sections:
     title: When to use
     items:
       - level: should
-        statement: "A short category name or content type placed directly above a Heading (for example, 'Case study', 'New feature', 'Guide')."
+        statement: 'To show a short category name or content type placed directly above a `Heading` (for example, "Case study", "New feature", "Guide").'
       - level: should
-        statement: Context for a group of titles in a list, so readers can tell what each title leads to.
+        statement: 'To give context for a group of titles in a list, so readers can tell what each title leads to.'
       - id: status-state-published-draft-beta
         level: should-not
-        statement: For a status or state (Published, Draft, Beta). Use Badge instead — Eyebrow carries no state semantics.
+        statement: 'Not for a status or state (Published, Draft, Beta). Use `Badge` instead, since it carries no state semantics.'
         alternatives:
           - to: badge
       - level: must-not
-        statement: To label a TextInput, Select or other input. Use a label element linked with htmlFor instead.
+        statement: 'Not to label a `TextInput`, `Select` or other input. Use a label element linked with htmlFor instead.'
       - level: must-not
-        statement: For body copy, descriptions, metadata, or long strings. Use Text instead.
+        statement: 'Not for body copy, descriptions, metadata or long strings. Use `Text` instead.'
         alternatives:
           - to: text
       - level: must-not
-        statement: As a heading element, or to title a group of navigation links. Use Heading instead.
+        statement: 'Not to use it as a heading element, or to title a group of navigation links. Use `Heading` instead.'
         alternatives:
           - to: heading
   - kind: guidelines
@@ -40,7 +40,7 @@ sections:
         level: must
         statement: Pass eyebrow text as written, with no text-transform override and no all-caps string literal.
         example:
-          title: Pass Eyebrow text as written, not in capitals
+          title: 'Pass `Eyebrow` text as written, not in capitals'
           ref:
             href: ./eyebrow.no-manual-uppercase.tsx
             rel: source
@@ -48,9 +48,9 @@ sections:
           - kind: manual
       - id: eyebrow-paired-with-heading
         level: should
-        statement: Place each Eyebrow directly above the Heading it categorizes, inside a VStack rendered as an hgroup, with a small gap (`gap={1}` or `gap={2}`).
+        statement: 'Place each `Eyebrow` directly above the `Heading` it categorizes, inside a `VStack` rendered as an hgroup, with a small gap (`gap={1}` or `gap={2}`).'
         example:
-          title: Place the Eyebrow directly above its Heading in an hgroup
+          title: 'Place the `Eyebrow` directly above its `Heading` in an hgroup'
           ref:
             href: ./eyebrow.paired-with-heading.tsx
             rel: source
@@ -59,7 +59,7 @@ sections:
         refines:
           - to: semantics#eyebrow-heading-in-hgroup
       - level: should
-        statement: Keep Eyebrow text to one to three words, with no trailing punctuation.
+        statement: 'Keep `Eyebrow` text to one to three words, with no trailing punctuation.'
         refines:
           - to: content-guidelines#label-length-by-element
           - to: content-guidelines#no-trailing-punctuation-on-fragments
@@ -76,7 +76,7 @@ sections:
           - to: accessibility-guidelines#second-channel-required
             rel: same-as
       - level: must-not
-        statement: Don't use Eyebrow to set the structure of a page. The Heading it introduces handles that structure.
+        statement: "Don't use `Eyebrow` to set the structure of a page. The `Heading` it introduces handles that structure."
         refines:
           - to: semantics#heading-levels-sequential
 alternatives:
@@ -106,9 +106,9 @@ traits:
       - id: '2'
         description: Standard (default). Above a section or page heading.
       - id: '3'
-        description: Large. Above a prominent, large-size Heading.
+        description: 'Large. Above a prominent, large-size `Heading`.'
       - id: '4'
-        description: Extra large. Rare — hero sections with a large Heading below.
+        description: 'Extra large. Rare — hero sections with a large `Heading` below.'
   - traitType: variant
     kind: enum
     id: tone
@@ -131,7 +131,7 @@ traits:
   - traitType: variant
     kind: boolean
     id: trim
-    description: Removes extra whitespace above and below the text box for precise alignment with an adjacent Heading.
+    description: 'Removes extra whitespace above and below the text box for precise alignment with an adjacent `Heading`.'
 $extensions:
   com.sanity.ui:
     migrationGuide:

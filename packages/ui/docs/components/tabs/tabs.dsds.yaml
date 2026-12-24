@@ -1,7 +1,7 @@
 kind: component
 id: tabs
 name: Tabs
-description: 'A family of components that switch between separate but related content sections. Tabs has three parts, each with its own entry: Tabs.List, Tabs.Tab and Tabs.Panel.'
+description: 'Switches between separate but related content sections. `Tabs` has three parts, each with its own entry: `Tabs.List`, `Tabs.Tab` and `Tabs.Panel`.'
 metadata:
   tags: [tabs, tablist, tabpanel, navigation, views, tab, sections]
   status:
@@ -14,22 +14,22 @@ sections:
     title: When to use
     items:
       - level: should
-        statement: "When switching between different yet related views in the same context (for example, 'Content', 'Preview', 'History' in an inspector panel)."
+        statement: 'To switch between different yet related views in the same context (for example, "Content", "Preview", "History" in an inspector panel).'
       - level: should
-        statement: Organizing sections within a settings or configuration screen.
+        statement: 'To organize sections within a settings or configuration screen.'
       - level: should
-        statement: Breaking a dense detail view into digestible categories without navigating away.
+        statement: 'To break a dense detail view into digestible categories without navigating away.'
       - level: should-not
-        statement: Navigating between separate pages or top-level routes. Use sidebar navigation or links instead.
+        statement: 'Not to navigate between separate pages or top-level routes. Use sidebar navigation or links instead.'
         alternatives:
           - to: navigation
           - to: link
       - level: should-not
-        statement: Content that should all be visible at once. Use VStack to lay out sections vertically.
+        statement: 'Not for content that should all be visible at once. Use `VStack` to lay out sections vertically.'
         alternatives:
           - to: v-stack
       - level: should-not
-        statement: Changing how one view presents the content it already shows. Examples include a density toggle, a sort order, a chart time range. Use Select or Radio instead.
+        statement: 'Not to change how one view presents the content it already shows. Examples include a density toggle, a sort order, a chart time range. Use `Select` or `Radio` instead.'
         alternatives:
           - to: select
   - kind: guidelines
@@ -37,23 +37,23 @@ sections:
     framing: how-to-use
     items:
       - level: must
-        statement: Render Tabs with a value and an onValueChange handler. Tabs is controlled. The parent holds the selected value.
+        statement: 'Render `Tabs` with a value and an onValueChange handler. `Tabs` is controlled. The parent holds the selected value.'
         example:
-          title: 'Controlled Tabs'
+          title: 'Controlled `Tabs`'
           ref:
             href: ./tabs.controlled.tsx
             rel: source
       - level: must
-        statement: Give each Tabs.Tab and each Tabs.Panel the value of the tab it pairs with.
+        statement: 'Give each `Tabs.Tab` and each `Tabs.Panel` the value of the tab it pairs with.'
       - level: must
-        statement: Keep each value unique within one Tabs. Tabs uses value to link each tab to its panel. A repeated value links the wrong pair. Values that differ only in spaces collide too. Tabs turns spaces into hyphens in the ids it builds, so "Draft notes" and "Draft-notes" produce the same id.
+        statement: 'Keep each value unique within one `Tabs`. `Tabs` uses value to link each tab to its panel. A repeated value links the wrong pair. Values that differ only in spaces collide too. `Tabs` turns spaces into hyphens in the ids it builds, so "Draft notes" and "Draft-notes" produce the same id.'
         example:
           title: 'Give each tab a distinct value'
           ref:
             href: ./tabs.unique-values.tsx
             rel: source
       - level: must-not
-        statement: "Don't render Tabs.Tab or Tabs.Panel outside Tabs. They read the selected value from Tabs and throw an error without it."
+        statement: "Don't render `Tabs.Tab` or `Tabs.Panel` outside `Tabs`. They read the selected value from `Tabs` and throw an error without it."
       - level: must-not
         statement: Don't nest tabs within tabs.
   - kind: guidelines
@@ -62,7 +62,7 @@ sections:
     title: Child parts
     items:
       - level: must
-        statement: Tabs has three subcomponents, Tabs.List, Tabs.Tab and Tabs.Panel. Each has its own entry, `tabs-list`, `tab` and `tabs-panel`. Read each one's entry in `docs/components/` before you write it. Its props are not listed here.
+        statement: "`Tabs` has three subcomponents, `Tabs.List`, `Tabs.Tab` and `Tabs.Panel`. Each has its own entry, `tabs-list`, `tab` and `tabs-panel`. Read each one's entry in `docs/components/` before you write it. Its props are not listed here."
       - level: must
         statement: Use the required props listed in the Props section of this entry. Read the subcomponent's own entry for its optional props.
   - kind: definitions
@@ -91,7 +91,7 @@ sections:
     tags: [accessibility]
     items:
       - level: should
-        statement: Use Tabs.List, Tabs.Tab and Tabs.Panel together. They set the roles, ids and focus behavior that link each tab to its panel.
+        statement: 'Use `Tabs.List`, `Tabs.Tab` and `Tabs.Panel` together. They set the roles, ids and focus behavior that link each tab to its panel.'
   - kind: section
     for: agent
     freeform:

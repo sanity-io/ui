@@ -19,16 +19,16 @@ sections:
       - level: should
         statement: To indicate something as code
       - level: should
-        statement: Inline code formatting in rich text
+        statement: 'To format inline code in rich text'
       - level: should-not
-        statement: To represent multiline code blocks. Use CodeBlockIcon instead.
+        statement: 'Not to represent multiline code blocks. Use CodeBlockIcon instead.'
         alternatives:
           - to: icon-code-block
       - level: should-not
-        statement: For general API references. Use PlugIcon instead.
+        statement: 'Not to represent general API references. Use PlugIcon instead.'
         alternatives:
           - to: icon-plug
       - level: should-not
-        statement: To represent JSON. Use JsonIcon instead.
+        statement: 'Not to represent JSON. Use JsonIcon instead.'
         alternatives:
           - to: icon-json

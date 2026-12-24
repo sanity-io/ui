@@ -17,12 +17,12 @@ sections:
     title: When to use
     items:
       - level: should
-        statement: For permanent deletion/removal actions.
+        statement: 'To represent permanent deletion/removal actions.'
       - level: should-not
-        statement: For archiving of content. Use ArchiveIcon instead.
+        statement: 'Not to archive of content. Use ArchiveIcon instead.'
         alternatives:
           - to: icon-archive
       - level: should-not
-        statement: For any form of non-destructive deletion. Use RemoveIcon instead.
+        statement: 'Not to represent any form of non-destructive deletion. Use RemoveIcon instead.'
         alternatives:
           - to: icon-remove

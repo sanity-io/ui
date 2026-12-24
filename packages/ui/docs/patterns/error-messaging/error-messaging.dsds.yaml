@@ -54,10 +54,10 @@ sections:
           In a summary above a form, name how many fields need attention, and link or scroll to the first one. The inline errors already give the detail, so the summary orients the user and doesn't repeat each error.
       - id: error-message-length
         level: should
-        statement: Keep messages to two sentences at most. Link to docs or offer a "Details" toggle for longer context.
-      - id: dont-blame-the-user
+        statement: 'Keep messages to two sentences at most. `Link` to docs or offer a "Details" toggle for longer context.'
+      - id: no-blame-the-user
         level: must-not
-        statement: Frame errors as states, not faults. Use "This file type is not allowed," not "You sent a bad file."
+        statement: 'Don''t frame errors as faults. Use "This file type is not allowed," not "You sent a bad file."'
         checks:
           - kind: discriminative
             role: classifier

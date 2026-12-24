@@ -19,6 +19,6 @@ sections:
       - level: should
         statement: To represent a tablet device when choosing between different device types
       - level: should-not
-        statement: To represent general touch-based devices. Use MobileDeviceIcon instead.
+        statement: 'Not to represent general touch-based devices. Use MobileDeviceIcon instead.'
         alternatives:
           - to: icon-mobile-device

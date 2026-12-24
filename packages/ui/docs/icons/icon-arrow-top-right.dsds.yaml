@@ -21,6 +21,6 @@ sections:
       - level: should
         statement: To open content from the existing Studio/application in a new tab/window or preview
       - level: should-not
-        statement: To represent opening an external link in a new window or tab. Use LaunchIcon instead.
+        statement: 'Not to represent opening an external link in a new window or tab. Use LaunchIcon instead.'
         alternatives:
           - to: icon-launch

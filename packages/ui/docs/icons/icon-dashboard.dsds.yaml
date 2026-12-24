@@ -19,10 +19,10 @@ sections:
       - level: should
         statement: To represent pages/screens that act as a dashboard of information.
       - level: should-not
-        statement: To represent Sanity's home page. Use HomeIcon instead.
+        statement: "Not to represent Sanity's home page. Use HomeIcon instead."
         alternatives:
           - to: icon-home
       - level: should-not
-        statement: To represent a gallery of media. Use ImagesIcon instead.
+        statement: 'Not to represent a gallery of media. Use ImagesIcon instead.'
         alternatives:
           - to: icon-images

@@ -44,12 +44,12 @@ sections:
       - level: should
         statement: Use `gridTemplateColumns={['1fr', null, '1fr 1fr', 'repeat(3, 1fr)']}` for responsive card grids, or `repeat(auto-fill, minmax(240px, 1fr))` for fluid grids.
       - level: must-not
-        statement: "Do not use `style={{ overflow: 'hidden', whiteSpace: 'nowrap', textOverflow: 'ellipsis' }}` — use `truncate={1}` on `Heading` or `Text` instead."
+        statement: "Don't use `style={{ overflow: 'hidden', whiteSpace: 'nowrap', textOverflow: 'ellipsis' }}`. Use `truncate={1}` on `Heading` or `Text` instead."
       - level: must-not
-        statement: Do not use fixed pixel widths in `gridTemplateColumns`. Use `fr`, `auto`, or `minmax()` units.
+        statement: Don't use fixed pixel widths in `gridTemplateColumns`. Use `fr`, `auto`, or `minmax()` units.
       - level: must-not
         statement: >-
-          Do not give a sidebar a fixed `width` with `flexShrink={0}` at every width. It never collapses below that width, and the layout fails reflow at 320px. Use responsive `flexBasis`, `['100%', '100%', '100%', '260px']`, so the sidebar stacks on narrow screens, or switch it to an overlay below the desktop breakpoint.
+          Don't give a sidebar a fixed `width` with `flexShrink={0}` at every width. It never collapses below that width, and the layout fails reflow at 320px. Use responsive `flexBasis`, `['100%', '100%', '100%', '260px']`, so the sidebar stacks on narrow screens, or switch it to an overlay below the desktop breakpoint.
 
   - kind: guidelines
     for: all
@@ -195,7 +195,7 @@ sections:
     title: Responsive layout checklist
     description: Run through this before shipping any layout. A single missed item causes `spacing-and-reflow` to fail.
     items:
-      - title: Container
+      - title: '`Container`'
         description: |-
           - [ ] Outer layout uses `minHeight="100dvh"` when the page scrolls as a whole, or `height="100dvh"` when a child region scrolls inside a viewport-locked shell
       - title: Sidebar
@@ -208,7 +208,7 @@ sections:
           - [ ] `flexGrow={1} flexShrink={1} flexBasis="0"` to fill remaining space
           - [ ] `minWidth="0"` to prevent text overflow
           - [ ] `overflow="hidden"` to contain long words and headings
-      - title: Horizontal Flex rows of content (toolbar, action bar, card actions)
+      - title: 'Horizontal `Flex` rows of content (toolbar, action bar, card actions)'
         description: |-
           - [ ] `flexWrap="wrap"` present, unless one child should shrink and truncate instead
           - [ ] `gap={2}` or higher present (wrapping without gap creates collapsed-looking rows)
@@ -223,7 +223,7 @@ sections:
       - title: Menus and popovers
         description: |-
           - [ ] Any Tooltip or `Popover.Content` under a `transform`, `filter` or `contain` ancestor sets `portal`
-      - title: Grid
+      - title: '`Grid`'
         description: |-
           - [ ] `gridTemplateColumns` uses `fr`, `auto`, or `minmax()` — not fixed pixel widths
           - [ ] Responsive column count uses responsive array, not a single fixed value

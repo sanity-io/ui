@@ -19,8 +19,8 @@ sections:
       - level: should
         statement: To represent grid views or tile layouts
       - level: should-not
-        statement: For tables or tabular data lists. Use ThListIcon instead.
+        statement: 'Not to represent tables or tabular data lists. Use ThListIcon instead.'
         alternatives:
           - to: icon-th-list
       - level: should-not
-        statement: For general lists. Use ListIcon instead.
+        statement: 'Not to represent general lists. Use ListIcon instead.'

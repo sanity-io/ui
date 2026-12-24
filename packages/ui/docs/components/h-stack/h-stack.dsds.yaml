@@ -1,7 +1,7 @@
 kind: component
 id: h-stack
 name: HStack
-description: HStack provides an opinionated horizontal layout with uniform gaps for simple use cases.
+description: 'Lays out children in a horizontal row with uniform gaps, for simple use cases.'
 metadata:
   tags: [layout, horizontal, row, stack, gap, icon-label, hstack, inline, toolbar, flex]
   status:
@@ -14,19 +14,19 @@ sections:
     title: When to use
     items:
       - level: should
-        statement: 'To horizontally lay out items for common use cases: icon-label pairs, toolbar groups, badges, and filters.'
+        statement: 'To lay out items horizontally for common cases: icon-label pairs, toolbar groups, badges, and filters.'
       - level: should-not
-        statement: For vertical stacking. Use VStack or Flex instead.
+        statement: 'Not for vertical stacking. Use `VStack` or `Flex` instead.'
         alternatives:
           - to: v-stack
           - to: flex
       - level: should-not
-        statement: For full-width rows that stretch across their container. Use Flex instead.
+        statement: 'Not for full-width rows that stretch across their container. Use `Flex` instead.'
         alternatives:
           - to: flex
       - id: hstack-custom-alignment
         level: should-not
-        statement: For horizontal layouts that need custom alignment, or that must stay on one line. Use Flex instead.
+        statement: 'Not for horizontal layouts that need custom alignment or must stay on one line. Use `Flex` instead.'
         alternatives:
           - to: flex
   - kind: guidelines
@@ -35,11 +35,11 @@ sections:
     items:
       - id: h-stack-defaults
         level: must
-        statement: "Don't rely on HStack to fill its container. It sizes to its content, centers children on the cross axis and wraps onto a new line when it runs out of room."
+        statement: "Don't rely on `HStack` to fill its container. It sizes to its content, centers children on the cross axis and wraps onto a new line when it runs out of room."
       - level: should
         statement: "Size the gap to the content: {space-1} between an icon and its text, {space-2} for a row of buttons or toolbar items, and {space-3} or more between separate groups. The full scale is in the Space scale entry's table (`space`)."
       - level: must-not
-        statement: "Don't use HStack when you need alignItems, justifyContent, flexWrap, or any flex prop — use Flex instead. HStack only accepts `as` and `gap`. Passing any other prop is a TypeScript error."
+        statement: "Don't use `HStack` when you need alignItems, justifyContent, flexWrap, or any flex prop. Use `Flex` instead. `HStack` only accepts `as` and `gap`. Passing any other prop is a TypeScript error."
         alternatives:
           - to: flex
       - level: must-not
@@ -49,9 +49,9 @@ sections:
     framing: how-to-use
     items:
       - level: must-not
-        statement: "HStack accepts only as and gap. Don't pass any other prop as a JSX attribute."
+        statement: "Don't pass any prop other than `as` and `gap` to `HStack` as a JSX attribute."
       - level: must-not
-        statement: 'Do not use HStack for a row that must stay on one line. HStack wraps by default (`flexWrap: wrap`) and has no prop to turn it off. Use Flex, which does not wrap unless you set `flexWrap`.'
+        statement: "Don't use `HStack` for a row that must stay on one line. `HStack` wraps by default (`flexWrap: wrap`) and has no prop to turn it off. Use `Flex` instead, which doesn't wrap unless you set `flexWrap`."
 
   - kind: guidelines
     for: all
@@ -63,17 +63,17 @@ sections:
             rel: same-as
       - id: h-stack-dom-order-not-css-order
         refs:
-          - to: semantics#dom-order-is-reading-order
+          - to: semantics#reading-order-follows-dom
             rel: same-as
   - kind: examples
     for: agent
     items:
-      - title: HStack vs Flex (1 of 2)
-        description: HStack only accepts `as` and `gap`. Passing any other prop directly is a TypeScript error.
+      - title: '`HStack` vs `Flex` (1 of 2)'
+        description: '`HStack` only accepts `as` and `gap`. Passing any other prop directly is a TypeScript error.'
         ref:
           href: ./h-stack.gap-not-props.tsx
           rel: source
-      - title: HStack vs Flex (2 of 2)
+      - title: '`HStack` vs `Flex` (2 of 2)'
         description: 'When you need alignment, distribution, or wrapping, use `Flex`:'
         ref:
           href: ./h-stack.flex-for-alignment.tsx

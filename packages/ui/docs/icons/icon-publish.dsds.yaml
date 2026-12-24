@@ -17,14 +17,16 @@ sections:
     title: When to use
     items:
       - level: should
-        statement: For publishing, deploying or releasing content.
+        statement: 'To publish, deploying or releasing content.'
       - level: should-not
-        statement: For unpublishing content. Use UnpublishIcon instead.
+        statement: 'Not to unpublish content. Use UnpublishIcon instead.'
         alternatives:
           - to: icon-unpublish
       - level: should-not
-        statement: For uploading content. Use UploadIcon instead.
+        statement: 'Not to upload content. Use UploadIcon instead.'
         alternatives:
           - to: icon-upload
       - level: should-not
-        statement: For collapsing content vertically. Use ChevronUpIcon instead.
+        statement: 'Not to collapse content vertically. Use ChevronUpIcon instead.'
+        alternatives:
+          - to: icon-chevron-up

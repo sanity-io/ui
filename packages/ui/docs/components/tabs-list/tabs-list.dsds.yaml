@@ -1,7 +1,7 @@
 kind: component
 id: tabs-list
 name: Tabs.List
-description: The row that holds the Tabs.Tab buttons. It renders with role="tablist", lays its tabs out in a row, and moves focus between them with the arrow keys.
+description: 'Holds the `Tabs.Tab` buttons in a row. It renders with role="tablist", and moves focus between tabs with the arrow keys.'
 metadata:
   tags: [tabs, tablist, tabpanel, navigation, views, tab, sections]
   status:
@@ -14,9 +14,9 @@ sections:
     title: When to use
     items:
       - level: should
-        statement: To hold the Tab buttons of a Tabs component.
+        statement: 'To hold the Tab buttons of a `Tabs` component.'
       - level: must-not
-        statement: For a plain list of items with no tab behavior. Use List instead.
+        statement: 'Not to use TabsList for a plain list of items with no tab behavior. Use `List` instead.'
         alternatives:
           - to: list
   - kind: guidelines
@@ -25,20 +25,20 @@ sections:
     items:
       - id: pre-select-default-tab-user
         level: must
-        statement: Set Tabs value to one of the Tab values. This shows a panel on first render.
+        statement: 'Set `Tabs` value to one of the Tab values. This shows a panel on first render.'
       - level: must
         statement: Show at least 2 tabs. A single tab provides no benefit.
       - level: must-not
         statement: Don't use more than 10 tabs. If more are needed, consider breaking the page up into smaller separate pages.
       - level: must-not
-        statement: Don't pass onKeyDown to Tabs.List. The component ignores it and uses its own arrow-key handler.
+        statement: "Don't pass onKeyDown to `Tabs.List`. The component ignores it and uses its own arrow-key handler."
   - kind: guidelines
     for: all
     title: Accessibility
     tags: [accessibility]
     items:
       - level: must
-        statement: Give Tabs.List an aria-label or aria-labelledby. The type requires one of them.
+        statement: 'Give `Tabs.List` an aria-label or aria-labelledby. The type requires one of them.'
 
 refs:
   - to: tabs

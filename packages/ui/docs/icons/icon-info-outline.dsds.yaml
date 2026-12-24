@@ -17,14 +17,16 @@ sections:
     title: When to use
     items:
       - level: should
-        statement: For informational tooltips
+        statement: 'To represent informational tooltips'
       - level: should
-        statement: Indicators for details or additional information
+        statement: 'To indicate details or additional information'
       - level: should
         statement: To demarcate notifications that are for general information/context
       - level: should-not
-        statement: To represent help/support. Use HelpCircleIcon instead.
+        statement: 'Not to represent help/support. Use HelpCircleIcon instead.'
         alternatives:
           - to: icon-help-circle
       - level: should-not
-        statement: To represent documentation. Use BookIcon instead.
+        statement: 'Not to represent documentation. Use BookIcon instead.'
+        alternatives:
+          - to: icon-book

@@ -18,24 +18,24 @@ sections:
     title: When to use
     items:
       - level: should
-        statement: View/managing favorites
+        statement: 'To view or manage favorites'
       - level: should
-        statement: Displaying that an item can be favorited
+        statement: 'To show that an item can be favorited'
       - level: should
-        statement: As a toggle for adding an item to their favorites
+        statement: 'To represent a toggle for adding an item to their favorites'
       - level: should-not
-        statement: Showing that an item is set as a favorite. Use StarFilledIcon instead.
+        statement: 'Not to show that an item is set as a favorite. Use StarFilledIcon instead.'
         alternatives:
           - to: icon-star-filled
       - level: should-not
-        statement: Removing a favorite or toggling a favorite off. Use StarFilledIcon instead.
+        statement: 'Not to remove a favorite or toggle one off. Use StarFilledIcon instead.'
         alternatives:
           - to: icon-star-filled
       - level: should-not
-        statement: For new features. Use [TBD] instead.
+        statement: 'Not to represent new features. Use [TBD] instead.'
       - level: should-not
-        statement: For bookmarks. Use BookmarkIcon instead.
+        statement: 'Not to represent bookmarks. Use BookmarkIcon instead.'
       - level: should-not
-        statement: For liking. Use HeartIcon instead.
+        statement: 'Not to represent liking. Use HeartIcon instead.'
       - level: should-not
-        statement: For rating. Use [TBD] instead.
+        statement: 'Not to represent rating. Use [TBD] instead.'

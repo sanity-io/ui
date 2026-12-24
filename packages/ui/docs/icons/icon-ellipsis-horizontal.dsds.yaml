@@ -17,10 +17,10 @@ sections:
     title: When to use
     items:
       - level: should
-        statement: Revealing additional options or actions in an overflow menu
+        statement: 'To reveal additional options or actions in an overflow menu'
       - level: should-not
-        statement: For revealing a navigation menu. Use MenuIcon instead.
+        statement: 'Not to reveal a navigation menu. Use MenuIcon instead.'
         alternatives:
           - to: icon-menu
       - level: should-not
-        statement: To indicate truncated text. Use typographic ellipses instead.
+        statement: 'Not to indicate truncated text. Use typographic ellipses instead.'

@@ -19,6 +19,6 @@ sections:
       - level: should
         statement: To represent tasks with a explicitly defined deadline.
       - level: should-not
-        statement: As a general representation for tasks. Use CheckmarkCircleIcon instead.
+        statement: 'Not to represent general representation for tasks. Use CheckmarkCircleIcon instead.'
         alternatives:
           - to: icon-checkmark-circle

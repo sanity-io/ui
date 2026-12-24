@@ -17,12 +17,14 @@ sections:
     title: When to use
     items:
       - level: should
-        statement: For unknown types or undefined states
+        statement: 'To represent unknown types or undefined states'
       - level: should
-        statement: As a fallback icon for contents that are unspecified
+        statement: 'To represent a fallback icon for contents that are unspecified'
       - level: should-not
-        statement: To represent help or support. Use HelpCircleIcon instead
+        statement: 'Not to represent help or support. Use HelpCircleIcon instead'
         alternatives:
           - to: icon-help-circle
       - level: should-not
-        statement: To represent something that is empty or unused. Use EmptyIcon instead.
+        statement: 'Not to represent something that is empty or unused. Use EmptyIcon instead.'
+        alternatives:
+          - to: icon-empty

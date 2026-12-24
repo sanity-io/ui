@@ -17,8 +17,8 @@ sections:
     title: When to use
     items:
       - level: should
-        statement: As an action to remove a link or disconnect two items
+        statement: 'To represent an action to remove a link or disconnect two items'
       - level: should-not
-        statement: To represent a broken/missing link or disconnected state. Use UnlinkIcon instead.
+        statement: 'Not to represent a broken/missing link or disconnected state. Use UnlinkIcon instead.'
         alternatives:
           - to: icon-unlink

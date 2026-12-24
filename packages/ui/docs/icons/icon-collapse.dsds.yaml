@@ -17,16 +17,18 @@ sections:
     title: When to use
     items:
       - level: should
-        statement: For exiting a full screen mode in the interface
+        statement: 'To represent exiting a full screen mode in the interface'
       - level: should
-        statement: For exiting a focus mode in the interface
+        statement: 'To represent exiting a focus mode in the interface'
       - level: should-not
-        statement: For closing UI elements. Use CloseIcon instead.
+        statement: 'Not to close UI elements. Use CloseIcon instead.'
         alternatives:
           - to: icon-close
       - level: should-not
-        statement: For collapsing UI elements. Use ChevronUpIcon instead.
+        statement: 'Not to collapse UI elements. Use ChevronUpIcon instead.'
+        alternatives:
+          - to: icon-chevron-up
       - level: should-not
-        statement: For hiding UI elements. Use EyeClosedIcon instead.
+        statement: 'Not to represent hiding UI elements. Use EyeClosedIcon instead.'
         alternatives:
           - to: icon-eye-closed

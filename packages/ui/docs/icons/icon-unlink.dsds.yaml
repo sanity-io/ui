@@ -21,6 +21,6 @@ sections:
       - level: should
         statement: To represent a disconnected state between two previously connected items
       - level: should-not
-        statement: To represent the action of removing a link or disconnecting two items. Use LinkRemovedIcon instead.
+        statement: 'Not to represent the action of removing a link or disconnecting two items. Use LinkRemovedIcon instead.'
         alternatives:
           - to: icon-link-removed

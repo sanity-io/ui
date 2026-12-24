@@ -17,24 +17,24 @@ sections:
     title: When to use
     items:
       - level: should
-        statement: 'As a general affordance for expanding content for an element when direction is not explicitly known (example: a menu button)'
+        statement: 'To represent a general affordance for expanding content for an element when direction is not explicitly known (example: a menu button)'
       - level: should
-        statement: "For expanding an elements's content in a top-to-bottom direction (example: accordions)"
+        statement: "To expand an elements's content in a top-to-bottom direction (example: accordions)"
       - level: should
-        statement: 'For collapsing an element in a bottom-to- top direction (example: a fixed footer)'
+        statement: 'To collapse an element in a bottom-to- top direction (example: a fixed footer)'
       - level: should-not
-        statement: As the trailing affordance for Select inputs. Use SelectIcon instead.
+        statement: 'Not to use it as the trailing affordance for Select inputs. Use SelectIcon instead.'
         alternatives:
           - to: icon-select
       - level: should-not
-        statement: Moving/resizing/revealing a group of elements. Use DoubleChevronDownIcon instead.
+        statement: 'Not to move, resize or reveal a group of elements. Use DoubleChevronDownIcon instead.'
         alternatives:
           - to: icon-double-chevron-down
       - level: should-not
-        statement: To represent downloads or the download action. Use DownloadIcon instead.
+        statement: 'Not to represent downloads or the download action. Use DownloadIcon instead.'
         alternatives:
           - to: icon-download
       - level: should-not
-        statement: As an affordance to scroll down to an element. Use ArrowDownIcon instead.
+        statement: 'Not to represent affordance to scroll down to an element. Use ArrowDownIcon instead.'
         alternatives:
           - to: icon-arrow-down

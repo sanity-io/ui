@@ -19,10 +19,10 @@ sections:
       - level: should
         statement: To represent reading material–most notably documentation or learning guides.
       - level: should-not
-        statement: For product tips or suggestions. Use BulbOutlineIcon instead.
+        statement: 'Not to represent product tips or suggestions. Use BulbOutlineIcon instead.'
         alternatives:
           - to: icon-bulb-outline
       - level: should-not
-        statement: To represent help or support. Use HelpCircleIcon instead.
+        statement: 'Not to represent help or support. Use HelpCircleIcon instead.'
         alternatives:
           - to: icon-help-circle

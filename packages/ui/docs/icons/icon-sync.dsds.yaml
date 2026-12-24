@@ -15,14 +15,16 @@ sections:
     title: When to use
     items:
       - level: should
-        statement: For bi-directional syncing of content/information.
+        statement: 'To represent bi-directional syncing of content/information.'
       - level: should-not
-        statement: For general refreshing of information. Use RefreshIcon instead.
+        statement: 'Not to represent general refreshing of information. Use RefreshIcon instead.'
         alternatives:
           - to: icon-refresh
       - level: should-not
-        statement: For transferring information from one location to another. Use TransferIcon instead.
+        statement: 'Not to represent transferring information from one location to another. Use TransferIcon instead.'
+        alternatives:
+          - to: icon-transfer
       - level: should-not
-        statement: To represent loading content. Use SpinnerIcon instead.
+        statement: 'Not to represent loading content. Use SpinnerIcon instead.'
         alternatives:
           - to: icon-spinner

@@ -21,14 +21,14 @@ sections:
       - level: should
         statement: To indicate exports or exporting actions.
       - level: should-not
-        statement: For uploads or uploading actions. Use UploadIcon instead.
+        statement: 'Not to represent uploads or uploading actions. Use UploadIcon instead.'
         alternatives:
           - to: icon-upload
       - level: should-not
-        statement: For imports or importing actions. Use UploadIcon instead.
+        statement: 'Not to represent imports or importing actions. Use UploadIcon instead.'
         alternatives:
           - to: icon-upload
       - level: should-not
-        statement: For actions associated with publishing. Use UnpublishIcon instead.
+        statement: 'Not to represent actions associated with publishing. Use UnpublishIcon instead.'
         alternatives:
           - to: icon-unpublish

@@ -36,11 +36,11 @@ sections:
             href: ../../evals/cases.yaml
             role: classifier
       - level: must
-        statement: Pass `padding` only to Box, Container, Flex, and Grid.
+        statement: 'Pass `padding` only to `Box`, `Container`, `Flex`, and `Grid`.'
       - level: must
-        statement: Set Card's padding and gap with `density`. Passing `padding` or `gap` to Card is a TypeScript error.
+        statement: "Set `Card`'s padding and gap with `density`. Passing `padding` or `gap` to `Card` is a TypeScript error."
       - level: must
-        statement: Pass only `gap` and `as` to VStack and HStack. They take no `padding`, `margin`, `columnGap`, or `rowGap`.
+        statement: 'Pass only `gap` and `as` to `VStack` and `HStack`. They take no `padding`, `margin`, `columnGap`, or `rowGap`.'
       - level: must
         statement: Take every gap from the `0`–`9` scale.
       - level: must
@@ -58,15 +58,15 @@ sections:
       - level: should
         statement: Group with space first. Add borders, dividers, or backgrounds only when space alone cannot show the grouping.
       - level: should
-        statement: Use a surface or Card only when the content is separate, not to get a container.
+        statement: 'Use a surface or `Card` only when the content is separate, not to get a container.'
       - level: should
-        statement: Use `gap` on Flex, Grid, VStack, and HStack, not `margin` on each child.
+        statement: 'Use `gap` on `Flex`, `Grid`, `VStack`, and `HStack`, not `margin` on each child.'
       - level: should
         statement: Use `padding` instead of `margin`. Stacked vertical margins collapse to the larger value, but padding never collapses.
       - level: should
         statement: Start with steps `3`–`4`. Move tighter or looser only when content density calls for it.
       - level: should
-        statement: Keep Card at `density="regular"` unless the context calls for `compact` or `loose`.
+        statement: 'Keep `Card` at `density="regular"` unless the context calls for `compact` or `loose`.'
       - level: should
         statement: Reduce large spacing values at small breakpoints with responsive arrays.
       - level: should
@@ -77,15 +77,15 @@ sections:
       - level: may
         statement: Go off the scale for an optical adjustment, such as icon-to-text alignment.
       - level: should-not
-        statement: Do not fill empty space because it is there. Every gap needs a reason.
+        statement: Don't fill empty space because it is there. Every gap needs a reason.
       - level: should-not
-        statement: Do not trim running text. Multi-line body copy needs its leading to stay readable.
+        statement: Don't trim running text. Multi-line body copy needs its leading to stay readable.
       - level: should-not
-        statement: Do not shrink a `gap` or `padding` value to make up for untrimmed leading. Trim the text instead.
+        statement: Don't shrink a `gap` or `padding` value to make up for untrimmed leading. Trim the text instead.
       - level: must-not
-        statement: Do not use steps `6`–`9` inside a component. Keep them for page-level and marketing layouts.
+        statement: Don't use steps `6`–`9` inside a component. Keep them for page-level and marketing layouts.
       - level: must-not
-        statement: Do not hardcode the pixel values from the scale. Pass the step. The value then follows the token file.
+        statement: Don't hardcode the pixel values from the scale. Pass the step. The value then follows the token file.
   - kind: guidelines
     for: all
     framing: how-to-use
@@ -251,7 +251,7 @@ sections:
           Wrap VStack or HStack in a Box, or use Flex, when you need padding or margin. Box and Container have no gap prop.
   - kind: definitions
     for: all
-    title: Card density
+    title: '`Card` density'
     description: |-
       Card's `density` sets padding, gap and radius together.
     items:
@@ -344,7 +344,7 @@ sections:
       - level: should
         statement: Use `gap={5}` for a section break.
       - level: should
-        statement: Use Card's `compact` density in dense lists, table rows and sidebars, and `loose` for featured, standalone cards.
+        statement: "Use `Card`'s `compact` density in dense lists, table rows and sidebars, and `loose` for featured, standalone cards."
   - kind: guidelines
     for: all
     framing: how-to-use

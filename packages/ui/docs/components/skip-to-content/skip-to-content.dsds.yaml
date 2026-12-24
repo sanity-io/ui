@@ -1,7 +1,7 @@
 kind: component
 id: skip-to-content
 name: SkipToContent
-description: An accessibility helper that lets keyboard and screen-reader users skip past navigation to the main content.
+description: 'Lets keyboard and screen-reader users skip past navigation to the main content. It is an accessibility helper.'
 metadata:
   tags: [accessibility, skip-link, keyboard, navigation, WCAG, skip-to-content, bypass]
   status:
@@ -14,14 +14,14 @@ sections:
     title: When to use
     items:
       - level: should
-        statement: On every page that contains repeated navigation (header, sidebar) before the main content. Provide a way to bypass blocks of content.
+        statement: 'To show it on every page with repeated navigation (header, sidebar) before the main content. Provide a way to bypass blocks of content.'
         evidence:
           - href: https://www.w3.org/WAI/WCAG22/Understanding/bypass-blocks.html
             role: WCAG 2.4.1 Bypass Blocks (A)
       - level: should-not
-        statement: On single-page apps with no repeated navigation block — the skip link adds noise without value.
+        statement: 'Not to use it on single-page apps with no repeated navigation block. The skip link adds noise without value.'
       - level: should-not
-        statement: "For non-main destinations (for example, 'Skip to footer'). Use a regular Link for other jump targets."
+        statement: 'Not for non-main destinations (for example, "Skip to footer"). Use a regular `Link` for other jump targets.'
         alternatives:
           - to: link
   - kind: guidelines
@@ -30,11 +30,11 @@ sections:
     title: When to use
     items:
       - level: should-not
-        statement: Don't use SkipToContent for visible navigation links. Use Link instead.
+        statement: 'Not for visible navigation links. Use `Link` instead.'
         alternatives:
           - to: link
       - level: should-not
-        statement: Don't use SkipToContent for custom skip-link patterns. Use VisuallyHidden with `visibleOnFocus` instead.
+        statement: 'Not for custom skip-link patterns. Use `VisuallyHidden` with `visibleOnFocus` instead.'
         alternatives:
           - to: visually-hidden
   - kind: guidelines
@@ -42,7 +42,7 @@ sections:
     framing: how-to-use
     items:
       - level: must
-        statement: Place SkipToContent as the first child of body so it's the first thing Tab reaches.
+        statement: "Place `SkipToContent` as the first child of body so it's the first thing Tab reaches."
         example:
           title: 'Place the skip link first'
           ref:
@@ -51,7 +51,7 @@ sections:
       - level: must
         statement: Point href at a focusable element. The target (typically main) should have tabIndex={-1}. Without it, activation does not move focus.
       - level: must-not
-        statement: "Don't hide SkipToContent with display: none or aria-hidden — the clip-rect technique keeps it focusable."
+        statement: "Don't hide `SkipToContent` with display: none or aria-hidden — the clip-rect technique keeps it focusable."
       - level: must-not
         statement: Don't link to a non-focusable element — focus stays at the top and the skip link fails its purpose.
   - kind: guidelines
@@ -59,14 +59,14 @@ sections:
     framing: how-to-use
     items:
       - level: must-not
-        statement: 'Use `href`, not `hash`. `hash` is not a prop, so passing it is a TypeScript error. Write `<SkipToContent href="#main" label="Skip to content" />`. The `sanity-ui/no-skip-to-content-hash` ESLint rule autofixes `hash` to `href`.'
+        statement: 'Don''t pass `hash` to `SkipToContent`. Use `href`. `hash` isn''t a prop, so passing it is a TypeScript error. Write `<SkipToContent href="#main" label="Skip to content" />`. The `sanity-ui/no-skip-to-content-hash` ESLint rule autofixes `hash` to `href`.'
         example:
           title: 'Use href, not hash'
           ref:
             href: ./skip-to-content.href.tsx
             rel: source
       - level: must-not
-        statement: 'Include the leading `#` in `href`. Without it, `href="main"` compiles but links to a relative URL instead of the same-page fragment, and no build error reports it.'
+        statement: 'Don''t leave the leading `#` off `href`. Without it, `href="main"` compiles but links to a relative URL instead of the same-page fragment, and no build error reports it.'
         example:
           title: 'Include the leading #'
           ref:

@@ -17,8 +17,8 @@ sections:
     title: When to use
     items:
       - level: should
-        statement: For notifications, alerts, or reminders.
+        statement: 'To represent notifications, alerts, or reminders.'
       - level: should-not
-        statement: For reminders related to a task. Use TaskIcon instead.
+        statement: 'Not to represent reminders related to a task. Use TaskIcon instead.'
         alternatives:
           - to: icon-task

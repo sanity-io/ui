@@ -20,6 +20,6 @@ sections:
       - level: should
         statement: "To represent a a computer's system settings (example: system-level light/dark mode preference)"
       - level: should-not
-        statement: As an indicator for responsiveness. Use MobileDeviceIcon instead.
+        statement: 'Not to represent indicator for responsiveness. Use MobileDeviceIcon instead.'
         alternatives:
           - to: icon-mobile-device

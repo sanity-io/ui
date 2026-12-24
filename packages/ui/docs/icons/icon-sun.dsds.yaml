@@ -17,8 +17,8 @@ sections:
     title: When to use
     items:
       - level: should
-        statement: For setting a color scheme to light mode
+        statement: 'To represent setting a color scheme to light mode'
       - level: should-not
-        statement: For dark mode. Use MoonIcon instead.
+        statement: 'Not to represent dark mode. Use MoonIcon instead.'
         alternatives:
           - to: icon-moon

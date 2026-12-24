@@ -1,7 +1,7 @@
 kind: component
 id: radio
 name: Radio
-description: Enables the selection from a small set of options (2–4).
+description: 'Selects one option from a small set of options (2–4).'
 metadata:
   tags: [radio, form, input, single-select, choice, option, group]
   status:
@@ -14,15 +14,15 @@ sections:
     title: When to use
     items:
       - level: should
-        statement: To select from a small set of options (2–4).
+        statement: 'To select one option from a small set of options (2–4).'
         refines:
           - to: forms#choose-control-by-option-count
       - level: should-not
-        statement: For binary on/off toggles that trigger immediate feedback. Use Switch instead.
+        statement: 'Not for binary on/off toggles that trigger immediate feedback. Use `Switch` instead.'
         alternatives:
           - to: switch
       - level: should-not
-        statement: When more than one option can be selected. Use Checkbox instead.
+        statement: 'Not to use it when more than one option can be selected. Use `Checkbox` instead.'
         alternatives:
           - to: checkbox
   - kind: guidelines
@@ -69,7 +69,7 @@ sections:
           - to: content-guidelines#sentence-case-all-system-set
             rel: same-as
       - refs:
-          - to: forms#label-short
+          - to: forms#forms-labels-short
             rel: same-as
       - level: should
         statement: All labels in a group should follow the same grammatical pattern ("Send weekly", "Send daily", "Send hourly" — not "Send weekly", "Daily digest", "Send hourly notifications").
@@ -92,12 +92,12 @@ sections:
           - to: forms#programmatic-name-required
             rel: same-as
         example:
-          title: Give every Radio a name
+          title: 'Give every `Radio` a name'
           ref:
             href: ./radio.accessible-name.tsx
             rel: source
       - level: must-not
-        statement: "Don't pass hasError to Radio. Radio has no error state. Instead: show a visible message near the group and link each Radio to it with aria-describedby."
+        statement: "Don't pass hasError to `Radio`. `Radio` has no error state. Instead: show a visible message near the group and link each `Radio` to it with aria-describedby."
         refines:
           - to: forms#error-prop-needs-visible-message
         example:
@@ -123,8 +123,8 @@ sections:
   - kind: examples
     for: all
     items:
-      - title: Example — single handler for a Radio group
-        description: Use `checked` and `onChange` to control each radio from React state. Only the newly-selected Radio fires `onChange`. The previously-checked Radio does not fire a "deselect" event, so derive deselection from the next selection in state. Each `id` and `htmlFor` pair gives its option its name.
+      - title: 'Example — single handler for a `Radio` group'
+        description: 'Use `checked` and `onChange` to control each radio from React state. Only the newly-selected `Radio` fires `onChange`. The previously-checked `Radio` does not fire a "deselect" event, so derive deselection from the next selection in state. Each `id` and `htmlFor` pair gives its option its name.'
         ref:
           href: ./radio.plan-group.tsx
           rel: source

@@ -1,7 +1,7 @@
 kind: component
 id: visually-hidden
 name: VisuallyHidden
-description: Hides content from sighted users while keeping it in the accessibility tree.
+description: 'Hides content from sighted users while keeping it in the accessibility tree.'
 metadata:
   tags:
     [
@@ -25,32 +25,32 @@ sections:
     title: When to use
     items:
       - level: must
-        statement: When content must be visible for browser reading modes, translation tools, and some testing frameworks. `aria-label` is often invisible in those circumstances.
+        statement: 'Use `VisuallyHidden` when content must be visible for browser reading modes, translation tools, and some testing frameworks. `aria-label` is often invisible in those circumstances.'
       - level: should
-        statement: "To add screen-reader-only context to a control with a visual label (for example, 'Edit John Doe' where 'John Doe' comes from row context)."
+        statement: 'To add screen-reader-only context to a control with a visual label (for example, "Edit John Doe" where "John Doe" comes from row context).'
       - level: should
-        statement: As extra content for a repeated text content, such as links.
+        statement: 'To add extra content for repeated text, such as links.'
       - level: should
-        statement: As a table column header that's visually implied.
+        statement: "To provide a table column header that's visually implied."
       - level: should
-        statement: As status text to support indicators or color-only elements.
+        statement: 'To provide status text to support indicators or color-only elements.'
       - level: should
-        statement: To label a section landmark when the visual treatment doesn't include a visible heading.
+        statement: "To label a section landmark when the visual treatment doesn't include a visible heading."
       - level: should-not
-        statement: For content the user shouldn't see at all. Use Box with display='none' instead.
+        statement: 'Not for content the user shouldn''t see at all. Use `Box` with display="none" instead.'
         alternatives:
           - to: box
       - level: should-not
-        statement: To hide decorative imagery. Use aria-hidden='true' on the visual instead.
+        statement: 'Not to hide decorative imagery. Use aria-hidden="true" on the visual instead.'
       - level: should-not
-        statement: For collapsible UI. Use hidden on the wrapping element or conditional rendering.
+        statement: 'Not for collapsible UI. Use hidden on the wrapping element or conditional rendering.'
   - kind: guidelines
     for: agent
     framing: when-to-use
     title: When to use
     items:
       - level: should-not
-        statement: To give an accessible name to an icon-only control (close button, sort handle). Use an IconButton instead.
+        statement: 'Not to give an accessible name to an icon-only control (close button, sort handle). Use an `IconButton` instead.'
         alternatives:
           - to: icon-button
   - kind: guidelines
@@ -58,15 +58,15 @@ sections:
     framing: how-to-use
     items:
       - level: should
-        statement: 'Pair VisuallyHidden with content that must reach assistive technology but not sighted users: per-row context on a control that already has a visible label, or status text backing a color-only indicator.'
+        statement: 'Pair `VisuallyHidden` with content that must reach assistive technology but not sighted users: per-row context on a control that already has a visible label, or status text backing a color-only indicator.'
       - level: should
-        statement: Use sentence-case, action-describing text. 'Close dialog' not 'Close'.
+        statement: 'Use sentence-case, action-describing text. "Close dialog" not "Close".'
       - level: must-not
-        statement: Don't use VisuallyHidden to hide content you'll show later — use conditional rendering or hidden.
+        statement: "Don't use `VisuallyHidden` to hide content you'll show later — use conditional rendering or hidden."
       - level: must-not
-        statement: Don't put interactive elements (button, a) inside VisuallyHidden — they remain keyboard-reachable and the user sees a focus ring on invisible content.
+        statement: "Don't put interactive elements (button, a) inside `VisuallyHidden` — they remain keyboard-reachable and the user sees a focus ring on invisible content."
         example:
-          title: 'Keep actions out of VisuallyHidden'
+          title: 'Keep actions out of `VisuallyHidden`'
           ref:
             href: ./visually-hidden.no-interactive.tsx
             rel: source
@@ -75,7 +75,7 @@ sections:
     framing: how-to-use
     items:
       - level: must
-        statement: Use a visible label element (Text as='label', linked with htmlFor) for form labels. Use VisuallyHidden with as='label' when a visible label is not possible.
+        statement: 'Use a visible label element (`Text` as="label", linked with htmlFor) for form labels. Use `VisuallyHidden` with as="label" when a visible label is not possible.'
 
   - kind: guidelines
     for: all
@@ -83,12 +83,12 @@ sections:
     tags: [accessibility]
     items:
       - level: should
-        statement: VisuallyHidden does not make its children non-focusable. If you put a `<button>` or `<a>` inside, it stays keyboard-reachable — and users get a focus ring on something they can't see. If you need a hidden control, use `tabIndex={-1}`.
+        statement: "`VisuallyHidden` does not make its children non-focusable. If you put a `<button>` or `<a>` inside, it stays keyboard-reachable — and users get a focus ring on something they can't see. If you need a hidden control, use `tabIndex={-1}`."
       - id: visuallyhidden-not-label
         level: should
-        statement: VisuallyHidden does not replace `aria-label`. Prefer `aria-label` for short, fixed strings (`aria-label="Close"`). Prefer VisuallyHidden when the content includes dynamic data, formatting, or multiple elements (`<VisuallyHidden>Sort by date, descending</VisuallyHidden>`).
+        statement: '`VisuallyHidden` does not replace `aria-label`. Prefer `aria-label` for short, fixed strings (`aria-label="Close"`). Prefer `VisuallyHidden` when the content includes dynamic data, formatting, or multiple elements (`<VisuallyHidden>Sort by date, descending</VisuallyHidden>`).'
         example:
-          title: 'Use VisuallyHidden for dynamic text'
+          title: 'Use `VisuallyHidden` for dynamic text'
           ref:
             href: ./visually-hidden.dynamic-label.tsx
             rel: source

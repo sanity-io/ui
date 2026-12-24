@@ -1,7 +1,7 @@
 kind: component
 id: icon-button
 name: IconButton
-description: Triggers an action using an icon as the primary communicator.
+description: 'Triggers an action with an icon as the primary communicator.'
 metadata:
   tags: [action, button, icon, icon-only, interactive, toolbar, destructive, loading]
   status:
@@ -14,33 +14,33 @@ sections:
     title: When to use
     items:
       - level: must
-        statement: For icon-only buttons
+        statement: 'Use `IconButton` for icon-only buttons'
       - level: should
-        statement: In toolbars where space is limited.
+        statement: 'To trigger an action in toolbars where space is limited.'
         example:
           title: Set tertiary level on toolbar actions
           ref:
             href: ./icon-button.toolbar-level.tsx
             rel: source
       - level: should
-        statement: In button groups with many actions where labels would clutter the layout.
+        statement: 'To trigger actions in button groups with many actions where labels would clutter the layout.'
       - level: should
-        statement: As action triggers in list rows (such as edit, delete, or more options).
+        statement: 'To trigger actions in list rows, such as edit, delete, or more options.'
       - level: should-not
-        statement: When users may not know the icon. Use Button instead.
+        statement: 'Not to use it when users may not know the icon. Use `Button` instead.'
         alternatives:
           - to: button
         example:
-          title: Use Button when the icon may not be known
+          title: 'Use `Button` when the icon may not be known'
           ref:
             href: ./icon-button.unknown-icon-use-button.tsx
             rel: source
       - level: must-not
-        statement: In dialogs or confirmation prompts. Use Button with a visible label.
+        statement: 'Not to use it in dialogs or confirmation prompts. Use `Button` with a visible label instead.'
         alternatives:
           - to: button
         example:
-          title: Use Button with a visible label in dialogs
+          title: 'Use `Button` with a visible label in dialogs'
           ref:
             href: ./icon-button.dialog-uses-button.tsx
             rel: source
@@ -50,7 +50,7 @@ sections:
     items:
       - id: aria-label-required
         level: must
-        statement: "Every IconButton needs an `aria-label`. It is the button's only accessible name. Describe the action, not the icon: 'Delete document', not 'Trash'."
+        statement: 'Every `IconButton` needs an `aria-label`. It is the button''s only accessible name. Describe the action, not the icon: "Delete document", not "Trash".'
         example:
           title: Name the action, not the icon
           ref:
@@ -69,9 +69,9 @@ sections:
             rel: same-as
       - id: tooltip-paired
         level: should
-        statement: Pair each IconButton with a Tooltip so its label is visible on hover and keyboard focus.
+        statement: 'Pair each `IconButton` with a `Tooltip` so its label is visible on hover and keyboard focus.'
         example:
-          title: Wrap IconButton in a Tooltip
+          title: 'Wrap `IconButton` in a `Tooltip`'
           ref:
             href: ./icon-button.tooltip-paired.tsx
             rel: source
@@ -79,7 +79,7 @@ sections:
           - kind: manual
       - id: no-tooltip-on-disabled
         example:
-          title: Skip the Tooltip when the button is disabled
+          title: 'Skip the `Tooltip` when the button is disabled'
           ref:
             href: ./icon-button.no-tooltip-when-disabled.tsx
             rel: source
@@ -90,9 +90,9 @@ sections:
             rel: same-as
       - id: no-icon-button-in-dialogs
         level: must-not
-        statement: Don't use IconButton in dialogs or decision prompts — use Button with a visible label instead.
+        statement: "Don't use `IconButton` in dialogs or decision prompts. Use `Button` with a visible label instead."
         example:
-          title: Use Button with a visible label in dialogs
+          title: 'Use `Button` with a visible label in dialogs'
           ref:
             href: ./icon-button.dialog-uses-button.tsx
             rel: source
@@ -114,30 +114,30 @@ sections:
           - to: color-guidelines#destructive-critical-tone
             rel: same-as
       - level: should
-        statement: IconButton defaults to level='primary'. Set level='tertiary' on toolbar and list row actions. Leave `level` out only on the single most critical action in a group.
+        statement: '`IconButton` defaults to level="primary". Set level="tertiary" on toolbar and list row actions. Leave `level` out only on the single most critical action in a group.'
         example:
           title: Set tertiary level on toolbar actions
           ref:
             href: ./icon-button.toolbar-level.tsx
             rel: source
       - level: should
-        statement: Pass `ref` straight to IconButton when you need the rendered element to move focus to it, or to anchor a Popover to its trigger.
+        statement: 'Pass `ref` straight to `IconButton` when you need the rendered element to move focus to it, or to anchor a `Popover` to its trigger.'
         example:
-          title: Pass a ref to move focus to an IconButton
+          title: 'Pass a ref to move focus to an `IconButton`'
           ref:
             href: ./icon-button.ref-for-focus.tsx
             rel: source
       - level: must-not
-        statement: IconButton does not accept Box layout props. Wrap in Box to control sizing or position.
+        statement: "Don't pass `Box` layout props to `IconButton`. Wrap `IconButton` in `Box` to control sizing or position."
         example:
-          title: Wrap IconButton in Box to control layout
+          title: 'Wrap `IconButton` in `Box` to control layout'
           ref:
             href: ./icon-button.box-for-layout.tsx
             rel: source
       - level: must-not
-        statement: "Don't hand-write a native `<button>` to get a standard prop, such as `ref`, `id`, `title`, `data-*`, `aria-*` or an event handler. IconButton passes these through to its button."
+        statement: "Don't hand-write a native `<button>` to get a standard prop, such as `ref`, `id`, `title`, `data-*`, `aria-*` or an event handler. `IconButton` passes these through to its button."
         example:
-          title: Pass ref and attributes through IconButton
+          title: 'Pass ref and attributes through `IconButton`'
           ref:
             href: ./icon-button.native-passthrough.tsx
             rel: source
@@ -160,7 +160,7 @@ sections:
         ref:
           href: ./icon-button.required-props.tsx
           rel: source
-      - title: Wrap IconButton in a Tooltip
+      - title: 'Wrap `IconButton` in a `Tooltip`'
         ref:
           href: ./icon-button.tooltip-paired.tsx
           rel: source
@@ -221,11 +221,11 @@ traits:
   - traitType: state
     kind: boolean
     id: loading
-    description: Button action is in progress. Sets aria-busy and aria-disabled, hides the icon behind a spinner, and ignores clicks. The button stays focusable. Use for tasks over 200ms. For tasks over three seconds, show a confirmation message when the task completes.
+    description: '`Button` action is in progress. Sets aria-busy and aria-disabled, hides the icon behind a spinner, and ignores clicks. The button stays focusable. Use for tasks over 200ms. For tasks over three seconds, show a confirmation message when the task completes.'
   - traitType: state
     kind: boolean
     id: enabled
-    description: Button's standard state, clickable.
+    description: "`Button`'s standard state, clickable."
   - traitType: state
     kind: boolean
     id: hovered
@@ -233,7 +233,7 @@ traits:
   - traitType: state
     kind: boolean
     id: active
-    description: Button is being pressed down (:active). Not the same as the pressed prop.
+    description: '`Button` is being pressed down (:active). Not the same as the pressed prop.'
   - traitType: variant
     kind: boolean
     id: pressed
@@ -241,7 +241,7 @@ traits:
   - traitType: state
     kind: boolean
     id: focused
-    description: Button has keyboard focus.
+    description: '`Button` has keyboard focus.'
   - traitType: state
     kind: boolean
     id: disabled

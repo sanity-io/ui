@@ -78,7 +78,7 @@ entries:
           - level: must
             statement: Reference a named shadow level. Never paste an inline `box-shadow` onto a component.
           - level: must
-            statement: Never rely on shadow alone to separate surfaces. Pair it with a tonal difference or a border, especially in dark mode, where shadows nearly vanish.
+            statement: Don't rely on shadow alone to separate surfaces. Pair it with a tonal difference or a border, especially in dark mode, where shadows nearly vanish.
           - level: should
             statement: Assign a level by the element's role and stacking intent, not by look.
           - level: should

@@ -17,6 +17,6 @@ sections:
     title: When to use
     items:
       - level: should
-        statement: For toggling text as striked within a text editing feature.
+        statement: 'To toggle text as striked within a text editing feature.'
       - level: should-not
-        statement: Outside text editing. This icon is intended for formatting toolsets.
+        statement: 'Not to use it outside text editing. This icon is intended for formatting toolsets.'

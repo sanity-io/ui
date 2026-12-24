@@ -16,14 +16,16 @@ sections:
     title: When to use
     items:
       - level: should
-        statement: For hiding content from view, such as passwords or content elements.
+        statement: 'To represent hiding content from view, such as passwords or content elements.'
       - level: should-not
-        statement: For hiding, closing or dismissing UI elements. Use CloseIcon instead.
+        statement: 'Not to represent hiding, closing or dismissing UI elements. Use CloseIcon instead.'
         alternatives:
           - to: icon-close
       - level: should-not
-        statement: For collapsing UI elements. Use ChevronUpIcon instead.
+        statement: 'Not to collapse UI elements. Use ChevronUpIcon instead.'
+        alternatives:
+          - to: icon-chevron-up
       - level: should-not
-        statement: To represent private content or making something private. Use LockIcon instead.
+        statement: 'Not to represent private content or making something private. Use LockIcon instead.'
         alternatives:
           - to: icon-lock

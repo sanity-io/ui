@@ -1,7 +1,7 @@
 kind: component
 id: divider
 name: Divider
-description: Renders a horizontal rule to break up sections of content.
+description: 'Renders a horizontal rule that breaks up sections of content.'
 metadata:
   tags: [divider, separator, rule, section, hr, break, group]
   status:
@@ -14,13 +14,13 @@ sections:
     title: When to use
     items:
       - level: should
-        statement: To visually and semantically break up sections of content in a vertical layout.
+        statement: 'To visually and semantically break up sections of content in a vertical layout.'
       - level: should
-        statement: Between groups of items in a list or menu where a clear boundary helps scanning.
+        statement: 'To separate groups of items in a list or menu where a clear boundary helps scanning.'
       - level: should
-        statement: To mark a thematic shift in content — for example, between a primary action group and a destructive action.
+        statement: 'To mark a thematic shift in content, for example between a primary action group and a destructive action.'
       - level: should-not
-        statement: As a spacing tool. Use VStack gap prop for vertical spacing instead.
+        statement: 'Not to use it as a spacing tool. Use the `VStack` gap prop for vertical spacing instead.'
         alternatives:
           - to: v-stack
   - kind: guidelines
@@ -28,30 +28,30 @@ sections:
     framing: how-to-use
     items:
       - level: should
-        statement: Place Divider between distinct content groups. It renders a semantic hr that screen readers announce as a thematic break. Don't place one between every item; if items need spacing, use VStack gap.
+        statement: "Place `Divider` between distinct content groups. It renders a semantic hr that screen readers announce as a thematic break. Don't place one between every item; if items need spacing, use `VStack` gap."
       - level: should
-        statement: Use Divider inside a VStack so spacing on either side is consistent.
+        statement: 'Use `Divider` inside a `VStack` so spacing on either side is consistent.'
       - level: must-not
-        statement: "Don't use Divider at the top or bottom of a container (toolbars, nav headers) to create an edge border. Use borderTop or borderBottom on Box instead."
+        statement: "Don't use `Divider` at the top or bottom of a container (toolbars, nav headers) to create an edge border. Use borderTop or borderBottom on `Box` instead."
       - level: must-not
-        statement: Don't add multiple Dividers in a row. Use VStack with a larger gap value instead.
+        statement: "Don't add multiple Dividers in a row. Use `VStack` with a larger gap value instead."
         example:
-          title: 'Keep one Divider between groups'
+          title: 'Keep one `Divider` between groups'
           ref:
             href: ./divider.stacked-sections.tsx
             rel: source
   - kind: guidelines
     for: all
     title: Content
-    description: Divider has no text content of its own. These guidelines cover the content around a Divider.
+    description: '`Divider` has no text content of its own. These guidelines cover the content around a `Divider`.'
     tags: [content]
     items:
       - level: should
-        statement: A Divider signals that two sections are different. The content on each side should make that clear without relying on the line itself.
+        statement: 'A `Divider` signals that two sections are different. The content on each side should make that clear without relying on the line itself.'
       - level: should
-        statement: In long lists (nav, settings panels), use a heading or label above each group. This lets users find sections without reading every item. The Divider marks the boundary; the heading names it.
+        statement: 'In long lists (nav, settings panels), use a heading or label above each group. This lets users find sections without reading every item. The `Divider` marks the boundary; the heading names it.'
       - level: should
-        statement: A label followed by a Divider followed by a field creates a false thematic break. Use VStack `gap={1}` to pair a label with its field.
+        statement: 'A label followed by a `Divider` followed by a field creates a false thematic break. Use `VStack` `gap={1}` to pair a label with its field.'
         example:
           title: 'Pair a label with its field'
           ref:
@@ -64,14 +64,14 @@ sections:
     tags: [accessibility]
     items:
       - level: should
-        statement: Use Divider only when the content on either side is distinct, not for visual spacing alone. It renders as `<hr>`, which carries the implicit ARIA role `separator`, so screen readers announce it as a thematic break.
+        statement: 'Use `Divider` only when the content on either side is distinct, not for visual spacing alone. It renders as `<hr>`, which carries the implicit ARIA role `separator`, so screen readers announce it as a thematic break.'
       - id: divider-not-focusable
         level: should
-        statement: Don't add `onClick` or other event handlers to Divider. It is not focusable and has no keyboard interaction.
+        statement: "Don't add `onClick` or other event handlers to `Divider`. It is not focusable and has no keyboard interaction."
       - level: should
-        statement: Use Divider for in-flow separation only, not as a navigation aid. Unlike `<section>` or `<nav>`, `<hr>` creates no ARIA landmark, so screen reader users who navigate by landmarks won't stop at it.
+        statement: "Use `Divider` for in-flow separation only, not as a navigation aid. Unlike `<section>` or `<nav>`, `<hr>` creates no ARIA landmark, so screen reader users who navigate by landmarks won't stop at it."
       - level: must-not
-        statement: Do not override the `<hr>` role with `role="presentation"` or `aria-hidden="true"` unless the line is decorative. If it is decorative, use a CSS border or Box with `borderBottom` instead of Divider.
+        statement: 'Don''t override the `<hr>` role with `role="presentation"` or `aria-hidden="true"` unless the line is decorative. If it is decorative, use a CSS border or `Box` with `borderBottom` instead of `Divider`.'
 
 alternatives:
   - to: box

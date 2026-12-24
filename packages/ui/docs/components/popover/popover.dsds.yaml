@@ -1,7 +1,7 @@
 kind: component
 id: popover
 name: Popover
-description: A floating layer to disclose secondary, contextually relevant content or actions.
+description: 'Discloses secondary, contextually relevant content or actions in a floating layer.'
 metadata:
   tags: [popover, floating, overlay, contextual, non-modal, secondary]
   status:
@@ -14,17 +14,17 @@ sections:
     title: When to use
     items:
       - level: should
-        statement: To save space by hiding non-essential, secondary controls until requested.
+        statement: "To hide non-essential, secondary controls until they're requested, to save space."
       - level: should
-        statement: To introduce or educate users on a specific feature or element on the screen.
+        statement: 'To introduce or educate users on a specific feature or element on the screen.'
       - level: should-not
-        statement: To display critical information the user needs for their workflow.
+        statement: 'Not to display critical information the user needs for their workflow.'
       - level: should-not
-        statement: To provide a standard list of options in a contextual menu. Use Menu instead.
+        statement: 'Not to provide a standard list of options in a contextual menu. Use `Menu` instead.'
         alternatives:
           - to: menu
       - level: must-not
-        statement: To display helper text via hover or focus. Use Tooltip instead.
+        statement: 'Not to display helper text on hover or focus. Use `Tooltip` instead.'
         alternatives:
           - to: tooltip
   - kind: guidelines
@@ -33,7 +33,7 @@ sections:
     items:
       - id: popover-trigger-names-content
         level: must
-        statement: Give the trigger a clear accessible name that describes what the Popover reveals.
+        statement: 'Give the trigger a clear accessible name that describes what the `Popover` reveals.'
         checks:
           - kind: discriminative
             role: classifier
@@ -44,34 +44,34 @@ sections:
             href: ./popover.named-trigger.tsx
             rel: source
       - level: should
-        statement: Provide a visual cue that interacting with an item will open a Popover. When in doubt, use an end-aligned ChevronDownIcon.
+        statement: 'Provide a visual cue that interacting with an item will open a `Popover`. When in doubt, use an end-aligned ChevronDownIcon.'
         example:
           title: Add an end-aligned chevron to the trigger
           ref:
             href: ./popover.chevron-cue.tsx
             rel: source
       - level: should
-        statement: Keep the content short and self-contained. A Popover should only be relevant to its target.
+        statement: 'Keep the content short and self-contained. A `Popover` should only be relevant to its target.'
       - level: should
-        statement: Use `fullBleed` when content should hit the edges of a popover (like a decorative image) or when custom padding is required. Add Box with padding to handle internal padding.
+        statement: 'Use `fullBleed` when content should hit the edges of a popover (like a decorative image) or when custom padding is required. Add `Box` with padding to handle internal padding.'
       - level: should
         statement: Choose a placement that keeps the content inside the viewport and clear of the trigger's neighbors.
       - level: must-not
         statement: Don't auto-open Popovers outside of walkthroughs.
       - level: must-not
-        statement: Don't open more than one Popover at a time.
+        statement: "Don't open more than one `Popover` at a time."
       - level: must-not
-        statement: Don't use Popover for gating content. Use Dialog instead.
+        statement: "Don't use `Popover` for gating content. Use `Dialog` instead."
   - kind: guidelines
     for: agent
     framing: how-to-use
     items:
       - level: must
-        statement: Popover has no `open`, `onOpen` or `onClose` prop. Its trigger opens it, and the browser closes it on Escape or an outside click. Do not mirror its open state in React state.
+        statement: '`Popover` has no `open`, `onOpen` or `onClose` prop. Its trigger opens it, and the browser closes it on Escape or an outside click. Do not mirror its open state in React state.'
       - level: must
         statement: Render `Popover.Trigger` and `Popover.Content` inside a `Popover`. Rendered outside one, they throw an error that names the part.
         example:
-          title: Keep Trigger and Content inside one Popover
+          title: 'Keep Trigger and Content inside one `Popover`'
           ref:
             href: ./popover.parts-inside-popover.tsx
             rel: source
@@ -80,7 +80,7 @@ sections:
       - level: may
         statement: Set `id` on `Popover` to choose the id the content gets, and the `popoverTarget` the trigger points at. It defaults to a generated id. Set it when other code needs to find the content, such as `document.getElementById(id)?.hidePopover()`. `Popover.Content` takes no `id` or `popover` prop.
       - level: may
-        statement: Pass `onToggle` or `onBeforeToggle` to `Popover.Content` to react to the popover opening or closing. `event.newState` is `'open'` or `'closed'`. Popover runs its own handlers first and then yours.
+        statement: "Pass `onToggle` or `onBeforeToggle` to `Popover.Content` to react to the popover opening or closing. `event.newState` is `'open'` or `'closed'`. `Popover` runs its own handlers first and then yours."
         example:
           title: Track opens and closes with onToggle
           ref:
@@ -89,25 +89,25 @@ sections:
       - level: must
         statement: The child of `Popover.Trigger` must be a single React element (not a string, fragment, or array). `Popover.Trigger` clones it.
       - level: must
-        statement: The child of `Popover.Trigger` must render a button element. The popovertarget attribute is only honored on buttons. Use Button, IconButton, or a bare button. For any other trigger, such as a row or a card, wrap its content in PressArea, which renders a button. A Box, Text, or div renders but never opens.
+        statement: 'The child of `Popover.Trigger` must render a button element. The popovertarget attribute is only honored on buttons. Use `Button`, `IconButton`, or a bare button. For any other trigger, such as a row or a card, wrap its content in `PressArea`, which renders a button. A `Box`, `Text`, or div renders but never opens.'
         example:
-          title: Wrap a non-button trigger in PressArea
+          title: 'Wrap a non-button trigger in `PressArea`'
           ref:
             href: ./popover.press-area-trigger.tsx
             rel: source
       - level: must
-        statement: Move focus into the content when the panel opens. An auto popover does not move focus on its own. Do not use `autoFocus` for this. It causes usability problems for sighted and non-sighted users, and the `jsx-a11y/no-autofocus` lint rule flags it. Focus the first control from the `onToggle` handler on `Popover.Content`, when `event.newState` is `'open'`. Do not use a `useEffect` in the content for this. Popover mounts its content the first time it opens and keeps it mounted after, so an effect with no dependencies runs once and never again on later opens.
+        statement: "Move focus into the content when the panel opens. An auto popover does not move focus on its own. Do not use `autoFocus` for this. It causes usability problems for sighted and non-sighted users, and the `jsx-a11y/no-autofocus` lint rule flags it. Focus the first control from the `onToggle` handler on `Popover.Content`, when `event.newState` is `'open'`. Do not use a `useEffect` in the content for this. `Popover` mounts its content the first time it opens and keeps it mounted after, so an effect with no dependencies runs once and never again on later opens."
         example:
           title: Focus the first control when the panel opens
-          description: A filter panel whose first Select is focused by the `onToggle` handler. Opening the Popover moves focus into the panel, so the next key press lands on the first filter, not back on the trigger.
+          description: 'A filter panel whose first `Select` is focused by the `onToggle` handler. Opening the `Popover` moves focus into the panel, so the next key press lands on the first filter, not back on the trigger.'
           ref:
             href: ./popover.focus-first-control.tsx
             rel: source
       - level: should
-        statement: To open or close a Popover from code, put a `ref` on `Popover.Content`. The ref reaches the native popover element, so `ref.current?.hidePopover()`, `showPopover()` and `togglePopover()` work. Use `hidePopover()` to close it after a form inside it submits.
+        statement: 'To open or close a `Popover` from code, put a `ref` on `Popover.Content`. The ref reaches the native popover element, so `ref.current?.hidePopover()`, `showPopover()` and `togglePopover()` work. Use `hidePopover()` to close it after a form inside it submits.'
         example:
           title: Close the popover when its form submits
-          description: A rename form inside a Popover. On submit it saves the name and closes the popover through the ref.
+          description: 'A rename form inside a `Popover`. On submit it saves the name and closes the popover through the ref.'
           ref:
             href: ./popover.close-on-submit.tsx
             rel: source
@@ -121,7 +121,7 @@ sections:
       - level: must-not
         statement: Don't set `popoverTarget` or `aria-expanded` on the trigger by hand. `Popover.Trigger` attaches them when it clones the trigger.
       - level: must-not
-        statement: Escape and outside-click dismissal come from the browser. Do not reimplement them.
+        statement: "Don't reimplement Escape or outside-click dismissal. The browser provides them."
 
 uses:
   - to: button

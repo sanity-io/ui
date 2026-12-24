@@ -1,7 +1,7 @@
 kind: component
 id: link
 name: Link
-description: Acts as a navigational element to move across pages.
+description: 'Navigates across pages.'
 metadata:
   tags: [link, anchor, navigation, href, url, external, internal]
   status:
@@ -14,11 +14,11 @@ sections:
     title: When to use
     items:
       - level: should
-        statement: To navigate to another page or external URL.
+        statement: 'To navigate to another page or external URL.'
       - level: should
-        statement: To scroll to a fragment within the same page (href='#section').
+        statement: "To scroll to a fragment within the same page (href='#section')."
       - level: should-not
-        statement: To switch between views on a screen. Use Tab instead.
+        statement: 'Not to switch between views on a screen. Use Tab instead.'
         alternatives:
           - to: tabs
   - kind: guidelines
@@ -27,7 +27,7 @@ sections:
     title: When to use
     items:
       - level: must-not
-        statement: As a skip-to accessibility anchor. Use SkipToContent instead.
+        statement: 'Not to use it as a skip-to accessibility anchor. Use `SkipToContent` instead.'
         alternatives:
           - to: skip-to-content
   - kind: guidelines
@@ -39,7 +39,7 @@ sections:
             rel: same-as
       - id: link-open-in-new-tab-prop
         level: must
-        statement: Use the openInNewTab prop instead of manually setting target='_blank', so it sets both target='_blank' and rel='noopener noreferrer' together.
+        statement: 'Use the openInNewTab prop instead of manually setting target=''_blank'', so it sets both target=''_blank'' and rel="noopener noreferrer" together.'
         example:
           title: 'Open in a new tab'
           description: Confirm the link passes `openInNewTab={true}`, not `target='_blank'`. In DevTools, confirm the anchor has `rel='noopener noreferrer'`.
@@ -50,10 +50,10 @@ sections:
           - kind: manual
       - id: link-not-used-for-actions
         level: must-not
-        statement: Don't use Link to trigger a side effect, such as opening a dialog, submitting data, or toggling state, without navigating to a new URL or fragment — use Button instead.
+        statement: "Don't use `Link` to trigger a side effect, such as opening a dialog, submitting data, or toggling state, without navigating to a new URL or fragment. Use `Button` instead."
         example:
-          title: 'Use a Button for actions'
-          description: Confirm each action link has been replaced with a Button. A real Link has an `href` to a URL, path or fragment, not `#` or `javascript:void(0)`.
+          title: 'Use a `Button` for actions'
+          description: 'Confirm each action link has been replaced with a `Button`. A real `Link` has an `href` to a URL, path or fragment, not `#` or `javascript:void(0)`.'
           ref:
             href: ./link.not-for-actions.tsx
             rel: source
@@ -63,9 +63,9 @@ sections:
           - kind: manual
       - id: link-no-nested-interactive
         level: must-not
-        statement: "Don't nest interactive elements inside Link's children, such as a Button, input, select, textarea, or another anchor."
+        statement: "Don't nest interactive elements inside `Link`'s children, such as a `Button`, input, select, textarea, or another anchor."
         example:
-          title: 'Keep Link content text-only'
+          title: 'Keep `Link` content text-only'
           description: In the DOM, confirm the anchor has no button, input, select, textarea or anchor descendants. The children should be text, icons or inline images.
           ref:
             href: ./link.no-nested-interactive.tsx

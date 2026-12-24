@@ -17,12 +17,12 @@ sections:
     title: When to use
     items:
       - level: should
-        statement: Specifically for email-based communication/features
+        statement: 'To represent email-based communication or features'
       - level: should-not
-        statement: For in-app chat. Use CommentIcon instead.
+        statement: 'Not to represent in-app chat. Use CommentIcon instead.'
         alternatives:
           - to: icon-comment
       - level: should-not
-        statement: For general feedback. Use FeedbackIcon instead.
+        statement: 'Not to represent general feedback. Use FeedbackIcon instead.'
         alternatives:
           - to: icon-feedback

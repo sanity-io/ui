@@ -1,7 +1,7 @@
 kind: component
 id: heading
 name: Heading
-description: Displays heading text to create logical hierarchy and page structure.
+description: 'Displays heading text that creates logical hierarchy and page structure.'
 metadata:
   tags: [typography, heading, title, hierarchy, semantic, h1, h2, h3, h4, h5, h6, section]
   status:
@@ -14,15 +14,15 @@ sections:
     title: When to use
     items:
       - level: should
-        statement: To establish the semantic structure of a page (page title, section header, subsection).
+        statement: 'To establish the semantic structure of a page (page title, section header, subsection).'
       - level: should
-        statement: To group text and elements into logical, navigable sections.
+        statement: 'To group text and elements into logical, navigable sections.'
       - level: should-not
-        statement: For visual emphasis or decorative purposes (stat values, hero numbers, big quotes). Use Text with size 3+ instead.
+        statement: 'Not for visual emphasis or decorative purposes (stat values, hero numbers, big quotes). Use `Text` with size 3+ instead.'
         alternatives:
           - to: text
       - level: should-not
-        statement: To emphasize text inside a paragraph. Use Text with `weight='bold'`.
+        statement: "Not to emphasize text inside a paragraph. Use `Text` with `weight='bold'`."
         alternatives:
           - to: text
   - kind: guidelines
@@ -31,11 +31,11 @@ sections:
     title: When to use
     items:
       - level: should-not
-        statement: Don't use Heading for body copy and non-structural typographic emphasis. Use Text instead.
+        statement: 'Not for body copy or non-structural typographic emphasis. Use `Text` instead.'
         alternatives:
           - to: text
       - level: should-not
-        statement: Don't use Heading to label a TextInput, Select or other input. Use a label element linked with `htmlFor` instead.
+        statement: 'Not to label a `TextInput`, `Select` or other input. Use a label element linked with `htmlFor` instead.'
         alternatives:
           - to: text
             note: Visible label text for a form field, set with `as='label'`.
@@ -57,7 +57,7 @@ sections:
             rel: same-as
       - id: heading-no-icons
         level: should-not
-        statement: Don't put icons or emojis inside a Heading, before or after the text. Doing so creates issues for screen readers and outline views.
+        statement: "Don't put icons or emojis inside a `Heading`, before or after the text. Doing so creates issues for screen readers and outline views."
         checks:
           - kind: discriminative
             href: ../../evals/cases.yaml
@@ -66,9 +66,9 @@ sections:
           - to: content-guidelines#no-emojis
       - id: heading-is-semantic-not-decorative
         level: must-not
-        statement: Don't use Heading for visual differentiation alone. Use Text with weight or size instead. Every Heading instance should introduce or label a distinct content section.
+        statement: "Don't use `Heading` for visual differentiation alone. Use `Text` with weight or size instead. Every `Heading` instance should introduce or label a distinct content section."
         example:
-          title: Use Text, not Heading, for a decorative stat value
+          title: 'Use `Text`, not `Heading`, for a decorative stat value'
           ref:
             href: ./heading.stat-as-text.tsx
             rel: source
@@ -77,11 +77,11 @@ sections:
     framing: how-to-use
     items:
       - level: must
-        statement: 'Set `as` on every Heading. `as` is required and only accepts heading elements: `h1` through `h6`. Use `size` for the visual size.'
+        statement: 'Set `as` on every `Heading`. `as` is required and only accepts heading elements: `h1` through `h6`. Use `size` for the visual size.'
       - level: must-not
-        statement: Don't pass a `level` prop to Heading. It has none. Use `as` for the level.
+        statement: "Don't pass a `level` prop to `Heading`. It has none. Use `as` for the level."
       - level: must-not
-        statement: Don't pass `weight` or `muted` to Heading. It has neither. Use Text for other weights or muted text.
+        statement: "Don't pass `weight` or `muted` to `Heading`. It has neither. Use `Text` for other weights or muted text."
   - kind: guidelines
     for: all
     title: Content
@@ -107,7 +107,7 @@ sections:
             href: ./heading.describes-section.tsx
             rel: source
       - level: should-not
-        statement: Do not end headings with a period unless the heading is a question.
+        statement: Don't end headings with a period unless the heading is a question.
         refines:
           - to: content-guidelines#no-trailing-punctuation-on-fragments
         example:

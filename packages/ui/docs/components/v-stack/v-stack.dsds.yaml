@@ -1,7 +1,7 @@
 kind: component
 id: v-stack
 name: VStack
-description: Stacks children vertically with even spacing.
+description: 'Stacks children vertically with even spacing.'
 metadata:
   tags: [layout, vertical, stack, column, gap, form, vstack, list, flex]
   status:
@@ -14,18 +14,18 @@ sections:
     title: When to use
     items:
       - level: should
-        statement: 'For common layouts with uniform vertical spacing: form fields, item collections, and sequential controls or content.'
+        statement: 'To lay out common layouts with uniform vertical spacing: form fields, item collections, and sequential controls or content.'
       - level: should-not
-        statement: For horizontal stacking. Use HStack or Flex instead.
+        statement: 'Not for horizontal stacking. Use `HStack` or `Flex` instead.'
         alternatives:
           - to: h-stack
           - to: flex
       - level: should-not
-        statement: For vertical layouts needing custom alignment or wrapping. Use Flex instead.
+        statement: 'Not for vertical layouts that need custom alignment or wrapping. Use `Flex` instead.'
         alternatives:
           - to: flex
       - level: should-not
-        statement: For two-axis layouts. Use Grid instead.
+        statement: 'Not for two-axis layouts. Use `Grid` instead.'
         alternatives:
           - to: grid
   - kind: guidelines
@@ -35,12 +35,12 @@ sections:
       - level: should
         statement: "Size the gap to the content: {space-1} between a label and its input, {space-3} between form fields, and {space-4} or more between sections. The full scale is in the Space scale entry's table (`space`)."
       - level: should
-        statement: Wrap VStack with Box when padding or margin values are needed.
+        statement: 'Wrap `VStack` with `Box` when padding or margin values are needed.'
       - id: vstack-no-flex-props
         level: must-not
-        statement: "Don't use VStack when you need `alignItems`, `justifyContent`, `flexWrap`, or any other flex prop. Use Flex with `flexDirection='column'`. VStack only accepts `as` and `gap` props."
+        statement: "Don't use `VStack` when you need `alignItems`, `justifyContent`, `flexWrap`, or any other flex prop. Use `Flex` with `flexDirection='column'`. `VStack` only accepts `as` and `gap` props."
         example:
-          title: Use Flex for padding, alignment or distribution
+          title: 'Use `Flex` for padding, alignment or distribution'
           ref:
             href: ./v-stack.flex-for-padding.tsx
             rel: source
@@ -62,7 +62,7 @@ sections:
             rel: same-as
       - id: v-stack-dom-order-not-css-order
         refs:
-          - to: semantics#dom-order-is-reading-order
+          - to: semantics#reading-order-follows-dom
             rel: same-as
 
 alternatives:

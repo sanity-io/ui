@@ -22,7 +22,7 @@ sections:
             role: classifier
       - id: no-emojis
         level: must-not
-        statement: Never use emojis in UI text, headings, labels, or a visual symbol, except as a user's own reaction. Screen readers announce each emoji by its description, which hampers readings. Use Icon when a visual symbol is needed.
+        statement: "Don't use emojis in UI text, headings, labels, or a visual symbol, except as a user's own reaction. Screen readers announce each emoji by its description, which hampers readings. Use `Icon` when a visual symbol is needed."
         checks:
           - kind: discriminative
             href: ../../evals/cases.yaml
@@ -73,7 +73,7 @@ sections:
         statement: Overflow menu labels must stand alone. No icon or tooltip in overflow menus. The label has to be self-sufficient.
       - id: toggle-labels-show-next-action
         level: must
-        statement: Toggle button labels show the next action. Sidebar shown → "Hide nav." Sidebar hidden → "Show nav." This does not apply to Switch, which names the setting.
+        statement: 'Toggle button labels show the next action. Sidebar shown → "Hide nav." Sidebar hidden → "Show nav." This does not apply to `Switch`, which names the setting.'
         checks:
           - kind: discriminative
             role: classifier
@@ -91,7 +91,7 @@ sections:
         statement: Title the Content toolbar with the current view's name, or the app's name when there is no Navigation sidebar. Give titles priority in the available space, and truncate them only as a last resort.
       - id: empty-state-offers-action
         level: must
-        statement: Never leave the content area blank. When there is no content, show an empty state that says what is missing and offers one specific action to add it, such as "Create your first document", not "Get started".
+        statement: Don't leave the content area blank. When there is no content, show an empty state that says what is missing and offers one specific action to add it, such as "Create your first document", not "Get started".
   - kind: guidelines
     for: all
     framing: how-to-use
@@ -106,7 +106,7 @@ sections:
         statement: Use proper nouns, brand names, and common short forms (CSV, JSON, URL) keep their own casing.
       - id: no-trailing-punctuation-on-fragments
         level: must
-        statement: Don't add a period or colon at the end of fragments. Button labels, menu items, form labels, tooltip fragments, and headings carry neither. The one exception is adding a question mark when the fragment is a question. Full sentences in body text and errors follow normal rules.
+        statement: "Don't add a period or colon at the end of fragments. `Button` labels, menu items, form labels, tooltip fragments, and headings carry neither. The one exception is adding a question mark when the fragment is a question. Full sentences in body text and errors follow normal rules."
       - id: fragments-vs-sentences
         level: must
         statement: Write labels, titles, headings, menu items and tooltips as fragments. Write body text, helper text, errors and status messages as full sentences. Don't write a fragment where the user needs a full sentence to act, such as an error that says only "Invalid email".
@@ -135,7 +135,7 @@ sections:
         statement: Avoid directional language in copy. "On the right" and "below" break in right-to-left layouts. They mean nothing to screen reader users. Name the thing instead.
       - id: no-idioms
         level: must-not
-        statement: No idioms or sayings. "Low-hanging fruit" and "out of the box" do not translate.
+        statement: 'Don''t use idioms or sayings. "Low-hanging fruit" and "out of the box" don''t translate.'
   - kind: guidelines
     for: all
     framing: how-to-use

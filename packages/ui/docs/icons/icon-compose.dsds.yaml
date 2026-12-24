@@ -17,16 +17,16 @@ sections:
     title: When to use
     items:
       - level: should
-        statement: For creating new written content or documents.
+        statement: 'To create new written content or documents.'
       - level: should-not
-        statement: For AI-powered creation of new written content. Use ComposeSparklesIcon instead.
+        statement: 'Not to represent aI-powered creation of new written content. Use ComposeSparklesIcon instead.'
         alternatives:
           - to: icon-compose-sparkles
       - level: should-not
-        statement: For editing existing written content. Use EditIcon instead.
+        statement: 'Not to edit existing written content. Use EditIcon instead.'
         alternatives:
           - to: icon-edit
       - level: should-not
-        statement: For creating new general content. Use AddIcon instead.
+        statement: 'Not to create new general content. Use AddIcon instead.'
         alternatives:
           - to: icon-add

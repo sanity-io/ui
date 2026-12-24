@@ -1,7 +1,7 @@
 kind: component
 id: avatar-stack
 name: AvatarStack
-description: A visual representation of multiple people and/or agents. When there are more children than maxLength, it shows the rest as a count.
+description: 'Shows multiple people and/or agents as a visual group. When there are more children than maxLength, it shows the rest as a count.'
 metadata:
   tags: [avatar, group, users, collaborators, stack, avatarstack, team, cohort]
   status:
@@ -14,13 +14,13 @@ sections:
     title: When to use
     items:
       - level: should
-        statement: To represent user groups or cohorts.
+        statement: 'To represent user groups or cohorts.'
       - level: should
-        statement: To disclose the group of people an action will impact.
+        statement: 'To show the group of people an action will impact.'
       - level: should-not
-        statement: To represent a group that doesn't consist of Sanity accounts.
+        statement: "Not to represent a group that doesn't consist of Sanity accounts."
       - level: should-not
-        statement: To represent a single person or agent. Use Avatar instead.
+        statement: 'Not to represent a single person or agent. Use `Avatar` instead.'
         alternatives:
           - to: avatar
   - kind: guidelines
@@ -28,7 +28,7 @@ sections:
     framing: how-to-use
     items:
       - level: must
-        statement: Put the people who matter most last in `children`. With `maxLength`, AvatarStack shows the last children and counts the rest.
+        statement: 'Put the people who matter most last in `children`. With `maxLength`, `AvatarStack` shows the last children and counts the rest.'
         example:
           title: 'Truncate with maxLength'
           ref:
@@ -37,13 +37,13 @@ sections:
       - level: should
         statement: 'Sort children logically. Order by most recently shared or last edited. If no sort logic exists, show the active user first.'
       - level: should
-        statement: When not all Avatars are visible, make the full list available as a Popover through user interaction.
+        statement: 'When not all Avatars are visible, make the full list available as a `Popover` through user interaction.'
       - level: must-not
-        statement: Don't set `size` on each Avatar inside AvatarStack. Use the stack's `size` prop. It overrides the size of every child.
+        statement: "Don't set `size` on each `Avatar` inside `AvatarStack`. Use the stack's `size` prop. It overrides the size of every child."
       - level: must-not
-        statement: Don't add an AvatarCounter yourself. Use the `maxLength` prop.
+        statement: "Don't add an `AvatarCounter` yourself. Use the `maxLength` prop."
       - level: must-not
-        statement: Don't put anything but Avatar inside AvatarStack.
+        statement: "Don't put anything but `Avatar` inside `AvatarStack`."
       - level: must-not
         statement: Don't use as an inline element within a block of text.
   - kind: guidelines
@@ -51,18 +51,18 @@ sections:
     framing: how-to-use
     items:
       - level: must-not
-        statement: Do not use for non-Sanity entities or groups of apps.
+        statement: Don't use for non-Sanity entities or groups of apps.
   - kind: guidelines
     for: all
     title: Accessibility
     tags: [accessibility]
     items:
       - level: should
-        statement: 'AvatarStack renders a `ul`, with each Avatar in an `li`. Screen readers announce how many people it holds.'
+        statement: '`AvatarStack` renders a `ul`, with each `Avatar` in an `li`. Screen readers announce how many people it holds.'
       - level: should
-        statement: 'Stacking Avatars does not change the rules in the Avatar doc. Name each one the way you would a standalone Avatar.'
+        statement: 'Stacking Avatars does not change the rules in the `Avatar` doc. Name each one the way you would a standalone `Avatar`.'
       - level: should
-        statement: 'Label the count, for example "+ 3 more users". With no children, AvatarStack shows 0 and labels it "No users".'
+        statement: 'Label the count, for example "+ 3 more users". With no children, `AvatarStack` shows 0 and labels it "No users".'
   - kind: definitions
     for: all
     context: anatomy
@@ -86,7 +86,7 @@ traits:
   - traitType: variant
     kind: enum
     id: size
-    description: Size applied to every Avatar child and the overflow count.
+    description: 'Size applied to every `Avatar` child and the overflow count.'
     values:
       - id: '0'
         description: Smallest. For metadata or high-density layouts.

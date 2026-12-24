@@ -19,10 +19,10 @@ sections:
       - level: should
         statement: To represent the ability to add a comment or reply to a thread. Especially when commenting is a secondary action.
       - level: should-not
-        statement: To view comments. Use CommentIcon instead.
+        statement: 'Not to view comments. Use CommentIcon instead.'
         alternatives:
           - to: icon-comment
       - level: should-not
-        statement: When commenting is the primary action within a feature. Consider AddIcon instead.
+        statement: 'Not to use it when commenting is the primary action within a feature. Consider AddIcon instead.'
         alternatives:
           - to: icon-add

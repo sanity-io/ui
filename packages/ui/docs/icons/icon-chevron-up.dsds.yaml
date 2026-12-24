@@ -17,22 +17,24 @@ sections:
     title: When to use
     items:
       - level: should
-        statement: 'As a general affordance for concealing additional content when direction is not explicitly known (example: a menu button)'
+        statement: 'To represent a general affordance for concealing additional content when direction is not explicitly known (example: a menu button)'
       - level: should
-        statement: "For collapsing an element's content in a top-to-bottom direction (example: accordions)"
+        statement: "To collapse an element's content in a top-to-bottom direction (example: accordions)"
       - level: should
-        statement: 'For expanding an element in a bottom-to- top direction (example: a fixed footer)'
+        statement: 'To expand an element in a bottom-to- top direction (example: a fixed footer)'
       - level: should-not
-        statement: Moving/resizing/revealing a group of elements. Use DoubleChevronUpIcon instead.
+        statement: 'Not to move, resize or reveal a group of elements. Use DoubleChevronUpIcon instead.'
         alternatives:
           - to: icon-double-chevron-up
       - level: should-not
-        statement: For concealing a popover menu. Use Close instead.
+        statement: 'Not to conceal a popover menu. Use Close instead.'
+        alternatives:
+          - to: icon-close
       - level: should-not
-        statement: To represent uploads or the upload action. Use UploadIcon instead. instead.
+        statement: 'Not to represent uploads or the upload action. Use UploadIcon instead. instead.'
         alternatives:
           - to: icon-upload
       - level: should-not
-        statement: As an affordance to scroll up to an element or back to top. Use ArrowUpIcon instead.
+        statement: 'Not to represent affordance to scroll up to an element or back to top. Use ArrowUpIcon instead.'
         alternatives:
           - to: icon-arrow-up

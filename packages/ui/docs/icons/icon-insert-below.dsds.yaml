@@ -17,10 +17,10 @@ sections:
     title: When to use
     items:
       - level: should
-        statement: For adding content below current position
+        statement: 'To add content below current position'
       - level: should
-        statement: For adding a proceeding row in a table
+        statement: 'To add a proceeding row in a table'
       - level: should-not
-        statement: For adding of content where position does not matter. Use AddIcon instead.
+        statement: 'Not to add of content where position does not matter. Use AddIcon instead.'
         alternatives:
           - to: icon-add

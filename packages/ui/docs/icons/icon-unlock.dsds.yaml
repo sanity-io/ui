@@ -23,8 +23,13 @@ sections:
       - level: should
         statement: To explicitly represent that content can be altered.
       - level: should-not
-        statement: As a general toggle for locking/unlocking. Use UnlockIcon and LockIcon in conjunction.
+        statement: 'Not to represent general toggle for locking/unlocking. Use UnlockIcon and LockIcon in conjunction.'
       - level: should-not
-        statement: To represent unlocking/undocking of interface elements. For sidebar locking/docking use PanelLeftIcon or PanelRightIcon instead.
+        statement: 'Not to represent unlocking or undocking of interface elements. For sidebar locking or docking, use PanelLeftIcon or PanelRightIcon instead.'
+        alternatives:
+          - to: icon-panel-left
+          - to: icon-panel-right
       - level: should-not
-        statement: To represent public content. Use EarthGlobeIcon instead.
+        statement: 'Not to represent public content. Use EarthGlobeIcon instead.'
+        alternatives:
+          - to: icon-earth-globe

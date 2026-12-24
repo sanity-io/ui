@@ -17,6 +17,6 @@ sections:
     title: When to use
     items:
       - level: should
-        statement: Representing the Structure tool within Sanity Studio
+        statement: 'To represent the Structure tool within Sanity Studio'
       - level: should-not
-        statement: For any purpose other than representing the Structure tool within Sanity Studio
+        statement: 'Not to represent any purpose other than representing the Structure tool within Sanity Studio'

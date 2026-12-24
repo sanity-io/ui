@@ -21,6 +21,6 @@ sections:
       - level: should
         statement: To indicate text as a tag or keyword
       - level: should-not
-        statement: To represent multiple tags. Use TagsIcon instead.
+        statement: 'Not to represent multiple tags. Use TagsIcon instead.'
         alternatives:
           - to: icon-tags

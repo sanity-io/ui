@@ -21,10 +21,10 @@ sections:
       - level: should
         statement: 'To represent advanced controls/actions (ex: Advanced search)'
       - level: should-not
-        statement: To represent general settings. Use CogIcon instead.
+        statement: 'Not to represent general settings. Use CogIcon instead.'
         alternatives:
           - to: icon-cog
       - level: should-not
-        statement: To represent configuring content filters. Use FilterIcon instead.
+        statement: 'Not to represent configuring content filters. Use FilterIcon instead.'
         alternatives:
           - to: icon-filter

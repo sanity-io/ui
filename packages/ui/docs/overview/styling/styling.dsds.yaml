@@ -50,7 +50,7 @@ sections:
       - level: should
         statement: Check each state after making changes. Styles for states such as hover, checked, and disabled have higher specificity than default styles.
       - level: must-not
-        statement: Target `.sui-*` component classes. These are intentionally unstable selectors that will change between versions. Target components with the `data-ui` attribute or your own class instead.
+        statement: "Don't target `.sui-*` component classes. They are intentionally unstable selectors that will change between versions. Target components with the `data-ui` attribute or your own class instead."
 
   - kind: section
     for: all
@@ -102,7 +102,7 @@ sections:
               ```jsx
               <Dialog className="blurred-backdrop" />
               ```
-          - title: Inline styles
+          - title: '`Inline` styles'
             body: |-
               While not usually recommended, each component does accept the `style` prop should you choose to use inline styles. This can be useful if you need to apply arbitrary styles based on data only known at runtime. For example, you might choose to set a component’s style based on data:
 

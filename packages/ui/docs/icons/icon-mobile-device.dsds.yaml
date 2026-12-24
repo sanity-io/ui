@@ -21,6 +21,6 @@ sections:
       - level: should
         statement: To represent general touch-based devices
       - level: should-not
-        statement: To represent tablets. Use TabletDeviceIcon instead.
+        statement: 'Not to represent tablets. Use TabletDeviceIcon instead.'
         alternatives:
           - to: icon-tablet-device

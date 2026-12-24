@@ -31,11 +31,11 @@ sections:
     title: Principles
     items:
       - level: should
-        statement: '**Be restrained:** Most pages need three or four roles, not eight. Fewer sizes and fewer weights make hierarchy clearer. Reach for weight and space before adding a new size.'
+        statement: 'Be restrained. Most pages need three or four roles, not eight. Fewer sizes and fewer weights make hierarchy clearer. Reach for weight and space before adding a new size.'
       - level: should
-        statement: "**Put meaning before look:** A heading's level marks structure; its size sets appearance. Keep the two apart, and the outline stays correct at any size."
+        statement: "Put meaning before look. A heading's level marks structure; its size sets appearance. Keep the two apart, and the outline stays correct at any size."
       - level: should
-        statement: '**Follow common conventions:** Start alignment, sentence case, and a small weight set follow patterns readers already know. Vary only with a clear reason.'
+        statement: 'Follow common conventions. Start alignment, sentence case, and a small weight set follow patterns readers already know. Vary only with a clear reason.'
   - kind: guidelines
     for: all
     framing: how-to-use
@@ -84,7 +84,7 @@ sections:
     framing: how-to-use
     items:
       - level: must-not
-        statement: Never add letter spacing to lowercase text; it breaks word recognition.
+        statement: Don't add letter spacing to lowercase text; it breaks word recognition.
         checks:
           - kind: manual
   - kind: definitions
@@ -124,14 +124,14 @@ sections:
   - kind: guidelines
     for: all
     framing: how-to-use
-    title: Choosing between Heading and Text
+    title: 'Choosing between `Heading` and `Text`'
     items:
       - level: should
         statement: Use `Heading` when the text names a section of the page outline.
       - level: should
         statement: Use `Text` for body copy and for UI text that is not a heading.
       - level: should
-        statement: Use `Text` with `as="label"` for the visible name of a TextInput, Select or other input.
+        statement: 'Use `Text` with `as="label"` for the visible name of a `TextInput`, `Select` or other input.'
       - level: should
         statement: Use `Text 1`, not `Heading 0`, for a dense panel's text that does not belong in the outline.
   - kind: definitions
@@ -265,7 +265,7 @@ sections:
         statement: Set captions and metadata in `Text 0`. Use `Text 1` only when the caption sits next to body copy and must hold its own.
   - kind: definitions
     for: all
-    title: Heading scale
+    title: '`Heading` scale'
     description: |-
       Sizes `0` through `5`. Each size's line height comes with its token.
     items:
@@ -313,7 +313,7 @@ sections:
             role: Heading 5
   - kind: definitions
     for: all
-    title: Text scale
+    title: '`Text` scale'
     description: |-
       Sizes `0` through `4`. Sizes `3` and `4` serve display purposes only: hero and empty-state text, not product chrome. Each size's line height comes with its token.
     items:
@@ -354,7 +354,7 @@ sections:
             role: Body 4
   - kind: definitions
     for: all
-    title: Code and Eyebrow scale
+    title: '`Code` and `Eyebrow` scale'
     items:
       - term: Code
         definition: |-
@@ -529,7 +529,7 @@ sections:
     title: When to use trim
     items:
       - level: should
-        statement: Use `trim` when text sits against something with no leading, such as Card padding, an icon, an avatar, a divider or a bordered edge. Also use it when a short title or label sits next to an icon or avatar on a shared baseline or center line.
+        statement: 'Use `trim` when text sits against something with no leading, such as `Card` padding, an icon, an avatar, a divider or a bordered edge. Also use it when a short title or label sits next to an icon or avatar on a shared baseline or center line.'
       - level: should
         statement: Use `trim` when a `gap` value must be the true visual distance to a neighbor.
       - level: should-not

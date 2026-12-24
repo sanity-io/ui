@@ -17,8 +17,8 @@ sections:
     title: When to use
     items:
       - level: should
-        statement: For removing items from a list, collection or view.
+        statement: 'To remove items from a list, collection or view.'
       - level: should-not
-        statement: For permanent deletion of content/data. Use TrashIcon instead.
+        statement: 'Not to represent permanent deletion of content/data. Use TrashIcon instead.'
         alternatives:
           - to: icon-trash

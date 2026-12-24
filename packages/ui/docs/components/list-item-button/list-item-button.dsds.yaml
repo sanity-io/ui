@@ -1,7 +1,7 @@
 kind: component
 id: list-item-button
 name: List.ItemButton
-description: The pressable row inside a List.
+description: 'Shows the pressable row inside a `List`.'
 metadata:
   tags: [list, item, row, button, interactive, selectable, navigation, current]
   status:
@@ -14,32 +14,32 @@ sections:
     title: When to use
     items:
       - level: should
-        statement: A row that navigates, selects or triggers an action. For example, a document in a browser list, a sidebar nav item, or a selectable row in a picker.
+        statement: 'To show a row that navigates, selects or triggers an action. For example, a document in a browser list, a sidebar nav item, or a selectable row in a picker.'
       - level: should
-        statement: A navigation row. Pass `as="a"` and `href` so the row is a real link.
+        statement: 'To show a navigation row. Pass `as="a"` and `href` so the row is a real link.'
       - level: should-not
-        statement: A row with no interaction. Use List.Item instead.
+        statement: 'Not for a row with no interaction. Use `List.Item` instead.'
         alternatives:
           - to: list-item
       - level: should-not
-        statement: A row containing more than one interactive control. Nested interactive elements inside a button or anchor break keyboard and screen-reader expectations. Use one press target per row.
+        statement: 'Not to put more than one interactive control in a row. Nested interactive elements inside a button or anchor break keyboard and screen-reader expectations. Use one press target per row.'
   - kind: guidelines
     for: all
     framing: how-to-use
     items:
       - id: list-item-button-in-list-item
         level: must
-        statement: Wrap every List.ItemButton in a List.Item, and use it only inside a List.
+        statement: 'Wrap every `List.ItemButton` in a `List.Item`, and use it only inside a `List`.'
       - level: should
-        statement: Pass the label as `text` and the secondary line as `subtext`. Both clamp to one line. Don't wrap them in Text.
+        statement: "Pass the label as `text` and the secondary line as `subtext`. Both clamp to one line. Don't wrap them in `Text`."
       - level: should
         statement: Set `density` on each row to match the layout.
       - level: should
         statement: Pass `current={isActive}` to mark the active row. It sets `aria-current="true"` and styles the row only for `true`. Don't pass a string such as "page".
       - level: must-not
-        statement: Keep buttons, links and other interactive elements out of List.ItemButton, including `start`, `end` and children.
+        statement: "Don't put buttons, links or other interactive elements inside `List.ItemButton`, including in `start`, `end` and children."
       - level: must-not
-        statement: Don't use `density="compact"`. List.ItemButton accepts only `regular` and `loose`, and compact fails type-checking. Use `regular` for a sidebar or panel row. Card and Badge do support compact.
+        statement: 'Don''t use `density="compact"`. `List.ItemButton` accepts only `regular` and `loose`, and compact fails type-checking. Use `regular` for a sidebar or panel row. `Card` and `Badge` do support compact.'
         example:
           title: 'Use regular or loose density'
           ref:
@@ -58,14 +58,14 @@ sections:
             rel: source
       - id: button-props-forward
         level: must
-        statement: Props other than `as`, `current`, `density`, `start`, `end`, `text`, `subtext` and `children` pass to the inner button or anchor. Put `onClick`, `href` and `aria-*` on List.ItemButton.
+        statement: 'Props other than `as`, `current`, `density`, `start`, `end`, `text`, `subtext` and `children` pass to the inner button or anchor. Put `onClick`, `href` and `aria-*` on `List.ItemButton`.'
       - refs:
           - to: list#subcomponents-not-named-exports
             rel: same-as
       - level: must-not
-        statement: Don't pass `selected` to List.ItemButton. It is not a prop. Use `current`.
+        statement: "Don't pass `selected` to `List.ItemButton`. It is not a prop. Use `current`."
       - level: must-not
-        statement: Don't use onClick on a List.Item. List.Item is not interactive and has none of the keyboard handling List.ItemButton provides. Use List.ItemButton for any pressable row.
+        statement: "Don't use onClick on a `List.Item`. `List.Item` is not interactive and has none of the keyboard handling `List.ItemButton` provides. Use `List.ItemButton` for any pressable row."
 
   - kind: examples
     for: all
@@ -125,7 +125,7 @@ traits:
   - traitType: variant
     kind: enum
     id: density
-    description: Composite prop setting horizontal padding, gap and minimum height together. Set it on the row, rather than padding or height. Two values only, and there is no compact. Card and Badge have one, List.ItemButton does not, and density="compact" is a TypeScript error.
+    description: 'Composite prop setting horizontal padding, gap and minimum height together. Set it on the row, rather than padding or height. Two values only, and there is no compact. `Card` and `Badge` have one, `List.ItemButton` does not, and density="compact" is a TypeScript error.'
     values:
       - id: regular
         description: Padding 2, gap 2, minimum height 25px (default).

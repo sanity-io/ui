@@ -1,7 +1,7 @@
 kind: component
 id: menu-content
 name: Menu.Content
-description: The list that holds a contextual menu's items.
+description: 'Holds the items of a contextual menu.'
 metadata:
   tags: [menu, content, list, menu-content, role-menu]
   group: component.action
@@ -14,9 +14,9 @@ sections:
     title: When to use
     items:
       - level: should
-        statement: To hold the actions of a contextual menu, opened from a trigger.
+        statement: 'To hold the actions of a contextual menu, opened from a trigger.'
       - level: should-not
-        statement: For content that is not a list of actions. Use Popover instead.
+        statement: "Not for content that isn't a list of actions. Use `Popover` instead."
         alternatives:
           - to: popover
   - kind: guidelines
@@ -24,20 +24,20 @@ sections:
     framing: how-to-use
     items:
       - level: must
-        statement: Give Menu.Content an `aria-label` or `aria-labelledby`. The type requires one of them.
+        statement: 'Give `Menu.Content` an `aria-label` or `aria-labelledby`. The type requires one of them.'
       - level: must
-        statement: Put only Menu.Button, Menu.Submenu and Menu.Divider inside Menu.Content. Other children break the role="menu" pattern.
+        statement: 'Put only `Menu.Button`, `Menu.Submenu` and `Menu.Divider` inside `Menu.Content`. Other children break the role="menu" pattern.'
         example:
-          title: Hold only menu parts in Menu.Content
+          title: 'Hold only menu parts in `Menu.Content`'
           ref:
             href: ./menu-content.only-menu-parts.tsx
             rel: source
       - level: should
-        statement: Show at least two items. For a single action, use a Button.
+        statement: 'Show at least two items. For a single action, use a `Button`.'
         alternatives:
           - to: button
         example:
-          title: A single action uses a Button
+          title: 'A single action uses a `Button`'
           ref:
             href: ./menu-content.single-item.tsx
             rel: source
@@ -46,18 +46,18 @@ sections:
     framing: how-to-use
     items:
       - level: must
-        statement: Menu.Content accepts `Popover.Content` props such as `placement` and `portal`, except `fullBleed` and `role`, which Menu sets. It needs `aria-label` or `aria-labelledby`.
+        statement: '`Menu.Content` accepts `Popover.Content` props such as `placement` and `portal`, except `fullBleed` and `role`, which `Menu` sets. It needs `aria-label` or `aria-labelledby`.'
       - level: should
-        statement: Set `portal` on Menu.Content when an ancestor with `transform`, `filter` or `contain` breaks positioning, or when a nested Menu.Submenu needs portalling — submenus default `portal` to true when you omit it.
+        statement: 'Set `portal` on `Menu.Content` when an ancestor with `transform`, `filter` or `contain` breaks positioning, or when a nested `Menu.Submenu` needs portalling — submenus default `portal` to true when you omit it.'
         example:
           title: Portal the list out of a transformed ancestor
           ref:
             href: ./menu-content.portal.tsx
             rel: source
       - level: must-not
-        statement: Don't set `role` on Menu.Content. The inner surface sets role="menu".
+        statement: 'Don''t set `role` on `Menu.Content`. The inner surface sets role="menu".'
         example:
-          title: Leave role unset on Menu.Content
+          title: 'Leave role unset on `Menu.Content`'
           ref:
             href: ./menu-content.no-role.tsx
             rel: source
@@ -67,7 +67,7 @@ sections:
     tags: [accessibility]
     items:
       - level: must
-        statement: Name every Menu.Content with its trigger's text, through `aria-labelledby`, or with an `aria-label` that says what the menu does, such as 'Document actions'.
+        statement: 'Name every `Menu.Content` with its trigger''s text, through `aria-labelledby`, or with an `aria-label` that says what the menu does, such as "Document actions".'
         example:
           title: Name the list with the trigger's id
           ref:

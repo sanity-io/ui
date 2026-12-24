@@ -19,16 +19,16 @@ sections:
       - level: should
         statement: To represent general databases or database features
       - level: should
-        statement: Data management or storage settings
+        statement: 'To indicate data management or storage settings'
       - level: should-not
-        statement: For GROQ-specific features or queries. Use GroqIcon instead.
+        statement: 'Not to represent GROQ-specific features or queries. Use GroqIcon instead.'
         alternatives:
           - to: icon-groq
       - level: should-not
-        statement: To represent a collection of data or items. Use PackageIcon instead.
+        statement: 'Not to represent a collection of data or items. Use PackageIcon instead.'
         alternatives:
           - to: icon-package
       - level: should-not
-        statement: To represent an individual and general piece of data or metadata. Use CubeIcon instead.
+        statement: 'Not to represent an individual and general piece of data or metadata. Use CubeIcon instead.'
         alternatives:
           - to: icon-cube

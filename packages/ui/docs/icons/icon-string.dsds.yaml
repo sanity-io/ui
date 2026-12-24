@@ -19,14 +19,14 @@ sections:
       - level: should
         statement: To reference or indicate text data or a String type value
       - level: should-not
-        statement: To represent a link. Use LinkIcon instead.
+        statement: 'Not to represent a link. Use LinkIcon instead.'
         alternatives:
           - to: icon-link
       - level: should-not
-        statement: To represent underlined text style. Use UnderlineIcon instead.
+        statement: 'Not to represent underlined text style. Use UnderlineIcon instead.'
         alternatives:
           - to: icon-underline
       - level: should-not
-        statement: To indicate general text. Use TextIcon instead.
+        statement: 'Not to indicate general text. Use TextIcon instead.'
         alternatives:
           - to: icon-text

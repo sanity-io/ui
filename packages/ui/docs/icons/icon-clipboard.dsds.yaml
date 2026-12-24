@@ -17,12 +17,12 @@ sections:
     title: When to use
     items:
       - level: should
-        statement: For pasting from clipboard actions only.
+        statement: 'To paste from clipboard actions only.'
       - level: should-not
-        statement: To represent copying or copying to clipboard. Use CopyIcon instead.
+        statement: 'Not to represent copying or copying to clipboard. Use CopyIcon instead.'
         alternatives:
           - to: icon-copy
       - level: should-not
-        statement: To represent pasting an image from clipboard. Use ClipboardImageIcon instead.
+        statement: 'Not to represent pasting an image from clipboard. Use ClipboardImageIcon instead.'
         alternatives:
           - to: icon-clipboard-image

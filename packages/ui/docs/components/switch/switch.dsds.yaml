@@ -1,7 +1,7 @@
 kind: component
 id: switch
 name: Switch
-description: A toggle control for binary on/off settings that take immediate effect.
+description: 'Toggles a binary on/off setting that takes effect immediately.'
 metadata:
   tags: [switch, toggle, boolean, form, on/off, setting, enable, disable]
   status:
@@ -14,22 +14,22 @@ sections:
     title: When to use
     items:
       - level: should
-        statement: "Toggling a boolean setting that takes effect immediately (for example, 'Enable notifications')."
+        statement: 'To toggle a boolean setting that takes effect immediately (for example, "Enable notifications").'
       - level: should-not
-        statement: When choosing between more than two options. Use Select or Radio instead.
+        statement: 'Not to use it when choosing between more than two options. Use `Select` or `Radio` instead.'
         alternatives:
           - to: select
           - to: radio
       - level: should-not
-        statement: To display an indeterminate state. Switch only has two options. Use Checkbox instead.
+        statement: 'Not to display an indeterminate state. `Switch` only has two options. Use `Checkbox` instead.'
         alternatives:
           - to: checkbox
       - level: should-not
-        statement: Don't use when changes are deferred until form submission, or when selection does not trigger an immediate reaction. Use Checkbox instead.
+        statement: 'Not to use it when changes are deferred until form submission, or when selection does not trigger an immediate reaction. Use `Checkbox` instead.'
         alternatives:
           - to: checkbox
       - level: should-not
-        statement: Don't use for choosing between named options. Use Radio instead.
+        statement: 'Not for choosing between named options. Use `Radio` instead.'
         alternatives:
           - to: radio
   - kind: guidelines
@@ -60,7 +60,7 @@ sections:
           - to: forms#error-state-never-disabled
             rel: same-as
       - level: must-not
-        statement: Don't pair Switch with a confirm button or action. Toggling a switch should immediately trigger the action.
+        statement: "Don't pair `Switch` with a confirm button or action. Toggling a switch should immediately trigger the action."
         example:
           title: Commit on toggle, with no Save button
           ref:
@@ -74,7 +74,7 @@ sections:
     framing: how-to-use
     items:
       - level: must
-        statement: Changes commit on onChange. Don't defer them to a Save button, and don't add one beside a Switch.
+        statement: "Changes commit on onChange. Don't defer them to a Save button, and don't add one beside a `Switch`."
   - kind: guidelines
     for: all
     title: Content
@@ -84,7 +84,7 @@ sections:
           - to: content-guidelines#sentence-case-all-system-set
             rel: same-as
       - refs:
-          - to: forms#label-short
+          - to: forms#forms-labels-short
             rel: same-as
       - refs:
           - to: content-guidelines#no-trailing-punctuation-on-fragments
@@ -100,12 +100,12 @@ sections:
           - to: forms#programmatic-name-required
             rel: same-as
         example:
-          title: Give every Switch a name
+          title: 'Give every `Switch` a name'
           ref:
             href: ./switch.accessible-name.tsx
             rel: source
       - level: should
-        statement: 'With `hasError`, the Switch sets `aria-invalid` on the input and shows error styling on the track.'
+        statement: 'With `hasError`, the `Switch` sets `aria-invalid` on the input and shows error styling on the track.'
         refines:
           - to: forms#error-prop-needs-visible-message
         example:
@@ -132,7 +132,7 @@ sections:
     for: all
     items:
       - title: Example — commit on toggle
-        description: Use `checked` and `onChange` to control the switch from React state. A Switch commits on `onChange`. The `id` and `htmlFor` pair gives the switch its name. Use `aria-label` instead when the text can't be rendered visibly.
+        description: "Use `checked` and `onChange` to control the switch from React state. A `Switch` commits on `onChange`. The `id` and `htmlFor` pair gives the switch its name. Use `aria-label` instead when the text can't be rendered visibly."
         ref:
           href: ./switch.notifications.tsx
           rel: source

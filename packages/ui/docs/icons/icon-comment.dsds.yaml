@@ -23,10 +23,10 @@ sections:
       - level: should
         statement: To use as a visual indicator for the number of comments
       - level: should-not
-        statement: For creating new comments. Use AddCommentIcon instead.
+        statement: 'Not to create new comments. Use AddCommentIcon instead.'
         alternatives:
           - to: icon-add-comment
       - level: should-not
-        statement: For referencing or soliciting feedback. Use FeedbackIcon instead.
+        statement: 'Not to represent referencing or soliciting feedback. Use FeedbackIcon instead.'
         alternatives:
           - to: icon-feedback

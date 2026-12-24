@@ -15,12 +15,12 @@ sections:
     title: When to use
     items:
       - level: should
-        statement: For restoring items from an archive
+        statement: 'To restore items from an archive'
       - level: should-not
-        statement: To represent removing from a collection. Use RemoveIcon instead.
+        statement: 'Not to represent removing from a collection. Use RemoveIcon instead.'
         alternatives:
           - to: icon-remove
       - level: should-not
-        statement: To represent upload or import actions. Use UploadIcon instead.
+        statement: 'Not to represent upload or import actions. Use UploadIcon instead.'
         alternatives:
           - to: icon-upload

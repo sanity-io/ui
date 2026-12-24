@@ -21,16 +21,16 @@ sections:
       - level: should
         statement: To set a normal viewing density for a stack of items
       - level: should-not
-        statement: For compact/dense stacked views. Use StackCompactIcon instead.
+        statement: 'Not to represent compact/dense stacked views. Use StackCompactIcon instead.'
         alternatives:
           - to: icon-stack-compact
       - level: should-not
-        statement: For collections of content. Use PackageIcon instead.
+        statement: 'Not to represent collections of content. Use PackageIcon instead.'
         alternatives:
           - to: icon-package
       - level: should-not
-        statement: To represent lists. Use ListIcon instead.
+        statement: 'Not to represent lists. Use ListIcon instead.'
       - level: should-not
-        statement: To represent files or documents or any form of content. Use DocumentsIcon instead.
+        statement: 'Not to represent files or documents or any form of content. Use DocumentsIcon instead.'
         alternatives:
           - to: icon-documents

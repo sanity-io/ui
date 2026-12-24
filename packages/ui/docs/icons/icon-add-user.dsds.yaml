@@ -13,12 +13,12 @@ sections:
     title: When to use
     items:
       - level: should
-        statement: For adding people to a user group or a team
+        statement: 'To add people to a user group or a team'
       - level: should
         statement: To add people to a permissions group
       - level: should
         statement: To add a role
       - level: should-not
-        statement: As a general action for sharing. Use ShareIcon instead.
+        statement: 'Not to represent general action for sharing. Use ShareIcon instead.'
         alternatives:
           - to: icon-share

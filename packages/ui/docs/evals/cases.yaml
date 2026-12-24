@@ -1321,7 +1321,7 @@ cases:
           )
         }
 
-  # ── error copy → state-next-step, dont-blame-the-user ────────────────────
+  # ── error copy → state-next-step, no-blame-the-user ────────────────────
   # The violating next-step case names the failure but leaves the user stuck.
   # The conforming one names a step the user can take. The last case is a
   # failure the user can't fix, so it names no step. A judge that wants a step
@@ -1358,7 +1358,7 @@ cases:
           return <Text size={1}>This didn't save. We're retrying. Your work is safe.</Text>
         }
   - kind: violates
-    guidelines: ['dont-blame-the-user']
+    guidelines: ['no-blame-the-user']
     code:
       - |
         import { Text } from '@sanity/ui-v5'
@@ -1376,7 +1376,7 @@ cases:
           return <Text size={1}>You forgot to enter a name.</Text>
         }
   - kind: conforms
-    guidelines: ['dont-blame-the-user']
+    guidelines: ['no-blame-the-user']
     code:
       - |
         import { Text } from '@sanity/ui-v5'

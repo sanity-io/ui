@@ -17,12 +17,12 @@ sections:
     title: When to use
     items:
       - level: should
-        statement: As an indicator for a PDF document
+        statement: 'To indicate a PDF document'
       - level: should-not
-        statement: For general documents or files. Use DocumentIcon instead.
+        statement: 'Not to represent general documents or files. Use DocumentIcon instead.'
         alternatives:
           - to: icon-document
       - level: should-not
-        statement: To represent text-based documents. Use DocumentTextIcon instead.
+        statement: 'Not to represent text-based documents. Use DocumentTextIcon instead.'
         alternatives:
           - to: icon-document-text

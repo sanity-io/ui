@@ -23,10 +23,10 @@ sections:
       - level: should
         statement: To perform a filtering action
       - level: should-not
-        statement: For sorting or reordering items. Use SortIcon instead.
+        statement: 'Not to sort or reordering items. Use SortIcon instead.'
         alternatives:
           - to: icon-sort
       - level: should-not
-        statement: To reveal a free-form text input filter. Use SearchIcon instead.
+        statement: 'Not to reveal a free-form text input filter. Use SearchIcon instead.'
         alternatives:
           - to: icon-search

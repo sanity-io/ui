@@ -1,7 +1,7 @@
 kind: component
 id: list-item-image
 name: List.ItemImage
-description: A thumbnail image for a List row.
+description: 'Shows a thumbnail image for a `List` row.'
 metadata:
   tags: [list, item, image, thumbnail, avatar]
   status:
@@ -14,9 +14,9 @@ sections:
     title: When to use
     items:
       - level: should
-        statement: To show a thumbnail or preview image at the start of a List row.
+        statement: 'To show a thumbnail or preview image at the start of a `List` row.'
       - level: must-not
-        statement: For images outside a List row.
+        statement: 'Not for images outside a `List` row.'
   - kind: guidelines
     for: all
     framing: how-to-use

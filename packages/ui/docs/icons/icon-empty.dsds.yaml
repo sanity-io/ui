@@ -19,4 +19,4 @@ sections:
       - level: should
         statement: To show that something isn't used
       - level: should-not
-        statement: To indicate null values
+        statement: 'Not to indicate null values'

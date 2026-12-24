@@ -17,16 +17,16 @@ sections:
     title: When to use
     items:
       - level: should
-        statement: Exclusively within Select components to visually indicate the input has a menu.
+        statement: 'To indicate that a Select input has a menu. Use it only within Select components.'
       - level: should-not
-        statement: For dropdowns, menus or popovers. Use ChevronDownIcon instead.
+        statement: 'Not to represent dropdowns, menus or popovers. Use ChevronDownIcon instead.'
         alternatives:
           - to: icon-chevron-down
       - level: should-not
-        statement: To indicate sorting order. Use SortIcon instead.
+        statement: 'Not to indicate sorting order. Use SortIcon instead.'
         alternatives:
           - to: icon-sort
       - level: should-not
-        statement: To act as an affordance for reordering items in a list. Use DragHandleIcon instead.
+        statement: 'Not to act as an affordance for reordering items in a list. Use DragHandleIcon instead.'
         alternatives:
           - to: icon-drag-handle

@@ -1,7 +1,7 @@
 kind: component
 id: icon
 name: Icon
-description: Renders a sizable and tonable SVG icon from @sanity/icons.
+description: 'Renders a sizable and tonable SVG icon from @sanity/icons.'
 metadata:
   tags: [icon, svg, vector shape, size, tone, iconography, symbol, indicator]
   status:
@@ -14,24 +14,24 @@ sections:
     title: When to use
     items:
       - level: should
-        statement: To communicate a basic concept or action when horizontal space is limited.
+        statement: 'To communicate a basic concept or action when horizontal space is limited.'
       - level: should
-        statement: To represent common button actions in dense UI elements like toolbars.
+        statement: 'To represent common button actions in dense UI, like toolbars.'
       - level: should
-        statement: To reinforce the meaning of text with semantic context or visual prominence.
+        statement: 'To reinforce the meaning of text with semantic context or visual prominence.'
       - level: should-not
-        statement: As a purely decorative element. Use an image or illustration instead.
+        statement: 'Not to use it as a purely decorative element. Use an image or illustration instead.'
       - level: should-not
-        statement: As a replacement for text for complex concepts. Use plain text instead.
+        statement: 'Not to replace text for complex concepts. Use plain text instead.'
   - kind: guidelines
     for: all
     framing: how-to-use
     items:
       - id: standalone-icon-has-aria-label
         level: must
-        statement: An Icon with no supportive text to describe it needs an aria-label attribute that details that meaning.
+        statement: 'An `Icon` with no supportive text to describe it needs an aria-label attribute that details that meaning.'
         example:
-          title: Give a standalone Icon an aria-label
+          title: 'Give a standalone `Icon` an aria-label'
           ref:
             href: ./icon.meaningful-aria-label.tsx
             rel: source
@@ -39,9 +39,9 @@ sections:
           - kind: manual
       - id: decorative-icon-is-aria-hidden
         level: must
-        statement: "An Icon next to text needs no `aria-label`. Icon sets `aria-hidden` when it has no label, so screen readers skip it. Add an `aria-label` only when the icon carries meaning that the text doesn't."
+        statement: "An `Icon` next to text needs no `aria-label`. `Icon` sets `aria-hidden` when it has no label, so screen readers skip it. Add an `aria-label` only when the icon carries meaning that the text doesn't."
         example:
-          title: Leave a decorative Icon without an aria-label
+          title: 'Leave a decorative `Icon` without an aria-label'
           ref:
             href: ./icon.decorative-next-to-text.tsx
             rel: source
@@ -52,9 +52,9 @@ sections:
             rel: same-as
       - id: icon-size-matches-text-size
         level: should
-        statement: When Icon appears alongside Text, use the same numeric size value for both, so the icon height lines up with the text cap-height.
+        statement: 'When `Icon` appears alongside `Text`, use the same numeric size value for both, so the icon height lines up with the text cap-height.'
         example:
-          title: Match the Icon size to the Text size
+          title: 'Match the `Icon` size to the `Text` size'
           ref:
             href: ./icon.size-matches-text.tsx
             rel: source
@@ -62,9 +62,9 @@ sections:
           - kind: manual
       - id: icon-muted-matches-text-muted
         level: should
-        statement: When Icon appears alongside Text that has muted applied, apply muted to the Icon too, so both share the same reduced-contrast look.
+        statement: 'When `Icon` appears alongside `Text` that has muted applied, apply muted to the `Icon` too, so both share the same reduced-contrast look.'
         example:
-          title: Mute the Icon when its Text is muted
+          title: 'Mute the `Icon` when its `Text` is muted'
           ref:
             href: ./icon.muted-matches-text.tsx
             rel: source
@@ -75,7 +75,7 @@ sections:
         statement: >-
           Add `trim` to remove an icon's internal padding when placed in tight spacing or when the container is managing gap between elements.
         example:
-          title: Trim the Icon padding in a tight gap
+          title: 'Trim the `Icon` padding in a tight gap'
           ref:
             href: ./icon.trim-in-tight-gap.tsx
             rel: source
@@ -107,17 +107,17 @@ sections:
         statement: >-
           To choose an icon, look it up in the `icons` entry: every icon in @sanity/icons, with its import path, purpose and other names it goes by. Find an icon by purpose by searching `docs/icons.dsds.yaml` for the purpose word.
       - level: must-not
-        statement: "Pass the icon component to the `icon` prop, as `icon={SomeIcon}`. Don't pass it as `symbol` or `as`. `symbol` is the v3 name, and `as` changes the element rendered, not the icon."
+        statement: "Don't pass the icon as `symbol` or `as`. Pass it to the `icon` prop, as `icon={SomeIcon}`. `symbol` is the v3 name, and `as` changes the element rendered, not the icon."
         example:
           title: Pass the component to the icon prop
           ref:
             href: ./icon.icon-prop-not-symbol.tsx
             rel: source
       - level: must-not
-        statement: 'Wrapping an icon in a Box with inline fontSize for sizing. Instead: Use <Icon icon={SomeIcon} size={3} />.'
+        statement: "Don't wrap an icon in a `Box` with inline `fontSize` for sizing. Use `<Icon icon={SomeIcon} size={3} />` instead."
   - kind: guidelines
     for: all
-    title: Content guidelines
+    title: Content
     tags: [content]
     items:
       - level: should
@@ -132,11 +132,11 @@ sections:
     tags: [accessibility]
     items:
       - level: should
-        statement: Icon sets `aria-hidden="true"` unless it has an `aria-label`. Add an `aria-label` only to an icon that carries meaning on its own, such as an icon-only status indicator.
+        statement: '`Icon` sets `aria-hidden="true"` unless it has an `aria-label`. Add an `aria-label` only to an icon that carries meaning on its own, such as an icon-only status indicator.'
         refines:
           - to: accessibility-guidelines#decorative-graphics-hidden
       - level: should
-        statement: 'Icon is not focusable. It sets no `tabindex`, and an SVG takes no keyboard focus.'
+        statement: '`Icon` is not focusable. It sets no `tabindex`, and an SVG takes no keyboard focus.'
   - kind: examples
     for: agent
     items:
@@ -144,7 +144,7 @@ sections:
         ref:
           href: ./icon.decorative-next-to-text.tsx
           rel: source
-      - title: Label the control, not the Icon
+      - title: 'Label the control, not the `Icon`'
         ref:
           href: ./icon.icon-only-control.tsx
           rel: source
@@ -152,8 +152,6 @@ sections:
 uses:
   - to: icons
     note: Icon accepts any component from @sanity/icons as its value prop.
-alternatives:
-  - to: button
 refs:
   - to: text
     rel: relates-to

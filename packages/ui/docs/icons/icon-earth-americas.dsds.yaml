@@ -17,10 +17,10 @@ sections:
     title: When to use
     items:
       - level: should
-        statement: 'Representing geo-region (example: Asia, Europe, etc.) or time zones.'
+        statement: 'To represent geo-regions (for example, Asia or Europe) or time zones.'
       - level: should-not
-        statement: Representing specific geo-location. Use MarkerIcon instead.
+        statement: 'Not to represent a specific geo-location. Use MarkerIcon instead.'
       - level: should-not
-        statement: Representing public content. Use EarthGlobeIcon instead.
+        statement: 'Not to represent public content. Use EarthGlobeIcon instead.'
         alternatives:
           - to: icon-earth-globe

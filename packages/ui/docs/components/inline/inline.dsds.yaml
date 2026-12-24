@@ -1,7 +1,7 @@
 kind: component
 id: inline
 name: Inline
-description: Deprecated. Use HStack instead. Previously laid out children in a wrapping inline row. Maintained for backward compatibility only.
+description: 'Lays out children in a wrapping inline row. Maintained for backward compatibility only.'
 metadata:
   tags: [deprecated, horizontal, inline, layout, hstack, row]
   status:
@@ -17,7 +17,7 @@ sections:
     title: When to use
     items:
       - level: must-not
-        statement: In new code. Use HStack instead.
+        statement: 'Not to use it in new code. Use `HStack` instead.'
         alternatives:
           - to: h-stack
   - kind: guidelines
@@ -26,14 +26,14 @@ sections:
     items:
       - id: inline-new-code-hstack-instead
         level: must-not
-        statement: "Do not use Inline in new code. Use HStack instead. HStack wraps its children by default, as Inline did. Use Flex only when you need alignment or spacing that HStack's defaults don't give."
+        statement: "Don't use `Inline` in new code. Use `HStack` instead. `HStack` wraps its children by default, as `Inline` did. Use `Flex` only when you need alignment or spacing that `HStack`'s defaults don't give."
         alternatives:
           - to: h-stack
           - to: flex
   - kind: examples
     for: all
     items:
-      - title: 'Deprecation guide: Inline to HStack (1 of 2)'
+      - title: 'Deprecation guide: `Inline` to `HStack` (1 of 2)'
         description: |-
           Inline itself is deprecated in favor of HStack (see the notice at the top of this doc). This is a separate, manual migration — there is no codemod for it.
 
@@ -41,7 +41,7 @@ sections:
         ref:
           href: ./inline.migrate-to-h-stack.tsx
           rel: source
-      - title: 'Deprecation guide: Inline to HStack (2 of 2)'
+      - title: 'Deprecation guide: `Inline` to `HStack` (2 of 2)'
         description: |-
           If you used padding props on Inline, add a Box wrapper.  Inline wraps each child in a `<div>` with `display: inline-block`. HStack is a flex box with no extra wrappers. Items still flow to a new row: HStack wraps by default, and centers its children on the cross axis.
         ref:

@@ -19,6 +19,6 @@ sections:
       - level: should
         statement: To indicate that a numeric data or a Number type value
       - level: should-not
-        statement: To represent underlined text style. Use UnderlineIcon instead.
+        statement: 'Not to represent underlined text style. Use UnderlineIcon instead.'
         alternatives:
           - to: icon-underline

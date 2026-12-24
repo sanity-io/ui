@@ -19,4 +19,4 @@ sections:
       - level: should
         statement: To provide a direct link to the top-most page of Sanity.
       - level: should-not
-        statement: To link to the entry page of an individual application or plugin.
+        statement: 'Not to link to the entry page of an individual application or plugin.'

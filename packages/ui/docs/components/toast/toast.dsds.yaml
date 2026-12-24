@@ -1,7 +1,7 @@
 kind: component
 id: toast
 name: Toast
-description: Shows brief status messages about completed actions, warnings, or errors. Toasts appear one above another in the corner of the page, and close themselves unless they are told to stay open.
+description: 'Shows brief status messages about completed actions, warnings, or errors. Toasts appear one above another in the corner of the page, and close themselves unless they are told to stay open.'
 metadata:
   tags: [toast, notification, message, feedback, snackbar, published, error, warning]
   status:
@@ -14,21 +14,21 @@ sections:
     title: When to use
     items:
       - level: should
-        statement: To confirm an action that completed in the background, for example 'Document published'.
+        statement: 'To confirm an action that completed in the background, for example "Document published".'
       - level: should
-        statement: To warn about a non-blocking issue. Use `tone="caution"`.
+        statement: 'To warn about a non-blocking issue. Use `tone="caution"`.'
       - level: should
-        statement: To report a non-critical error from an async task. Use `tone="critical"`.
+        statement: 'To report a non-critical error from an async task. Use `tone="critical"`.'
       - level: should-not
-        statement: For content or actions that require a user response. Use Dialog instead.
+        statement: 'Not for content or actions that require a user response. Use `Dialog` instead.'
         alternatives:
           - to: dialog
       - level: should-not
-        statement: For inline form errors. Show the error next to the input instead.
+        statement: 'Not for inline form errors. Show the error next to the input instead.'
       - level: should-not
-        statement: For successful actions that have perceptible feedback with less than a 3 second delay. Let the UI update provide the implicit feedback.
+        statement: 'Not for successful actions that have perceptible feedback with less than a 3 second delay. Let the UI update provide the implicit feedback.'
       - level: should-not
-        statement: For persistent information. Use a Card with a tone instead.
+        statement: 'Not for persistent information. Use a `Card` with a tone instead.'
         alternatives:
           - to: card
   - kind: guidelines
@@ -80,17 +80,17 @@ sections:
     title: Agent checks
     items:
       - level: should
-        statement: Use specific past-tense titles, such as '3 items deleted', instead of generic ones, such as 'Success'.
+        statement: 'Use specific past-tense titles, such as ''3 items deleted'', instead of generic ones, such as "Success".'
       - level: must-not
         statement: >-
-          Using vague titles like 'Success' or 'Error'. Instead: write the action and its result, such as 'Document published' or 'Upload failed. The file exceeds the size limit.'
+          Don't use vague toast titles like "Success" or "Error". Write the action and its result instead, such as "Document published" or "Upload failed. The file exceeds the size limit."
       - level: must-not
-        statement: 'Pushing a Toast for every item in a batch. Instead: push one Toast that summarizes the batch.'
+        statement: "Don't push a `Toast` for every item in a batch. Push one `Toast` that summarizes the batch instead."
   - kind: examples
     for: agent
     items:
       - title: Confirm a background action
-        description: A Toaster near the root of the app, and a button that pushes a positive toast.
+        description: 'A `Toaster` near the root of the app, and a button that pushes a positive toast.'
         ref:
           href: ./toast.publish-success.tsx
           rel: source
@@ -99,7 +99,7 @@ sections:
         ref:
           href: ./toast.persistent-error.tsx
           rel: source
-      - title: Set up the Toaster and update a toast
+      - title: 'Set up the `Toaster` and update a toast'
         description: >-
           A Toaster near the root, and a Save button. Saving again pushes with the same id, so one toast updates instead of a second one stacking up. Import only `Toaster`, `useToast` and the `ToastTone` type from `@sanity/ui`. `Toast` is not exported, so `import { Toast }` fails, and don't render a Toast element yourself. `useToast()` throws when it is called outside a Toaster. `push` returns the toast's id. Pushing with that id again updates the same toast, restarts its timer, and moves it to the end of the list.
           A Toast has no prop for an action, so don't put a button, link or other control in it. Don't add a live region for the message either. The Toaster already announces each toast, so a second copy is read out twice.
@@ -145,7 +145,7 @@ traits:
   - traitType: variant
     kind: enum
     id: tone
-    description: Semantic tone of the Toast, and how it is announced. Set it to signal a real state. Accepts `default`, `neutral`, `positive`, `caution` and `critical`. Use `neutral` for guidance.
+    description: 'Semantic tone of the `Toast`, and how it is announced. Set it to signal a real state. Accepts `default`, `neutral`, `positive`, `caution` and `critical`. Use `neutral` for guidance.'
     values:
       - id: default
         description: For low-criticality informational messaging, such as informing a person about an optional update. Announced politely.

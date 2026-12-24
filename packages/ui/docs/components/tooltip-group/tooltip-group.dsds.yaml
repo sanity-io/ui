@@ -1,7 +1,7 @@
 kind: component
 id: tooltip-group
 name: TooltipGroup
-description: A container that lets the rest of a row's tooltips show at once after the first one has shown.
+description: "Lets a row's tooltips show at once after the first one has shown."
 metadata:
   tags: [tooltip, group, toolbar, action-bar]
   status:
@@ -14,25 +14,25 @@ sections:
     title: When to use
     items:
       - level: should
-        statement: For rows of icon-only controls that a user scans across.
+        statement: 'To group rows of icon-only controls that a user scans across.'
       - level: should
-        statement: For any logical group of elements that have tooltips (such as a row of buttons or an action bar).
+        statement: 'To group any logical set of elements that have tooltips, such as a row of buttons or an action bar.'
         example:
           title: Wrap the tooltips of one toolbar
           ref:
             href: ./tooltip-group.icon-toolbar.tsx
             rel: source
       - level: should-not
-        statement: A single button with one tooltip. TooltipGroup adds no value for a single trigger.
+        statement: 'Not for a single button with one tooltip. It adds no value for a single trigger.'
         example:
-          title: Use a plain Tooltip for one trigger
+          title: 'Use a plain `Tooltip` for one trigger'
           ref:
             href: ./tooltip-group.single-trigger.tsx
             rel: source
         alternatives:
           - to: tooltip
       - level: should-not
-        statement: Controls spread across the page. The grouped behavior only applies inside the group element.
+        statement: 'Not for controls spread across the page. The grouped behavior only applies inside the group element.'
         example:
           title: Keep each group within one row
           ref:
@@ -43,13 +43,13 @@ sections:
     framing: how-to-use
     items:
       - level: must-not
-        statement: Do not use TooltipGroup for a single trigger. It adds no value and creates unnecessary markup.
+        statement: "Don't use `TooltipGroup` for a single trigger. It adds no value and creates unnecessary markup."
   - kind: guidelines
     for: agent
     framing: how-to-use
     items:
       - level: must
-        statement: Leave the TooltipGroup wrapper without an ARIA role. Tooltip sets aria-describedby on each trigger, so don't wire it by hand.
+        statement: "Leave the `TooltipGroup` wrapper without an ARIA role. `Tooltip` sets aria-describedby on each trigger, so don't wire it by hand."
   - kind: examples
     for: agent
     items:

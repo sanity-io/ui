@@ -17,14 +17,14 @@ sections:
     title: When to use
     items:
       - level: should
-        statement: For read-only fields or to reinforce when content is not editable.
+        statement: 'To represent read-only fields or to reinforce when content is not editable.'
       - level: should
         statement: To represent a view-only mode.
       - level: should-not
-        statement: For locked content. Use LockIcon instead.
+        statement: 'Not to represent locked content. Use LockIcon instead.'
         alternatives:
           - to: icon-lock
       - level: should-not
-        statement: For content a user is not allowed to access. Use AccessDeniedIcon instead.
+        statement: 'Not to represent content a user is not allowed to access. Use AccessDeniedIcon instead.'
         alternatives:
           - to: icon-access-denied

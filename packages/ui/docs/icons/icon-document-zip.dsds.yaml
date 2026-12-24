@@ -17,8 +17,8 @@ sections:
     title: When to use
     items:
       - level: should
-        statement: As an indicator for .zip, .tar, /.gzip or other compression file formats
+        statement: 'To indicate .zip, .tar, /.gzip or other compression file formats'
       - level: should-not
-        statement: For general archives or archiving data. Use ArchiveIcon instead.
+        statement: 'Not to represent general archives or archiving data. Use ArchiveIcon instead.'
         alternatives:
           - to: icon-archive

@@ -17,18 +17,18 @@ sections:
     title: When to use
     items:
       - level: should
-        statement: For activity logs or feeds.
+        statement: 'To represent activity logs or feeds.'
       - level: should
-        statement: For performance or health checks.
+        statement: 'To represent performance or health checks.'
       - level: should-not
-        statement: For general analytics or data visualization tools. Use BarChartIcon instead.
+        statement: 'Not to represent general analytics or data visualization tools. Use BarChartIcon instead.'
         alternatives:
           - to: icon-bar-chart
       - level: should-not
-        statement: To represent usage or a general line chart. Use ChartUpwardIcon instead.
+        statement: 'Not to represent usage or a general line chart. Use ChartUpwardIcon instead.'
         alternatives:
           - to: icon-chart-upward
       - level: should-not
-        statement: To represent a trend in data. Use TrendUpwardIcon instead.
+        statement: 'Not to represent a trend in data. Use TrendUpwardIcon instead.'
         alternatives:
           - to: icon-trend-upward

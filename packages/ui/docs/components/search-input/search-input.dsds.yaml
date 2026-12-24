@@ -1,7 +1,7 @@
 kind: component
 id: search-input
 name: SearchInput
-description: A single-line search field with a search icon, a clear button and a loading state.
+description: 'Provides a single-line search field with a search icon, a clear button and a loading state.'
 metadata:
   tags: [search, input, form, search field, filter, query, loading, clear]
   status:
@@ -14,9 +14,9 @@ sections:
     title: When to use
     items:
       - level: should
-        statement: To find specific content by typed text, as a search or filter action.
+        statement: 'To find specific content by typed text, as a search or filter action.'
       - level: should-not
-        statement: For freeform text that is not used for search or filtering. Use TextInput instead.
+        statement: "Not for freeform text that isn't used for search or filtering. Use `TextInput` instead."
         alternatives:
           - to: text-input
   - kind: guidelines
@@ -24,7 +24,7 @@ sections:
     framing: how-to-use
     items:
       - level: must
-        statement: Always set the placeholder that describes the action and its subject. Examples include, "Search documents" and "Filter results by name". SearchInput is not a form-specific input, so the forms rule that placeholders show an example, not a description, does not apply.
+        statement: 'Always set the placeholder that describes the action and its subject. Examples include, "Search documents" and "Filter results by name". `SearchInput` is not a form-specific input, so the forms rule that placeholders show an example, not a description, does not apply.'
         example:
           title: Set a descriptive placeholder
           ref:
@@ -56,9 +56,9 @@ sections:
             href: ./search-input.no-reset-button.tsx
             rel: source
       - level: must-not
-        statement: Don't set `type` on SearchInput. It always renders `type="search"`, and the prop is removed from its type.
+        statement: 'Don''t set `type` on `SearchInput`. It always renders `type="search"`, and the prop is removed from its type.'
         example:
-          title: Leave type off SearchInput
+          title: 'Leave type off `SearchInput`'
           ref:
             href: ./search-input.no-type-prop.tsx
             rel: source

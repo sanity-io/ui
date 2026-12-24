@@ -19,10 +19,10 @@ sections:
       - level: should
         statement: To represent numbered lists
       - level: should
-        statement: List formatting for ordered lists
+        statement: 'To format ordered lists'
       - level: should-not
-        statement: To represent a general list. Use ListIcon instead.
+        statement: 'Not to represent a general list. Use ListIcon instead.'
       - level: should-not
-        statement: For unordered lists. Use UlistIcon instead.
+        statement: 'Not to represent unordered lists. Use UlistIcon instead.'
         alternatives:
           - to: icon-ulist

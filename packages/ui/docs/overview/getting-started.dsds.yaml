@@ -82,10 +82,10 @@ sections:
         statement: >-
           Don't add `react-refractor` to `package.json`. It installs as a dependency of `@sanity/ui`.
       - level: must-not
-        statement: Do not add `styled-components` or a theme provider. Version 5 uses neither.
+        statement: Don't add `styled-components` or a theme provider. Version 5 uses neither.
       - id: install-alpha-not-ui-poc
         level: must-not
-        statement: Do not install `@sanity-labs/ui-poc`. It was the internal name of Sanity UI 5 before the merge into `@sanity/ui`. Install `@sanity/ui@alpha`.
+        statement: Don't install `@sanity-labs/ui-poc`. It was the internal name of Sanity UI 5 before the merge into `@sanity/ui`. Install `@sanity/ui@alpha`.
   - kind: guidelines
     for: agent
     framing: how-to-use
@@ -108,7 +108,7 @@ sections:
           Don't add or change `compilerOptions` except options `init` or `doctor` report. Guessing keys to silence errors fails with `TS5023` when the name is unknown.
       - level: must-not
         statement: >-
-          Type-check with `tsc --noEmit`, never a bare `tsc`. A bare `tsc` writes `.js` files beside your sources, and Vite loads those instead of the `.tsx` files.
+          Don't use a bare `tsc`. Type-check with `tsc --noEmit`. A bare `tsc` writes `.js` files beside your sources, and Vite loads those instead of the `.tsx` files.
       - level: must-not
         statement: >-
           Don't change `tsconfig.json` to fix a build error. Fix the source under `src/`. The one exception is a required option that `doctor` reports: add only that option, and leave the rest of the file alone.
@@ -122,7 +122,7 @@ sections:
           Read `metadata.status` on each `docs/components/<id>/<id>.dsds.yaml` you plan to use. The meanings of stable, beta, deprecated, and experimental are in **Component status** above.
       - level: must-not
         statement: >-
-          Do not import a name listed under **Not exported yet** in `skills/build-with-sanity-ui/SKILL.md`, or any name absent from the installed package export list. Each such import fails the build.
+          Don't import a name listed under Not exported yet in `skills/build-with-sanity-ui/SKILL.md`, or any name absent from the installed package export list. Each such import fails the build.
       - level: must
         statement: >-
           Confirm each name exports from the installed package. Follow **Check what your copy exports** in `skills/build-with-sanity-ui/SKILL.md`. When a doc and the package disagree, the package wins.

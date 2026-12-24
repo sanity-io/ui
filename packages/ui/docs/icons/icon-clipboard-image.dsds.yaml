@@ -17,8 +17,8 @@ sections:
     title: When to use
     items:
       - level: should
-        statement: Specifically for pasting image data from the clipboard.
+        statement: 'To paste image data from the clipboard.'
       - level: should-not
-        statement: For general pasting actions. Use ClipboardIcon instead.
+        statement: 'Not to represent general pasting actions. Use ClipboardIcon instead.'
         alternatives:
           - to: icon-clipboard

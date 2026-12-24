@@ -17,8 +17,8 @@ sections:
     title: When to use
     items:
       - level: should
-        statement: Exclusively to represent AI token counts
+        statement: 'To represent AI token counts only'
       - level: should-not
-        statement: To represent API or access tokens. Use PlugIcon instead.
+        statement: 'Not to represent API or access tokens. Use PlugIcon instead.'
         alternatives:
           - to: icon-plug

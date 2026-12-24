@@ -19,6 +19,6 @@ sections:
       - level: should
         statement: To represent multiple documents or general files
       - level: should-not
-        statement: For single documents. Use DocumentIcon instead.
+        statement: 'Not to represent single documents. Use DocumentIcon instead.'
         alternatives:
           - to: icon-document

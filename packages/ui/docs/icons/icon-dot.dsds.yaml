@@ -21,6 +21,6 @@ sections:
       - level: should
         statement: To mark an item with a minimal status indicator
       - level: should-not
-        statement: As a bullet for unordered lists. Use unicode characters instead.
+        statement: 'Not to represent bullet for unordered lists. Use unicode characters instead.'
       - level: should-not
-        statement: To mark items with a warning or error status. Use WarningOutlineIcon or ErrorOutlineIcon respectively.
+        statement: 'Not to mark items with a warning or error status. Use WarningOutlineIcon or ErrorOutlineIcon respectively.'

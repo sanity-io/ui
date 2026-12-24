@@ -1,7 +1,7 @@
 kind: component
 id: select
 name: Select
-description: Allows the user to choose one option from medium-size set (5-20) within a dropdown list.
+description: 'Chooses one option from a medium-size set (5-20) in a dropdown list.'
 metadata:
   tags: [select, dropdown, form, input, single-select, option, picker, optgroup]
   status:
@@ -14,28 +14,25 @@ sections:
     title: When to use
     items:
       - level: should
-        statement: To select from a medium set of options (5–20).
+        statement: 'To select one option from a medium set of options (5–20).'
         refines:
           - to: forms#choose-control-by-option-count
       - level: should
-        statement: To group related options under headings. Select renders native `optgroup` labels.
-      - refs:
-          - to: forms#choose-control-by-option-count
-            rel: same-as
+        statement: 'To group related options under headings, using native `optgroup` labels.'
       - level: should-not
-        statement: When there are 4 or fewer options inside a form context. Use Radio instead.
+        statement: 'Not to use it when there are 4 or fewer options inside a form context. Use `Radio` instead.'
         alternatives:
           - to: radio
       - level: should-not
-        statement: To allow freeform text input. Use TextInput.
+        statement: 'Not to allow freeform text input. Use `TextInput`.'
         alternatives:
           - to: text-input
       - level: should-not
-        statement: When an option needs an icon, a description, or any markup beyond text. Options are native `option` elements and hold text only. Use a Popover instead.
+        statement: 'Not to use it when an option needs an icon, a description, or any markup beyond text. Options are native `option` elements and hold text only. Use a `Popover` instead.'
         alternatives:
           - to: popover
       - level: should-not
-        statement: When selecting an option navigates to another location. Use Link instead.
+        statement: 'Not to use it when selecting an option navigates to another location. Use `Link` instead.'
         alternatives:
           - to: link
   - kind: guidelines
@@ -44,7 +41,7 @@ sections:
     items:
       - id: select-options-as-children
         level: must
-        statement: Pass the options as children. Select renders a native `select`. Each option is an `option` element, and `optgroup` groups them.
+        statement: 'Pass the options as children. `Select` renders a native `select`. Each option is an `option` element, and `optgroup` groups them.'
         example:
           title: Pass options as native option elements
           ref:
@@ -56,14 +53,14 @@ sections:
           - to: forms#pair-with-visible-label
             rel: same-as
         example:
-          title: Link a visible label
+          title: '`Link` a visible label'
           ref:
             href: ./select.visible-label.tsx
             rel: source
       - level: should
-        statement: Constrain the width from the parent. Select fills its container. Wrap it in a Box or a grid cell to size it.
+        statement: 'Constrain the width from the parent. `Select` fills its container. Wrap it in a `Box` or a grid cell to size it.'
         example:
-          title: Size the Select from a wrapping Box
+          title: 'Size the `Select` from a wrapping `Box`'
           ref:
             href: ./select.width-from-parent.tsx
             rel: source
@@ -75,7 +72,7 @@ sections:
             href: ./select.default-option.tsx
             rel: source
       - level: should
-        statement: Select's `density` sets its padding. `regular` is space 1 and `loose` is space 2.
+        statement: "`Select`'s `density` sets its padding. `regular` is {space-1} and `loose` is {space-2}."
         refines:
           - to: forms#density-matches-across-form
         example:
@@ -92,7 +89,7 @@ sections:
           - to: forms#error-state-never-disabled
             rel: same-as
       - level: must-not
-        statement: Don't mix Select and a Popover option list in a related group of filter UI . The group should exclusively use one pattern.
+        statement: "Don't mix `Select` and a `Popover` option list in a related group of filter UI . The group should exclusively use one pattern."
         example:
           title: Use one pattern for a filter group
           ref:
@@ -131,14 +128,14 @@ sections:
     framing: how-to-use
     items:
       - level: must-not
-        statement: Don't add your own dropdown arrow. Select draws the picker icon itself, and the icon ignores pointer events.
+        statement: "Don't add your own dropdown arrow. `Select` draws the picker icon itself, and the icon ignores pointer events."
         example:
-          title: Let Select draw its own arrow
+          title: 'Let `Select` draw its own arrow'
           ref:
             href: ./select.no-custom-arrow.tsx
             rel: source
       - level: must-not
-        statement: 'Do not pass `fontSize`, `padding`, `radius` or `space`. Select does not accept them. Instead: use `density` for padding; the type size and the radius are fixed.'
+        statement: "Don't pass `fontSize`, `padding`, `radius` or `space` to `Select`. It doesn't accept them. Use `density` for padding instead; the type size and the radius are fixed."
         example:
           title: Set padding with density
           ref:
@@ -168,7 +165,7 @@ sections:
             href: ./select.error-message.tsx
             rel: source
       - level: should
-        statement: '**A disabled Select cannot be focused or clicked.** It leaves the tab order and sets `pointer-events: none`, so no hover or click reaches it and it is hidden from screen readers. Never rely on a disabled field to explain why it is unavailable.'
+        statement: 'A disabled `Select` cannot be focused or clicked. It leaves the tab order and sets `pointer-events: none`, so no hover or click reaches it and it is hidden from screen readers. Never rely on a disabled field to explain why it is unavailable.'
       - refs:
           - to: forms#error-prop-needs-visible-message
             rel: same-as
@@ -235,7 +232,7 @@ $extensions:
         | v3 pattern | v5 pattern | Notes |
         | :---- | :---- | :---- |
         | `<Select fontSize={2} />` | `<Select />` | The type size is fixed by the component at body size 1 |
-        | `<Select padding={3} space={3} />` | `<Select density="loose" />` | `density` is `regular` or `loose`. It sets padding to space 1 or space 2, so neither value reproduces a v3 `padding={3}` exactly |
+        | `<Select padding={3} space={3} />` | `<Select density="loose" />` | `density` is `regular` or `loose`. It sets padding to {space-1} or {space-2}, so neither value reproduces a v3 `padding={3}` exactly |
         | `<Select radius={2} />` | `<Select />` | The radius is fixed at step 2, {radius-2} |
         | `<Select customValidity="Pick one" />` | `<Select hasError />` plus your own message | `hasError` sets `aria-invalid` and recolors the border and text. It renders no text |
         | `<Select icon={ChevronDownIcon} />` | `<Select />` | The picker icon is drawn by the component |

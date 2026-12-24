@@ -17,16 +17,16 @@ sections:
     title: When to use
     items:
       - level: should
-        statement: Moving/scrolling down within a page
+        statement: 'To move or scroll down within a page'
       - level: should-not
-        statement: As an indicator for downloads. Use DownloadIcon for viewing instead.
+        statement: 'Not to represent indicator for downloads. Use DownloadIcon for viewing instead.'
         alternatives:
           - to: icon-download
       - level: should-not
-        statement: To represent unpublish actions. Use UnpublishIcon instead.
+        statement: 'Not to represent unpublish actions. Use UnpublishIcon instead.'
         alternatives:
           - to: icon-unpublish
       - level: should-not
-        statement: To move, transition or resize elements within a page. Use ChevronDownIcon instead.
+        statement: 'Not to move, transition or resize elements within a page. Use ChevronDownIcon instead.'
         alternatives:
           - to: icon-chevron-down

@@ -17,10 +17,10 @@ sections:
     title: When to use
     items:
       - level: should
-        statement: For share action or general social media sharing
+        statement: 'To represent share action or general social media sharing'
       - level: should-not
-        statement: For exporting actions. Use DownloadIcon instead.
+        statement: 'Not to represent exporting actions. Use DownloadIcon instead.'
         alternatives:
           - to: icon-download
       - level: should-not
-        statement: For sharing on a specific social media platform. Use GithubIcon, LinkedinIcon, or TwitterIcon instead.
+        statement: 'Not to share on a specific social media platform. Use GithubIcon, LinkedinIcon, or TwitterIcon instead.'
