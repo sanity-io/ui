@@ -16,7 +16,7 @@ sections:
       - level: should
         statement: 'To horizontally lay out items for common use cases: icon-label pairs, toolbar groups, badges, and filters.'
       - level: should-not
-        statement: For vertical stacking. Use VStack or Flex instead.
+        statement: For a vertical column of children. Use VStack or Flex instead.
         alternatives:
           - to: v-stack
           - to: flex
@@ -52,6 +52,8 @@ sections:
         statement: "HStack accepts only as and gap. Don't pass any other prop as a JSX attribute."
       - level: must-not
         statement: 'Do not use HStack for a row that must stay on one line. HStack wraps by default (`flexWrap: wrap`) and has no prop to turn it off. Use Flex, which does not wrap unless you set `flexWrap`.'
+      - level: may
+        statement: 'Import `HStack` from `@sanity/ui`. It is exported under that name (catalogue id `h-stack`). There is no `Stack` export.'
 
   - kind: guidelines
     for: all
@@ -82,7 +84,7 @@ alternatives:
   - to: flex
     note: Row or column layout with full flex control
   - to: v-stack
-    note: Vertical stack with uniform spacing
+    note: Vertical column with uniform spacing
   - to: inline
     note: Deprecated. Replaced by HStack.
 refs:

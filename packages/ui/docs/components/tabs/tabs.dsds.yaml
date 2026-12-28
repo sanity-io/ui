@@ -20,9 +20,8 @@ sections:
       - level: should
         statement: Breaking a dense detail view into digestible categories without navigating away.
       - level: should-not
-        statement: Navigating between separate pages or top-level routes. Use sidebar navigation or links instead.
+        statement: Navigating between separate pages or top-level routes. Use links instead.
         alternatives:
-          - to: navigation
           - to: link
       - level: should-not
         statement: Content that should all be visible at once. Use VStack to lay out sections vertically.
@@ -63,6 +62,8 @@ sections:
     items:
       - level: must
         statement: Tabs has three subcomponents, Tabs.List, Tabs.Tab and Tabs.Panel. Each has its own entry, `tabs-list`, `tab` and `tabs-panel`. Read each one's entry in `docs/components/` before you write it. Its props are not listed here.
+      - level: should
+        statement: 'Import Tabs only; reach parts as Tabs.List, Tabs.Tab, Tabs.Panel.'
       - level: must
         statement: Use the required props listed in the Props section of this entry. Read the subcomponent's own entry for its optional props.
   - kind: definitions

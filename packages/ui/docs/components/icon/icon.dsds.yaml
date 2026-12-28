@@ -20,7 +20,7 @@ sections:
       - level: should
         statement: To reinforce the meaning of text with semantic context or visual prominence.
       - level: should-not
-        statement: As a purely decorative element. Use an image or illustration instead.
+        statement: As a standalone decorative graphic. Use an image or illustration instead. An icon beside text that reinforces its meaning is fine.
       - level: should-not
         statement: As a replacement for text for complex concepts. Use plain text instead.
   - kind: guidelines
@@ -107,7 +107,7 @@ sections:
         statement: >-
           To choose an icon, look it up in the `icons` entry: every icon in @sanity/icons, with its import path, purpose and other names it goes by. Find an icon by purpose by searching `docs/icons.dsds.yaml` for the purpose word.
       - level: must-not
-        statement: "Pass the icon component to the `icon` prop, as `icon={SomeIcon}`. Don't pass it as `symbol` or `as`. `symbol` is the v3 name, and `as` changes the element rendered, not the icon."
+        statement: "Don't pass the icon as `symbol` or `as`. `symbol` is the v3 name, and `as` changes the element rendered, not the icon. Use the `icon` prop."
         example:
           title: Pass the component to the icon prop
           ref:
@@ -115,6 +115,9 @@ sections:
             rel: source
       - level: must-not
         statement: 'Wrapping an icon in a Box with inline fontSize for sizing. Instead: Use <Icon icon={SomeIcon} size={3} />.'
+      - id: icon-native-attributes
+        level: should-not
+        statement: 'Icon takes native `<svg>` attributes beyond its props list, such as `aria-label`, `aria-hidden` and `id`, and forwards them to the svg. Icon sets `aria-hidden="true"` itself unless the icon has an `aria-label`. An `aria-hidden` you pass replaces that default, so don''t pass `aria-hidden` to an icon that has an `aria-label`: it hides the meaning the label gives. For an icon that carries meaning on its own, pass `aria-label` and let Icon handle `aria-hidden`.'
   - kind: guidelines
     for: all
     title: Content guidelines

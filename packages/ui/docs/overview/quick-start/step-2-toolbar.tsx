@@ -13,7 +13,8 @@ export default function App() {
 
       {sidebarOpen && (
         <Box
-          as="aside"
+          as="nav"
+          aria-label="Main navigation"
           borderRight={[false, false, false, true]}
           borderBottom={[true, true, true, false]}
           flexBasis={['auto', 'auto', 'auto', '260px']}
@@ -64,11 +65,13 @@ export default function App() {
           </Flex>
 
           <Flex display={['flex', 'none']} flexShrink={0}>
-            <IconButton aria-label="New document" icon={AddIcon} />
+            <Tooltip content="Create new document">
+              <IconButton aria-label="Create new document" icon={AddIcon} />
+            </Tooltip>
           </Flex>
 
           <Flex display={['none', 'flex']} flexShrink={0}>
-            <Button text="New document" iconStart={AddIcon} />
+            <Button text="Create new document" iconStart={AddIcon} />
           </Flex>
         </Flex>
       </Flex>

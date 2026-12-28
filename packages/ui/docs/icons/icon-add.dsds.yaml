@@ -35,12 +35,8 @@ sections:
       - level: should-not
         statement: Add a label with the icon when space permits.
       - level: should-not
-        statement: 'When creating a new item, use "New [ITEM TYPE]". Example: "New document"'
+        statement: 'When creating a new item, use "Create new [ITEM TYPE]". Example: "Create new document"'
       - level: should-not
         statement: 'When adding an existing item, use "Add [ITEM TYPE ]". Example: "Add tag".'
       - level: should-not
         statement: In cases where a label is not used, add a tooltip.
-      - level: should-not
-        statement: 'When creating a new item, use "Create a new [ITEM TYPE]". Example: "Create a new document"'
-      - level: should-not
-        statement: 'When adding an existing item, use "Add a [ITEM TYPE ]". Example: "Add a tag".'

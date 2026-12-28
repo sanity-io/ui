@@ -72,6 +72,9 @@ sections:
             rel: source
       - level: must-not
         statement: Don't nest Menu.Submenu more than two levels deep.
+      - id: menu-trigger-tooltip
+        level: should
+        statement: "Wrap an icon-only IconButton trigger in a Tooltip. Tooltip passes the trigger's click, keyboard and popover props through, so the menu still opens, and it describes the trigger rather than naming it. Give the IconButton its own `aria-label`."
   - kind: guidelines
     for: agent
     framing: how-to-use

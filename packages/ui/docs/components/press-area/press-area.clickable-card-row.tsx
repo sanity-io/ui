@@ -1,3 +1,5 @@
+import {CheckmarkCircleIcon} from '@sanity/icons/CheckmarkCircle'
+import {EditIcon} from '@sanity/icons/Edit'
 import {Badge, Card, Flex, Heading, PressArea, Text, VStack} from '@sanity/ui'
 
 type Recipe = {
@@ -6,6 +8,12 @@ type Recipe = {
   prepTime: string
   status: 'Published' | 'Draft'
 }
+
+// Each status pairs a tone with an icon, so the state isn't carried by color alone.
+const STATUS_BADGE = {
+  Published: {icon: CheckmarkCircleIcon, tone: 'positive'},
+  Draft: {icon: EditIcon, tone: 'caution'},
+} as const
 
 // The whole Card is the press target. The aria-label names the action, not the layout.
 export function Example({recipe, onSelect}: {recipe: Recipe; onSelect: () => void}) {
@@ -21,9 +29,11 @@ export function Example({recipe, onSelect}: {recipe: Recipe; onSelect: () => voi
               {recipe.cuisine} · {recipe.prepTime}
             </Text>
           </VStack>
-          <Badge tone={recipe.status === 'Published' ? 'positive' : 'caution'}>
-            {recipe.status}
-          </Badge>
+          <Badge
+            iconStart={STATUS_BADGE[recipe.status].icon}
+            tone={STATUS_BADGE[recipe.status].tone}
+            text={recipe.status}
+          />
         </Flex>
       </Card>
     </PressArea>

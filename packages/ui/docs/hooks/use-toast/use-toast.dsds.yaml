@@ -1,0 +1,66 @@
+kind: entry
+id: use-toast
+name: useToast
+description: A hook that returns push(), which shows a toast in the nearest Toaster. It must be called inside a Toaster.
+metadata:
+  tags: [use-toast, usetoast, hook, toast, notification, push, snackbar]
+  status:
+    status: beta
+sections:
+  - kind: guidelines
+    for: all
+    framing: when-to-use
+    title: When to use
+    items:
+      - level: should
+        statement: In any component inside a Toaster, to confirm a background action or report a non-blocking error.
+      - level: should-not
+        statement: Outside a Toaster. The hook throws, so render a Toaster near the root first.
+        refs:
+          - to: toaster
+            rel: relates-to
+  - kind: guidelines
+    for: all
+    framing: how-to-use
+    items:
+      - level: must
+        statement: Keep the id that push() returns, and pass it to a later push() to update the same toast instead of stacking a new one.
+        example:
+          title: Update one toast with its id
+          ref:
+            href: ./use-toast.push-with-id.tsx
+            rel: source
+      - level: must
+        statement: Put the message in `title`, and add `description` only for extra context. Follow the toast entry's content rules.
+        refs:
+          - to: toast
+            rel: relates-to
+      - level: must-not
+        statement: Don't pass a custom component or markup to push(). A toast takes only the parameters listed below.
+  - kind: section
+    for: agent
+    freeform:
+      - title: Returns
+        body: |-
+          `{ push }`. `push(params)` shows a toast and returns its `id` (a string).
+
+      - title: push() parameters
+        body: |-
+          - `title` (string, required): the message. Write the state in words.
+          - `description` (string, optional): supporting text.
+          - `tone` (optional, default `default`): `default`, `neutral`, `positive`, `caution` or `critical`. Announced politely, except `caution` and `critical`, which are announced at once.
+          - `duration` (number, optional, default `5000`): milliseconds before the toast closes. `Infinity` keeps it open until the user closes it. A `duration` of `0` falls back to the default.
+          - `closable` (boolean, optional, default `true`): shows a close button.
+          - `icon` (optional): an icon component or node, shown before the title.
+          - `onClose` (function, optional): runs when the user closes the toast or its duration runs out. The Toaster removes the toast itself.
+          - `id` (string, optional): an existing toast's id, to update that toast. Updating restarts its timer and moves it to the end of the list.
+refs:
+  - to: toast
+    rel: relates-to
+    note: The message, its tones and its timing rules.
+  - to: toaster
+    rel: relates-to
+    note: The root that hosts the toasts this hook pushes.
+source:
+  - platform: react
+    href: packages/ui/src/components/toast/useToast.ts

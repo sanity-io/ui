@@ -14,7 +14,7 @@ sections:
       - level: must
         statement: Add `flexWrap="wrap"` to a horizontal `Flex` row of content that should flow onto the next line when space runs out, such as a toolbar, action bar or card actions, so it reflows at 320px without horizontal scrolling. Leave it off a row where one child should shrink and truncate instead, such as a heading beside a close button. Give that child `minWidth="0"`.
       - level: must
-        statement: Add `minWidth="0"` to any flex child that contains text. Without it the child cannot shrink below its content size, causing overflow past the viewport.
+        statement: Add `minWidth="0"` to a flex child that holds text and should shrink or truncate. Without it the child cannot shrink below its content size. Flex and Box already default their own `minWidth` to `0`, so this applies to their children.
       - id: top-layer-in-scroll
         level: must
         statement: >-
@@ -112,7 +112,7 @@ sections:
         refs:
           - to: responsive#responsive-array-shape
             rel: relates-to
-      - title: Stack column on mobile, row on desktop
+      - title: Column on mobile, row on desktop
         description: |-
           Change `flexDirection` and `gap` together at each breakpoint.
         refs:

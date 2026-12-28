@@ -19,7 +19,7 @@ export function Example({
             current={activeSection === 'guides'}
             text="Guides"
             start={<Icon icon={DocumentTextIcon} size={1} />}
-            end={<Badge>{counts.guides}</Badge>}
+            end={<Badge text={String(counts.guides)} />}
           />
         </List.Item>
         <List.Item>
@@ -29,7 +29,7 @@ export function Example({
             current={activeSection === 'api'}
             text="API References"
             start={<Icon icon={CodeIcon} size={1} />}
-            end={<Badge>{counts.api}</Badge>}
+            end={<Badge text={String(counts.api)} />}
           />
         </List.Item>
       </List>

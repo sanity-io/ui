@@ -51,3 +51,7 @@ alternatives:
 source:
   - platform: react
     href: packages/ui/src/components/hotkeys/Hotkeys.tsx
+imports:
+  - platform: react
+    code: import { Hotkeys } from '@sanity/ui'
+    package: '@sanity/ui'

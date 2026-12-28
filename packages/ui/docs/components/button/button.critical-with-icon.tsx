@@ -1,4 +1,4 @@
-import {ErrorOutlineIcon} from '@sanity/icons/ErrorOutline'
+import {TrashIcon} from '@sanity/icons/Trash'
 import {Button} from '@sanity/ui'
 
 // @audit-ignore-start
@@ -6,5 +6,5 @@ import {Button} from '@sanity/ui'
 // @audit-ignore-end
 // ✓ an icon that signals the destructive action, beside the label
 export function Example({onDelete}: {onDelete: () => void}) {
-  return <Button tone="critical" iconStart={ErrorOutlineIcon} text="Delete" onClick={onDelete} />
+  return <Button tone="critical" iconStart={TrashIcon} text="Delete" onClick={onDelete} />
 }

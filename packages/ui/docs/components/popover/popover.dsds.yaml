@@ -80,7 +80,7 @@ sections:
       - level: may
         statement: Set `id` on `Popover` to choose the id the content gets, and the `popoverTarget` the trigger points at. It defaults to a generated id. Set it when other code needs to find the content, such as `document.getElementById(id)?.hidePopover()`. `Popover.Content` takes no `id` or `popover` prop.
       - level: may
-        statement: Pass `onToggle` or `onBeforeToggle` to `Popover.Content` to react to the popover opening or closing. `event.newState` is `'open'` or `'closed'`. Popover runs its own handlers first and then yours.
+        statement: Pass `onToggle` or `onBeforeToggle` to `Popover.Content` to react to the popover opening or closing. `event.newState` is `'open'` or `'closed'`. The event type is React's `ToggleEvent<HTMLDivElement>`, with `oldState` and `newState` typed `'open' | 'closed'`. Popover runs its own handlers first and then yours.
         example:
           title: Track opens and closes with onToggle
           ref:

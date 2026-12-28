@@ -51,7 +51,7 @@ sections:
     items:
       - id: press-area-constrained-as
         level: must
-        statement: Set `as` to `button`, `a`, or a React component. Use Box for anything that isn't interactive.
+        statement: "`as` accepts only `button`, `a` or a React component. Omit it for an action, where it defaults to `button`. Use Box for anything that isn't interactive."
       - level: should
         statement: Set as='a' with href when the press changes the URL; omit as when the press performs an action. Real anchors give middle-click and 'Open in new tab' for free.
         example:

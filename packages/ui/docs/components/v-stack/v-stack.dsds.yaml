@@ -16,7 +16,7 @@ sections:
       - level: should
         statement: 'For common layouts with uniform vertical spacing: form fields, item collections, and sequential controls or content.'
       - level: should-not
-        statement: For horizontal stacking. Use HStack or Flex instead.
+        statement: For a horizontal row of children. Use HStack or Flex instead.
         alternatives:
           - to: h-stack
           - to: flex
@@ -65,6 +65,13 @@ sections:
           - to: semantics#dom-order-is-reading-order
             rel: same-as
 
+  - kind: guidelines
+    for: agent
+    framing: how-to-use
+    items:
+      - level: may
+        statement: 'Import `VStack` from `@sanity/ui`. It is exported under that name (catalogue id `v-stack`). There is no `Stack` export.'
+
 alternatives:
   - to: flex
     note: Column or row layout with full flex control
@@ -96,7 +103,7 @@ $extensions:
         ### Key differences
 
         - `space` renamed to `gap`, matching the prop name used across other v5 layout components.
-        - `sizing` removed. v3's `sizing` prop has no v5 equivalent — use `style={{ boxSizing: '...' }}` directly if needed.
+        - `sizing` removed. No v5 equivalent; wrap in Box or drop the constraint.
         - A v3 Stack that used padding, margin, overflow, or flex props migrates to `Flex flexDirection="column"` instead of VStack, since VStack accepts only `gap` and `as`.
 
         ### Detailed list of differences

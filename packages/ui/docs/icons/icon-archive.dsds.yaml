@@ -25,7 +25,7 @@ sections:
         alternatives:
           - to: icon-remove
       - level: should-not
-        statement: For delete actions. Use TrashIcon instead.
+        statement: For permanent deletion. Use TrashIcon instead.
         alternatives:
           - to: icon-trash
       - level: should-not

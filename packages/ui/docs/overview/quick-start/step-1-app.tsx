@@ -11,7 +11,8 @@ export default function App() {
 
       {sidebarOpen && (
         <Box
-          as="aside"
+          as="nav"
+          aria-label="Main navigation"
           borderRight={[false, false, false, true]}
           borderBottom={[true, true, true, false]}
           flexBasis={['auto', 'auto', 'auto', '260px']}

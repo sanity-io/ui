@@ -51,7 +51,7 @@ sections:
         tags: [development]
       - level: should
         statement: >-
-          Group navigation items into groups of two to seven, ordered by one logic per group. Separate groups with a divider and spacing. Use Eyebrow to group of three or more with an understated, non-interactive label.
+          Group navigation items into groups of two to seven, ordered by one logic per group. Separate groups with a divider and spacing.
         tags: [visual-design]
       - level: must-not
         statement: >-

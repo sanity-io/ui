@@ -112,7 +112,7 @@ sections:
     items:
       - level: must
         statement: >-
-          Give each action area one primary action, place it first, and keep it visible. Express the rest of the hierarchy with Button's `level` prop.
+          Give each action area one primary action, place it last so it is end-aligned, and keep it visible. Express the rest of the hierarchy with Button's `level` prop.
         tags: [interaction]
         refs:
           - to: button#most-buttons-tertiary
@@ -124,19 +124,13 @@ sections:
         tags: [interaction]
       - level: must
         statement: >-
-          Keep an overflow menu to eight items or fewer, and group longer menus into labeled sections. Put destructive items last, after a divider. Menu items carry no tooltips.
+          Keep an overflow menu to eight items or fewer. Put destructive items last, after a divider. Menu items carry no tooltips.
         tags: [interaction]
   - kind: guidelines
     for: all
     framing: how-to-use
     title: Sidebars
     items:
-      - level: must
-        statement: >-
-          Give each hideable sidebar one toggle: a tertiary IconButton in the Content toolbar, before the title for Navigation and among the actions for Inspection. Its `aria-label` and tooltip name the next action, such as "Hide navigation", and the Inspection toggle sets `aria-pressed`.
-        tags: [accessibility]
-        refines:
-          - to: content-guidelines#toggle-labels-show-next-action
       - level: must
         statement: >-
           When a sidebar opens from its toggle, move focus into it. When it closes, return focus to the toggle, and remove its contents from the tab order.
@@ -178,12 +172,12 @@ traits:
     kind: boolean
     id: sidebar-visible
     name: Sidebar visible
-    description: The sidebar (Navigation or Inspection) is shown. Its toggle IconButton reflects the pressed state via `aria-pressed={true}` (for the Inspection sidebar toggle) or shows a close icon (for the Navigation sidebar toggle). The aria-label and tooltip read "Hide [sidebar name]."
+    description: The sidebar (Navigation or Inspection) is shown. The Navigation toggle shows a close icon and its aria-label and tooltip read "Hide navigation." The Inspection toggle sets `aria-pressed={true}` and keeps the same label as when hidden.
   - traitType: state
     kind: boolean
     id: sidebar-hidden
     name: Sidebar hidden
-    description: The sidebar (Navigation or Inspection) is hidden and its contents are removed from the tab order. Its toggle IconButton shows a menu/hamburger icon (Navigation) or an inspector/panel icon (Inspection). The aria-label and tooltip read "Show [sidebar name]."
+    description: The sidebar (Navigation or Inspection) is hidden and its contents are removed from the tab order. The Navigation toggle shows a menu/hamburger icon and its aria-label and tooltip read "Show navigation." The Inspection toggle shows an inspector/panel icon, sets `aria-pressed={false}` and keeps the same label as when visible.
 uses:
   - to: button
     note: Required part.

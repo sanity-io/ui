@@ -171,44 +171,32 @@ sections:
     items:
       - term: Page title
         definition: |-
-          `Heading` size `3`, bold.
+          `Heading` size `3`.
         refs:
           - to: text-heading-3
             rel: relates-to
             role: Heading 3
-          - to: weight-bold
-            rel: relates-to
-            role: Bold
       - term: Section title
         definition: |-
-          `Heading` size `2`, bold.
+          `Heading` size `2`.
         refs:
           - to: text-heading-2
             rel: relates-to
             role: Heading 2
-          - to: weight-bold
-            rel: relates-to
-            role: Bold
       - term: Sidebar or inspector title
         definition: |-
-          `Heading` size `1`, semibold.
+          `Heading` size `1`.
         refs:
           - to: text-heading-1
             rel: relates-to
             role: Heading 1
-          - to: weight-semibold
-            rel: relates-to
-            role: Semibold
       - term: Dense panel title
         definition: |-
-          `Heading` size `0`, semibold.
+          `Heading` size `0`.
         refs:
           - to: text-heading-0
             rel: relates-to
             role: Heading 0
-          - to: weight-semibold
-            rel: relates-to
-            role: Semibold
       - term: Eyebrow
         definition: |-
           Categorizes or contextualizes a title. `Eyebrow`, sized relative to the Heading it sits above, semibold.
@@ -216,9 +204,6 @@ sections:
           - to: eyebrow
             rel: relates-to
             role: Eyebrow
-          - to: weight-semibold
-            rel: relates-to
-            role: Semibold
       - term: Body copy
         definition: |-
           `Text` size `2`, regular.

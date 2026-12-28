@@ -46,7 +46,7 @@ sections:
           - to: content-guidelines#status-message-past-tense
             rel: same-as
       - level: should
-        statement: Keep the message to one sentence.
+        statement: Keep the message to two sentences or less.
       - level: must
         statement: >-
           Put the state in the `title` in words. A Toast whose only signal is `tone` gives the state through color alone. Write "Upload failed. The file exceeds the size limit." Don't write "Error" or "Timed out" on its own.

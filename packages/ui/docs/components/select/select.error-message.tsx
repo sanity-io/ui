@@ -1,4 +1,5 @@
-import {Select, Text, VStack} from '@sanity/ui'
+import {ErrorOutlineIcon} from '@sanity/icons/ErrorOutline'
+import {Flex, Icon, Select, Text, VStack} from '@sanity/ui'
 
 // @audit-ignore-start
 // ✗ <Select hasError />, which colors the field but never says what is wrong
@@ -20,9 +21,12 @@ export function Example() {
         <option value="tutorial">Tutorial</option>
         <option value="update">Update</option>
       </Select>
-      <Text id="category-error" size={1} tone="critical">
-        Choose a category before you publish.
-      </Text>
+      <Flex alignItems="center" gap={2}>
+        <Icon icon={ErrorOutlineIcon} tone="critical" />
+        <Text id="category-error" size={1} tone="critical">
+          Choose a category before you publish.
+        </Text>
+      </Flex>
     </VStack>
   )
 }

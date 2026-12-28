@@ -232,7 +232,7 @@ sections:
           | `style={{ display: 'flex' }}` | Use `<Flex>` instead of `<Box>` |
           | `style={{ flexDirection: 'column' }}` | `flexDirection="column"` on Flex |
           | `style={{ overflow: 'hidden', whiteSpace: 'nowrap', textOverflow: 'ellipsis' }}` | `truncate={1}` on Heading or Text |
-          | `style={{ fontSize: '24px' }}` on an icon | Wrap in `<Text as="span" size={3}>` |
+          | `style={{ fontSize: '24px' }}` on an icon | `<Icon icon={…} size={3} />` |
           | `style={{ borderRadius: '4px' }}` | `radius={2}` on Box or use Card `density` |
           | `style={{ background: 'var(--card-bg)' }}` on Box | Use a Card ancestor or `tone` on Box |
   - kind: steps

@@ -18,7 +18,7 @@ sections:
       - level: should
         statement: In toolbars where space is limited.
         example:
-          title: Set tertiary level on toolbar actions
+          title: Use IconButton for space-constrained toolbar actions
           ref:
             href: ./icon-button.toolbar-level.tsx
             rel: source
@@ -78,6 +78,8 @@ sections:
         checks:
           - kind: manual
       - id: no-tooltip-on-disabled
+        level: must
+        statement: When the IconButton is `disabled` or loading, render it without the Tooltip wrapper. A disabled button leaves the tab order, so keyboard users never reach the tooltip.
         example:
           title: Skip the Tooltip when the button is disabled
           ref:
@@ -85,9 +87,9 @@ sections:
             rel: source
         checks:
           - kind: manual
-        refs:
+        refines:
           - to: tooltip#no-tooltip-on-disabled
-            rel: same-as
+          - to: accessibility-guidelines#disabled-control-no-tooltip
       - id: no-icon-button-in-dialogs
         level: must-not
         statement: Don't use IconButton in dialogs or decision prompts — use Button with a visible label instead.
@@ -114,9 +116,9 @@ sections:
           - to: color-guidelines#destructive-critical-tone
             rel: same-as
       - level: should
-        statement: IconButton defaults to level='primary'. Set level='tertiary' on toolbar and list row actions. Leave `level` out only on the single most critical action in a group.
+        statement: IconButton defaults to level='primary'. Set level='tertiary' on for most actions, like toolbar and list row actions. Leave `level` out only on the single most critical action in a group.
         example:
-          title: Set tertiary level on toolbar actions
+          title: Use IconButton for space-constrained toolbar actions
           ref:
             href: ./icon-button.toolbar-level.tsx
             rel: source

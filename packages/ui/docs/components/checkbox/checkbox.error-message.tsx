@@ -1,4 +1,5 @@
-import {Checkbox, HStack, Text, VStack} from '@sanity/ui'
+import {ErrorOutlineIcon} from '@sanity/icons/ErrorOutline'
+import {Checkbox, Flex, HStack, Icon, Text, VStack} from '@sanity/ui'
 
 // @audit-ignore-start
 // ✗ <Checkbox hasError /> alone. The error styling says nothing about what is wrong
@@ -13,9 +14,12 @@ export function Example() {
           Accept the terms of service
         </Text>
       </HStack>
-      <Text id="accept-terms-error" size={1} tone="critical">
-        Accept the terms to create an account.
-      </Text>
+      <Flex alignItems="center" gap={2}>
+        <Icon icon={ErrorOutlineIcon} tone="critical" />
+        <Text id="accept-terms-error" size={1} tone="critical">
+          Accept the terms to create an account.
+        </Text>
+      </Flex>
     </VStack>
   )
 }

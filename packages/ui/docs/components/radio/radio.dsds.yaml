@@ -124,10 +124,17 @@ sections:
     for: all
     items:
       - title: Example — single handler for a Radio group
-        description: Use `checked` and `onChange` to control each radio from React state. Only the newly-selected Radio fires `onChange`. The previously-checked Radio does not fire a "deselect" event, so derive deselection from the next selection in state. Each `id` and `htmlFor` pair gives its option its name.
+        description: Use `checked` and `onChange` to control each radio from React state. Only the newly-selected Radio fires `onChange`. The previously-checked Radio does not fire a "deselect" event, so derive deselection from the next selection in state. An `id` and `htmlFor` pair labels its option. The shared `name` prop groups the options.
         ref:
           href: ./radio.plan-group.tsx
           rel: source
+  - kind: guidelines
+    for: agent
+    framing: how-to-use
+    items:
+      - level: may
+        statement: 'Props: Radio has no props of its own. It accepts every native `<input>` prop and forwards it unchanged, so `checked`, `name`, `value`, `required` and `onChange` work as they do on an input.'
+
 uses:
   - to: visually-hidden
     note: Uses VisuallyHidden to hide the native input while keeping it focusable.
@@ -167,7 +174,7 @@ $extensions:
     migrationGuide:
       context: 'Migration guide for this component, covering the codemod and the changes it cannot make. Held as an extension because it is temporary: migration tooling and porting agents read it, and it should be dropped when Sanity UI 3 support ends.'
       guidance: |-
-        The v5 Radio is the input itself, with no label wrapper. It has no visible text and no name of its own. In v3, a separate `<label htmlFor>` named the Radio. In v5, link a label element with `id` and `htmlFor`, or use `aria-label` or `aria-labelledby`.
+        The v5 Radio is the input itself, with no label wrapper. It has no visible text and no accessible name of its own. In v3, a separate `<label htmlFor>` named the Radio. In v5, link a label element with `id` and `htmlFor`, or use `aria-label` or `aria-labelledby`.
 
         | v3 pattern | v5 pattern | Notes |
         | :---- | :---- | :---- |

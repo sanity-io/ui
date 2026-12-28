@@ -1,3 +1,4 @@
+import {TrashIcon} from '@sanity/icons/Trash'
 import {Button, Toaster, useToast} from '@sanity/ui'
 
 // Set the timer from the message length: 500 ms per word, between 5 and 10 seconds.
@@ -21,6 +22,7 @@ function DeleteButton() {
     <Button
       text="Delete 3 items"
       tone="critical"
+      iconStart={TrashIcon}
       onClick={() => {
         // One summary toast for the batch, not one toast per item.
         const title = '3 items deleted'

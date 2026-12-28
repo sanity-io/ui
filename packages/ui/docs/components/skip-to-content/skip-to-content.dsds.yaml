@@ -42,7 +42,7 @@ sections:
     framing: how-to-use
     items:
       - level: must
-        statement: Place SkipToContent as the first child of body so it's the first thing Tab reaches.
+        statement: Place SkipToContent before every other focusable element, so it's the first thing Tab reaches. Make it the first child of `body`, or of the app's root element when the app mounts there.
         example:
           title: 'Place the skip link first'
           ref:
@@ -58,14 +58,14 @@ sections:
     for: agent
     framing: how-to-use
     items:
-      - level: must-not
+      - level: must
         statement: 'Use `href`, not `hash`. `hash` is not a prop, so passing it is a TypeScript error. Write `<SkipToContent href="#main" label="Skip to content" />`. The `sanity-ui/no-skip-to-content-hash` ESLint rule autofixes `hash` to `href`.'
         example:
           title: 'Use href, not hash'
           ref:
             href: ./skip-to-content.href.tsx
             rel: source
-      - level: must-not
+      - level: must
         statement: 'Include the leading `#` in `href`. Without it, `href="main"` compiles but links to a relative URL instead of the same-page fragment, and no build error reports it.'
         example:
           title: 'Include the leading #'

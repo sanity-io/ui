@@ -63,6 +63,12 @@ sections:
             href: ./search-input.no-type-prop.tsx
             rel: source
   - kind: guidelines
+    for: agent
+    framing: how-to-use
+    items:
+      - level: should
+        statement: SearchInput forwards `id`, `ref` and every other native input attribute to its `<input>`. To focus it, such as for a keyboard shortcut, pass a `ref` instead of calling `document.getElementById`.
+  - kind: guidelines
     for: all
     title: Accessibility
     tags: [accessibility]

@@ -63,7 +63,7 @@ sections:
             body: |-
               Use Sanity UI’s [CSS custom properties](https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Cascading_variables/Using_custom_properties) for visual overrides. Many of them derive from the Sanity design system’s tokens, and you can override them for a single component or across your whole app.
 
-              If you override colors, make sure they work in both light and dark mode. See the [color guidelines](dsds:color-guidelines).
+              If you override colors, make sure they work in both light and dark mode. See the [color guidelines](dsds:color-guidelines). For light and dark mode itself, the color guidelines cover color scheme: Sanity UI 5 has no theme provider or `scheme` prop, and color scheme is plain CSS.
 
               Documentation of all the custom properties defined by Sanity UI will be available soon. For now, see the [semantic tokens](dsds:semantic-tokens) and the [color palette](dsds:color-palette) for the custom properties you can override across your app. For component-specific custom properties, refer to the CSS files for [each component](https://github.com/sanity-io/ui/tree/v5-alpha/packages/ui/src/components).
             examples:

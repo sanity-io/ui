@@ -102,7 +102,7 @@ sections:
             role: WCAG 1.1.1 Non-text Content (A)
       - id: icon-not-sole-content-of-control
         level: must-not
-        statement: Don't use Icon inside an interactive element. Use Button, with `iconStart` if it needs an icon, or IconButton when the icon is the only content.
+        statement: Don't use Icon as the primary label in an interactive element. Use Button, with `iconStart` if it needs an icon, or IconButton when the icon is the only content.
         checks:
           - kind: discriminative
             href: ../../evals/cases.yaml

@@ -41,6 +41,14 @@ sections:
           ref:
             href: ./menu-content.single-item.tsx
             rel: source
+      - id: menu-close-after-choice
+        level: must
+        statement: "Menu does not close when an item is chosen. Keep a ref on Menu.Content, and call `ref.current?.hidePopover()` after the item's action. Escape, an outside click and Tab close the menu on their own; choosing an item does not."
+        example:
+          title: Close the menu after an item is chosen
+          ref:
+            href: ./menu-content.no-role.tsx
+            rel: source
   - kind: guidelines
     for: agent
     framing: how-to-use

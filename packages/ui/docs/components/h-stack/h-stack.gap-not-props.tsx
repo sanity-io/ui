@@ -1,3 +1,4 @@
+// HStack is exported from '@sanity/ui' as HStack. There is no Stack export.
 import {Button, HStack} from '@sanity/ui'
 
 // correct — gap is the only spacing control, and a row of buttons uses gap 2

@@ -16,8 +16,8 @@ export function Before() {
 export function Example() {
   return (
     <HStack gap={2}>
-      <Badge>One</Badge>
-      <Badge>Two</Badge>
+      <Badge text="One" />
+      <Badge text="Two" />
     </HStack>
   )
 }

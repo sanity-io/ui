@@ -1,7 +1,9 @@
 // src/App.tsx — The document list
 import {AddIcon} from '@sanity/icons/Add'
+import {CheckmarkIcon} from '@sanity/icons/Checkmark'
 import {CloseIcon} from '@sanity/icons/Close'
 import {MenuIcon} from '@sanity/icons/Menu'
+import {WarningOutlineIcon} from '@sanity/icons/WarningOutline'
 import {
   Badge,
   Box,
@@ -114,11 +116,13 @@ export default function App() {
           </Flex>
 
           <Flex display={['flex', 'none']} flexShrink={0}>
-            <IconButton aria-label="New document" icon={AddIcon} />
+            <Tooltip content="Create new document">
+              <IconButton aria-label="Create new document" icon={AddIcon} />
+            </Tooltip>
           </Flex>
 
           <Flex display={['none', 'flex']} flexShrink={0}>
-            <Button text="New document" iconStart={AddIcon} />
+            <Button text="Create new document" iconStart={AddIcon} />
           </Flex>
         </Flex>
 
@@ -144,6 +148,7 @@ export default function App() {
 
                       <Badge
                         tone={doc.status === 'Published' ? 'positive' : 'caution'}
+                        iconStart={doc.status === 'Published' ? CheckmarkIcon : WarningOutlineIcon}
                         text={doc.status}
                       />
                     </Flex>

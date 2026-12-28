@@ -114,6 +114,8 @@ sections:
     for: agent
     framing: how-to-use
     items:
+      - level: should
+        statement: Wrap two or more children in a VStack or HStack. Card pads its content, but it doesn't space its direct children. Card is a block container, where the `gap` from `density` has no effect.
       - id: density-sets-spacing
         level: must
         statement: Set a Card's spacing with `density` alone. It sets padding and border-radius together, with the values in the `density` trait. Don't put a Box inside Card to change its padding. When no value is an exact fit, use the closest one.

@@ -40,6 +40,9 @@ sections:
           ref:
             href: ./code.language-highlighting.tsx
             rel: source
+      - id: code-language-values
+        level: should
+        statement: 'Set `language` to a Refractor language name or alias, and register that language in your app first. Sanity UI registers none, so an unregistered `language` renders plain, unhighlighted code. Register each language once at the root of the app with `registerLanguage` from `react-refractor`. Common values: `javascript` (alias `js`), `typescript` (`ts`), `tsx`, `jsx`, `json`, `css`, `scss`, `bash` (`sh`, `shell`), `markup` (`html`, `xml`, `svg`), `yaml` (`yml`), `markdown` (`md`), `python` (`py`), `diff` and `sql`. Registering `tsx` also registers `jsx` and `typescript`. Any other Refractor language is registered the same way.'
       - level: should
         statement: Set `inline` for code inside a sentence.
         example:

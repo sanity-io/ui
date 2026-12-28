@@ -1,4 +1,5 @@
-import {Button, Text, VStack} from '@sanity/ui'
+import {ErrorOutlineIcon} from '@sanity/icons/ErrorOutline'
+import {Button, Flex, Icon, Text, VStack} from '@sanity/ui'
 import {useState} from 'react'
 
 // @audit-ignore-start
@@ -11,7 +12,12 @@ export function Example({title, onPublish}: {title: string; onPublish: () => voi
   return (
     <VStack gap={2}>
       <Button text="Publish" onClick={() => (title ? onPublish() : setShowError(true))} />
-      {showError && !title && <Text tone="critical">Error: add a title to publish.</Text>}
+      {showError && !title && (
+        <Flex alignItems="center" gap={2}>
+          <Icon icon={ErrorOutlineIcon} tone="critical" />
+          <Text tone="critical">Error: add a title to publish.</Text>
+        </Flex>
+      )}
     </VStack>
   )
 }

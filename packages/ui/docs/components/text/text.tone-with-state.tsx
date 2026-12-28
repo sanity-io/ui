@@ -8,7 +8,7 @@ import {Flex, Icon, Text} from '@sanity/ui'
 export function Example() {
   return (
     <Flex alignItems="center" gap={2}>
-      <Icon icon={ErrorOutlineIcon} />
+      <Icon tone="critical" icon={ErrorOutlineIcon} />
       <Text tone="critical">Upload failed</Text>
     </Flex>
   )

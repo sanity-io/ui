@@ -66,7 +66,7 @@ sections:
       - level: should
         statement: Use iconStart in Button for visual emphasis. Only when it doesn't hurt scannability. Keep icon/text button pairing to one button per group.
       - level: must-not
-        statement: "Don't place a tooltip on a disabled or loading button. Add visible text adjacent to a disabled or loading button when an explanation is needed."
+        statement: "Don't place a tooltip on a disabled or loading button."
         evidence:
           - href: https://www.w3.org/WAI/WCAG22/Understanding/keyboard.html
             role: WCAG 2.1.1 Keyboard (A)

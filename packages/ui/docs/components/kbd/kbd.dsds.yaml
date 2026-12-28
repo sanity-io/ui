@@ -3,10 +3,10 @@ id: kbd
 name: KBD
 description: Presents a single keyboard shortcut.
 metadata:
-  tags: [keyboard, key, shortcut, inline, kbD, kbd, hotkey, press]
+  tags: [keyboard, key, shortcut, inline, kbd, hotkey, press]
+  aliases: [Kbd]
   status:
-    status: experimental
-    note: Exported from @sanity/ui, marked @alpha in the source. Its API can change without notice.
+    status: beta
   group: component.information
 sections:
   - kind: guidelines
@@ -59,3 +59,7 @@ alternatives:
 source:
   - platform: react
     href: packages/ui/src/components/kbd/KBD.tsx
+imports:
+  - platform: react
+    code: import { KBD } from '@sanity/ui'
+    package: '@sanity/ui'

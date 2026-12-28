@@ -29,6 +29,8 @@ sections:
     for: agent
     framing: how-to-use
     items:
+      - level: should
+        statement: List.ItemImage has no props of its own. It takes the native `<img>` attributes, such as `src`, `alt` and `loading`.
       - refs:
           - to: list#subcomponents-not-named-exports
             rel: same-as

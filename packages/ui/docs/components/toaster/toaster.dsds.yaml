@@ -1,0 +1,61 @@
+kind: component
+id: toaster
+name: Toaster
+description: Hosts the toasts for the app. Render one Toaster near the root, and any component inside it can push a toast with useToast().
+metadata:
+  tags: [toaster, toast, notification, provider, root, live-region, snackbar]
+  status:
+    status: beta
+  group: component.disclosure
+sections:
+  - kind: guidelines
+    for: all
+    framing: when-to-use
+    title: When to use
+    items:
+      - level: should
+        statement: Render one Toaster near the root of the app, so every screen can push toasts through useToast().
+      - level: should-not
+        statement: To show content or ask for a response from the person. Use Dialog instead.
+        alternatives:
+          - to: dialog
+  - kind: guidelines
+    for: all
+    framing: how-to-use
+    items:
+      - level: must
+        statement: Render Toaster above every component that calls useToast(). useToast() throws when it is called outside a Toaster.
+        example:
+          title: Render Toaster once, near the root
+          ref:
+            href: ./toaster.root-setup.tsx
+            rel: source
+      - level: must-not
+        statement: Don't render a Toast element yourself. Push toasts through useToast(), and the Toaster renders them.
+        refs:
+          - to: toast
+            rel: relates-to
+      - level: must-not
+        statement: Don't add a live region around toasts. The Toaster already announces each toast, so a second copy is read out twice.
+  - kind: section
+    for: agent
+    freeform:
+      - title: Props
+        body: |-
+          - `children` (optional, `ReactNode`): the app content. Toaster renders it, then the toasts, so put the whole app inside it.
+
+          Toaster has no other props. Its toasts are created with `push()` from `useToast()`. See the `use-toast` entry for the push parameters.
+refs:
+  - to: toast
+    rel: relates-to
+    note: The message a Toaster shows. Toast tones, timing and copy are in the toast entry.
+  - to: use-toast
+    rel: relates-to
+    note: The hook that pushes a toast into the nearest Toaster.
+source:
+  - platform: react
+    href: packages/ui/src/components/toast/Toaster.tsx
+imports:
+  - platform: react
+    code: import { Toaster } from '@sanity/ui'
+    package: '@sanity/ui'

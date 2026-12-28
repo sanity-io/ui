@@ -645,7 +645,7 @@ entries:
                 rel: relates-to
                 role: DocumentPdfIcon
           - term: DocumentRemoveIcon
-            definition: 'Removing or deleting a document.'
+            definition: 'Removing a document from a collection.'
           - refs:
               - to: icon-document-remove
                 rel: relates-to

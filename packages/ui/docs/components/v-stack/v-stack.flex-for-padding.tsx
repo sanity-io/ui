@@ -1,3 +1,4 @@
+// VStack is exported from '@sanity/ui' as VStack. There is no Stack export.
 import {Flex, Heading, Text} from '@sanity/ui'
 
 export function Example() {

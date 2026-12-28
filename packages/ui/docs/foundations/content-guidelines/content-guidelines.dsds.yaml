@@ -73,7 +73,7 @@ sections:
         statement: Overflow menu labels must stand alone. No icon or tooltip in overflow menus. The label has to be self-sufficient.
       - id: toggle-labels-show-next-action
         level: must
-        statement: Toggle button labels show the next action. Sidebar shown → "Hide nav." Sidebar hidden → "Show nav." This does not apply to Switch, which names the setting.
+        statement: A show/hide button without `aria-pressed` names the next action. Sidebar shown → "Hide nav." Sidebar hidden → "Show nav." A toggle button that sets `aria-pressed` keeps one label in every state. This does not apply to Switch, which names the setting.
         checks:
           - kind: discriminative
             role: classifier
