@@ -39,7 +39,7 @@ sections:
       - level: should
         statement: "Size the gap to the content: {space-1} between an icon and its text, {space-2} for a row of buttons or toolbar items, and {space-3} or more between separate groups. The full scale is in the Space scale entry's table (`space`)."
       - level: must-not
-        statement: "Don't use HStack when you need alignItems, justifyContent, flexWrap, or any flex prop — use Flex instead. HStack only accepts `as` and `gap`. Passing any other prop is a TypeScript error."
+        statement: "Don't use HStack when you need alignItems, justifyContent, flexWrap, or any flex prop — use Flex instead. HStack's own props are only `as` and `gap`. A flex or layout prop is a TypeScript error."
         alternatives:
           - to: flex
       - level: must-not
@@ -49,7 +49,7 @@ sections:
     framing: how-to-use
     items:
       - level: must-not
-        statement: "HStack accepts only as and gap. Don't pass any other prop as a JSX attribute."
+        statement: "HStack's own props are `as` and `gap`. Don't pass layout or styling props. Native attributes such as `role` and `aria-*` are accepted."
       - level: must-not
         statement: 'Do not use HStack for a row that must stay on one line. HStack wraps by default (`flexWrap: wrap`) and has no prop to turn it off. Use Flex, which does not wrap unless you set `flexWrap`.'
       - level: may
@@ -71,7 +71,7 @@ sections:
     for: agent
     items:
       - title: HStack vs Flex (1 of 2)
-        description: HStack only accepts `as` and `gap`. Passing any other prop directly is a TypeScript error.
+        description: HStack's own props are only `as` and `gap`. A layout prop passed directly is a TypeScript error.
         ref:
           href: ./h-stack.gap-not-props.tsx
           rel: source

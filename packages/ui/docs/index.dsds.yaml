@@ -49,6 +49,9 @@ shared:
           - id: wcag-22-aa-baseline
             level: must
             statement: WCAG 2.2 AA is a hard requirement for all work. Keyboard nav, screen reader support, and touch targets are required from the start.
+          - id: native-attributes-accepted
+            level: should
+            statement: Components accept the native HTML attributes of the element they render, such as `id`, `role`, `aria-*`, `data-*`, `tabIndex`, `ref` and event handlers. Props tables list only a component's own props, and leave native attributes out on purpose. Don't treat an attribute missing from a table as unsupported. Check the entry for exceptions, and don't use `style` or `className` to restyle a component.
           - id: every-choice-has-a-job
             level: should
             statement: Every design choice should have a job. Color communicates status. Motion marks a state change. Icons support recognition. Elevation signals layering. If a choice has no named job, leave it out.

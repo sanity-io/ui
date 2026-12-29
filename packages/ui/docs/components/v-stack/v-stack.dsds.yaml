@@ -38,7 +38,7 @@ sections:
         statement: Wrap VStack with Box when padding or margin values are needed.
       - id: vstack-no-flex-props
         level: must-not
-        statement: "Don't use VStack when you need `alignItems`, `justifyContent`, `flexWrap`, or any other flex prop. Use Flex with `flexDirection='column'`. VStack only accepts `as` and `gap` props."
+        statement: "Don't use VStack when you need `alignItems`, `justifyContent`, `flexWrap`, or any other flex prop. Use Flex with `flexDirection='column'`. VStack's own props are only `as` and `gap`."
         example:
           title: Use Flex for padding, alignment or distribution
           ref:
