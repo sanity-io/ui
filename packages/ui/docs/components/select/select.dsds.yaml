@@ -14,16 +14,18 @@ sections:
     title: When to use
     items:
       - level: should
-        statement: To select from a medium set of options (5–20).
+        statement: To select from a medium set of options (5–20) within a form.
         refines:
           - to: forms#choose-control-by-option-count
+      - level: should
+        statement: To select from any number of options outside of a form—such as a filter or toolbar control.
       - level: should
         statement: To group related options under headings. Select renders native `optgroup` labels.
       - refs:
           - to: forms#choose-control-by-option-count
             rel: same-as
       - level: should-not
-        statement: When there are 4 or fewer options inside a form context. Use Radio instead.
+        statement: When a form has 4 or fewer options. Use Radio instead.
         alternatives:
           - to: radio
       - level: should-not

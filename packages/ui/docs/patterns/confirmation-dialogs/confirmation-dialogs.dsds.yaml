@@ -42,7 +42,10 @@ sections:
           - to: color-guidelines#destructive-critical-tone
       - id: confirm-wait-for-impact
         level: must
-        statement: Disable the confirm button until an async impact check resolves, such as counting references or checking permissions. Unlike an incomplete form, the action is unsafe until the check finishes.
+        statement: Block the confirm button until an async check resolves, such as counting references or checking permissions. Use `aria-disabled` so it stays focusable. Unlike an incomplete form, the action is unsafe until the check finishes.
+        refs:
+          - to: accessibility-guidelines#aria-disabled-keeps-focus
+            rel: relates-to
         example:
           title: Confirm waits on an async impact check
           ref:
@@ -87,7 +90,7 @@ sections:
         refs:
           - to: dialog#dialog-destructive-no-initial-focus
             rel: relates-to
-      - title: The confirm button is disabled while an impact check is pending.
+      - title: The confirm button is `aria-disabled`, not only styled as disabled, while an async check is pending.
       - title: Escape, click-outside and Cancel all close the surface the same way.
   - kind: definitions
     for: all

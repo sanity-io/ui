@@ -179,7 +179,7 @@ traits:
   - traitType: variant
     kind: enum
     id: density
-    description: Composite prop setting padding, gap, and border-radius together. It is the primary way to control spacing inside a Card, and it passes a spacing context to nested components.
+    description: Composite prop that sets padding and border-radius, and passes a spacing context to nested components.
     values:
       - id: compact
         description: Padding {space-3}, radius {radius-2}. For high-density lists and table rows.
