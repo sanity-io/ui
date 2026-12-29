@@ -120,7 +120,8 @@ sections:
             rel: same-as
       - level: must-not
         statement: Don't set `popoverTarget` or `aria-expanded` on the trigger by hand. `Popover.Trigger` attaches them when it clones the trigger.
-      - level: must-not
+      - id: popover-browser-dismissal
+        level: must-not
         statement: Escape and outside-click dismissal come from the browser. Do not reimplement them.
 
 uses:

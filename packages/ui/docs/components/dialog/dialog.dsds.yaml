@@ -44,7 +44,8 @@ sections:
     for: all
     framing: how-to-use
     items:
-      - level: must
+      - id: dialog-dismissible
+        level: must
         statement: Dialog must be cancelable or dismissible. Users should not be trapped into agreeing or initiating an action.
         tags: [interaction]
       - level: should
@@ -85,9 +86,11 @@ sections:
         statement: Keep Dialog mounted and drive it with `open`. Conditional mounting skips the open and close transitions.
       - level: must-not
         statement: Don't pass a `width` prop. Set the width with `size`, or compose a Container inside Dialog.Content.
-      - level: must-not
+      - id: dialog-native-focus-trap-escape
+        level: must-not
         statement: Don't add a focus trap or an Escape handler. The native dialog element provides both. Backdrop-click needs the polyfills setup (see the first guideline above). See the agent rules
-      - level: must-not
+      - id: dialog-destructive-no-initial-focus
+        level: must-not
         statement: Don't focus the destructive action when a destructive Dialog opens. On open, focus lands on the header Close button so an accidental Enter closes the Dialog instead of confirming the action.
   - kind: guidelines
     for: all
