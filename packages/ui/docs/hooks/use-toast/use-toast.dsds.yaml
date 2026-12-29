@@ -60,4 +60,4 @@ refs:
     note: The root that hosts the toasts this hook pushes, and the tones, timing and content rules for a toast.
 source:
   - platform: react
-    href: packages/ui/src/components/toast/useToast.ts
+    href: ../../../src/components/toast/useToast.ts

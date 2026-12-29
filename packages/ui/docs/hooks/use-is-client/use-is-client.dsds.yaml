@@ -46,4 +46,4 @@ refs:
     note: Toasts are browser-only, so a Toaster is a common place to use this hook.
 source:
   - platform: react
-    href: packages/ui/src/hooks/useIsClient.ts
+    href: ../../../src/hooks/useIsClient.ts
