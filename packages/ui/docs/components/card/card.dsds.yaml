@@ -36,7 +36,7 @@ sections:
         alternatives:
           - to: button
       - level: must-not
-        statement: To contain large parts of an interface that typically represent a section or large surface area. Use Box or Flex instead.
+        statement: To contain a page region or a section that a heading introduces. A Card holds one self-contained unit, such as a callout, an item or a row. Use Box or Flex for the region.
         alternatives:
           - to: box
           - to: flex

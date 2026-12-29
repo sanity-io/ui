@@ -37,7 +37,12 @@ sections:
       - level: should
         statement: 'Sort children logically. Order by most recently shared or last edited. If no sort logic exists, show the active user first.'
       - level: should
-        statement: When not all Avatars are visible, make the full list available as a Popover through user interaction.
+        statement: When not all Avatars are visible, wrap the stack in a PressArea as the `Popover.Trigger`, and list every member in `Popover.Content`.
+        example:
+          title: Open the full list from the stack
+          ref:
+            href: ./avatar-stack.overflow-popover.tsx
+            rel: source
       - level: must-not
         statement: Don't set `size` on each Avatar inside AvatarStack. Use the stack's `size` prop. It overrides the size of every child.
       - level: must-not

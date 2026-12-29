@@ -47,7 +47,7 @@ sections:
         example:
           title: Run the action and let the menu close
           ref:
-            href: ./menu-content.no-role.tsx
+            href: ./menu-content.closes-on-choice.tsx
             rel: source
   - kind: guidelines
     for: agent

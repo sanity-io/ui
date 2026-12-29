@@ -57,7 +57,7 @@ shared:
                 rel: same-as
           - id: card-not-for-structural-regions
             level: must-not
-            statement: Do not use `Card` for structural UI regions — toolbars, sidebars, nav headers, scroll wrappers. Card carries a visual surface (background, border, shadow); a structural region needs layout only. Use `Box` or `Flex` instead.
+            statement: Do not use `Card` for structural UI regions — toolbars, sidebars, nav headers, scroll wrappers. Card carries a visual surface (background, border, shadow); a structural region needs layout only. Use `Box` or `Flex` instead. A section that a heading introduces is a region too. Card holds one self-contained unit, such as a callout, an item or a row.
           - id: layout-primitive-no-text-styles
             level: should
             statement: Box, Container, Flex and Grid set no text styles. They set no font size, line height, weight or color, and take no inline text styles. Use Text or Heading for text.

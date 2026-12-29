@@ -31,7 +31,7 @@ sections:
         alternatives:
           - to: tabs
       - level: should-not
-        statement: To wrap another interactive element (Button inside PressArea, PressArea inside PressArea). Nested interactives fail screen reader expectations.
+        statement: To wrap another interactive element (Button inside PressArea, PressArea inside PressArea). Nested interactives fail screen reader expectations. Content that a PressArea opens, such as `Popover.Content`, sits outside it and can hold a list or controls.
         evidence:
           - href: https://www.w3.org/WAI/WCAG22/Understanding/name-role-value.html
             role: WCAG 4.1.2 Name, Role, Value (A)
