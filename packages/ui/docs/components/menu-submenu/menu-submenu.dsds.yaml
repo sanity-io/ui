@@ -21,8 +21,9 @@ sections:
         statement: For a single sub-action. Use Menu.Button instead.
         alternatives:
           - to: menu-button
-      - level: should-not
-        statement: When nesting would go more than two levels deep.
+      - refs:
+          - to: menu#menu-submenu-max-depth
+            rel: same-as
   - kind: guidelines
     for: all
     framing: how-to-use

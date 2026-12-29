@@ -236,12 +236,14 @@ entries:
         framing: how-to-use
         items:
           - refs:
-              - to: semantics#heading-level-from-outline
+              - to: heading#heading-as-explicit
                 rel: same-as
-          - level: should
-            statement: Use the fewest roles a layout needs — three or four. Lean on weight and space before adding a size.
-          - level: should
-            statement: Constrain body measure to roughly 45–75 characters per line.
+          - refs:
+              - to: typography-guidelines#few-type-roles
+                rel: same-as
+          - refs:
+              - to: typography-guidelines#body-measure
+                rel: same-as
           - level: should-not
             statement: Don't use display steps (`body`/`code` `3`–`4`) for product chrome. They are for hero and empty-state text.
       - kind: guidelines

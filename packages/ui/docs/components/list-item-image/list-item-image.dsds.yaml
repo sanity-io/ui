@@ -23,7 +23,8 @@ sections:
     items:
       - level: should
         statement: Use the --sui-aspect-ratio CSS custom property to change the image aspect ratio from the default square.
-      - level: must-not
+      - id: list-item-image-fixed-size
+        level: must-not
         statement: "Don't override width, height, or max-width with inline styles. The 42px max-width keeps rows visually even."
   - kind: guidelines
     for: agent

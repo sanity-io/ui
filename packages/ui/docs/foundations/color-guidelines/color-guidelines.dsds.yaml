@@ -55,15 +55,19 @@ sections:
     for: agent
     framing: how-to-use
     items:
-      - level: must
-        statement: Use semantic tokens when composing UI.
+      - id: use-semantic-tokens
+        level: must
+        statement: >-
+          Use semantic tokens when composing UI. Reach for a base palette token only when no semantic token covers the use case.
       - level: must
         statement: 'Use semantic values for CSS custom properties when composing custom components. For example, write `border: 1px solid var(--sui-separator-low)`.'
       - id: use-color-scheme-property
         level: must
         statement: "Use CSS' `color-scheme` property to force light or dark. Set it on `:root` for the whole app, or on any other selector to change an element, such as `.panel { color-scheme: dark }`. Sanity UI follows the reader's system setting until you override it."
-      - level: must
-        statement: 'Check that a token exists before implementing For example, `--card-bg-color`, `--card-border-color` or `--card-fg-color` do not exist.'
+      - id: check-token-exists
+        level: must
+        statement: >-
+          Check that a token exists before you use it, and don't invent names. `--card-bg-color`, `--card-border-color`, `--card-fg-color`, `--card-muted-bg-color` and `--token-color-border` don't exist, so a declaration that uses one does nothing.
       - id: tone-over-custom-property
         level: should
         statement: Prefer a `tone` prop over a CSS custom property when one exists. Tone remaps the same variables across the whole subtree. The surface, its text and its separators then stay in step.
@@ -82,9 +86,6 @@ sections:
       - level: should
         statement: >-
           **Treat color as supportive:** Color is best used to reinforce meaning.
-      - level: should
-        statement: >-
-          **Start with the semantic color:** Sanity UI's semantic palette covers most use cases. For edge cases the semantic set does not cover, pull from the full Base palette.
   - kind: definitions
     for: all
     title: Base color tokens

@@ -14,7 +14,10 @@ sections:
     title: When to use
     items:
       - level: should
-        statement: To separate groups of related actions inside a Menu, such as edit actions from destructive ones.
+        statement: >-
+          To separate groups of related actions inside a Menu.
+        refines:
+          - to: menu#menu-destructive-last
         example:
           title: Divide edit actions from a destructive action
           ref:
@@ -28,11 +31,9 @@ sections:
     for: all
     framing: how-to-use
     items:
-      - level: must
-        statement: Place Menu.Divider inside Menu.Content, next to Menu.Button and Menu.Submenu. Menu.Content allows only those parts and Menu.Divider.
-        refs:
-          - to: menu-content
-            rel: relates-to
+      - refs:
+          - to: menu#menu-content-only-menu-parts
+            rel: same-as
       - level: must-not
         statement: Don't pass `margin` to Menu.Divider. It has no margin prop.
   - kind: section

@@ -37,15 +37,17 @@ sections:
         statement: Use `gap` on List to set the space between rows. It takes the Space scale (0–9) or `inherit`. Rows have no spacing of their own.
       - level: should
         statement: Use as='ol' when list order is meaningful (ranked results, step sequences).
-      - level: must-not
-        statement: "Don't place a button, link or other interactive element in the start or end props of List.ItemButton. The props render inside the row's own button, so the element would be nested inside another control. Keep start and end to one non-interactive element each, such as a thumbnail or icon for start, and a badge, icon or timestamp for end."
+      - refs:
+          - to: list-item-button#list-item-button-no-nested-controls
+            rel: same-as
         example:
-          title: 'Keep interactive controls out of end'
+          title: Keep interactive controls out of end
           ref:
             href: ./list.end-not-interactive.tsx
             rel: source
-      - level: must-not
-        statement: Don't override List.ItemImage dimensions with inline styles. The 42px maximum width keeps rows visually even.
+      - refs:
+          - to: list-item-image#list-item-image-fixed-size
+            rel: same-as
   - kind: guidelines
     for: agent
     framing: how-to-use
@@ -60,8 +62,10 @@ sections:
         statement: Don't set `density` on List. It has no `density` prop, and `<List density="compact">` is a TypeScript error. Set density on each List.ItemButton instead.
       - level: must-not
         statement: Don't pass `as` to List.Item. It always renders as `<li>`, and passing `as` is a TypeScript error.
-      - level: must-not
-        statement: Don't use a `trailing` prop. Use `end` on List.ItemButton instead.
+      - id: list-no-trailing-prop
+        level: must-not
+        statement: >-
+          Don't pass `trailing` to any List part. It isn't a prop. Use `end` on List.ItemButton instead.
   - kind: guidelines
     for: all
     title: Content
@@ -82,13 +86,15 @@ sections:
     title: Accessibility
     tags: [accessibility]
     items:
-      - id: list-item-image-alt-required
-        level: must
-        statement: Always pass `alt` on `List.ItemImage`. Use `alt=""` only if the image is decorative and the row's text already describes the item.
+      - refs:
+          - to: list-item-image#list-item-image-alt-always-required
+            rel: same-as
       - level: must
         statement: Every List.ItemButton needs a visible name from `text` or its children. An image with `alt=""` does not name the row.
-      - level: must-not
-        statement: '`List.Item` renders as `<li>`. Do not use it outside a `<ul>` or `<ol>`.'
+      - id: list-item-only-in-list
+        level: must
+        statement: >-
+          Use List.Item only inside a List. It renders as `<li>`, which needs a `<ul>` or `<ol>` parent.
 
   - kind: definitions
     for: all

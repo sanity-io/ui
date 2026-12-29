@@ -49,28 +49,26 @@ sections:
           ref:
             href: ./menu.row-actions.tsx
             rel: source
-      - level: must
-        statement: Put only Menu.Button, Menu.Submenu and Menu.Divider inside Menu.Content. Any other element breaks the ARIA tree.
+      - id: menu-content-only-menu-parts
+        level: must
+        statement: >-
+          Put only Menu.Button, Menu.Submenu and Menu.Divider inside Menu.Content. Any other element, such as a Button, Link or Text, breaks the ARIA menu pattern. Use Menu.Button for each action.
         example:
           title: Group actions in a Submenu
           ref:
             href: ./menu.submenu-add.tsx
             rel: source
-      - level: must-not
-        statement: Don't put a Button, Link or Text directly in Menu.Content. Use Menu.Button for each action, and Button or IconButton inside Menu.Trigger.
-        example:
-          title: Use Menu.Button for each action
-          ref:
-            href: ./menu.row-actions.tsx
-            rel: source
-      - level: should
-        statement: Use Menu.Divider to separate groups of actions, such as edit actions from destructive ones.
+      - id: menu-destructive-last
+        level: must
+        statement: >-
+          Separate groups of actions with Menu.Divider. Put destructive actions last, in their own group after a divider.
         example:
           title: Divide edit actions from destructive ones
           ref:
             href: ./menu.row-actions.tsx
             rel: source
-      - level: must-not
+      - id: menu-submenu-max-depth
+        level: must-not
         statement: Don't nest Menu.Submenu more than two levels deep.
       - id: menu-trigger-tooltip
         level: should

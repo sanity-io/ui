@@ -44,6 +44,8 @@ sections:
           - to: flex
       - level: must-not
         statement: Don't add margin to children for spacing. Use the `gap` prop instead.
+        refines:
+          - to: spacing-guidelines#gap-not-child-margin
   - kind: guidelines
     for: agent
     framing: how-to-use

@@ -14,15 +14,16 @@ sections:
     items:
       - level: should
         statement: In any component inside a Toaster, to confirm a background action or report a non-blocking error.
-      - level: should-not
-        statement: Outside a Toaster. The hook throws, so render a Toaster near the root first.
-        refs:
-          - to: toaster
-            rel: relates-to
   - kind: guidelines
     for: all
     framing: how-to-use
     items:
+      - id: use-toast-inside-toaster
+        level: must
+        statement: Call useToast() only inside a Toaster. It throws anywhere else, so render the Toaster near the root, above every component that calls the hook.
+        refs:
+          - to: toaster
+            rel: relates-to
       - level: must
         statement: Keep the id that push() returns, and pass it to a later push() to update the same toast instead of stacking a new one.
         example:

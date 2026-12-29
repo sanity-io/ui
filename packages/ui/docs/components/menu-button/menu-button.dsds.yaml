@@ -61,8 +61,9 @@ sections:
       - refs:
           - to: color-guidelines#destructive-critical-tone
             rel: same-as
-      - level: should
-        statement: Place a critical Menu.Button after a Menu.Divider, so destructive actions form their own group, apart from edit actions.
+      - refs:
+          - to: menu#menu-destructive-last
+            rel: same-as
   - kind: guidelines
     for: agent
     framing: how-to-use

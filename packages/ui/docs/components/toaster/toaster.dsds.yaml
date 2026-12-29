@@ -39,8 +39,9 @@ sections:
     framing: how-to-use
     title: Setup
     items:
-      - level: must
-        statement: Render Toaster above every component that calls useToast(). useToast() throws when it is called outside a Toaster.
+      - refs:
+          - to: use-toast#use-toast-inside-toaster
+            rel: same-as
         example:
           title: Render Toaster once, near the root
           ref:

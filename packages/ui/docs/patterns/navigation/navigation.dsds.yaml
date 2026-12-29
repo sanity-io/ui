@@ -39,10 +39,9 @@ sections:
         level: must
         statement: Use `List.ItemButton` inside a `List.Item` for navigation rows.
         tags: [development]
-      - id: current-marks-active-row
-        level: must
-        statement: Mark the active row with `List.ItemButton`'s `current` prop, as `current={isActive}`. It sets `aria-current="true"`, which the active style keys on. Don't set `aria-current` yourself.
-        tags: [accessibility]
+      - refs:
+          - to: list-item-button#current-marks-active-row
+            rel: same-as
       - level: must-not
         statement: Never use a native `<button>` or `<Box as="button">` Use List/List.ItemButton instead.
         alternatives:

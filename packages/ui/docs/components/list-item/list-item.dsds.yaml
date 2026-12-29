@@ -23,9 +23,9 @@ sections:
     for: all
     framing: how-to-use
     items:
-      - id: don-list-item-outside-list
-        level: must-not
-        statement: Don't use List.Item outside of a List. It renders as <li> and requires a <ul> or <ol> parent.
+      - refs:
+          - to: list#list-item-only-in-list
+            rel: same-as
       - level: should
         statement: Lay out the row's children yourself, for example with Flex, when the row holds an image and text. List.Item adds no padding and no density.
       - id: don-place-more-one-interactive
@@ -45,8 +45,9 @@ sections:
           ref:
             href: ./list-item.no-padding-props.tsx
             rel: source
-      - level: must-not
-        statement: Don't pass `trailing` to List.Item. Use `end` on List.ItemButton.
+      - refs:
+          - to: list#list-no-trailing-prop
+            rel: same-as
   - kind: guidelines
     for: all
     title: Accessibility

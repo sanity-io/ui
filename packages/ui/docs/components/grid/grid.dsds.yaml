@@ -41,7 +41,7 @@ sections:
           - to: example-project#sizing-is-a-css-string
             rel: same-as
       - id: grid-columns-fluid-units
-        level: should
+        level: must
         statement: "Size `gridTemplateColumns` with fluid values, such as `repeat()` with `fr` units, `minmax()`, `auto` or a responsive array. Don't hardcode a pixel width where a fluid value would do the same job."
         example:
           title: Use repeat and fr for columns
@@ -53,6 +53,8 @@ sections:
       - id: gap-used-not-child-margin
         level: should
         statement: Use `gap`, `columnGap`, or `rowGap` on the Grid component to control the gap between grid cells instead of `padding` or `margin` on child elements.
+        refines:
+          - to: spacing-guidelines#gap-not-child-margin
         example:
           title: Space cells with gap, not child margin
           ref:
@@ -86,8 +88,9 @@ sections:
             rel: same-as
       - level: should
         statement: '`gridAutoFlow: "row dense"` and `"column dense"` fill holes in the grid by pulling later items forward. This can produce a visual order that diverges from DOM order. Only use dense packing for purely decorative or non-interactive content (for example, image mosaics) where reading order does not matter.'
-      - level: should
-        statement: Take Grid gap values from the spacing scale. Do not use fixed `px` values for gap where a step exists — a fixed value drifts from the scale when the token values change.
+      - refs:
+          - to: spacing-guidelines#no-hardcoded-spacing
+            rel: same-as
       - refs:
           - to: accessibility-guidelines#layout-primitive-as-not-behavioral
             rel: same-as

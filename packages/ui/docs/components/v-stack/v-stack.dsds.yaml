@@ -45,7 +45,10 @@ sections:
             href: ./v-stack.flex-for-padding.tsx
             rel: source
       - level: must-not
-        statement: Don't add margin to children for spacing — use gap.
+        statement: >-
+          Don't add margin to children for spacing. Use the `gap` prop instead.
+        refines:
+          - to: spacing-guidelines#gap-not-child-margin
         example:
           title: Use gap as the only spacing control
           ref:

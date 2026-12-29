@@ -145,15 +145,14 @@ sections:
         statement: Use ellipsis (`…`) for clipped text. Use `clip` only for decorative elements.
       - id: system-labels-never-clip
         level: must
-        statement: Labels for critical afforances like buttons, menu items, headings must not clip.
-      - id: truncate-only-generated-text
+        statement: >-
+          Never truncate or clip critical labels, such as buttons, menu items, nav items and system-set headings.
+      - id: truncate-last-resort
         level: must
-        statement: Truncation is for user- or machine-generated text. Typed titles, auto-generated IDs, and long URLs.
-      - level: should
-        statement: Truncation is a last resort.
-      - id: shorten-before-truncating
-        level: should
-        statement: Shorten the text first. The best truncation is no truncation.
+        statement: >-
+          Truncate only as a last resort. Shorten the text first, because hidden text harms comprehension. Keep truncation for user- or machine-generated text, such as typed titles, IDs and long URLs, and for metadata and support labels.
+        checks:
+          - kind: manual
   - kind: guidelines
     for: all
     framing: how-to-use

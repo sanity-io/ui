@@ -25,18 +25,14 @@ sections:
         alternatives:
           - to: box
           - to: flex
-      - refs:
-          - to: shared-foundations#card-not-for-structural-regions
-            rel: same-as
-        alternatives:
-          - to: box
-          - to: flex
       - level: should-not
         statement: For anything the user activates — use Button.
         alternatives:
           - to: button
-      - level: must-not
-        statement: To contain a page region or a section that a heading introduces. A Card holds one self-contained unit, such as a callout, an item or a row. Use Box or Flex for the region.
+      - id: card-not-for-structural-regions
+        level: must-not
+        statement: >-
+          Don't use Card for a page region, such as a toolbar, sidebar, nav header or scroll wrapper, or for a section that a heading introduces. A region needs layout only, so use Box or Flex. A Card holds one self-contained unit, such as a callout, an item or a row.
         alternatives:
           - to: box
           - to: flex
@@ -70,9 +66,6 @@ sections:
             rel: source
         checks:
           - kind: manual
-      - refs:
-          - to: shared-foundations#card-not-for-structural-regions
-            rel: same-as
       - id: no-nested-cards
         level: must-not
         statement: Don't nest cards. No Card element should be added inside another Card. Use Box, Flex, or VStack for internal layout within a card.

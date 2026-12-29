@@ -71,7 +71,8 @@ sections:
     items:
       - id: icon-only-control-needs-name
         level: must
-        statement: 'Give every icon-only control an `aria-label` and keep it in every state. Use IconButton for icon-only controls.'
+        statement: >-
+          Give every icon that conveys meaning or triggers an action without visible text an accessible name. On a control, put `aria-label` on the control, use IconButton, and keep the label in every state. Put `aria-label` on the Icon itself only when it stands alone outside a control.
         checks:
           - kind: discriminative
             href: ../../evals/cases.yaml
@@ -173,9 +174,9 @@ sections:
         evidence:
           - href: https://www.w3.org/WAI/WCAG22/Understanding/reflow.html
             role: WCAG 1.4.10 Reflow (AA)
-      - id: flex-wrap-for-reflow
-        level: must
-        statement: Set `flexWrap="wrap"` on a `Flex` whose children should flow onto the next line at a 320px viewport instead of overflowing, such as a row of actions or tags. A row where one child should shrink and truncate does not need it.
+      - refs:
+          - to: responsive#flex-wrap-for-reflow
+            rel: same-as
       - id: target-size-minimum
         level: must
         statement: "Tight spacing must not shrink hit targets. A dense layout may use the 2.5.8 spacing exception: a target under 24px passes when a 24px-diameter circle centered on it does not overlap a neighboring target's circle."
@@ -210,13 +211,13 @@ sections:
           - href: https://www.w3.org/WAI/WCAG22/Understanding/bypass-blocks.html
             role: WCAG 2.4.1 Bypass Blocks (A)
       - refs:
-          - to: semantics#one-h1-per-page
+          - to: heading#one-h1-per-page
             rel: same-as
       - refs:
           - to: semantics#heading-levels-sequential
             rel: same-as
       - refs:
-          - to: semantics#heading-level-from-outline
+          - to: heading#heading-as-explicit
             rel: same-as
       - id: page-language
         level: must

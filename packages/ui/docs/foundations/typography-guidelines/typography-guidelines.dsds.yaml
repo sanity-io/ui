@@ -30,7 +30,8 @@ sections:
     for: all
     title: Principles
     items:
-      - level: should
+      - id: few-type-roles
+        level: should
         statement: '**Be restrained:** Most pages need three or four roles, not eight. Fewer sizes and fewer weights make hierarchy clearer. Reach for weight and space before adding a new size.'
       - level: should
         statement: "**Put meaning before look:** A heading's level marks structure; its size sets appearance. Keep the two apart, and the outline stays correct at any size."
@@ -42,12 +43,13 @@ sections:
     title: Applying type in practice
     items:
       - refs:
-          - to: semantics#heading-level-from-outline
+          - to: heading#heading-as-explicit
             rel: same-as
       - refs:
           - to: semantics#heading-levels-sequential
             rel: same-as
-      - level: should
+      - id: size-and-weight-before-color
+        level: should
         statement: Build hierarchy with size and weight before adding color.
       - level: should-not
         statement: Don't use all-caps for body text or long strings. It harms legibility and breaks rhythm.
@@ -59,13 +61,16 @@ sections:
         level: must-not
         statement: Don't truncate paragraph text. Clipping changes meaning.
         refines:
-          - to: typography-guidelines#truncate-last-resort
+          - to: content-guidelines#truncate-last-resort
         checks:
           - kind: discriminative
             href: ../../evals/cases.yaml
             role: classifier
       - level: must-not
-        statement: Don't use icons in place of text for complex or critical content. An icon with no text equivalent is invisible to screen readers.
+        statement: >-
+          Don't use icons in place of text for complex or critical content.
+        refines:
+          - to: accessibility-guidelines#icon-only-control-needs-name
         checks:
           - kind: manual
       - id: don-emoji-text-screen-readers
@@ -383,7 +388,8 @@ sections:
     framing: how-to-use
     title: Measure
     items:
-      - level: should
+      - id: body-measure
+        level: should
         statement: >-
           Constrain body text to roughly 45–75 characters per line. Start with `max-inline-size: 66ch`, and check that the rendered line lands in the 45–75 range, above all for `Code` or when the font changes. The `ch` unit approximates character count from the `0` glyph width, so treat 66ch as a target.
       - level: should
@@ -517,17 +523,8 @@ sections:
         statement: Use `trim` when text sits against something with no leading, such as Card padding, an icon, an avatar, a divider or a bordered edge. Also use it when a short title or label sits next to an icon or avatar on a shared baseline or center line.
       - level: should
         statement: Use `trim` when a `gap` value must be the true visual distance to a neighbor.
-      - level: should-not
+      - id: no-trim-running-text
+        level: should-not
         statement: Don't trim running text, such as paragraphs and multi-line body copy. The leading that `trim` removes keeps multi-line text comfortable.
       - level: should
         statement: Leave `trim` off by default. Turn it on only when a specific alignment problem shows up.
-  - kind: guidelines
-    for: all
-    framing: how-to-use
-    title: Truncation
-    items:
-      - id: truncate-last-resort
-        level: must
-        statement: Truncate only as a last resort. Shorten the text first, because hidden text harms comprehension. Use `truncate` for metadata and support labels, never for critical actions or nav items. `truncate={1}` clips to one line with an ellipsis, and higher values clamp to that many lines.
-        checks:
-          - kind: manual

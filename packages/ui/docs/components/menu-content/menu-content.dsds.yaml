@@ -23,8 +23,9 @@ sections:
     for: all
     framing: how-to-use
     items:
-      - level: must
-        statement: Put only Menu.Button, Menu.Submenu and Menu.Divider inside Menu.Content. Other children break the role="menu" pattern.
+      - refs:
+          - to: menu#menu-content-only-menu-parts
+            rel: same-as
         example:
           title: Hold only menu parts in Menu.Content
           ref:

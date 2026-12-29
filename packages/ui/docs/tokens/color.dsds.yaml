@@ -1026,8 +1026,9 @@ entries:
         for: all
         framing: how-to-use
         items:
-          - level: must
-            statement: Use semantic tokens when composing UI. Reach for a palette token only when the semantic layer does not cover the use case. The Color guidelines explain the two layers.
+          - refs:
+              - to: color-guidelines#use-semantic-tokens
+                rel: same-as
       - kind: section
         for: all
         freeform:

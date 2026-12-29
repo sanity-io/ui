@@ -366,11 +366,9 @@ entries:
           - level: should
             statement: >-
               Inside an element with a `tone`, the surface properties follow that tone: `--background-*`, `--foreground-*` and `--separator-*` switch to the tone's ramp. Read them there instead of choosing a tone color by hand.
-          - level: must-not
-            statement: >-
-              Do not use the names `--card-border-color`, `--card-bg-color`, `--card-fg-color` or `--card-muted-bg-color`, and do not invent names like `--token-color-border`. They do not exist, so the declaration does nothing.
-            checks:
-              - kind: manual
+          - refs:
+              - to: color-guidelines#check-token-exists
+                rel: same-as
           - level: must-not
             statement: >-
               Do not use these properties to restyle a design system component. They let custom markup match the system; a component takes its color from `tone`.

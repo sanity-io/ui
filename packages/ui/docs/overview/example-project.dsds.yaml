@@ -154,9 +154,9 @@ sections:
       - level: must
         statement: >-
           Pass scale props as an integer step, never a string or a pixel value. This applies to `padding`, `margin`, `gap`, `radius`, `top`, `right`, `bottom`, `left` and `inset`, `shadow`, and `size` on Text, Heading, Code and Eyebrow. For example, `<Box padding={2}>`. Position props also accept `"auto"`, and `radius` accepts `"full"`. For a length outside the scale, such as `50%`, use `style`. The step values are in the spacing, elevation and typography guidelines.
+        refines:
+          - to: spacing-guidelines#spacing-is-an-integer-scale-token
         refs:
-          - to: spacing-guidelines
-            rel: relates-to
           - to: elevation-guidelines
             rel: relates-to
           - to: typography-guidelines
@@ -165,15 +165,9 @@ sections:
         level: must
         statement: >-
           Pass sizing props as CSS strings, including zero. This applies to `width`, `height`, `minWidth`, `maxWidth`, `minHeight`, `maxHeight`, `flexBasis` and `gridTemplateColumns`. Pass `flexGrow` and `flexShrink` as numbers, never booleans. For example, `<Flex flexGrow={1} minHeight="0">`.
-      - id: shell-height-for-internal-scroll
-        level: must
-        statement: >-
-          Size the app shell to the viewport: `height="100dvh"` on the root `Flex`, with `overflow="hidden"` on the content container and `flexGrow={1}` plus `overflowY="auto"` on the scroll region inside it.
-        refs:
-          - to: responsive
-            rel: relates-to
-          - to: layouts
-            rel: relates-to
+      - refs:
+          - to: layouts#app-shell-internal-scroll
+            rel: same-as
       - level: must
         statement: >-
           Pass `tone` as a token key, never a CSS color. For example, `<Badge tone="critical">`.
