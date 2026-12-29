@@ -18,7 +18,7 @@ export function Example({onPublish, onSchedule}: {onPublish: () => void; onSched
   return (
     <Menu>
       <Menu.Trigger>
-        <Button id="publish-trigger" text="Publish" iconEnd={ChevronDownIcon} />
+        <Button level="tertiary" id="publish-trigger" text="Publish" iconEnd={ChevronDownIcon} />
       </Menu.Trigger>
       <Menu.Content ref={contentRef} aria-labelledby="publish-trigger">
         <Menu.Button text="Publish now" onClick={() => choose(onPublish)} />

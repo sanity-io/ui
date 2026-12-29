@@ -107,9 +107,14 @@ sections:
             rel: source
       - level: must-not
         statement: Don't hide buttons that represent critical actions. Primary actions must be visible at all times.
-      - level: must-not
+      - id: critical-tone-needs-icon
+        level: must-not
         statement: 'Don''t use `tone="critical"` without an icon, such as `iconStart={ErrorOutlineIcon}`.'
         tags: [accessibility]
+        checks:
+          - kind: discriminative
+            role: classifier
+            href: ../../evals/cases.yaml
         refines:
           - to: color-guidelines#destructive-critical-tone
         example:
@@ -201,7 +206,7 @@ imports:
     code: |-
       import { Button } from '@sanity/ui'
 
-      <Button text="Publish release" />
+      <Button level="primary" text="Publish release" />
     package: '@sanity/ui'
 traits:
   - traitType: state

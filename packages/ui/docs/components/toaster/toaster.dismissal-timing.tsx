@@ -15,6 +15,11 @@ export function Example() {
   )
 }
 
+// Stand-in for your own request, which takes a few seconds.
+function deleteItems(): Promise<void> {
+  return new Promise((resolve) => setTimeout(resolve, 4000))
+}
+
 function DeleteButton() {
   const {push} = useToast()
 
@@ -23,7 +28,8 @@ function DeleteButton() {
       text="Delete 3 items"
       tone="critical"
       iconStart={TrashIcon}
-      onClick={() => {
+      onClick={async () => {
+        await deleteItems()
         // One summary toast for the batch, not one toast per item.
         const title = '3 items deleted'
         const description = 'The documents and their drafts were removed.'

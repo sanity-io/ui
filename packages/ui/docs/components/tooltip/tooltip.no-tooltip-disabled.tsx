@@ -4,12 +4,12 @@ import {Button, Tooltip} from '@sanity/ui'
 // Tooltip wrapper, and explain the block in visible text next to it.
 export function Example({canPublish}: {canPublish: boolean}) {
   if (!canPublish) {
-    return <Button text="Publish" disabled />
+    return <Button level="primary" text="Publish" disabled />
   }
 
   return (
     <Tooltip content="Publishes the page to your live site">
-      <Button text="Publish" />
+      <Button level="primary" text="Publish" />
     </Tooltip>
   )
 }

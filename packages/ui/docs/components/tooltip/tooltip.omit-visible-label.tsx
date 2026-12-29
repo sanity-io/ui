@@ -5,5 +5,5 @@ import {Button} from '@sanity/ui'
 // @audit-ignore-end
 // ✓ no Tooltip. The label is visible, so the button needs no extra text.
 export function Example() {
-  return <Button text="Publish" />
+  return <Button level="primary" text="Publish" />
 }

@@ -41,7 +41,7 @@ sections:
           None.
 
 refs:
-  - to: toast
+  - to: toaster
     rel: relates-to
     note: Toasts are browser-only, so a Toaster is a common place to use this hook.
 source:

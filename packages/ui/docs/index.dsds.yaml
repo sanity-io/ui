@@ -213,9 +213,6 @@ refs:
   - href: ./components/text-input/text-input.dsds.yaml
     rel: file
     role: TextInput
-  - href: ./components/toast/toast.dsds.yaml
-    rel: file
-    role: Toast
   - href: ./components/toaster/toaster.dsds.yaml
     rel: file
     role: Toaster

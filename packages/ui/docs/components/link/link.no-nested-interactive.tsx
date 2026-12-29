@@ -5,7 +5,7 @@ import {Button, Link} from '@sanity/ui'
 export function Wrong() {
   return (
     <Link href="/docs">
-      <Button text="Read the docs" />
+      <Button level="tertiary" text="Read the docs" />
     </Link>
   )
 }

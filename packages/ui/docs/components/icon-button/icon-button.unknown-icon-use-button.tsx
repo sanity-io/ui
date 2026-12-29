@@ -6,5 +6,5 @@ import {Button} from '@sanity/ui'
 // @audit-ignore-end
 // ✓ Button with iconStart and a visible label
 export function Example({onAdd}: {onAdd: () => void}) {
-  return <Button iconStart={AddIcon} text="Add translation" onClick={onAdd} />
+  return <Button level="primary" iconStart={AddIcon} text="Add translation" onClick={onAdd} />
 }

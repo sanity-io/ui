@@ -49,7 +49,7 @@ sections:
         statement: Do not use fixed pixel widths in `gridTemplateColumns`. Use `fr`, `auto`, or `minmax()` units.
       - level: must-not
         statement: >-
-          Do not give a sidebar a fixed `width` with `flexShrink={0}` at every width. It never collapses below that width, and the layout fails reflow at 320px. Use responsive `flexBasis`, `['100%', '100%', '100%', '260px']`, so the sidebar stacks on narrow screens, or switch it to an overlay below the desktop breakpoint.
+          Do not give a sidebar a fixed `width` with `flexShrink={0}` at every width. It never collapses below that width, and the layout fails reflow at 320px. Stack the shell in a column below the desktop breakpoint with `flexDirection={['column', 'column', 'column', 'row']}` on the root `Flex`, and give the sidebar a responsive `flexBasis`, `['auto', 'auto', 'auto', '260px']`, so it sizes to its content on narrow screens and keeps 260px from the desktop breakpoint up. Or switch it to an overlay below the desktop breakpoint.
 
   - kind: guidelines
     for: all
@@ -73,10 +73,6 @@ sections:
         level: must
         statement: >-
           Use `null` to skip a breakpoint. The prop keeps the previous breakpoint's value. This works on every responsive prop, including CSS values such as `width` and `flexBasis`. For example, `gap={[2, null, 4]}` is 2 from 320px and 4 from 600px.
-      - id: responsive-array-truncate
-        level: should
-        statement: >-
-          On `truncate`, which takes a number, a `null` array entry turns truncation off at that breakpoint. Don't use `null` in an array entry.
   - kind: examples
     for: all
     items:
@@ -86,7 +82,7 @@ sections:
           href: ./responsive.breakpoint-array-syntax.tsx
           rel: source
       - title: Null entries on keyword and CSS props
-        description: Keyword props keep the previous value. CSS props reset, so write every entry.
+        description: A null entry keeps the previous breakpoint's value on any responsive prop, including CSS values such as flexBasis.
         ref:
           href: ./responsive.breakpoint-null-entries.tsx
           rel: source
@@ -130,7 +126,7 @@ sections:
             rel: source
       - title: Check fixed sidebar widths at 320px
         description: |-
-          A sidebar with a fixed width and no flex rules does not collapse, so at 320px the page scrolls sideways. Give both children a `flexBasis` per breakpoint. Each takes a full row on mobile, and the sidebar keeps 260px from 900px up.
+          A sidebar with a fixed width and no flex rules does not collapse, so at 320px the page scrolls sideways. Stack the root `Flex` in a column below 900px. The sidebar takes `flexBasis={['auto', 'auto', 'auto', '260px']}` and the content takes `flexBasis={['100%', '100%', '100%', '0']}` with `flexGrow={1}`. The sidebar keeps 260px from 900px up.
         refs:
           - href: ./responsive.sidebar-fixed-width-320.tsx
             rel: source
@@ -180,7 +176,7 @@ sections:
         refs:
           - href: ./responsive.truncate-text.tsx
             rel: source
-          - to: responsive#responsive-array-truncate
+          - to: responsive#responsive-array-null-keyword
             rel: relates-to
       - title: Keep toolbars from overflowing
         description: |-
@@ -205,7 +201,7 @@ sections:
           - [ ] Has `overflowY="auto"` if content scrolls
       - title: Main content area
         description: |-
-          - [ ] `flexGrow={1} flexShrink={1} flexBasis="0"` to fill remaining space
+          - [ ] `flexGrow={1}` and `flexBasis={['100%', '100%', '100%', '0']}` to fill remaining space
           - [ ] `minWidth="0"` to prevent text overflow
           - [ ] `overflow="hidden"` to contain long words and headings
       - title: Horizontal Flex rows of content (toolbar, action bar, card actions)

@@ -334,7 +334,7 @@ sections:
     items:
       - id: tone-signals-state
         level: must
-        statement: 'Use `tone` only to signal a state: `positive` for success, `caution` for a warning, `critical` for an error or a destructive action, and `suggest` for guidance or a soft nudge. When no state applies, use `neutral`, the default tone. Never apply a tone for decoration.'
+        statement: "Use `tone` only to signal a state: `positive` for success, `caution` for a warning, `critical` for an error or a destructive action, and `suggest` for guidance or a soft nudge. When no state applies, use the component's neutral tone: `neutral` on most components, and `default` on Card and Toast, which have it as their default. Never apply a tone for decoration."
         checks:
           - kind: discriminative
             href: ../../evals/cases.yaml

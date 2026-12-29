@@ -66,6 +66,7 @@ export default function App() {
         overflow="hidden"
       >
         <Flex
+          as="header"
           paddingY={3}
           paddingX={4}
           borderBottom
@@ -87,7 +88,7 @@ export default function App() {
 
             <Box>
               <Heading as="h1" truncate={1} trim>
-                All Documents
+                All documents
               </Heading>
             </Box>
           </Flex>
@@ -99,7 +100,7 @@ export default function App() {
           </Flex>
 
           <Flex display={['none', 'flex']} flexShrink={0}>
-            <Button text="Create new document" iconStart={AddIcon} />
+            <Button level="primary" text="Create new document" iconStart={AddIcon} />
           </Flex>
         </Flex>
       </Flex>

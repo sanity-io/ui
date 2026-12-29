@@ -11,7 +11,11 @@ export function Example({title, onPublish}: {title: string; onPublish: () => voi
 
   return (
     <VStack gap={2}>
-      <Button text="Publish" onClick={() => (title ? onPublish() : setShowError(true))} />
+      <Button
+        level="primary"
+        text="Publish"
+        onClick={() => (title ? onPublish() : setShowError(true))}
+      />
       {showError && !title && (
         <Flex alignItems="center" gap={2}>
           <Icon icon={ErrorOutlineIcon} tone="critical" />

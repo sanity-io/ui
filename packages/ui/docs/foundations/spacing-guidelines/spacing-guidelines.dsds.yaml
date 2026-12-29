@@ -359,9 +359,6 @@ sections:
             role: Responsive pattern
       - level: should
         statement: Use `null` in a spacing array to skip a breakpoint and keep the previous value.
-      - level: must-not
-        statement: >-
-          Don't use `null` on props that take a CSS string or number, such as `width`, `gridTemplateColumns` or `truncate`. A `null` entry resets those props instead.
   - kind: definitions
     for: all
     title: Grouping

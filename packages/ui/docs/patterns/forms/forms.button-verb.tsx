@@ -1,3 +1,4 @@
+import {TrashIcon} from '@sanity/icons/Trash'
 import {Button, Flex} from '@sanity/ui'
 
 // @audit-ignore-start
@@ -6,7 +7,13 @@ export function Wrong({onRename, onDelete}: {onRename: () => void; onDelete: () 
   return (
     <Flex gap={2}>
       <Button text="Create project" level="primary" onClick={onRename} />
-      <Button text="Save changes" level="tertiary" tone="critical" onClick={onDelete} />
+      <Button
+        text="Save changes"
+        level="tertiary"
+        tone="critical"
+        iconStart={TrashIcon}
+        onClick={onDelete}
+      />
     </Flex>
   )
 }

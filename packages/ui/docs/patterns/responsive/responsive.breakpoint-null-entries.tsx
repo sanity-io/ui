@@ -1,18 +1,11 @@
 import {Box, Flex} from '@sanity/ui'
 
-// ✓ Correct — null skips 360px, uses 'row' from 600px up
-export function Correct1() {
+// ✓ null skips 360px, so 'column' carries through until 'row' applies from 600px
+export function KeywordProp() {
   return <Flex flexDirection={['column', null, 'row']} />
 }
 
-// @audit-ignore-start
-// ✗ Wrong — flexBasis falls back to auto from 360px to 599px
-export function Wrong() {
+// ✓ null works on CSS values too. flexBasis stays '100%' from 360px to 599px
+export function CssValueProp() {
   return <Box flexBasis={['100%', null, '260px']} />
-}
-// @audit-ignore-end
-
-// ✓ Correct — every prop written
-export function Correct2() {
-  return <Box flexBasis={['100%', '100%', '260px']} />
 }

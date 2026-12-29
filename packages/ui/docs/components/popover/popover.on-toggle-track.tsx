@@ -17,10 +17,10 @@ export function Example({track}: {track: (name: string) => void}) {
   return (
     <Popover>
       <Popover.Trigger>
-        <Button text="Filter results" iconEnd={ChevronDownIcon} />
+        <Button level="tertiary" text="Filter results" iconEnd={ChevronDownIcon} />
       </Popover.Trigger>
       <Popover.Content onToggle={handleToggle}>
-        <VStack gap={1}>
+        <VStack gap={2}>
           <Text as="label" size={1} htmlFor="on-toggle-status">
             Status
           </Text>

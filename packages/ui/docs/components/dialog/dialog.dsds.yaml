@@ -236,7 +236,7 @@ $extensions:
            The v5 Dialog renders using the `open` prop, with subcomponents for the content and the footer:
 
            ```tsx
-           <Button onClick={() => setOpen(true)} text="Open dialog" />
+           <Button level="tertiary" onClick={() => setOpen(true)} text="Open dialog" />
            {/* v5 (after): stays mounted, driven by open */}
            <Dialog open={open} {...dialogProps}>
              <Dialog.Content>{dialogContent}</Dialog.Content>

@@ -17,7 +17,7 @@ export function Example({
     <Flex gap={2} justifyContent="flex-end">
       <Button level="tertiary" text="Preview" onClick={onPreview} />
       <Button level="tertiary" text="Cancel" onClick={onCancel} />
-      <Button text="Publish" onClick={onPublish} />
+      <Button level="primary" text="Publish" onClick={onPublish} />
     </Flex>
   )
 }

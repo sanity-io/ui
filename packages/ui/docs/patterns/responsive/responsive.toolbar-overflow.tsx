@@ -8,11 +8,11 @@ import {Button, Flex, IconButton, Popover} from '@sanity/ui'
 export function Wrong() {
   return (
     <Flex flexWrap="wrap" gap={2}>
-      <Button text="Edit" />
-      <Button text="Duplicate" />
-      <Button text="Filter" />
-      <Button text="Sort" />
-      <Button text="Delete" tone="critical" />
+      <Button level="tertiary" text="Edit" />
+      <Button level="tertiary" text="Duplicate" />
+      <Button level="tertiary" text="Filter" />
+      <Button level="tertiary" text="Sort" />
+      <Button level="tertiary" text="Delete" tone="critical" iconStart={TrashIcon} />
     </Flex>
   )
 }
@@ -22,9 +22,13 @@ export function Wrong() {
 export function Correct({isDesktop}: {isDesktop: boolean}) {
   return (
     <Flex flexWrap="wrap" gap={2}>
-      {isDesktop ? <Button text="Edit" /> : <IconButton icon={EditIcon} aria-label="Edit" />}
       {isDesktop ? (
-        <Button text="Delete" tone="critical" />
+        <Button level="tertiary" text="Edit" />
+      ) : (
+        <IconButton icon={EditIcon} aria-label="Edit" />
+      )}
+      {isDesktop ? (
+        <Button level="tertiary" text="Delete" tone="critical" iconStart={TrashIcon} />
       ) : (
         <IconButton icon={TrashIcon} aria-label="Delete" tone="critical" />
       )}

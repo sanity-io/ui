@@ -20,7 +20,7 @@ export function Example() {
       </Popover.Trigger>
       <Popover.Content onToggle={focusFirstControl}>
         <VStack gap={3}>
-          <VStack gap={1}>
+          <VStack gap={2}>
             <Text as="label" size={1} htmlFor="filter-status">
               Status
             </Text>

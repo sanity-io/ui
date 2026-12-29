@@ -1,13 +1,13 @@
-import {useIsClient} from '@sanity/ui'
+import {useIsClient, Box} from '@sanity/ui'
 
 // The server and the first client render both see false, so they match.
 // Once the page hydrates, the browser-only panel appears.
 export function Example() {
   const isClient = useIsClient()
 
-  return <div>{isClient && <BrowserOnlyPanel />}</div>
+  return <Box>{isClient && <BrowserOnlyPanel />}</Box>
 }
 
 function BrowserOnlyPanel() {
-  return <div>{window.innerWidth} px wide</div>
+  return <Box>{window.innerWidth} px wide</Box>
 }

@@ -1,5 +1,5 @@
 import {WarningOutlineIcon} from '@sanity/icons/WarningOutline'
-import {Button, Card, Flex, Icon, Text, TextInput} from '@sanity/ui'
+import {Button, Card, Flex, HStack, Icon, Text, TextInput} from '@sanity/ui'
 
 // @audit-ignore-start
 // ✗ Helper text carries an irreversible warning, where it is easy to miss
@@ -13,7 +13,7 @@ export function Wrong() {
       <Text id="slug-help" size={1} muted>
         Choose carefully. This can't be changed later.
       </Text>
-      <Button text="Save" />
+      <Button level="primary" text="Save" />
     </Flex>
   )
 }
@@ -28,10 +28,10 @@ export function Correct() {
       </Text>
       <TextInput id="slug" />
       <Card tone="caution" density="compact">
-        <Flex alignItems="center" gap={2}>
-          <Icon icon={WarningOutlineIcon} tone="caution" />
+        <HStack gap={1}>
+          <Icon size={1} icon={WarningOutlineIcon} tone="caution" />
           <Text size={1}>This slug can't be changed later.</Text>
-        </Flex>
+        </HStack>
       </Card>
       <Button text="Save slug" level="primary" />
     </Flex>

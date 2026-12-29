@@ -6,5 +6,7 @@ import {Button} from '@sanity/ui'
 // @audit-ignore-end
 // ✓ iconEnd with ChevronDownIcon
 export function Example({onOpen}: {onOpen: () => void}) {
-  return <Button text="Sort documents" iconEnd={ChevronDownIcon} onClick={onOpen} />
+  return (
+    <Button level="tertiary" text="Sort documents" iconEnd={ChevronDownIcon} onClick={onOpen} />
+  )
 }

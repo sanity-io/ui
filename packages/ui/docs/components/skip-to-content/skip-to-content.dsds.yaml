@@ -42,7 +42,7 @@ sections:
     framing: how-to-use
     items:
       - level: must
-        statement: Place SkipToContent before every other focusable element, so it's the first thing Tab reaches. Make it the first child of `body`, or of the app's root element when the app mounts there.
+        statement: Place SkipToContent before every other focusable element, so it's the first thing Tab reaches. Make it the first child of `body`, or of the app's root element when the app mounts there. SkipToContent is absolutely positioned, so as a child of a layout `Flex` it takes no layout space.
         example:
           title: 'Place the skip link first'
           ref:

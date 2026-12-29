@@ -1,4 +1,4 @@
-import {Button, Menu} from '@sanity/ui'
+import {Box, Button, Menu} from '@sanity/ui'
 import {useRef} from 'react'
 
 // @audit-ignore-start
@@ -15,16 +15,16 @@ export function Example({onEdit, onDuplicate}: {onEdit: () => void; onDuplicate:
   }
 
   return (
-    <div>
+    <Box>
       <Menu>
         <Menu.Trigger>
-          <Button text="Options" />
+          <Button level="tertiary" text="Options" />
         </Menu.Trigger>
         <Menu.Content ref={contentRef} aria-label="Options" portal>
           <Menu.Button text="Edit" onClick={() => choose(onEdit)} />
           <Menu.Button text="Duplicate" onClick={() => choose(onDuplicate)} />
         </Menu.Content>
       </Menu>
-    </div>
+    </Box>
   )
 }

@@ -6,5 +6,13 @@ import {Button} from '@sanity/ui'
 // @audit-ignore-end
 // ✓ an icon that signals the destructive action, beside the label
 export function Example({onDelete}: {onDelete: () => void}) {
-  return <Button tone="critical" iconStart={TrashIcon} text="Delete" onClick={onDelete} />
+  return (
+    <Button
+      level="primary"
+      tone="critical"
+      iconStart={TrashIcon}
+      text="Delete"
+      onClick={onDelete}
+    />
+  )
 }

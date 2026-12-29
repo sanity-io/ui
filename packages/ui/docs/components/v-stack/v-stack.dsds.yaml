@@ -33,7 +33,7 @@ sections:
     framing: how-to-use
     items:
       - level: should
-        statement: "Size the gap to the content: {space-1} between a label and its input, {space-3} between form fields, and {space-4} or more between sections. The full scale is in the Space scale entry's table (`space`)."
+        statement: "Size the gap to the content: {space-2} between a label and its input, {space-3} between form fields, and {space-4} or more between sections. The full scale is in the Space scale entry's table (`space`)."
       - level: should
         statement: Wrap VStack with Box when padding or margin values are needed.
       - id: vstack-no-flex-props

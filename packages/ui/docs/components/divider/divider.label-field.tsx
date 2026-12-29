@@ -18,7 +18,7 @@ export function Wrong() {
 // ✓ a small gap pairs the label with its field
 export function Example() {
   return (
-    <VStack gap={1}>
+    <VStack gap={2}>
       <Text as="label" htmlFor="page-title" weight="medium">
         Page title
       </Text>

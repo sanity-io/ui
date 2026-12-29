@@ -229,7 +229,7 @@ sections:
         statement: Box, Container, Flex and Grid are layout only. They add no keyboard handling, focus management, or ARIA role or state, and no onClick. If you render one as a semantic element with `as`, you own the behavior that element requires.
       - id: as-list-needs-li-children
         level: must
-        statement: When `as` renders a `ul` or `ol`, every child must be an `li` element. Add `role="list"` when the list style is removed, since WebKit drops list semantics without it.
+        statement: When VStack, HStack, Flex or Grid `as` renders a `ul` or `ol`, every child must be an `li` element. Add `role="list"` when the list style is removed, since WebKit drops list semantics without it.
         evidence:
           - href: https://www.w3.org/WAI/WCAG22/Understanding/info-and-relationships.html
             role: WCAG 1.3.1 Info and Relationships (A)

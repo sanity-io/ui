@@ -6,7 +6,7 @@ export function Wrong() {
   return (
     <TooltipGroup>
       <Tooltip content="Publishes the page to your live site">
-        <Button text="Publish" />
+        <Button level="primary" text="Publish" />
       </Tooltip>
     </TooltipGroup>
   )
@@ -17,7 +17,7 @@ export function Wrong() {
 export function Example() {
   return (
     <Tooltip content="Publishes the page to your live site">
-      <Button text="Publish" />
+      <Button level="primary" text="Publish" />
     </Tooltip>
   )
 }

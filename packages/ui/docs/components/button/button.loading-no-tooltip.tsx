@@ -5,5 +5,5 @@ import {Button} from '@sanity/ui'
 // @audit-ignore-end
 // ✓ loading keeps the button focusable.
 export function Example() {
-  return <Button loading text="Publishing" />
+  return <Button level="primary" loading text="Publishing" />
 }

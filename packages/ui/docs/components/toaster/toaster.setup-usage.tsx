@@ -10,6 +10,11 @@ export function Example() {
   )
 }
 
+// Stand-in for your own save request, which takes a few seconds.
+function saveDocument(): Promise<void> {
+  return new Promise((resolve) => setTimeout(resolve, 4000))
+}
+
 function SaveButton() {
   const {push} = useToast()
   // push() returns the id of the toast. Keep it so a second save updates the same toast.
@@ -18,7 +23,8 @@ function SaveButton() {
   return (
     <Button
       text="Save"
-      onClick={() => {
+      onClick={async () => {
+        await saveDocument()
         // The first save creates the toast. Each later save pushes the same id, which
         // updates that toast and restarts its timer instead of stacking a new one.
         toastId.current = push({

@@ -9,7 +9,7 @@ export function ButtonInside({title, onOpen, onEdit}: RowProps) {
     <PressArea onClick={onOpen}>
       <Card>
         <Heading as="h3">{title}</Heading>
-        <Button text="Quick edit" onClick={onEdit} />
+        <Button level="tertiary" text="Quick edit" onClick={onEdit} />
       </Card>
     </PressArea>
   )
@@ -25,7 +25,7 @@ export function Example({title, onOpen, onEdit}: RowProps) {
           <Heading as="h3">{title}</Heading>
         </Card>
       </PressArea>
-      <Button text="Quick edit" onClick={onEdit} />
+      <Button level="tertiary" text="Quick edit" onClick={onEdit} />
     </Flex>
   )
 }

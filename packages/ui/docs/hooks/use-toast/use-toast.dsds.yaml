@@ -31,9 +31,9 @@ sections:
             href: ./use-toast.push-with-id.tsx
             rel: source
       - level: must
-        statement: Put the message in `title`, and add `description` only for extra context. Follow the toast entry's content rules.
+        statement: Put the message in `title`, and add `description` only for extra context. Follow the toaster entry's content rules.
         refs:
-          - to: toast
+          - to: toaster
             rel: relates-to
       - level: must-not
         statement: Don't pass a custom component or markup to push(). A toast takes only the parameters listed below.
@@ -55,12 +55,9 @@ sections:
           - `onClose` (function, optional): runs when the user closes the toast or its duration runs out. The Toaster removes the toast itself.
           - `id` (string, optional): an existing toast's id, to update that toast. Updating restarts its timer and moves it to the end of the list.
 refs:
-  - to: toast
-    rel: relates-to
-    note: The message, its tones and its timing rules.
   - to: toaster
     rel: relates-to
-    note: The root that hosts the toasts this hook pushes.
+    note: The root that hosts the toasts this hook pushes, and the tones, timing and content rules for a toast.
 source:
   - platform: react
     href: packages/ui/src/components/toast/useToast.ts

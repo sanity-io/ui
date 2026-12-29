@@ -5,5 +5,5 @@ import {Button} from '@sanity/ui'
 // @audit-ignore-end
 // ✓ a Button provides the button role, focus, and keyboard handling
 export function Example({onSave}: {onSave: () => void}) {
-  return <Button text="Save" onClick={onSave} />
+  return <Button level="primary" text="Save" onClick={onSave} />
 }

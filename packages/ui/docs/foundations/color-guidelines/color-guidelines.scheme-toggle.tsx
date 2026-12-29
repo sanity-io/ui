@@ -16,6 +16,7 @@ export function SchemeToggle() {
 
   return (
     <Button
+      level="tertiary"
       text="Switch color scheme"
       onClick={() => setScheme((scheme ?? systemScheme()) === 'dark' ? 'light' : 'dark')}
     />

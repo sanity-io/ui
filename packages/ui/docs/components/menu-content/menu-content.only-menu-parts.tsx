@@ -17,7 +17,7 @@ export function Example({onEdit, onDelete}: {onEdit: () => void; onDelete: () =>
   return (
     <Menu>
       <Menu.Trigger>
-        <Button text="Actions" />
+        <Button level="tertiary" text="Actions" />
       </Menu.Trigger>
       <Menu.Content ref={contentRef} aria-label="Actions">
         <Menu.Button text="Edit" onClick={() => choose(onEdit)} />

@@ -17,7 +17,7 @@ export function Example({onEdit, onDuplicate}: {onEdit: () => void; onDuplicate:
   return (
     <Menu>
       <Menu.Trigger>
-        <Button text="Options" />
+        <Button level="tertiary" text="Options" />
       </Menu.Trigger>
       <Menu.Content ref={contentRef} aria-label="Options">
         <Menu.Button text="Edit" onClick={() => choose(onEdit)} />

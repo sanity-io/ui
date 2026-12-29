@@ -23,7 +23,7 @@ export function Example({
   return (
     <Menu>
       <Menu.Trigger>
-        <Button text="Add" />
+        <Button level="tertiary" text="Add" />
       </Menu.Trigger>
       <Menu.Content ref={contentRef} aria-label="Add">
         <Menu.Submenu>

@@ -91,7 +91,7 @@ sections:
         description: |-
           At each step, replace the default `App.tsx` with the provided code.
 
-          Use Flex with `width="100%"` and `height="100dvh"` to create the root, `Box as="aside"` for the sidebar, and `Flex as="main"` for the content. Responsive arrays stack the content on narrow screens and `SkipToContent` allows keyboard-only or assistive-tech users to jump straight to the content.
+          Use Flex with `width="100%"` and `height="100dvh"` to create the root, `Box as="nav" aria-label="Main navigation"` for the sidebar, and `Flex as="main"` for the content. Responsive arrays stack the content on narrow screens and `SkipToContent` allows keyboard-only or assistive-tech users to jump straight to the content.
 
           **Key concepts:** [Layout guidelines](dsds:layouts), [Accessibility guidelines](dsds:accessibility-guidelines), [Responsive patterns](dsds:responsive)
         examples:
@@ -113,7 +113,7 @@ sections:
               role: React
       - title: 'Build the sidebar'
         description: |-
-          Give the sidebar a close control in its header and build navigation with `List` and `List.ItemButton as="a"`, wrapped in `Box as="nav"`.
+          Give the sidebar a close control in its header and build navigation with `List` and `List.ItemButton as="a"` inside it.
 
           **Key concepts:** [Navigation patterns](dsds:navigation), [Accessibility guidelines](dsds:accessibility-guidelines)
         examples:
@@ -184,7 +184,7 @@ sections:
             rel: relates-to
       - level: must
         statement: >-
-          Pass responsive props as a breakpoint array with one value per breakpoint, narrow to wide. For example, `flexDirection={['column', 'column', 'column', 'row']}`, `flexBasis={['100%', '100%', '100%', '260px']}`, and `display={['flex', 'none']}`. The breakpoint table and array rules are in **Responsive arrays** in the [responsive](dsds:responsive) pattern.
+          Pass responsive props as a breakpoint array with one value per breakpoint, narrow to wide. For example, `flexDirection={['column', 'column', 'column', 'row']}`, `flexBasis={['auto', 'auto', 'auto', '260px']}`, and `display={['flex', 'none']}`. The breakpoint table and array rules are in **Responsive arrays** in the [responsive](dsds:responsive) pattern.
         refs:
           - to: responsive#responsive-array-shape
             rel: same-as

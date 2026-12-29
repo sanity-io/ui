@@ -8,11 +8,11 @@ export function Example() {
   return (
     <Popover>
       <Popover.Trigger>
-        <Button text="About this document" />
+        <Button level="tertiary" text="About this document" />
       </Popover.Trigger>
       <Popover.Content>
         <Text size={1}>Last edited by Ada Lovelace.</Text>
-        <Button text="View history" />
+        <Button level="tertiary" text="View history" />
       </Popover.Content>
     </Popover>
   )
