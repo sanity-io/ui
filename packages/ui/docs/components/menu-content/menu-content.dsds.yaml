@@ -41,11 +41,11 @@ sections:
           ref:
             href: ./menu-content.single-item.tsx
             rel: source
-      - id: menu-close-after-choice
-        level: must
-        statement: "Menu does not close when an item is chosen. Keep a ref on Menu.Content, and call `ref.current?.hidePopover()` after the item's action. Escape, an outside click and Tab close the menu on their own; choosing an item does not."
+      - id: menu-closes-on-choice
+        level: must-not
+        statement: "Don't call `hidePopover()` in a Menu.Button's handler, and don't keep a ref on Menu.Content to close it. Menu closes itself when an item is chosen, so a handler only runs the action. A Menu.Button that opens a Menu.Submenu is the exception, because it opens the submenu instead of closing. Calling `hidePopover()` on a menu that has already closed throws an `InvalidStateError`."
         example:
-          title: Close the menu after an item is chosen
+          title: Run the action and let the menu close
           ref:
             href: ./menu-content.no-role.tsx
             rel: source
