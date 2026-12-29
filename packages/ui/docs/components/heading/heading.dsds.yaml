@@ -17,10 +17,16 @@ sections:
         statement: To establish the semantic structure of a page (page title, section header, subsection).
       - level: should
         statement: To group text and elements into logical, navigable sections.
-      - level: should-not
-        statement: For visual emphasis or decorative purposes (stat values, hero numbers, big quotes). Use Text with size 3+ instead.
+      - id: heading-is-semantic-not-decorative
+        level: must-not
+        statement: For visual emphasis or decoration, such as stat values, hero numbers or big quotes. Use Text with `weight` or size 3+ instead. Every Heading must introduce a distinct content section.
         alternatives:
           - to: text
+        example:
+          title: Use Text, not Heading, for a decorative stat value
+          ref:
+            href: ./heading.stat-as-text.tsx
+            rel: source
       - level: should-not
         statement: To emphasize text inside a paragraph. Use Text with `weight='bold'`.
         alternatives:
@@ -30,10 +36,6 @@ sections:
     framing: when-to-use
     title: When to use
     items:
-      - level: should-not
-        statement: Don't use Heading for body copy and non-structural typographic emphasis. Use Text instead.
-        alternatives:
-          - to: text
       - level: should-not
         statement: Don't use Heading to label a TextInput, Select or other input. Use a label element linked with `htmlFor` instead.
         alternatives:
@@ -64,14 +66,6 @@ sections:
             role: classifier
         refines:
           - to: content-guidelines#no-emojis
-      - id: heading-is-semantic-not-decorative
-        level: must-not
-        statement: Don't use Heading for visual differentiation alone. Use Text with weight or size instead. Every Heading instance should introduce or label a distinct content section.
-        example:
-          title: Use Text, not Heading, for a decorative stat value
-          ref:
-            href: ./heading.stat-as-text.tsx
-            rel: source
   - kind: guidelines
     for: agent
     framing: how-to-use

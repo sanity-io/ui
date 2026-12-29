@@ -71,7 +71,7 @@ sections:
         checks:
           - kind: manual
       - id: heading-levels-sequential
-        level: should
+        level: must
         statement: Don't skip heading levels. Each heading is at most one level deeper than the heading before it. An `h2` follows an `h1`, and an `h3` follows an `h2`. Screen reader users navigate by level, and a gap breaks their map of the page.
         example:
           title: How to satisfy this

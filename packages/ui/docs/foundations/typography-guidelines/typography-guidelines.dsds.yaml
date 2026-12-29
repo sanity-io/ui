@@ -39,6 +39,7 @@ sections:
   - kind: guidelines
     for: all
     framing: how-to-use
+    title: Applying type in practice
     items:
       - refs:
           - to: semantics#heading-level-from-outline
@@ -51,10 +52,14 @@ sections:
       - level: should-not
         statement: Don't use all-caps for body text or long strings. It harms legibility and breaks rhythm.
       - level: should-not
-        statement: Don't center body copy. It removes the consistent return edge the eye depends on.
+        statement: Don't center body copy.
+        refines:
+          - to: typography-guidelines#body-start-aligned
       - id: no-truncate-body-copy
         level: must-not
-        statement: Don't truncate paragraph text. Clipping changes meaning. Reserve `truncate` for metadata and support labels.
+        statement: Don't truncate paragraph text. Clipping changes meaning.
+        refines:
+          - to: typography-guidelines#truncate-last-resort
         checks:
           - kind: discriminative
             href: ../../evals/cases.yaml
@@ -67,18 +72,12 @@ sections:
         refs:
           - to: content-guidelines#no-emojis
             rel: same-as
-  - kind: guidelines
-    for: all
-    title: Applying type in practice
-    items:
       - level: should
         statement: Choose a scale step instead of a pixel size. The rendered size and line height come from the step's token. Design with the steps, not one multiplier, since the default theme has no single modular ratio.
       - level: should
         statement: 'Focus on visual and semantic hierarchy: use size, weight, and lightness to direct attention effectively, so the structure helps people understand what to focus on.'
       - level: should-not
         statement: 'Let the content speak for itself: avoid type treatments such as accent colors, extreme sizes, dead-center alignment, or all caps to drive engagement or attention.'
-      - level: should-not
-        statement: 'Truncation is not a substitute for concise writing: truncating text harms comprehension, and succinct copywriting is always a better solution than hiding text.'
   - kind: guidelines
     for: agent
     framing: how-to-use
@@ -441,7 +440,8 @@ sections:
     framing: how-to-use
     title: Alignment
     items:
-      - level: should
+      - id: body-start-aligned
+        level: should
         statement: Start-align body text by default. Left-aligned text in left-to-right scripts gives the eye a consistent return edge and supports readers with dyslexia.
       - level: should
         statement: Center short, standalone strings only, such as empty-state headings and modal titles.
@@ -526,9 +526,8 @@ sections:
     framing: how-to-use
     title: Truncation
     items:
-      - level: should
-        statement: Use `truncate` for metadata and support labels. `truncate={1}` clips to one line with an ellipsis, and higher values clamp to that many lines.
-      - level: must-not
-        statement: Don't apply `truncate` to critical actions or nav items. Use it as a last resort, since succinct copy is always better than hidden text.
+      - id: truncate-last-resort
+        level: must
+        statement: Truncate only as a last resort. Shorten the text first, because hidden text harms comprehension. Use `truncate` for metadata and support labels, never for critical actions or nav items. `truncate={1}` clips to one line with an ellipsis, and higher values clamp to that many lines.
         checks:
           - kind: manual

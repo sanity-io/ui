@@ -27,26 +27,6 @@ sections:
     for: all
     framing: how-to-use
     items:
-      - id: standalone-icon-has-aria-label
-        level: must
-        statement: An Icon with no supportive text to describe it needs an aria-label attribute that details that meaning.
-        example:
-          title: Give a standalone Icon an aria-label
-          ref:
-            href: ./icon.meaningful-aria-label.tsx
-            rel: source
-        checks:
-          - kind: manual
-      - id: decorative-icon-is-aria-hidden
-        level: must
-        statement: "An Icon next to text needs no `aria-label`. Icon sets `aria-hidden` when it has no label, so screen readers skip it. Add an `aria-label` only when the icon carries meaning that the text doesn't."
-        example:
-          title: Leave a decorative Icon without an aria-label
-          ref:
-            href: ./icon.decorative-next-to-text.tsx
-            rel: source
-        checks:
-          - kind: manual
       - refs:
           - to: color-guidelines#tone-signals-state
             rel: same-as
@@ -115,9 +95,6 @@ sections:
             rel: source
       - level: must-not
         statement: 'Wrapping an icon in a Box with inline fontSize for sizing. Instead: Use <Icon icon={SomeIcon} size={3} />.'
-      - id: icon-native-attributes
-        level: should-not
-        statement: 'Icon takes native `<svg>` attributes beyond its props list, such as `aria-label`, `aria-hidden` and `id`, and forwards them to the svg. Icon sets `aria-hidden="true"` itself unless the icon has an `aria-label`. An `aria-hidden` you pass replaces that default, so don''t pass `aria-hidden` to an icon that has an `aria-label`: it hides the meaning the label gives. For an icon that carries meaning on its own, pass `aria-label` and let Icon handle `aria-hidden`.'
   - kind: guidelines
     for: all
     title: Content guidelines
@@ -134,8 +111,28 @@ sections:
     title: Accessibility
     tags: [accessibility]
     items:
-      - level: should
-        statement: Icon sets `aria-hidden="true"` unless it has an `aria-label`. Add an `aria-label` only to an icon that carries meaning on its own, such as an icon-only status indicator.
+      - id: standalone-icon-has-aria-label
+        level: must
+        statement: Give an Icon an `aria-label` when it carries meaning that no text beside it gives, such as an icon-only status indicator.
+        example:
+          title: Give a standalone Icon an aria-label
+          ref:
+            href: ./icon.meaningful-aria-label.tsx
+            rel: source
+        checks:
+          - kind: manual
+        refines:
+          - to: icons#icon-accessible-name
+      - id: decorative-icon-is-aria-hidden
+        level: must
+        statement: Leave `aria-label` and `aria-hidden` off an Icon whose meaning is already in the text beside it. Icon sets `aria-hidden="true"` itself unless it has an `aria-label`. Never pass `aria-hidden` with an `aria-label`, because it hides the label from screen readers.
+        example:
+          title: Leave a decorative Icon without an aria-label
+          ref:
+            href: ./icon.decorative-next-to-text.tsx
+            rel: source
+        checks:
+          - kind: manual
         refines:
           - to: accessibility-guidelines#decorative-graphics-hidden
       - level: should

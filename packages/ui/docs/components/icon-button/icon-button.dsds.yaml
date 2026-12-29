@@ -35,8 +35,9 @@ sections:
           ref:
             href: ./icon-button.unknown-icon-use-button.tsx
             rel: source
-      - level: must-not
-        statement: In dialogs or confirmation prompts. Use Button with a visible label.
+      - id: no-icon-button-in-dialogs
+        level: must-not
+        statement: In dialogs or confirmation prompts. Use Button with a visible label instead.
         alternatives:
           - to: button
         example:
@@ -44,6 +45,8 @@ sections:
           ref:
             href: ./icon-button.dialog-uses-button.tsx
             rel: source
+        checks:
+          - kind: manual
   - kind: guidelines
     for: all
     framing: how-to-use
@@ -90,16 +93,6 @@ sections:
         refines:
           - to: tooltip#no-tooltip-on-disabled
           - to: accessibility-guidelines#disabled-control-no-tooltip
-      - id: no-icon-button-in-dialogs
-        level: must-not
-        statement: Don't use IconButton in dialogs or decision prompts — use Button with a visible label instead.
-        example:
-          title: Use Button with a visible label in dialogs
-          ref:
-            href: ./icon-button.dialog-uses-button.tsx
-            rel: source
-        checks:
-          - kind: manual
   - kind: guidelines
     for: agent
     framing: how-to-use

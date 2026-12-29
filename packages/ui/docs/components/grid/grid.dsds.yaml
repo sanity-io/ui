@@ -42,7 +42,7 @@ sections:
             rel: same-as
       - id: grid-columns-fluid-units
         level: should
-        statement: 'Use `gridTemplateColumns` with `repeat()` and `fr` units, `minmax()`, `auto`, or responsive arrays to build layouts that adapt gracefully. Avoid bare pixel values.'
+        statement: "Size `gridTemplateColumns` with fluid values, such as `repeat()` with `fr` units, `minmax()`, `auto` or a responsive array. Don't hardcode a pixel width where a fluid value would do the same job."
         example:
           title: Use repeat and fr for columns
           ref:
@@ -68,16 +68,6 @@ sections:
         refs:
           - to: semantics#dom-order-is-reading-order
             rel: same-as
-      - id: grid-no-hardcoded-px
-        level: must-not
-        statement: Don't hardcode pixel values in `gridTemplateColumns` when a fluid unit like `fr`, `minmax()`, or `auto` would serve the same purpose more resiliently.
-        example:
-          title: Avoid hardcoded pixel columns
-          ref:
-            href: ./grid.no-hardcoded-px.tsx
-            rel: source
-        checks:
-          - kind: manual
   - kind: guidelines
     for: all
     title: Accessibility
@@ -104,6 +94,10 @@ sections:
   - kind: examples
     for: agent
     items:
+      - title: Avoid hardcoded pixel columns
+        ref:
+          href: ./grid.no-hardcoded-px.tsx
+          rel: source
       - title: Responsive array breakpoints
         description: Set `gridTemplateColumns` and `gap` per breakpoint. The array rules are in the Responsive pattern (`responsive`).
         ref:

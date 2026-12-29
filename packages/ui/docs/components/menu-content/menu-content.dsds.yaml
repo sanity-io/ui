@@ -24,8 +24,6 @@ sections:
     framing: how-to-use
     items:
       - level: must
-        statement: Give Menu.Content an `aria-label` or `aria-labelledby`. The type requires one of them.
-      - level: must
         statement: Put only Menu.Button, Menu.Submenu and Menu.Divider inside Menu.Content. Other children break the role="menu" pattern.
         example:
           title: Hold only menu parts in Menu.Content
@@ -54,7 +52,7 @@ sections:
     framing: how-to-use
     items:
       - level: must
-        statement: Menu.Content accepts `Popover.Content` props such as `placement` and `portal`, except `fullBleed` and `role`, which Menu sets. It needs `aria-label` or `aria-labelledby`.
+        statement: Menu.Content accepts `Popover.Content` props such as `placement` and `portal`, except `fullBleed` and `role`, which Menu sets.
       - level: should
         statement: Set `portal` on Menu.Content when an ancestor with `transform`, `filter` or `contain` breaks positioning, or when a nested Menu.Submenu needs portalling — submenus default `portal` to true when you omit it.
         example:
@@ -74,8 +72,9 @@ sections:
     title: Accessibility
     tags: [accessibility]
     items:
-      - level: must
-        statement: Name every Menu.Content with its trigger's text, through `aria-labelledby`, or with an `aria-label` that says what the menu does, such as 'Document actions'.
+      - id: menu-content-accessible-name
+        level: must
+        statement: Give every Menu.Content an accessible name. Use `aria-labelledby` to point at its trigger's text, or an `aria-label` that says what the menu does, such as 'Document actions'. The type requires one of them.
         example:
           title: Name the list with the trigger's id
           ref:

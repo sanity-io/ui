@@ -70,7 +70,7 @@ sections:
             role: classifier
       - id: overflow-labels-stand-alone
         level: must
-        statement: Overflow menu labels must stand alone. No icon or tooltip in overflow menus. The label has to be self-sufficient.
+        statement: Overflow menu labels must stand alone. Don't add tooltips to overflow menu items. The label has to be self-sufficient.
       - id: toggle-labels-show-next-action
         level: must
         statement: A show/hide button without `aria-pressed` names the next action. Sidebar shown → "Hide nav." Sidebar hidden → "Show nav." A toggle button that sets `aria-pressed` keeps one label in every state. This does not apply to Switch, which names the setting.
@@ -167,9 +167,9 @@ sections:
       - id: status-message-past-tense
         level: should
         statement: 'Use past tense for done actions. For example: "Saved," "Published," "Deleted."'
-      - id: status-message-one-sentence
+      - id: status-message-length
         level: should
-        statement: Keep status messages to one sentence at most.
+        statement: Keep status messages to two sentences at most.
   - kind: guidelines
     for: all
     framing: how-to-use

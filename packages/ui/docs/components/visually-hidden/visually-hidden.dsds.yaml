@@ -62,9 +62,9 @@ sections:
       - level: should
         statement: Use sentence-case, action-describing text. 'Close dialog' not 'Close'.
       - level: must-not
-        statement: Don't use VisuallyHidden to hide content you'll show later — use conditional rendering or hidden.
+        statement: Don't use VisuallyHidden to hide content you'll show later. Use conditional rendering or hidden.
       - level: must-not
-        statement: Don't put interactive elements (button, a) inside VisuallyHidden — they remain keyboard-reachable and the user sees a focus ring on invisible content.
+        statement: Don't put interactive elements (button, a) inside VisuallyHidden. They remain keyboard-reachable and the user sees a focus ring on invisible content.
         example:
           title: 'Keep actions out of VisuallyHidden'
           ref:

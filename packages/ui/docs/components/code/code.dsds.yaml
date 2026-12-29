@@ -59,8 +59,6 @@ sections:
             href: ./code.no-monospace-box.tsx
             rel: source
       - level: must-not
-        statement: Don't add `onClick` or `tabIndex` to Code. Wrap Code in PressArea when necessary.
-      - level: must-not
         statement: Don't set `maxWidth` with inline styles. Wrap Code in Box with `maxWidth` instead.
         example:
           title: Set `maxWidth` on a Box that wraps Code
@@ -78,7 +76,7 @@ sections:
         refines:
           - to: accessibility-guidelines#second-channel-required
       - level: must-not
-        statement: Don't add `onClick` or `tabIndex` to Code. It has no keyboard handling or focus management. Wrap it in PressArea if the code needs a copy or select action.
+        statement: Don't add `onClick` or `tabIndex` to Code. Wrap Code in PressArea when necessary.
         refines:
           - to: accessibility-guidelines#layout-primitive-as-not-behavioral
 alternatives:

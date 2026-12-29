@@ -77,8 +77,6 @@ sections:
             href: ./menu-button.no-role.tsx
             rel: source
       - level: must-not
-        statement: "Don't pass an icon component to `start` or `end`, as in `start={EditIcon}`. Both are ReactNode props. Pass an element: `start={<Icon icon={EditIcon} size={1} />}`. This is the same rule as List.ItemButton."
-      - level: must-not
         statement: Menu.Button defaults to `density="loose"`. Don't set `density="compact"` on it. The only other value is `regular`, as on List.ItemButton.
         example:
           title: Leave density at its default

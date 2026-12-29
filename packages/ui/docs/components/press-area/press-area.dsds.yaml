@@ -30,16 +30,6 @@ sections:
         statement: Don't use for tabbed interfaces or switching between views. Use Tabs instead.
         alternatives:
           - to: tabs
-      - level: should-not
-        statement: To wrap another interactive element (Button inside PressArea, PressArea inside PressArea). Nested interactives fail screen reader expectations. Content that a PressArea opens, such as `Popover.Content`, sits outside it and can hold a list or controls.
-        evidence:
-          - href: https://www.w3.org/WAI/WCAG22/Understanding/name-role-value.html
-            role: WCAG 4.1.2 Name, Role, Value (A)
-        example:
-          title: Keep Button outside the press surface
-          ref:
-            href: ./press-area.button-outside-press-area.tsx
-            rel: source
       - id: press-area-no-backdrop
         level: must-not
         statement: "Don't use as a non-interactive backdrop, dialog overlay, or plain layout wrapper. Use Box instead."
@@ -66,8 +56,12 @@ sections:
           ref:
             href: ./press-area.visual-props-on-child.tsx
             rel: source
-      - level: must-not
-        statement: Don't nest interactive elements — Button inside PressArea, PressArea inside Button, or PressArea inside another PressArea. Screen readers and keyboard users can't reach the inner control reliably (WCAG 4.1.2 A).
+      - id: press-area-no-nested-interactive
+        level: must-not
+        statement: Don't nest interactive elements, such as a Button inside PressArea, or PressArea inside a Button or another PressArea. Screen readers and keyboard users can't reach the inner control reliably. Content that a PressArea opens, such as `Popover.Content`, sits outside it and can hold a list or controls.
+        evidence:
+          - href: https://www.w3.org/WAI/WCAG22/Understanding/name-role-value.html
+            role: WCAG 4.1.2 Name, Role, Value (A)
         example:
           title: Keep Button outside the press surface
           ref:
@@ -87,16 +81,14 @@ sections:
     description: 'Target conformance: WCAG Level AA.'
     tags: [accessibility]
     items:
-      - level: must
-        statement: Give every PressArea an accessible name. Visible child text serves as the name. For purely visual content, such as a captionless Avatar, set an aria-label that describes the action.
+      - id: aria-label
+        level: must
+        statement: "Give every PressArea an accessible name. Visible child text serves as the name. For purely visual content, such as a captionless Avatar, set an `aria-label` that describes the action, such as 'Open recipe details', not the layout."
         example:
           title: Name a captionless Avatar PressArea with aria-label
           ref:
             href: ./press-area.avatar-aria-label.tsx
             rel: source
-      - id: aria-label
-        level: must
-        statement: "Set `aria-label` on a PressArea whose children are purely visual (a captionless Avatar). Describe the action — 'Open recipe details' — not the layout."
         refines:
           - to: content-guidelines#name-the-action
       - id: aria-current

@@ -23,7 +23,7 @@ sections:
             href: ./tooltip-group.icon-toolbar.tsx
             rel: source
       - level: should-not
-        statement: A single button with one tooltip. TooltipGroup adds no value for a single trigger.
+        statement: For a single button with one tooltip. TooltipGroup adds no value for a single trigger.
         example:
           title: Use a plain Tooltip for one trigger
           ref:
@@ -40,12 +40,6 @@ sections:
             rel: source
   - kind: guidelines
     for: all
-    framing: how-to-use
-    items:
-      - level: must-not
-        statement: Do not use TooltipGroup for a single trigger. It adds no value and creates unnecessary markup.
-  - kind: guidelines
-    for: agent
     framing: how-to-use
     items:
       - level: must

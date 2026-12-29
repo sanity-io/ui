@@ -18,11 +18,7 @@ sections:
       - level: should
         statement: To provide supplementary information that enhances understanding but isn't critical for the task.
       - level: should-not
-        statement: The information is necessary for the user to complete a task. Use inline text or banners instead.
-      - level: should-not
-        statement: To contain interactive elements such as buttons. Use Popover instead.
-        alternatives:
-          - to: popover
+        statement: For information that's critical to know or for the user to complete a task. Use inline text or banners instead.
       - refs:
           - to: messaging#tooltip-no-restating-visible-text
             rel: same-as
@@ -46,8 +42,9 @@ sections:
             href: ./tooltip.basic.tsx
             rel: source
         tags: [accessibility]
-      - level: should
-        statement: Limit text to a maximum of 50 characters where possible.
+      - id: tooltip-text-length
+        level: should
+        statement: Keep tooltip text to 50 characters or fewer.
       - level: should
         statement: "Start with a verb if describing an action (for example, 'Edit profile' rather than 'Profile editor')."
         example:
@@ -69,7 +66,7 @@ sections:
         uses:
           - to: tooltip-group
       - level: must-not
-        statement: Don't put interactive content like links or buttons inside a Tooltip — use Popover instead.
+        statement: Don't put interactive content like links or buttons inside a Tooltip. Use Popover instead.
         example:
           title: Hold interactive content in a Popover
           ref:
@@ -122,8 +119,6 @@ sections:
           ref:
             href: ./tooltip.click-with-popover.tsx
             rel: source
-      - level: must-not
-        statement: 'Using Tooltip for critical task information. Instead: Show necessary information inline — users should not be required to hover to find it.'
   - kind: examples
     for: all
     items:

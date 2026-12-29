@@ -59,17 +59,15 @@ sections:
         statement: >-
           Use `title` as the primary method of communication. Add a `description` when additional context or supporting text is required.
       - refs:
-          - to: content-guidelines#status-message-specificity
+          - to: content-guidelines#status-message-length
             rel: same-as
-      - refs:
-          - to: content-guidelines#status-message-past-tense
-            rel: same-as
-      - level: should
-        statement: Keep the message to two sentences or less.
-      - level: must
+      - id: toast-title-states-result
+        level: must
         statement: >-
-          Put the state in the `title` in words. A Toast whose only signal is `tone` gives the state through color alone. Write "Upload failed. The file exceeds the size limit." Don't write "Error" or "Timed out" on its own.
+          Say what happened in the `title`, in the past tense, such as "3 items deleted" or "Upload failed. The file exceeds the size limit." Don't use a vague title, such as "Success", "Error" or "Timed out", and don't rely on `tone` alone to give the state.
         refines:
+          - to: content-guidelines#status-message-specificity
+          - to: content-guidelines#status-message-past-tense
           - to: accessibility-guidelines#second-channel-required
   - kind: guidelines
     for: all
@@ -98,11 +96,6 @@ sections:
     framing: how-to-use
     title: Agent checks
     items:
-      - level: should
-        statement: Use specific past-tense titles, such as '3 items deleted', instead of generic ones, such as 'Success'.
-      - level: must-not
-        statement: >-
-          Using vague titles like 'Success' or 'Error'. Instead: write the action and its result, such as 'Document published' or 'Upload failed. The file exceeds the size limit.'
       - level: must-not
         statement: 'Pushing a Toast for every item in a batch. Instead: push one Toast that summarizes the batch.'
   - kind: examples
