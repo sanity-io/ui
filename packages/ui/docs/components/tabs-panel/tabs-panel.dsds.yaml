@@ -25,7 +25,7 @@ sections:
     items:
       - id: tabpanel-tabindex
         level: must
-        statement: "Leave Tabs.Panel's default tabindex of 0 when the panel has no focusable content, so it can receive focus. When the panel has focusable content, pass `tabIndex={null}` to unset its tabindex so the first focusable element receives focus instead."
+        statement: "Leave Tabs.Panel's default tabindex of 0 when the panel has no focusable content, so it can receive focus. When the panel has focusable content, pass `tabIndex={undefined}` to unset its tabindex so the first focusable element receives focus instead. Don't pass `null`, because the prop type is `number | undefined` and `null` fails the type check."
       - id: tabpanel-value-matches-tab
         level: must
         statement: Give Tabs.Panel the same value as its Tabs.Tab.

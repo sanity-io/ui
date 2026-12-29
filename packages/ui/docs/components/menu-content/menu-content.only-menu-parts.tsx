@@ -1,4 +1,6 @@
-import {Button, Menu} from '@sanity/ui'
+import {EditIcon} from '@sanity/icons/Edit'
+import {TrashIcon} from '@sanity/icons/Trash'
+import {Button, Icon, Menu} from '@sanity/ui'
 import {useRef} from 'react'
 
 // @audit-ignore-start
@@ -20,8 +22,17 @@ export function Example({onEdit, onDelete}: {onEdit: () => void; onDelete: () =>
         <Button level="tertiary" text="Actions" />
       </Menu.Trigger>
       <Menu.Content ref={contentRef} aria-label="Actions">
-        <Menu.Button text="Edit" onClick={() => choose(onEdit)} />
-        <Menu.Button text="Delete" tone="critical" onClick={() => choose(onDelete)} />
+        <Menu.Button
+          start={<Icon icon={EditIcon} size={1} />}
+          text="Edit"
+          onClick={() => choose(onEdit)}
+        />
+        <Menu.Button
+          start={<Icon icon={TrashIcon} size={1} />}
+          text="Delete"
+          tone="critical"
+          onClick={() => choose(onDelete)}
+        />
       </Menu.Content>
     </Menu>
   )
