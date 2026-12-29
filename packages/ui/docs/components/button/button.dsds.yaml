@@ -135,7 +135,7 @@ sections:
             href: ./button.level-one-primary.tsx
             rel: source
       - level: should
-        statement: Use `text='Label'` to set the button label. Children text nodes also work but text prop is the primary API. Never set both text and children.
+        statement: Use Button's `text` prop to set the button label. Children text nodes also work but text prop is the primary API. Never set both text and children.
         example:
           title: Set the label with the text prop
           ref:
