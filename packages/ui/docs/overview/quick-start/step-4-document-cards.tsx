@@ -11,6 +11,7 @@ import {
   Card,
   Container,
   Flex,
+  HStack,
   Heading,
   IconButton,
   List,
@@ -98,7 +99,7 @@ export default function App() {
           flexShrink={0}
           gap={2}
         >
-          <Flex alignItems="center" gap={3}>
+          <HStack gap={3}>
             {!sidebarOpen && (
               <Tooltip content="Show navigation">
                 <IconButton
@@ -115,7 +116,7 @@ export default function App() {
                 All documents
               </Heading>
             </Box>
-          </Flex>
+          </HStack>
 
           <Flex display={['flex', 'none']} flexShrink={0}>
             <Tooltip content="Create new document">

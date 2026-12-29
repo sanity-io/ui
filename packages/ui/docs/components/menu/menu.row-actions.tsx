@@ -2,11 +2,12 @@ import {CopyIcon} from '@sanity/icons/Copy'
 import {EditIcon} from '@sanity/icons/Edit'
 import {EllipsisHorizontalIcon} from '@sanity/icons/EllipsisHorizontal'
 import {TrashIcon} from '@sanity/icons/Trash'
-import {Icon, IconButton, Menu} from '@sanity/ui'
+import {Icon, IconButton, Menu, Tooltip} from '@sanity/ui'
 import {useRef} from 'react'
 
-// A "more options" menu on a row. The IconButton in Menu.Trigger opens the menu. Each action
-// is a Menu.Button, and Menu.Divider separates the destructive action from the edit actions.
+// A "more options" menu on a row. The IconButton in Menu.Trigger opens the menu, and a Tooltip
+// around it names the button. Each action is a Menu.Button, and Menu.Divider separates the
+// destructive action from the edit actions.
 export function Example({
   onEdit,
   onDuplicate,
@@ -27,7 +28,9 @@ export function Example({
   return (
     <Menu>
       <Menu.Trigger>
-        <IconButton icon={EllipsisHorizontalIcon} aria-label="Document actions" />
+        <Tooltip content="Show document actions">
+          <IconButton icon={EllipsisHorizontalIcon} aria-label="Document actions" />
+        </Tooltip>
       </Menu.Trigger>
       <Menu.Content ref={contentRef} aria-label="Document actions">
         <Menu.Button

@@ -95,9 +95,9 @@ sections:
     title: Child parts
     items:
       - level: must
-        statement: Menu.Trigger's child must be a `<button>`, such as Button or IconButton.
+        statement: Menu.Trigger's child must be a `<button>`, such as Button or IconButton, or a Tooltip that wraps one. Give an icon-only trigger a Tooltip, and nest the Tooltip inside Menu.Trigger, around the IconButton, as Popover.Trigger does.
         example:
-          title: Wrap an IconButton in Menu.Trigger
+          title: Wrap an IconButton in Menu.Trigger, with a Tooltip
           ref:
             href: ./menu.row-actions.tsx
             rel: source

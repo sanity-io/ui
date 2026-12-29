@@ -1,7 +1,7 @@
 // src/App.tsx — The Content toolbar
 import {AddIcon} from '@sanity/icons/Add'
 import {MenuIcon} from '@sanity/icons/Menu'
-import {Box, Button, Flex, Heading, IconButton, SkipToContent, Tooltip} from '@sanity/ui'
+import {Box, Button, Flex, HStack, Heading, IconButton, SkipToContent, Tooltip} from '@sanity/ui'
 import {useState} from 'react'
 
 export default function App() {
@@ -46,7 +46,7 @@ export default function App() {
           justifyContent="space-between"
           gap={3}
         >
-          <Flex alignItems="center" gap={3}>
+          <HStack gap={3}>
             {!sidebarOpen && (
               <Tooltip content="Show navigation">
                 <IconButton
@@ -63,7 +63,7 @@ export default function App() {
                 All documents
               </Heading>
             </Box>
-          </Flex>
+          </HStack>
 
           <Flex display={['flex', 'none']} flexShrink={0}>
             <Tooltip content="Create new document">

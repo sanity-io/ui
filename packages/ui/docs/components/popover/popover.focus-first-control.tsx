@@ -1,5 +1,5 @@
 import {ChevronDownIcon} from '@sanity/icons/ChevronDown'
-import {Button, Checkbox, Flex, Popover, Select, Text, VStack} from '@sanity/ui'
+import {Button, Checkbox, HStack, Popover, Select, Text, VStack} from '@sanity/ui'
 import type {ToggleEvent} from 'react'
 
 // Focuses the first control inside the panel each time it opens. Popover does not move
@@ -30,12 +30,12 @@ export function Example() {
               <option value="published">Published</option>
             </Select>
           </VStack>
-          <Flex alignItems="center" gap={2}>
+          <HStack gap={2}>
             <Checkbox id="only-mine" />
             <Text as="label" size={1} htmlFor="only-mine">
               Only my documents
             </Text>
-          </Flex>
+          </HStack>
         </VStack>
       </Popover.Content>
     </Popover>

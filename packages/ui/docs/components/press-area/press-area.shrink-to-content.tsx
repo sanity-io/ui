@@ -8,7 +8,7 @@ export function Example({onToggle}: {onToggle: () => void}) {
   return (
     <Box width="fit-content">
       <PressArea onClick={onToggle}>
-        <Text>Filter</Text>
+        <Text>Show completed items</Text>
       </PressArea>
     </Box>
   )

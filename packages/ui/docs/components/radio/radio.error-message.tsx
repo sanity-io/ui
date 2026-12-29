@@ -1,5 +1,5 @@
 import {ErrorOutlineIcon} from '@sanity/icons/ErrorOutline'
-import {Box, Flex, HStack, Icon, Radio, Text, VStack} from '@sanity/ui'
+import {Box, HStack, Icon, Radio, Text, VStack} from '@sanity/ui'
 
 // @audit-ignore-start
 // ✗ <Radio hasError />. Radio has no error state
@@ -35,12 +35,12 @@ export function Example() {
               Express
             </Text>
           </HStack>
-          <Flex alignItems="center" gap={2}>
+          <HStack gap={2}>
             <Icon icon={ErrorOutlineIcon} tone="critical" />
             <Text id="delivery-error" size={1} tone="critical">
               Choose a delivery option.
             </Text>
-          </Flex>
+          </HStack>
         </VStack>
       </Box>
     </fieldset>
