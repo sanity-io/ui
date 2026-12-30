@@ -44,10 +44,10 @@ catalog:
   rimraf: ^6.1.6
   sanity: ^7.1.0
   styled-components: ^6.7.0
-  tsdown: ^0.23.11
+  tsdown: ^0.23.13
   typescript: 7.1.2
   unrun: ^0.3.1
-  vite: ^8.4.5
+  vite: ^8.4.6
   vitest: ^5.1.2
 
 allowBuilds:
@@ -107,6 +107,9 @@ minimumReleaseAgeExclude:
   - '@lezer/highlight@1.2.5'
   - '@vitejs/plugin-react@6.4.0'
   - eslint-plugin-storybook@11.1.0
+  - '@uiw/codemirror-extensions-basic-setup'
+  - '@uiw/codemirror-themes'
+  - '@uiw/react-codemirror'
 
 minimumReleaseAgeExcludePrune: true
 
