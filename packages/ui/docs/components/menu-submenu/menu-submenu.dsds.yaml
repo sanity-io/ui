@@ -50,8 +50,6 @@ sections:
           ref:
             href: ./menu-submenu.placement.tsx
             rel: source
-      - level: should
-        statement: Open a submenu by pointer enter, or with click, Enter, Space or ArrowRight on its trigger. Focus moves to the first item. Close it with ArrowLeft, which returns focus to the trigger. Moving the pointer to another item in the parent menu closes it.
       - level: must-not
         statement: Don't add a chevron icon at the end of the trigger Menu.Button. Menu.Submenu renders one on its own.
 uses:

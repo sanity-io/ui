@@ -86,9 +86,6 @@ sections:
       - level: should
         statement: >-
           Leave `closable` on, so a user can dismiss a Toast without waiting for its timer.
-      - level: should
-        statement: >-
-          The Toaster doesn't move focus when a toast appears. When a toast closes while its close button has focus, focus returns to the element that had focus before the user entered the Toaster.
   - kind: guidelines
     for: agent
     framing: how-to-use

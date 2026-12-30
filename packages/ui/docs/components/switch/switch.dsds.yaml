@@ -98,15 +98,14 @@ sections:
           ref:
             href: ./switch.accessible-name.tsx
             rel: source
-      - level: should
-        statement: 'With `hasError`, the Switch sets `aria-invalid` on the input and shows error styling on the track.'
-        refines:
+      - refs:
           - to: forms#error-prop-needs-visible-message
-        example:
-          title: Show a visible error message
-          ref:
-            href: ./switch.error-message.tsx
-            rel: source
+            rel: same-as
+            example:
+              title: Show a visible error message
+              ref:
+                href: ./switch.error-message.tsx
+                rel: source
       - refs:
           - to: forms#aria-labelledby-references-name
             rel: same-as

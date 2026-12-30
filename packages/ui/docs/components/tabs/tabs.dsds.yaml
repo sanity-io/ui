@@ -87,13 +87,6 @@ sections:
         definition: The content for one tab. It shows when its value matches the selected Tabs value, and stays hidden otherwise.
         uses:
           - to: tabs-panel
-  - kind: guidelines
-    for: all
-    title: Accessibility
-    tags: [accessibility]
-    items:
-      - level: should
-        statement: Use Tabs.List, Tabs.Tab and Tabs.Panel together. They set the roles, ids and focus behavior that link each tab to its panel.
   - kind: section
     for: agent
     freeform:
@@ -114,16 +107,6 @@ uses:
 
 alternatives:
   - to: link
-refs:
-  - to: tabs-list
-    rel: relates-to
-    note: The row that holds the Tabs.Tab buttons.
-  - to: tab
-    rel: relates-to
-    note: The button that selects a Tabs.Panel.
-  - to: tabs-panel
-    rel: relates-to
-    note: The content for one tab.
 
 source:
   - platform: react

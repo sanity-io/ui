@@ -134,8 +134,6 @@ sections:
           - kind: manual
         refines:
           - to: accessibility-guidelines#decorative-graphics-hidden
-      - level: should
-        statement: 'Icon is not focusable. It sets no `tabindex`, and an SVG takes no keyboard focus.'
   - kind: examples
     for: agent
     items:

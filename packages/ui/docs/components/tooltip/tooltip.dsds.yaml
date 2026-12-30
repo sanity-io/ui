@@ -96,9 +96,6 @@ sections:
           - to: getting-started#import-polyfills
             rel: relates-to
       - level: must
-        statement: Tooltip must appear on both hover and keyboard focus — not hover-only.
-        tags: [accessibility]
-      - level: must
         statement: Wrap a single React element in Tooltip. Tooltip clones that child to inject aria-describedby. Don't wire it manually.
       - level: must
         statement: The child must render an element that accepts interestfor — in practice a button or an anchor with href. Button and IconButton both work; a Box, Text, or bare Icon does not.

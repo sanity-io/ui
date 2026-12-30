@@ -105,8 +105,6 @@ sections:
     title: Accessibility
     tags: [accessibility]
     items:
-      - level: should
-        statement: Use Menu.Trigger, Menu.Content, Menu.Button and Menu.Submenu together. They set the menu and menuitem roles and the keyboard focus that the pattern needs.
       - level: must-not
         statement: "Don't override Menu's internal keyboard navigation logic. On the trigger, Enter, Space and ArrowDown open the menu and focus the first item, and ArrowUp focuses the last. Inside the menu, the arrow keys move between items and wrap at the ends, and Home and End jump to the first and last. Tab closes the menu. Escape and an outside click close it through the browser."
 alternatives:

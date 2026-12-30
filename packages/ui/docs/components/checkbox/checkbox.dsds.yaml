@@ -103,15 +103,14 @@ sections:
           ref:
             href: ./checkbox.accessible-name.tsx
             rel: source
-      - level: should
-        statement: 'With hasError, the Checkbox sets aria-invalid on the input and shows error styling on the mark.'
-        refines:
+      - refs:
           - to: forms#error-prop-needs-visible-message
-        example:
-          title: Show a visible error message
-          ref:
-            href: ./checkbox.error-message.tsx
-            rel: source
+            rel: same-as
+            example:
+              title: Show a visible error message
+              ref:
+                href: ./checkbox.error-message.tsx
+                rel: source
       - refs:
           - to: forms#aria-labelledby-references-name
             rel: same-as
