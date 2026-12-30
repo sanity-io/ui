@@ -81,8 +81,6 @@ sections:
       - level: must
         statement: >-
           Pick the tone for its announcement. `neutral`, `positive` and `default` are announced politely, after the current speech. `caution` and `critical` are announced at once as an alert, so use them only for a warning or failure the user must know about now.
-        refines:
-          - to: accessibility-guidelines#tone-sets-announcement-urgency
       - level: should
         statement: >-
           Leave `closable` on, so a user can dismiss a Toast without waiting for its timer.

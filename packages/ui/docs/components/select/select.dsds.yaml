@@ -79,11 +79,11 @@ sections:
       - refs:
           - to: forms#density-matches-across-form
             rel: same-as
-            example:
-              title: Use loose density across a form
-              ref:
-                href: ./select.loose-density.tsx
-                rel: source
+        example:
+          title: Use loose density across a form
+          ref:
+            href: ./select.loose-density.tsx
+            rel: source
       - refs:
           - to: forms#stack-fields-vertically
             rel: same-as
@@ -156,11 +156,11 @@ sections:
       - refs:
           - to: forms#error-prop-needs-visible-message
             rel: same-as
-            example:
-              title: Describe the error in text
-              ref:
-                href: ./select.error-message.tsx
-                rel: source
+        example:
+          title: Describe the error in text
+          ref:
+            href: ./select.error-message.tsx
+            rel: source
       - level: should
         statement: '**A disabled Select cannot be focused or clicked.** It leaves the tab order and sets `pointer-events: none`, so no hover or click reaches it and it is hidden from screen readers. Never rely on a disabled field to explain why it is unavailable.'
       - refs:
