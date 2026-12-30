@@ -40,14 +40,6 @@ sections:
           ref:
             href: ./menu-content.single-item.tsx
             rel: source
-      - id: menu-closes-on-choice
-        level: must-not
-        statement: "Don't call `hidePopover()` in a Menu.Button's handler, and don't keep a ref on Menu.Content to close it. Menu closes itself when an item is chosen, so a handler only runs the action. A Menu.Button that opens a Menu.Submenu is the exception, because it opens the submenu instead of closing. Calling `hidePopover()` on a menu that has already closed throws an `InvalidStateError`."
-        example:
-          title: Run the action and let the menu close
-          ref:
-            href: ./menu-content.closes-on-choice.tsx
-            rel: source
   - kind: guidelines
     for: agent
     framing: how-to-use
@@ -67,6 +59,14 @@ sections:
           title: Leave role unset on Menu.Content
           ref:
             href: ./menu-content.no-role.tsx
+            rel: source
+      - id: menu-closes-on-choice
+        level: must-not
+        statement: "Don't call `hidePopover()` in a Menu.Button's handler, and don't keep a ref on Menu.Content to close it. Menu closes itself when an item is chosen, so a handler only runs the action. A Menu.Button that opens a Menu.Submenu is the exception, because it opens the submenu instead of closing. Calling `hidePopover()` on a menu that has already closed throws an `InvalidStateError`."
+        example:
+          title: Run the action and let the menu close
+          ref:
+            href: ./menu-content.closes-on-choice.tsx
             rel: source
   - kind: guidelines
     for: all

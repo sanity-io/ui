@@ -244,23 +244,6 @@ sections:
 
           It checks that `@sanity/ui` and `@sanity/icons` are installed, the polyfills and stylesheet are imported, the stylesheet resolves on disk, `tsconfig.json` has the necessary options, and your React and Node versions are supported.
 
-  - kind: guidelines
-    for: all
-    framing: how-to-use
-    title: Dark mode
-    items:
-      - level: should
-        statement: >-
-          Don't add a theme provider. Sanity UI ships no dark mode switch, and dark mode follows the reader's system setting. If your app needs its own appearance setting, build it yourself by setting CSS `color-scheme` on `:root` to `light`, `dark` or `light dark` (the system setting).
-        tags: [visual-design]
-        refines:
-          - to: color-guidelines#use-color-scheme-property
-        example:
-          title: Switch the color scheme with color-scheme
-          ref:
-            href: ../foundations/color-guidelines/color-guidelines.scheme-toggle.tsx
-            rel: source
-
   - kind: section
     for: all
     freeform:

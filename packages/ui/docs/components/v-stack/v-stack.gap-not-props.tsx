@@ -1,4 +1,3 @@
-// VStack is exported from '@sanity/ui' as VStack. There is no Stack export.
 import {Heading, Text, VStack} from '@sanity/ui'
 
 // correct — gap is the only spacing control

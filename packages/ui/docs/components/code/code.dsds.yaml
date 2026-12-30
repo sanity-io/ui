@@ -42,7 +42,7 @@ sections:
             rel: source
       - id: code-language-values
         level: should
-        statement: "Set `language` to a language name or alias. Sanity UI doesn't register languages itself, so a `language` the app hasn't registered renders plain, unhighlighted code. Common values: `javascript` (alias `js`), `typescript` (`ts`), `tsx`, `jsx`, `json`, `css`, `scss`, `bash` (`sh`, `shell`), `markup` (`html`, `xml`, `svg`), `yaml` (`yml`), `markdown` (`md`), `python` (`py`), `diff` and `sql`."
+        statement: "Set `language` to a language name or alias. Sanity UI doesn't register languages itself and requires `refractor`, so a `language` the app hasn't registered renders plain, unhighlighted code. Common values: `javascript` (alias `js`), `typescript` (`ts`), `tsx`, `jsx`, `json`, `css`, `scss`, `bash` (`sh`, `shell`), `markup` (`html`, `xml`, `svg`), `yaml` (`yml`), `markdown` (`md`), `python` (`py`), `diff` and `sql`."
       - level: should
         statement: Set `inline` for code inside a sentence.
         example:
