@@ -52,13 +52,14 @@ sections:
           - to: content-guidelines#status-message-length
       - id: dont-blame-the-user
         level: must-not
-        statement: Frame errors as states, not faults. Use "This file type is not allowed," not "You sent a bad file."
+        statement: Don't blame the user. Frame errors as states, not faults. Use "This file type is not allowed," not "You sent a bad file," "You entered this incorrectly" or "INVALID INPUT."
         checks:
           - kind: discriminative
             role: classifier
             href: ../../evals/cases.yaml
-        refines:
-          - to: content-guidelines#voice-kind
+      - id: dont-apologize
+        level: must-not
+        statement: Don't apologize on the software's behalf. Say what happened and what to do next. Use "Email address must include an @ symbol," not "Sorry, that email looks wrong."
   - kind: guidelines
     for: agent
     framing: how-to-use

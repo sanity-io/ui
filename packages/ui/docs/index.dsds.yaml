@@ -74,8 +74,34 @@ shared:
           - id: constrained-tokens
             level: must
             statement: 'Use the constrained token set: spacing scale, tone family, motion tokens, elevation levels. Do not invent custom values outside the system.'
+          - id: prop-before-inline-style
+            level: must
+            statement: Components should always use props over styles. Review each components' props and use the available options for styling. Use `style` only for values with no prop path like transforms and aspect ratios.
           - level: should
             statement: Design token values ship from `@sanity/design-tokens` as DTCG tokens and CSS custom properties. Each token group has a file in the package's `docs/tokens/` folder. The groups are `color`, `container-widths`, `font-family`, `font-weight`, `radius`, `semantic`, `shadow`, `space` and `typography`.
+          - id: inline-style-replace-with-prop
+            level: must-not
+            statement: |-
+              Don't use `style={{ ... }}` for a value that a prop already sets. Use the prop instead:
+
+              | Inline style | Replace with |
+              |---|---|
+              | `style={{ padding: '12px' }}` | `padding={3}` |
+              | `style={{ gap: '8px' }}` | `gap={2}` (on Flex or Grid) |
+              | `style={{ width: '260px' }}` | `width="260px"` |
+              | `style={{ minWidth: '0' }}` | `minWidth="0"` |
+              | `style={{ height: '100vh' }}` | `height="100dvh"` |
+              | `style={{ minHeight: '100vh' }}` | `minHeight="100dvh"` |
+              | `style={{ overflow: 'hidden' }}` | `overflow="hidden"` |
+              | `style={{ overflowY: 'auto' }}` | `overflowY="auto"` |
+              | `style={{ flexGrow: 1 }}` | `flexGrow={1}` |
+              | `style={{ flexShrink: 0 }}` | `flexShrink={0}` |
+              | `style={{ display: 'flex' }}` | Use `<Flex>` instead of `<Box>` |
+              | `style={{ flexDirection: 'column' }}` | `flexDirection="column"` on Flex |
+              | `style={{ overflow: 'hidden', whiteSpace: 'nowrap', textOverflow: 'ellipsis' }}` | `truncate={1}` on Heading or Text |
+              | `style={{ fontSize: '24px' }}` on an icon | `<Icon icon={…} size={3} />` |
+              | `style={{ borderRadius: '4px' }}` | `radius={2}` on Box or use Card `density` |
+              | `style={{ background: 'var(--card-bg)' }}` on Box | Use a Card ancestor or `tone` on Box |
 
 refs:
   - href: ./components/avatar/avatar.dsds.yaml

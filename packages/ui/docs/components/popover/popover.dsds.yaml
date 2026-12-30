@@ -113,9 +113,6 @@ sections:
             rel: source
       - level: should
         statement: The content box has its own padding. Put the content straight inside; a padded wrapper doubles the padding.
-      - id: portal-when-ancestor-clips
-        level: should
-        statement: Set `portal` when an ancestor clips or misplaces the label or content.
       - id: portal-not-just-in-case
         level: should-not
         statement: Don't turn on `portal` just in case. Don't toggle it unless you see a real positioning bug.

@@ -110,9 +110,6 @@ sections:
       - refs:
           - to: forms#aria-labelledby-references-name
             rel: same-as
-      - refs:
-          - to: forms#border-contrast
-            rel: same-as
   - kind: examples
     for: all
     items:

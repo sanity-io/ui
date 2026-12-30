@@ -80,15 +80,12 @@ sections:
             rel: source
         checks:
           - kind: manual
-      - tags: [content]
-        refs:
+      - refs:
           - to: shared-foundations#layout-primitive-no-text-styles
             rel: same-as
-      - id: flex-no-inline-styles
-        level: must-not
-        statement: Don't use the `style` attribute for anything a Flex prop or a dedicated component already provides.
-        refines:
-          - to: box#box-styling-props
+      - refs:
+          - to: shared-foundations#inline-style-replace-with-prop
+            rel: same-as
         example:
           title: Flex layout from props, not an inline style
           ref:

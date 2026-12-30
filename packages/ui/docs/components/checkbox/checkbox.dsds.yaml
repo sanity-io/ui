@@ -125,9 +125,6 @@ sections:
           ref:
             href: ./checkbox.row-selection.tsx
             rel: source
-      - refs:
-          - to: forms#border-contrast
-            rel: same-as
   - kind: examples
     for: all
     items:

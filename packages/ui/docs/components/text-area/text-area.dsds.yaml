@@ -103,12 +103,6 @@ sections:
     tags: [accessibility]
     items:
       - refs:
-          - to: forms#border-contrast
-            rel: same-as
-      - refs:
-          - to: forms#placeholder-contrast
-            rel: same-as
-      - refs:
           - to: error-messaging#name-what-failed
             rel: same-as
       - level: should

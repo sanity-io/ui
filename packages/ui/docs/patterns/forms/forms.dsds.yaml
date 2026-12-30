@@ -119,17 +119,15 @@ sections:
         level: should
         statement: 'A field in an error state needs the error described in text, linked to the field with `aria-describedby` so assistive technology announces the error with the field. Write the message to the Error messaging rules: name what failed, and state the next step (`error-messaging#name-what-failed`).'
       - id: border-contrast
-        level: should
+        level: must
         statement: Field border color contrast must reach 3:1 against its background.
-        evidence:
-          - href: https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html
-            role: WCAG 1.4.11 Non-text Contrast (AA)
+        refines:
+          - to: accessibility-guidelines#contrast-minimums
       - id: placeholder-contrast
-        level: should
+        level: must
         statement: Placeholder text needs a minimum 4.5:1 color contrast.
-        evidence:
-          - href: https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html
-            role: WCAG 1.4.3 Contrast (Minimum) (AA)
+        refines:
+          - to: accessibility-guidelines#contrast-minimums
       - id: field-group-name
         level: should
         statement: '**A field inside a group still needs its own name.** A`legend` only names the group. Fields in a group require their own labels, or point at the legend with `aria-labelledby`.'
@@ -144,6 +142,12 @@ sections:
       - refs:
           - to: error-messaging#name-what-failed
             rel: same-as
+        example:
+          title: Error copy
+          description: Name the field, state the cause, and say what to do next.
+          ref:
+            href: ./forms.error-anatomy.tsx
+            rel: source
       - refs:
           - to: error-messaging#field-error-names-field
             rel: same-as
@@ -166,7 +170,7 @@ sections:
       - level: should-not
         statement: Don't use placeholders to carry required format rules. If the format matters, use helper text below the field. It stays visible after the user starts typing, unlike a placeholder.
       - refs:
-          - to: content-guidelines#voice-kind
+          - to: error-messaging#dont-blame-the-user
             rel: same-as
   - kind: guidelines
     for: all
@@ -244,24 +248,6 @@ sections:
   - kind: guidelines
     for: all
     framing: how-to-use
-    title: Error copy
-    items:
-      - id: error-anatomy
-        refs:
-          - to: error-messaging#name-what-failed
-            rel: same-as
-        example:
-          title: Error copy
-          description: Name the field, state the cause, and say what to do next.
-          ref:
-            href: ./forms.error-anatomy.tsx
-            rel: source
-      - refs:
-          - to: content-guidelines#sentence-case-all-system-set
-            rel: same-as
-  - kind: guidelines
-    for: all
-    framing: how-to-use
     title: Empty states
     items:
       - id: empty-select-default
@@ -300,24 +286,6 @@ sections:
           ref:
             href: ./forms.button-verb.tsx
             rel: source
-  - kind: guidelines
-    for: all
-    framing: how-to-use
-    title: Voice
-    items:
-      - refs:
-          - to: content-guidelines#voice-direct
-            rel: same-as
-      - refs:
-          - to: content-guidelines#voice-plain
-            rel: same-as
-      - refs:
-          - to: content-guidelines#voice-specific
-            rel: same-as
-      - refs:
-          - to: content-guidelines#voice-kind
-            rel: same-as
-
 refs:
   - to: checkbox
     rel: relates-to

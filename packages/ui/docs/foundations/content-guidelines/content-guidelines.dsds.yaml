@@ -12,7 +12,7 @@ sections:
     framing: how-to-use
     items:
       - level: must
-        statement: Say what you mean. Cut the rest. Every word earns its place.
+        statement: Say what you mean. Be specific and direct. Cut the rest. Every word earns its place.
       - id: plain-language
         level: must-not
         statement: "Don't use jargon, internal vocabulary or industry-speak in copy. Spell out acronyms the first time it appears. Use short, common words and short sentences. When a technical term is the only accurate word, explain it in plain words beside it."
@@ -83,7 +83,7 @@ sections:
         statement: Group labels name the group, not the action. "Documents," not "Manage documents."
       - id: label-length-by-element
         level: should
-        statement: Keep labels within the word limits in the Labels and actions reference below.
+        statement: Keep text to 1-3 words for elements like Buttons, Tabs, Menu items and form labels.
       - id: toolbar-title-names-view
         level: must
         statement: Title the Content toolbar with the current view's name, or the app's name when there is no Navigation sidebar. Give titles priority in the available space, and truncate them only as a last resort.
@@ -170,24 +170,6 @@ sections:
   - kind: guidelines
     for: all
     framing: how-to-use
-    title: Voice
-    items:
-      - id: voice-direct
-        level: should
-        statement: Be direct. Write `Name`, not `Could you please tell us your name?`
-      - id: voice-plain
-        level: should
-        statement: Be plain. Write `Must be at least 12 characters`, not `Please ensure your password meets the minimum length requirements.`
-      - id: voice-specific
-        level: should
-        statement: Be specific. Write `Email address must include an @ symbol`, not `Invalid email.`
-      - id: voice-kind
-        level: must-not
-        statement: >-
-          Don't blame the user, and don't apologize on the software's behalf. Say what is happened and what to do next. Don't use, "Sorry, that email looks wrong". The system isn't sorry, it's wrong. "INVALID INPUT" and "You entered this incorrectly" blame the user.
-  - kind: guidelines
-    for: all
-    framing: how-to-use
     title: Principles
     description: |-
     items:
@@ -206,16 +188,3 @@ sections:
       - level: should
         statement: >-
           **The element comes before the copy:** If a string needs helper text to make sense, the element is the problem. Fix the element first.
-  - kind: section
-    for: all
-    freeform:
-      - title: Labels and actions
-        body: |-
-          Word limits for labels, by element. `label-length-by-element` points here.
-
-          | Element | Limit |
-          | :---- | :---- |
-          | Menu.Button | 1 to 3 words |
-          | Eyebrow | 1 to 3 words |
-          | Tab | 1 to 3 words |
-          | Form field label | 1 to 3 words. Go longer only when a shorter label would be ambiguous. |

@@ -46,9 +46,6 @@ sections:
     items:
       - level: must
         statement: Menu.Content accepts `Popover.Content` props such as `placement` and `portal`, except `fullBleed` and `role`, which Menu sets.
-      - refs:
-          - to: popover#portal-when-ancestor-clips
-            rel: same-as
         example:
           title: Portal the list out of a transformed ancestor
           ref:

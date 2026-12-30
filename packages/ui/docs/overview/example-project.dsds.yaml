@@ -168,6 +168,9 @@ sections:
       - refs:
           - to: layouts#app-shell-internal-scroll
             rel: same-as
+      - refs:
+          - to: shared-foundations#prop-before-inline-style
+            rel: same-as
       - level: must
         statement: >-
           Pass `tone` as a token key, never a CSS color. For example, `<Badge tone="critical">`.
@@ -193,42 +196,15 @@ sections:
           - kind: discriminative
             href: ../evals/cases.yaml
             role: classifier
-      - id: prop-before-inline-style
-        level: should
-        statement: >-
-          Prefer component props over `style`. Use `style` for values with no prop path — a transform, a gradient, an aspect ratio, a CSS custom property.
-        checks:
-          - kind: discriminative
-            href: ../evals/cases.yaml
-            role: classifier
+
   - kind: guidelines
     for: agent
     framing: how-to-use
     title: Inline styles
     items:
-      - id: inline-style-replace-with-prop
-        level: must-not
-        statement: |-
-          Don't use `style={{ ... }}` for a value that a prop already sets. Use the prop instead:
-
-          | Inline style | Replace with |
-          |---|---|
-          | `style={{ padding: '12px' }}` | `padding={3}` |
-          | `style={{ gap: '8px' }}` | `gap={2}` (on Flex or Grid) |
-          | `style={{ width: '260px' }}` | `width="260px"` |
-          | `style={{ minWidth: '0' }}` | `minWidth="0"` |
-          | `style={{ height: '100vh' }}` | `height="100dvh"` |
-          | `style={{ minHeight: '100vh' }}` | `minHeight="100dvh"` |
-          | `style={{ overflow: 'hidden' }}` | `overflow="hidden"` |
-          | `style={{ overflowY: 'auto' }}` | `overflowY="auto"` |
-          | `style={{ flexGrow: 1 }}` | `flexGrow={1}` |
-          | `style={{ flexShrink: 0 }}` | `flexShrink={0}` |
-          | `style={{ display: 'flex' }}` | Use `<Flex>` instead of `<Box>` |
-          | `style={{ flexDirection: 'column' }}` | `flexDirection="column"` on Flex |
-          | `style={{ overflow: 'hidden', whiteSpace: 'nowrap', textOverflow: 'ellipsis' }}` | `truncate={1}` on Heading or Text |
-          | `style={{ fontSize: '24px' }}` on an icon | `<Icon icon={…} size={3} />` |
-          | `style={{ borderRadius: '4px' }}` | `radius={2}` on Box or use Card `density` |
-          | `style={{ background: 'var(--card-bg)' }}` on Box | Use a Card ancestor or `tone` on Box |
+      - refs:
+          - to: shared-foundations#inline-style-replace-with-prop
+            rel: same-as
   - kind: steps
     for: all
     ordered: false

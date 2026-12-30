@@ -43,8 +43,9 @@ sections:
     for: agent
     framing: how-to-use
     items:
-      - level: must-not
-        statement: Don't set Avatar's size with `style`, `className` or `height`. Use the `size` prop.
+      - refs:
+          - to: shared-foundations#prop-before-inline-style
+            rel: same-as
       - level: must
         statement: 'Pass the full name of the person or agent as `name`. It is required. Avatar has no `initials` prop: it shows the first letter of `name` as its fallback, so passing `initials` is a TypeScript error.'
         example:

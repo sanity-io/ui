@@ -53,9 +53,9 @@ sections:
       - refs:
           - to: example-project#sizing-is-a-css-string
             rel: same-as
-      - id: box-styling-props
-        level: must-not
-        statement: Don't set a style through the style prop when Box has a prop for it, such as tone, padding, width, height, or radius. Use the Box’s props.
+      - refs:
+          - to: shared-foundations#inline-style-replace-with-prop
+            rel: same-as
         example:
           title: Set Box styles with props, not inline style
           ref:

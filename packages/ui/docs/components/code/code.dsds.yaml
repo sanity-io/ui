@@ -58,8 +58,9 @@ sections:
           ref:
             href: ./code.no-monospace-box.tsx
             rel: source
-      - level: must-not
-        statement: Don't set `maxWidth` with inline styles. Wrap Code in Box with `maxWidth` instead.
+      - refs:
+          - to: shared-foundations#prop-before-inline-style
+            rel: same-as
         example:
           title: Set `maxWidth` on a Box that wraps Code
           ref:

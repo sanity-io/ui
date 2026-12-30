@@ -110,9 +110,6 @@ sections:
             href: ./tooltip.basic.tsx
             rel: source
       - refs:
-          - to: popover#portal-when-ancestor-clips
-            rel: same-as
-      - refs:
           - to: popover#portal-not-just-in-case
             rel: same-as
       - id: nest-inside-popover-trigger

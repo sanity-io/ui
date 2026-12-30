@@ -101,6 +101,8 @@ sections:
       - id: no-inline-style-for-spacing
         level: must
         statement: Set a Card's padding and border-radius with `density` alone. It sets both together, with the values in the `density` trait. Card has no `padding` or `radius` prop, so don't set them with `style` or by putting a Box inside the Card. When no value is an exact fit, use the closest one.
+        refines:
+          - to: shared-foundations#prop-before-inline-style
         example:
           title: Density sets Card spacing.
           ref:

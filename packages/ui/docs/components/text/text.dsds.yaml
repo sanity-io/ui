@@ -85,8 +85,9 @@ sections:
     for: agent
     framing: how-to-use
     items:
-      - level: must-not
-        statement: Don't use inline font-size or color styles on Text. Use the size, weight, and tone props instead.
+      - refs:
+          - to: shared-foundations#prop-before-inline-style
+            rel: same-as
   - kind: guidelines
     for: all
     title: Content
@@ -112,12 +113,8 @@ sections:
       - refs:
           - to: accessibility-guidelines#text-resize-without-loss
             rel: same-as
-      - refs:
-          - to: semantics#text-as-sets-element
-            rel: same-as
-      - refs:
-          - to: semantics#text-as-paragraph-and-list-item
-            rel: same-as
+      - level: should
+        statement: Text defaults to `<span>`. Use `as="p"` when the text should serve as a paragraph. Use `as="li"` inside lists.
 alternatives:
   - to: heading
     note: Semantic page headings that define content hierarchy

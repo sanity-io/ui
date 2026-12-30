@@ -47,13 +47,15 @@ sections:
       - refs:
           - to: color-guidelines#tone-signals-state
             rel: same-as
-      - id: status-message-timing
-        level: must
-        statement: Don't auto-dismiss a status message before a slow reader has seen it. Keep it visible until the user dismisses it, or use a duration long enough to read.
       - id: status-message-past-tense
         refs:
           - to: content-guidelines#status-message-past-tense
             rel: same-as
+      - id: status-message-timing
+        level: must-not
+        statement: Don't auto-dismiss a status message before a slow reader has seen it. Keep it visible until the user dismisses it, or use a duration long enough to read.
+        refines:
+          - to: accessibility-guidelines#pause-auto-dismiss
   - kind: section
     for: agent
     freeform:

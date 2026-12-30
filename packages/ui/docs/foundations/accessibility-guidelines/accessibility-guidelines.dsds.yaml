@@ -152,6 +152,12 @@ sections:
             role: WCAG 2.2.2 Pause, Stop, Hide (A)
           - href: https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html
             role: WCAG 2.5.8 Target Size (Minimum) (AA)
+      - id: pause-auto-dismiss
+        level: must
+        statement: Auto-dismissing messages like toasts or timed banners must be on screen long enough to read. Hover and focus must pause the dismiss timer or the user must have a way to extend or turn off the timing.
+        evidence:
+          - href: https://www.w3.org/WAI/WCAG22/Understanding/timing-adjustable.html
+            role: WCAG 2.2.1 Timing Adjustable (A)
       - id: motion-not-only-channel
         level: must-not
         statement: "Don't use motion as the only sign of a state change. Pair it with a change that stays after the motion ends, such as a color, icon or text change."
@@ -455,7 +461,7 @@ sections:
   - kind: steps
     for: all
     ordered: false
-    title: 'Checklist: motion, timing and targets'
+    title: 'Checklist: motion and targets'
     items:
       - title: Honor reduced motion everywhere
         description: All animations and transitions honor `prefers-reduced-motion`. This is the baseline, although WCAG 2.3.3 is rated AAA.
@@ -463,12 +469,6 @@ sections:
           - href: https://www.w3.org/WAI/WCAG22/Understanding/animation-from-interactions.html
             rel: relates-to
             role: WCAG 2.3.3 Animation from Interactions (AAA)
-      - title: Pause auto-dismissing messages on hover and focus
-        description: An auto-dismissing message, such as a toast or transient banner, pauses on hover and focus, or offers a way to extend or turn off the timing.
-        refs:
-          - href: https://www.w3.org/WAI/WCAG22/Understanding/timing-adjustable.html
-            rel: relates-to
-            role: WCAG 2.2.1 Timing Adjustable (A)
       - title: Size targets to at least 24 CSS px
         description: Every interactive target is at least 24×24 CSS px, or small targets are spaced so a 24px circle on each does not overlap.
         refs:

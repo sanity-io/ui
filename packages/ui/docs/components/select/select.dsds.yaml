@@ -168,9 +168,6 @@ sections:
       - refs:
           - to: forms#error-prop-needs-visible-message
             rel: same-as
-      - refs:
-          - to: forms#border-contrast
-            rel: same-as
   - kind: examples
     for: all
     items:

@@ -62,38 +62,6 @@ entries:
                 rel: same-as
           - level: should-not
             statement: Don't mix many weights at one level. It cancels the emphasis.
-      - kind: guidelines
-        for: agent
-        framing: how-to-use
-        items:
-          - level: should-not
-            statement: Do not use more than one or two weights in a single view.
-      - kind: section
-        for: all
-        freeform:
-          - title: Overview
-            body: |-
-              Weight creates emphasis. Sanity UI holds four weights. Many weights at one level cancel the effect, so the set stays small.
-          - title: The weights
-            body: |-
-              | Token | Use for |
-              | --- | --- |
-              | `weight-regular` | Body copy, captions, prose |
-              | `weight-medium` | UI labels, form labels, inline emphasis |
-              | `weight-semibold` | Sub-section headings, dense UI chrome (Heading `0`–`1`) |
-              | `weight-bold` | Page titles, section headings (Heading `2`–`3`) |
-
-              Reach for weight and space before adding a new size.
-          - title: Related
-            body: |-
-              - **Typography guidelines** — when to use each weight, and the type hierarchy table.
-              - **Typography styles** — composite styles that pair a weight with a size and family.
-              - **Color guidelines** — build hierarchy in grayscale with size and weight before adding color.
-      - kind: section
-        for: agent
-        freeform:
-          - title: Intent
-            body: Choose a weight by role. Lean on weight and space for hierarchy before adding a size or color.
     refs:
       - href: https://unpkg.com/@sanity/design-tokens@0.1.0/dist/json/fontWeight.tokens.json
         rel: source

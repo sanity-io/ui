@@ -68,8 +68,9 @@ sections:
           ref:
             href: ./icon.component-or-element.tsx
             rel: source
-      - level: must-not
-        statement: Don't set fontSize via inline styles. Use the `size` prop instead.
+      - refs:
+          - to: shared-foundations#prop-before-inline-style
+            rel: same-as
         example:
           title: Set the size with the size prop, not fontSize
           ref:

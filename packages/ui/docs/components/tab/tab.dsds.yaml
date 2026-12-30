@@ -32,8 +32,9 @@ sections:
             rel: source
         refines:
           - to: accessibility-guidelines#second-channel-required
-      - level: should
-        statement: Keep tab labels short, 1 to 3 words.
+      - refs:
+          - to: content-guidelines#label-length-by-element
+            rel: same-as
       - level: should-not
         statement: Don't use icon unless it's necessary to communicate the content related to that tab. Tabs.Tab renders icon before label.
       - refs:
