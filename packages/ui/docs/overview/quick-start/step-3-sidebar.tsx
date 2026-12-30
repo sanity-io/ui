@@ -1,7 +1,7 @@
 // src/App.tsx — The navigation sidebar
 import {AddIcon} from '@sanity/icons/Add'
-import {CloseIcon} from '@sanity/icons/Close'
 import {MenuIcon} from '@sanity/icons/Menu'
+import {PanelLeftIcon} from '@sanity/icons/PanelLeft'
 import {
   Box,
   Button,
@@ -40,7 +40,7 @@ export default function App() {
               <Tooltip content="Hide navigation">
                 <IconButton
                   level="tertiary"
-                  icon={CloseIcon}
+                  icon={PanelLeftIcon}
                   aria-label="Hide navigation"
                   onClick={() => setSidebarOpen(false)}
                 />
