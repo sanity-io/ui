@@ -46,13 +46,19 @@ sections:
     items:
       - level: must
         statement: Menu.Content accepts `Popover.Content` props such as `placement` and `portal`, except `fullBleed` and `role`, which Menu sets.
-      - level: should
-        statement: Set `portal` on Menu.Content when an ancestor with `transform`, `filter` or `contain` breaks positioning, or when a nested Menu.Submenu needs portalling — submenus default `portal` to true when you omit it.
+      - refs:
+          - to: popover#portal-when-ancestor-clips
+            rel: same-as
         example:
           title: Portal the list out of a transformed ancestor
           ref:
             href: ./menu-content.portal.tsx
             rel: source
+      - refs:
+          - to: popover#portal-not-just-in-case
+            rel: same-as
+      - level: may
+        statement: A nested Menu.Content inside Menu.Submenu portals by default, because Menu.Submenu sets `portal` to true when you omit it. Set `portal={false}` to change that.
       - level: must-not
         statement: Don't set `role` on Menu.Content. The inner surface sets role="menu".
         example:

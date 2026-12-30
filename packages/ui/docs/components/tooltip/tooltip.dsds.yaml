@@ -109,8 +109,12 @@ sections:
           ref:
             href: ./tooltip.basic.tsx
             rel: source
-      - level: should
-        statement: Set portal only when an ancestor clips or misplaces the label.
+      - refs:
+          - to: popover#portal-when-ancestor-clips
+            rel: same-as
+      - refs:
+          - to: popover#portal-not-just-in-case
+            rel: same-as
       - id: nest-inside-popover-trigger
         level: may
         statement: Nest a Tooltip inside `Popover.Trigger` to attach both to one trigger. This is the canonical rule for sharing a trigger between a Tooltip and a Popover.
@@ -186,7 +190,7 @@ traits:
     kind: boolean
     id: portal
     description: >-
-      Renders the floating label into document.body through a React portal instead of inline. Rarely needed — the label already sits in the browser's top layer, so overflow ancestors do not clip it. Reach for it when an ancestor with transform, filter, or contain creates a containing block that breaks anchor positioning. Portalled content does not render during server-side rendering.
+      Renders the floating label into document.body through a React portal instead of inline. Use only when an ancestor clips or misplaces the label. The label already sits in the browser's top layer, so overflow ancestors do not clip it. Portalled content does not render during server-side rendering.
 $extensions:
   com.sanity.ui:
     migrationGuide:

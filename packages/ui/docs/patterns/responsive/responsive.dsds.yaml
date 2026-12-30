@@ -17,9 +17,9 @@ sections:
       - level: must
         statement: Add `minWidth="0"` to a flex child that holds text and should shrink or truncate. Without it the child cannot shrink below its content size. Flex and Box already default their own `minWidth` to `0`, so this applies to their children.
       - id: top-layer-in-scroll
-        level: must
+        level: should-not
         statement: >-
-          Tooltip and Popover render in the browser's top layer, so a scrollable or `overflow: hidden` ancestor does not clip them. Set `portal` on Tooltip or on `Popover.Content` only when an ancestor with `transform`, `filter` or `contain` breaks their positioning.
+          Don't set `portal` to stop a scrollable or `overflow: hidden` ancestor from clipping a Tooltip or Popover. They render in the browser's top layer, so they aren't clipped that way.
       - id: outer-shell-min-height-full-page
         level: must
         statement: >-
@@ -214,7 +214,7 @@ sections:
           - [ ] All gap values use scale tokens, not inline px values
       - title: Menus and popovers
         description: |-
-          - [ ] Any Tooltip or `Popover.Content` under a `transform`, `filter` or `contain` ancestor sets `portal`
+          - [ ] Any Tooltip or `Popover.Content` that a `transform`, `filter` or `contain` ancestor clips or misplaces sets `portal`; others don't toggle it
       - title: Grid
         description: |-
           - [ ] `gridTemplateColumns` uses `fr`, `auto`, or `minmax()` — not fixed pixel widths

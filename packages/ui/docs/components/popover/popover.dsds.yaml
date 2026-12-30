@@ -113,8 +113,12 @@ sections:
             rel: source
       - level: should
         statement: The content box has its own padding. Put the content straight inside; a padded wrapper doubles the padding.
-      - level: should
-        statement: Set portal only when an ancestor clips or misplaces the content.
+      - id: portal-when-ancestor-clips
+        level: should
+        statement: Set `portal` when an ancestor clips or misplaces the label or content.
+      - id: portal-not-just-in-case
+        level: should-not
+        statement: Don't turn on `portal` just in case. Don't toggle it unless you see a real positioning bug.
       - refs:
           - to: tooltip#nest-inside-popover-trigger
             rel: same-as
@@ -184,7 +188,7 @@ traits:
     kind: boolean
     id: portal
     description: >-
-      `Popover.Content` prop. Renders the floating content into document.body through a React portal instead of inline. Rarely needed. The content already sits in the browser's top layer, so overflow ancestors do not clip it. Use when an ancestor with transform, filter, or contain creates a containing block that breaks anchor positioning. Portalled content does not render during server-side rendering.
+      `Popover.Content` prop. Renders the floating content into document.body through a React portal instead of inline. Use only when an ancestor clips or misplaces the content. The content already sits in the browser's top layer, so overflow ancestors do not clip it. Portalled content does not render during server-side rendering.
   - traitType: variant
     kind: boolean
     id: fullBleed

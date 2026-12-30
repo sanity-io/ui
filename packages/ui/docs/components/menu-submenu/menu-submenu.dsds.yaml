@@ -44,9 +44,9 @@ sections:
           Give the nested `Menu.Content` its own `aria-label` or `aria-labelledby`.
           Example: `<Menu.Submenu><Menu.Trigger><Menu.Button text="Add" /></Menu.Trigger><Menu.Content aria-label="Add">…</Menu.Content></Menu.Submenu>`.
       - level: must
-        statement: Set `placement` and `portal` on the nested `Menu.Content`. Without a placement, the content opens at `right-start`. Menu.Submenu accepts only an optional `id`, as Menu does.
+        statement: Set `placement` on the nested `Menu.Content`. Without a placement, the content opens at `right-start`. Menu.Submenu accepts only an optional `id`, as Menu does.
         example:
-          title: Set placement and portal on the nested content
+          title: Set placement on the nested content
           ref:
             href: ./menu-submenu.placement.tsx
             rel: source
