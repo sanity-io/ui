@@ -106,7 +106,6 @@ minimumReleaseAgeExclude:
   - oxlint
   - '@lezer/highlight@1.2.5'
   - '@vitejs/plugin-react@6.4.0'
-  - eslint-plugin-storybook@11.1.0
   - '@uiw/codemirror-extensions-basic-setup'
   - '@uiw/codemirror-themes'
   - '@uiw/react-codemirror'
