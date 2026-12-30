@@ -115,6 +115,7 @@ sections:
       - refs:
           - to: semantics#text-as-sets-element
             rel: same-as
+      - refs:
           - to: semantics#text-as-paragraph-and-list-item
             rel: same-as
 alternatives:
