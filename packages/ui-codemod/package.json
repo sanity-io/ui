@@ -283,24 +283,24 @@
     }
   },
   "scripts": {
-    "build": "pkg build --strict --clean --check",
+    "build": "pkg build --strict --check",
     "test": "vitest run",
     "ts:check": "tsc --noEmit"
   },
   "dependencies": {
-    "@oclif/core": "^4.10.5",
+    "@oclif/core": "^5.1.20",
     "@types/jscodeshift": "^17.3.0",
-    "jscodeshift": "^17.3.0"
+    "jscodeshift": "^17.4.1"
   },
   "devDependencies": {
     "@sanity/browserslist-config": "^1.0.5",
     "@sanity/pkg-utils": "catalog:",
-    "@sanity/tsconfig": "^1.0.0",
-    "@types/node": "^25.5.2",
+    "@sanity/tsconfig": "^2.2.1",
+    "@types/node": "^26.6.12",
     "ts-node": "^10.9.2",
-    "tsx": "^4.21.0",
-    "typescript": "^5.9.3",
-    "vitest": "^4.1.1"
+    "tsx": "^4.23.18",
+    "typescript": "^7.1.2",
+    "vitest": "^5.1.2"
   },
   "browserslist": "extends @sanity/browserslist-config",
   "oclif": {
@@ -314,5 +314,5 @@
       }
     }
   },
-  "packageManager": "pnpm@10.17.0"
+  "packageManager": "pnpm@12.31.0"
 }

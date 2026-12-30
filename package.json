@@ -28,14 +28,14 @@
   "devDependencies": {
     "@changesets/changelog-github": "^0.6.0",
     "@changesets/cli": "^2.31.1",
-    "@commitlint/cli": "^20.5.3",
-    "@commitlint/config-conventional": "^20.5.3",
+    "@commitlint/cli": "^21.3.0",
+    "@commitlint/config-conventional": "^21.3.0",
     "husky": "^9.1.7",
-    "lint-staged": "^15.5.2",
-    "oxfmt": "^0.67.0",
-    "oxlint": "^1.82.0",
-    "oxlint-tsgolint": "^7.0.2001",
-    "turbo": "^2.8.20"
+    "lint-staged": "^17.7.1",
+    "oxfmt": "^0.85.0",
+    "oxlint": "^1.100.0",
+    "tsrs": "^7.1.0",
+    "turbo": "^2.11.18"
   },
   "lint-staged": {
     "*": [
@@ -45,5 +45,5 @@
   "engines": {
     "node": ">=22.18"
   },
-  "packageManager": "pnpm@11.20.0"
+  "packageManager": "pnpm@12.31.0"
 }

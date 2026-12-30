@@ -8,25 +8,39 @@ allowBuilds:
   sharp: false
 
 catalog:
-  '@playwright/test': ^1.61.0
-  '@sanity/icons': ^5.2.1
-  '@sanity/pkg-utils': ^10.8.2
-  '@sanity/tsdown-config': ^0.28.0
-  '@types/react': ^19.2.17
-  '@types/react-dom': ^19.2.3
-  '@vitejs/plugin-react': ^6.1.1
-  oxc-transform-react: ^0.149.0
-  playwright: ^1.61.0
-  react: ^19.2.6
-  react-dom: ^19.2.6
-  tsdown: ^0.23.0
-  ui3: npm:@sanity/ui@^3.3.0
-  ui4: npm:@sanity/ui@4.2.4
-  vite: ^8.2.2
+  '@playwright/test': ^1.66.1
+  '@sanity/icons': ^5.4.1
+  '@sanity/pkg-utils': ^14.3.8
+  '@sanity/tsdown-config': ^0.36.1
+  '@types/react': ^19.3.4
+  '@types/react-dom': ^19.3.0
+  '@vitejs/plugin-react': ^6.4.0
+  oxc-transform-react: ^0.164.0
+  playwright: ^1.66.1
+  react: ^19.3.1
+  react-dom: ^19.3.1
+  tsdown: ^0.23.13
+  ui3: npm:@sanity/ui@^3.5.5
+  ui4: npm:@sanity/ui@4.4.18
+  vite: ^8.4.6
 
 minimumReleaseAgeExclude:
   - '@sanity/design-tokens@0.0.3 || 0.1.0 || 0.2.0'
   - '@sanity/ui@4.2.4'
+  - '@microsoft/api-extractor'
+  - '@microsoft/api-extractor-model'
+  - '@rushstack/node-core-library'
+  - '@rushstack/terminal'
+  - '@rushstack/ts-command-line'
+  - '@sanity/pkg-utils'
+  - '@sanity/tsdown-config'
+  - '@sanity/ui'
+  - framer-motion
+  - isbot
+  - motion
+  - motion-dom
+  - motion-utils
+  - tsx
 
 overrides:
   '@types/react': 'catalog:'
@@ -34,3 +48,6 @@ overrides:
   playwright: 'catalog:'
   react: 'catalog:'
   react-dom: 'catalog:'
+  # styled-components pins an exact csstype; keep a single copy so its
+  # CSSObject/Styles types match the csstype @types/react uses.
+  csstype: 3.2.3
