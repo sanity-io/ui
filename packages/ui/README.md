@@ -58,8 +58,8 @@ Polyfills are client-side side effects. In **Next.js App Router**, import them f
 ### Usage
 
 ```tsx
-import {Box, Flex, Card, Heading, Text, Button} from '@sanity/ui'
 import {AddIcon} from '@sanity/icons/Add'
+import {Box, Flex, Card, Heading, Text, Button} from '@sanity/ui'
 
 export default function App() {
   return (
@@ -136,6 +136,7 @@ With v5 installed under an alias, the polyfills and stylesheet come from the ali
 ```tsx
 import {ThemeProvider, studioTheme, ToastProvider} from '@sanity/ui' // v3
 import 'ui5/polyfills' // v5
+
 import 'ui5/styles.css' // v5
 import App from './App'
 

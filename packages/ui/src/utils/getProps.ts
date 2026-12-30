@@ -25,9 +25,10 @@ export function getProps(
     const propDef = allPropDefs?.[key]
     const propValue = allComponentProps[key]
 
-    if (
-      !((propDef && 'className' in propDef && propDef.className) || propDef?.type === 'conditional')
-    ) {
+    if (!(
+      (propDef && 'className' in propDef && propDef.className) ||
+      propDef?.type === 'conditional'
+    )) {
       restProps[key] = propValue
       continue
     }
