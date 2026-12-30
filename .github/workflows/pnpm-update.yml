@@ -30,8 +30,8 @@ jobs:
         with:
           client-id: ${{ vars.ECOSPARK_CLIENT_ID }}
           private-key: ${{ secrets.ECOSPARK_APP_PRIVATE_KEY }}
-          permission-contents: write # to push the update branch
-          permission-pull-requests: write # to open the pull request
+          permission-contents: write # to push the update branch and enable auto-merge
+          permission-pull-requests: write # to open the pull request and enable auto-merge
 
       - uses: actions/checkout@v7
         with:
@@ -53,6 +53,7 @@ jobs:
         with:
           token: ${{ steps.app-token.outputs.token }}
           base: main
+          branch: chore/update-dependencies # keep in sync with the auto-merge step
           update-deps: ranges
           changesets: true
           commit-message: 'chore(deps): update dependencies (pnpm update)'
@@ -63,3 +64,18 @@ jobs:
             pnpm lint --fix || echo "::warning::oxlint reported errors it could not fix"
             pnpm format
             git restore .github/workflows
+
+      # pnpm/update has no outputs, so find the pull request by its branch. `--head` also matches
+      # branches with the same name on forks, which must not get auto-merge.
+      - name: Enable auto-merge on the update pull request
+        env:
+          GH_TOKEN: ${{ steps.app-token.outputs.token }}
+          GH_REPO: ${{ github.repository }}
+          BRANCH: chore/update-dependencies
+        run: |
+          PR_NUMBER="$(gh pr list --head "$BRANCH" --base main --state open --json number,isCrossRepository --jq 'map(select(.isCrossRepository | not)) | .[0].number // empty')"
+          if [ -z "$PR_NUMBER" ]; then
+            echo "No open update pull request."
+            exit 0
+          fi
+          gh pr merge --squash --auto "$PR_NUMBER"
