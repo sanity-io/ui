@@ -44,7 +44,7 @@ catalogs:
       specifier: ^6.4.0
       version: 6.4.0
     motion:
-      specifier: ^15.0.3
+      specifier: ^15.0.4
       version: 15.0.4
     oxc-transform-react:
       specifier: ^0.164.0
