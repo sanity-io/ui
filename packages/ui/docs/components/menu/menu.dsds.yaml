@@ -70,9 +70,6 @@ sections:
       - id: menu-submenu-max-depth
         level: must-not
         statement: Don't nest Menu.Submenu more than two levels deep.
-      - id: menu-trigger-tooltip
-        level: should
-        statement: "Wrap an icon-only IconButton trigger in a Tooltip. Tooltip passes the trigger's click, keyboard and popover props through, so the menu still opens, and it describes the trigger rather than naming it. Give the IconButton its own `aria-label`."
   - kind: guidelines
     for: agent
     framing: how-to-use
@@ -93,7 +90,7 @@ sections:
     title: Child parts
     items:
       - level: must
-        statement: Menu.Trigger's child must be a `<button>`, such as Button or IconButton, or a Tooltip that wraps one. An icon-only trigger always needs its own `aria-label`, which gives it its accessible name. A Tooltip can repeat that label visibly on hover and focus, but it doesn't replace the `aria-label`. To add one, nest the Tooltip inside Menu.Trigger, around the IconButton, as Popover.Trigger does.
+        statement: Menu.Trigger's child must be a `<button>`, such as Button or IconButton, or a Tooltip that wraps one. An icon-only trigger needs its own `aria-label`, which gives it its accessible name. Wrap it in a Tooltip to show that label on hover and focus. The Tooltip doesn't replace the `aria-label`. Nest the Tooltip inside Menu.Trigger, around the IconButton, as Popover.Trigger does.
         example:
           title: Wrap an IconButton in Menu.Trigger, with a Tooltip
           ref:

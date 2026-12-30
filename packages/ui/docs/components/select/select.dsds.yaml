@@ -163,7 +163,7 @@ sections:
       - level: should
         statement: '`hasError` sets `aria-invalid="true"` and recolors the border and the text. None of that says what is wrong.'
         refines:
-          - to: forms#error-described-in-text
+          - to: forms#error-prop-needs-visible-message
         example:
           title: Describe the error in text
           ref:

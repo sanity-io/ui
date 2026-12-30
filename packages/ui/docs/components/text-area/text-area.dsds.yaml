@@ -117,9 +117,6 @@ sections:
       - refs:
           - to: error-messaging#name-what-failed
             rel: same-as
-      - refs:
-          - to: forms#error-described-in-text
-            rel: same-as
       - level: should
         statement: 'Mark an invalid field with `hasError`. It sets the error styling and `aria-invalid`, but renders no message. Add the error text yourself.'
         refines:

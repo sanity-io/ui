@@ -111,9 +111,6 @@ sections:
       - refs:
           - to: forms#placeholder-contrast
             rel: same-as
-      - refs:
-          - to: forms#error-described-in-text
-            rel: same-as
       - level: should
         statement: 'Mark an invalid field with `hasError`. It colors the border and text and sets `aria-invalid="true"` on the input, but renders no message. Add the error text yourself.'
         refines:

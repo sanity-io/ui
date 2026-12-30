@@ -113,16 +113,12 @@ sections:
             href: ./checkbox.error-message.tsx
             rel: source
       - refs:
-          - to: forms#aria-label-overrides-name
-            rel: same-as
-      - refs:
           - to: forms#aria-labelledby-references-name
             rel: same-as
       - level: must
         statement: In list rows, name each Checkbox with aria-labelledby pointing at the cell that names the row. Use aria-label for a header checkbox such as select all, which has no visible text beside it.
         refines:
           - to: forms#aria-labelledby-references-name
-          - to: forms#aria-label-overrides-name
         example:
           title: Row selection with aria-labelledby
           description: Select-all and per-row checkboxes in a list. Each row checkbox points at its name text.
@@ -131,9 +127,6 @@ sections:
             rel: source
       - refs:
           - to: forms#label-available-to-screen-readers
-            rel: same-as
-      - refs:
-          - to: forms#error-described-in-text
             rel: same-as
       - refs:
           - to: forms#border-contrast

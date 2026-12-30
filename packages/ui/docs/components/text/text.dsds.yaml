@@ -42,6 +42,7 @@ sections:
             rel: same-as
       - refs:
           - to: typography-guidelines#start-align-text
+            rel: same-as
       - id: text-secondary-uses-muted
         level: should
         statement: Apply muted to secondary or helper text (timestamps, captions, metadata, helper messages) so it renders visually less prominent than the primary text nearby.
@@ -60,6 +61,7 @@ sections:
             rel: source
       - refs:
           - to: typography-guidelines#no-center-aligned-paragraphs
+            rel: same-as
       - id: text-tone-paired-with-icon-or-badge
         level: must-not
         statement: 'Don''t give Text a non-neutral tone (suggest, positive, caution, critical) unless it sits beside a matching icon in the same UI region. Prefer an icon beside the text. When an icon can''t work, lead the text with the state, as in "**Error:** Upload failed.".'
@@ -109,20 +111,12 @@ sections:
           - to: accessibility-guidelines#contrast-minimums
       - refs:
           - to: accessibility-guidelines#text-resize-without-loss
-      - level: should
-        statement: Text defaults to `<span>`. Use `as="p"` when the text should serve as a paragraph. Use `as="li"` inside lists.
-  - kind: section
-    for: all
-    freeform:
-      - title: Semantics
-        body: |-
-          `as` sets the HTML element Text renders. It defaults to `span` and accepts any
-          element type, so the element is yours to choose and yours to get right — Text
-          applies no semantics of its own beyond the tag you name.
-
-          - Use `as="p"` for a paragraph, and `as="li"` inside a list.
-          - Use `as="abbr"` for abbreviations and acronyms. Avoid shortening terms — internal terms and jargon above all.
-          - Use `as="dfn"` for terms a reader may not know on first read. Link to a dedicated page when a short definition doesn't work.
+            rel: same-as
+      - refs:
+          - to: semantics#text-as-sets-element
+            rel: same-as
+          - to: semantics#text-as-paragraph-and-list-item
+            rel: same-as
 alternatives:
   - to: heading
     note: Semantic page headings that define content hierarchy

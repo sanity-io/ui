@@ -44,6 +44,7 @@ sections:
             rel: source
       - refs:
           - to: tabs-panel#tabpanel-value-matches-tab
+            rel: same-as
       - level: must
         statement: Keep each value unique within one Tabs. Tabs uses value to link each tab to its panel. A repeated value links the wrong pair. Values that differ only in spaces collide too. Tabs turns spaces into hyphens in the ids it builds, so "Draft notes" and "Draft-notes" produce the same id.
         example:

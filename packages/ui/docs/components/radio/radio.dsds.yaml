@@ -106,16 +106,10 @@ sections:
             href: ./radio.error-message.tsx
             rel: source
       - refs:
-          - to: forms#aria-label-overrides-name
-            rel: same-as
-      - refs:
           - to: forms#aria-labelledby-references-name
             rel: same-as
       - refs:
           - to: forms#label-available-to-screen-readers
-            rel: same-as
-      - refs:
-          - to: forms#error-described-in-text
             rel: same-as
       - refs:
           - to: forms#border-contrast

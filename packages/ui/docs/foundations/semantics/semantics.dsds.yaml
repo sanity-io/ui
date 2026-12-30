@@ -134,6 +134,29 @@ sections:
             role: WCAG 2.4.3 Focus Order (A)
         checks:
           - kind: manual
+  - kind: guidelines
+    for: all
+    framing: how-to-use
+    title: Text element
+    items:
+      - id: text-as-sets-element
+        level: must
+        statement: Set `as` to the element that matches the text's role. Text defaults to `span`, accepts any element type, and adds no semantics beyond the tag you name, so the element is yours to get right.
+      - id: text-as-paragraph-and-list-item
+        level: should
+        statement: Use `as="p"` for a paragraph, and `as="li"` inside a list.
+      - id: text-as-abbr
+        level: should
+        statement: Use `as="abbr"` for abbreviations and acronyms.
+      - id: text-no-shortened-terms
+        level: should-not
+        statement: Don't shorten terms into abbreviations, especially internal terms and jargon.
+      - id: text-as-dfn
+        level: should
+        statement: Use `as="dfn"` for a term a reader may not know on first read.
+      - id: text-dfn-links-to-definition
+        level: should
+        statement: Link a term to a dedicated page when a short definition doesn't work.
   - kind: section
     for: all
     freeform:
