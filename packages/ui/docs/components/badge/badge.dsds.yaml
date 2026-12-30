@@ -29,7 +29,7 @@ sections:
     items:
       - id: badge-important-state-icon
         level: should
-        statement: 'A Badge that represents an important state (such as success, error, or warning) must use the relevant `tone`. Include an icon in `iconStart` to reinforce the state. When an icon can''t work, prefix with the state instead, as in "Error: Upload failed".'
+        statement: 'A Badge that represents an important state (such as success, error, or warning) should use the relevant `tone`. Include an icon in `iconStart` to reinforce the state. When an icon can''t work, prefix with the state instead, as in "Error: Upload failed".'
         checks:
           - kind: discriminative
             role: classifier
