@@ -5,11 +5,11 @@ runs:
   using: composite
   steps:
     - name: Set up node
-      uses: actions/setup-node@v6
+      uses: actions/setup-node@v7
       with:
-        node-version: 24.14.0
+        node-version: 26.15.1
     - name: Set up pnpm
-      uses: pnpm/action-setup@v5
+      uses: pnpm/action-setup@v6
     - name: Install dependencies
       run: pnpm install --frozen-lockfile
       shell: bash
