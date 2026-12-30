@@ -12,7 +12,7 @@
   },
   "devDependencies": {
     "@playwright/test": "catalog:",
-    "@types/node": "^25.7.0"
+    "@types/node": "^26.6.12"
   },
-  "packageManager": "pnpm@10.17.0"
+  "packageManager": "pnpm@12.31.0"
 }

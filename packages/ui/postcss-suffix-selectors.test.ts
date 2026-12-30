@@ -1,4 +1,4 @@
-import type {Rule} from 'postcss'
+import {Rule} from 'postcss'
 import {describe, expect, it} from 'vitest'
 
 import {suffixSelectors} from './postcss-suffix-selectors'
@@ -7,7 +7,7 @@ const SUFFIX = '001'
 const COMPONENT_PATH = 'ui/src/components/test.css'
 const OTHER_PATH = ''
 
-function transform(selector: string, filePath = COMPONENT_PATH, rule: Rule = {} as Rule) {
+function transform(selector: string, filePath = COMPONENT_PATH, rule = new Rule()) {
   return suffixSelectors(SUFFIX, selector, `${SUFFIX} ${selector}`, filePath, rule)
 }
 
