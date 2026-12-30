@@ -48,7 +48,7 @@ export function evalComponent(opts: {
       ],
     })
 
-    if (typeof babelResult.code !== 'string') {
+    if (typeof babelResult?.code !== 'string') {
       throw new Error('Babel returned no code')
     }
 
