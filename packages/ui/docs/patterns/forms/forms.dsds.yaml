@@ -42,7 +42,7 @@ sections:
         statement: A form field with a disabled input must have helper text. It says why the input is off and what turns it on.
       - id: pair-with-visible-label
         level: must
-        statement: Give every input field a label screen readers can access. Link the two with with `id` and `htmlFor`. Within a form, labels should always be visible. The label tells a user what the field is for, and gives the input its accessible name. A placeholder does not count as a label. Labels can be hidden with VisuallyHidden in cases outside of forms, such as a row checkbox in a table, a search input, or a select used to choose filter options. Only use `aria-label` or `aria-labelledby` as a fallback when there is no visible text to link.
+        statement: Give every input field a label screen readers can access. Link the two with `id` and `htmlFor`. Within a form, labels should always be visible. The label tells a user what the field is for, and gives the input its accessible name. A placeholder does not count as a label. Labels can be hidden with VisuallyHidden in cases outside of forms, such as a row checkbox in a table, a search input, or a select used to choose filter options. Only use `aria-label` or `aria-labelledby` as a fallback when there is no visible text to link.
         evidence:
           - href: https://www.w3.org/WAI/WCAG22/Understanding/labels-or-instructions.html
             role: WCAG 3.3.2 Labels or Instructions (A)
@@ -115,15 +115,6 @@ sections:
         evidence:
           - href: https://www.w3.org/WAI/WCAG22/Understanding/label-in-name.html
             role: WCAG 2.5.3 Label in Name (A)
-      - id: label-available-to-screen-readers
-        level: must
-        statement: Give every form field a label that screen readers can reach. Keep the label visible by default. Hide it with VisuallyHidden only where the layout already shows what the field is for, such as a row checkbox in a table.
-      - id: programmatic-name-required
-        level: should
-        statement: An input with no programmatic name is a critical violation. Link a visible label to the input with `id` and `htmlFor`, or have the input render its own `<label>`. Use `aria-label` or `aria-labelledby` only when there is no visible text to link.
-        evidence:
-          - href: https://www.w3.org/WAI/WCAG22/Understanding/name-role-value.html
-            role: WCAG 4.1.2 Name, Role, Value (A)
       - id: error-prop-needs-visible-message
         level: should
         statement: 'A field in an error state needs the error described in text, linked to the field with `aria-describedby` so assistive technology announces the error with the field. Write the message to the Error messaging rules: name what failed, and state the next step (`error-messaging#name-what-failed`).'
@@ -154,9 +145,6 @@ sections:
           - to: error-messaging#name-what-failed
             rel: same-as
       - refs:
-          - to: error-messaging#state-next-step
-            rel: same-as
-      - refs:
           - to: error-messaging#field-error-names-field
             rel: same-as
       - refs:
@@ -172,6 +160,7 @@ sections:
       - refs:
           - to: content-guidelines#status-message-specificity
             rel: same-as
+      - refs:
           - to: content-guidelines#no-exclamation-marks
             rel: same-as
       - level: should-not
@@ -260,8 +249,6 @@ sections:
       - id: error-anatomy
         refs:
           - to: error-messaging#name-what-failed
-            rel: same-as
-          - to: error-messaging#state-next-step
             rel: same-as
         example:
           title: Error copy

@@ -54,8 +54,6 @@ sections:
         statement: Point `href` at a focusable element. The target (typically main) should have tabIndex={-1}. Without it, activation does not move focus.
       - level: must-not
         statement: "Don't hide SkipToContent with display: none or aria-hidden — the clip-rect technique keeps it focusable."
-      - level: must-not
-        statement: Don't link to a non-focusable element — focus stays at the top and the skip link fails its purpose.
   - kind: guidelines
     for: agent
     framing: how-to-use

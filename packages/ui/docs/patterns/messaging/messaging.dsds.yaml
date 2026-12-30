@@ -29,7 +29,7 @@ sections:
     framing: how-to-use
     items:
       - level: must
-        statement: 'Prompting the user to take an action must describe what the action and its target. For example: "Delete ''About us'' page?" Not "Are you sure?"'
+        statement: 'Prompting the user to take an action must describe the action and its subject. For example: "Delete ''About us'' page?" Not "Are you sure?"'
         refines:
           - to: content-guidelines#name-the-action
       - level: must

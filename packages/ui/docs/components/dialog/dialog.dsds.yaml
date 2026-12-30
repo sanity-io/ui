@@ -120,7 +120,7 @@ sections:
         statement: Treat each Dialog as a mini, self-contained surface. Include everything the user needs in the Dialog itself, repeating information from the surrounding page when needed for understanding.
       - id: dialog-buttons-reinforce-the-action
         level: should
-        statement: Dialog buttons should reinforce the action. The confirmation button for a dialog to delete 2 items should be labeled, "Delete 2 items". The cancel button should be labeled, "Do not delete". Do not use vague button labels, such as "Yes"/"No".
+        statement: Dialog buttons should reinforce the action. The confirmation button for a dialog to delete 2 items should be labeled, "Delete 2 items". The cancel button should be labeled, "Cancel". Do not use vague button labels, such as "Yes"/"No".
         example:
           title: 'Button labels repeat the action'
           ref:

@@ -100,12 +100,6 @@ sections:
     tags: [accessibility]
     items:
       - refs:
-          - to: forms#label-available-to-screen-readers
-            rel: same-as
-      - refs:
-          - to: forms#programmatic-name-required
-            rel: same-as
-      - refs:
           - to: forms#border-contrast
             rel: same-as
       - refs:

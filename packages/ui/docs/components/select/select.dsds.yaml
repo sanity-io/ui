@@ -154,12 +154,6 @@ sections:
     title: Accessibility
     tags: [accessibility]
     items:
-      - refs:
-          - to: forms#label-available-to-screen-readers
-            rel: same-as
-      - refs:
-          - to: forms#programmatic-name-required
-            rel: same-as
       - level: should
         statement: '`hasError` sets `aria-invalid="true"` and recolors the border and the text. None of that says what is wrong.'
         refines:

@@ -96,7 +96,7 @@ sections:
     items:
       - id: checkbox-has-accessible-name
         refs:
-          - to: forms#programmatic-name-required
+          - to: forms#pair-with-visible-label
             rel: same-as
         example:
           title: Give every Checkbox a name
@@ -125,9 +125,6 @@ sections:
           ref:
             href: ./checkbox.row-selection.tsx
             rel: source
-      - refs:
-          - to: forms#label-available-to-screen-readers
-            rel: same-as
       - refs:
           - to: forms#border-contrast
             rel: same-as

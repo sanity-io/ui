@@ -118,7 +118,7 @@ sections:
     items:
       - level: must-not
         statement: >-
-          Don't use `align`, `justify`, `direction` or `wrap` as prop names. Use full CSS names: `alignItems`, `justifyContent`, flexDirection`, and `flexWrap`.
+          Don't use `align`, `justify`, `direction` or `wrap` as prop names. Use full CSS names: `alignItems`, `justifyContent`, `flexDirection`, and `flexWrap`.
 
   - kind: guidelines
     for: all

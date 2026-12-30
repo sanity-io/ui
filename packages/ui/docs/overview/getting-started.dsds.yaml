@@ -258,7 +258,7 @@ sections:
           export default function App() {
             return (
               <Flex margin={4} alignItems="center" justifyContent="center" gap={1}>
-                <Icon icon={ConfettiIcon} aria-hidden />
+                <Icon icon={ConfettiIcon} />
                 <Text>Hello world!</Text>
               </Flex>
             )

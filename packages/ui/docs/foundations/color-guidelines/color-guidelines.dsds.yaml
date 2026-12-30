@@ -91,7 +91,7 @@ sections:
     items:
       - level: should
         statement: >-
-          When an app needs its own own appearance setting, build it yourself by setting CSS `color-scheme` on `:root` to `light`, `dark` or `light dark` (the system setting). Sanity UI ships no dark mode switch, and dark mode follows the user's system setting.
+          When an app needs its own appearance setting, build it yourself by setting CSS `color-scheme` on `:root` to `light`, `dark` or `light dark` (the system setting). Sanity UI ships no dark mode switch, and dark mode follows the user's system setting.
         tags: [visual-design]
         refines:
           - to: color-guidelines#use-color-scheme-property

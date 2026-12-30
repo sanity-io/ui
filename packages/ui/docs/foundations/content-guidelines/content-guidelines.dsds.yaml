@@ -55,7 +55,7 @@ sections:
           Don't mix Cancel, Back and Close on the same control. Each implies a different result: abandon without saving, return to a previous step, or dismiss with nothing pending.
       - id: start-with-a-verb
         level: must
-        statement: Any label representing an action (button labels, a button tooltips, menu items, caption for a button) must start with a verb. "Publish," not "Publishing." "Upload image," not "Image upload."
+        statement: Any label representing an action (button labels, tooltips for buttons, menu items, caption for a button) must start with a verb. "Publish," not "Publishing." "Upload image," not "Image upload."
       - id: name-the-action
         level: must
         statement: 'Name the action or destination in every label. Generic labels such as "OK", "Submit", "Confirm" and "Read more" don''t say what will happen. The label must stand alone so screen reader users can scan effectively. Write "Export as CSV," not "Submit."'

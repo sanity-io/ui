@@ -191,14 +191,14 @@ cases:
         return <Box flexGrow={1} minWidth={0}><Card density="compact"><Text>{title}</Text></Card></Box>
       }
   - kind: violates
-    guidelines: ['programmatic-name-required']
+    guidelines: ['pair-with-visible-label']
     code: |
       import { Checkbox, Flex, Text } from '@sanity/ui-v5'
       export function SelectRow({ checked, onChange }) {
         return <Flex gap={2}><Checkbox checked={checked} onChange={onChange} /><Text>Select</Text></Flex>
       }
   - kind: conforms
-    guidelines: ['programmatic-name-required']
+    guidelines: ['pair-with-visible-label']
     code: |
       import { Checkbox } from '@sanity/ui-v5'
       export function SelectRow({ checked, onChange }) {
@@ -1425,13 +1425,13 @@ cases:
           )
         }
 
-  # ── error copy → state-next-step, dont-blame-the-user ────────────────────
+  # ── error copy → name-what-failed  ────────────────────
   # The violating next-step case names the failure but leaves the user stuck.
   # The conforming one names a step the user can take. The last case is a
   # failure the user can't fix, so it names no step. A judge that wants a step
   # there is wrong.
   - kind: violates
-    guidelines: ['state-next-step']
+    guidelines: ['name-what-failed']
     code:
       - |
         import { Text } from '@sanity/ui-v5'
@@ -1443,8 +1443,13 @@ cases:
         export function PublishError() {
           return <Text size={1}>This document could not be published.</Text>
         }
+      - |
+        import { Text } from '@sanity/ui-v5'
+        export function SaveError() {
+          return <Text size={1} tone="critical">Mutation rejected: _rev mismatch (409)</Text>
+        }
   - kind: conforms
-    guidelines: ['state-next-step']
+    guidelines: ['name-what-failed']
     code:
       - |
         import { Text } from '@sanity/ui-v5'
@@ -1460,6 +1465,11 @@ cases:
         import { Text } from '@sanity/ui-v5'
         export function SaveRetry() {
           return <Text size={1}>This didn't save. We're retrying. Your work is safe.</Text>
+        }
+      - |
+        import { Text } from '@sanity/ui-v5'
+        export function SaveError() {
+        return <Text size={1} tone="critical">Someone else changed this document. Reload to see their version.</Text>
         }
   - kind: violates
     guidelines: ['dont-blame-the-user']

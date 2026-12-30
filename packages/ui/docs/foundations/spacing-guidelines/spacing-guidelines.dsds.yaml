@@ -341,7 +341,7 @@ sections:
     title: Spacing by context
     items:
       - level: should
-        statement: Use `gap={1}` or `gap={2}` between a form label and its input.
+        statement: Use `gap={2}` between a form label and its input.
       - level: should
         statement: Use `gap={3}` between form fields in a group.
       - level: should
