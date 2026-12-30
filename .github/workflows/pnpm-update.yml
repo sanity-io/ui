@@ -67,15 +67,16 @@ jobs:
 
       # pnpm/update has no outputs, so find the pull request by its branch. `--head` also matches
       # branches with the same name on forks, which must not get auto-merge.
+      # A pull request refreshed by a later run already has auto-merge enabled, so it is skipped.
       - name: Enable auto-merge on the update pull request
         env:
           GH_TOKEN: ${{ steps.app-token.outputs.token }}
           GH_REPO: ${{ github.repository }}
           BRANCH: chore/update-dependencies
         run: |
-          PR_NUMBER="$(gh pr list --head "$BRANCH" --base main --state open --json number,isCrossRepository --jq 'map(select(.isCrossRepository | not)) | .[0].number // empty')"
+          PR_NUMBER="$(gh pr list --head "$BRANCH" --base main --state open --json number,isCrossRepository,autoMergeRequest --jq 'map(select((.isCrossRepository | not) and .autoMergeRequest == null)) | .[0].number // empty')"
           if [ -z "$PR_NUMBER" ]; then
-            echo "No open update pull request."
+            echo "No open update pull request that needs auto-merge enabled."
             exit 0
           fi
           gh pr merge --squash --auto "$PR_NUMBER"
