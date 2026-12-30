@@ -1,0 +1,28 @@
+name: Publish Pull Requests with pkg.pr.new
+
+permissions:
+  contents: read
+  pull-requests: write
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, labeled]
+
+jobs:
+  publish:
+    if: >
+      github.repository == 'sanity-io/ui' &&
+      contains(github.event.pull_request.labels.*.name, 'trigger: preview') &&
+      (github.event.action != 'labeled' || github.event.label.name == 'trigger: preview')
+
+    runs-on: ubuntu-latest
+    env:
+      TURBO_TOKEN: ${{ secrets.TURBO_TOKEN }}
+      TURBO_TEAM: ${{ vars.TURBO_TEAM }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: ./.github/actions/setup
+
+      - run: pnpm build
+
+      - run: pnpm dlx pkg-pr-new publish --pnpm ./packages/ui

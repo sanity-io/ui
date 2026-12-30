@@ -1,6 +1,12 @@
 import {readFileSync} from 'node:fs'
+import {fileURLToPath} from 'node:url'
 
 import type {PackageJson} from './types.js'
+
+/** The package root, resolved the same way as `readSelfPackage`. */
+export function selfPackageRoot(): string {
+  return fileURLToPath(new URL('../../', import.meta.url))
+}
 
 /**
  * Reads this package's own package.json so the CLI installs the exact version

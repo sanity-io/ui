@@ -72,7 +72,7 @@
   },
   "scripts": {
     "build": "pnpm run sync-version && pnpm run clean && pnpm run build:css && pnpm run build:js && pnpm run build:cli",
-    "build:cli": "tsc -p tsconfig.cli.json",
+    "build:cli": "tsc -p tsconfig.cli.json --noEmit && tsdown -c tsdown.cli.config.mts",
     "build:css": "NODE_ENV=production postcss src/index.css -o dist/styles.css",
     "build:js": "tsdown",
     "clean": "rimraf dist",

@@ -6,6 +6,7 @@ import {runDoctor} from './doctor.js'
 import {runInit} from './init.js'
 import {color, fail, info} from './log.js'
 import {readSelfPackage} from './selfPackage.js'
+import {runVendor} from './vendor/index.js'
 
 const HELP = `${color.bold('@sanity/ui')} setup CLI
 
@@ -15,13 +16,22 @@ ${color.bold('Usage')}
 ${color.bold('Commands')}
   init      Scaffold a correct Sanity UI install (deps, polyfills, stylesheet, tsconfig)
   doctor    Check an existing setup and report fixes
+  vendor    Copy this version into a folder, scoped to an app-wrapper selector, so
+            several versions can share a page
 
 ${color.bold('Options')}
-  --dry        Print the plan and exit without changing anything (init)
+  --dry        Print the plan and exit without changing anything (init, vendor)
   --yes, -y    Accept every prompt with its default (non-interactive)
   --cwd <dir>  Run against another directory (default: current directory)
   --version    Print the CLI version
   --help, -h   Show this help
+
+${color.bold('Vendor options')}
+  --out <dir>          Folder to write the vendored copy to
+  --scope <selector>   Classes and attributes of the app wrapper, e.g. .ui5-app or '[data-ui5]'
+  --prefix <prefix>    Also rename sui- class names and --sui- custom properties
+  --name <name>        package.json name of the vendored folder (default: folder name)
+  --check              Verify the folder against its manifest instead of writing it
 `
 
 /**
@@ -37,6 +47,11 @@ export async function main(argv: string[]): Promise<number> {
       dry: {type: 'boolean', default: false},
       yes: {type: 'boolean', short: 'y', default: false},
       cwd: {type: 'string'},
+      out: {type: 'string'},
+      scope: {type: 'string'},
+      prefix: {type: 'string'},
+      name: {type: 'string'},
+      check: {type: 'boolean', default: false},
       version: {type: 'boolean', default: false},
       help: {type: 'boolean', short: 'h', default: false},
     },
@@ -69,6 +84,15 @@ export async function main(argv: string[]): Promise<number> {
       return runInit(options)
     case 'doctor':
       return runDoctor(options)
+    case 'vendor':
+      return runVendor({
+        ...options,
+        check: values.check ?? false,
+        out: values.out,
+        scope: values.scope,
+        prefix: values.prefix,
+        name: values.name,
+      })
     default:
       fail(`Unknown command: ${command}`)
       info(HELP)
