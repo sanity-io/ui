@@ -8,14 +8,12 @@ const config: StorybookConfig = {
     '@storybook/addon-vitest',
     '@storybook/addon-a11y',
     '@storybook/addon-docs',
-    'storybook-dark-mode',
+    '@storybook/addon-themes',
   ],
   framework: '@storybook/react-vite',
   typescript: {
-    reactDocgen: 'react-docgen-typescript',
-    reactDocgenTypescriptOptions: {
-      shouldExtractLiteralValuesFromEnum: true,
-    },
+    // oxlint-disable-next-line typescript/no-deprecated -- TypeScript 7 lacks the compiler API required by Storybook 11's server docgen
+    reactDocgen: 'react-docgen',
   },
   async viteFinal(viteConfig) {
     return {
