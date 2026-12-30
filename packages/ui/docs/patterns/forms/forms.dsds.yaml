@@ -42,7 +42,7 @@ sections:
         statement: A form field with a disabled input must have helper text. It says why the input is off and what turns it on.
       - id: pair-with-visible-label
         level: must
-        statement: Give every form field a visible label. The label tells a sighted user what the field is for, and gives the input its accessible name. A placeholder does not count as a label. It disappears as soon as the user types and is unreliable for screen readers, so pair the input with a visible label.
+        statement: Within a form, give every field a visible label. A Select or SearchInput used outside a form, such as in a filter bar or a toolbar search, may go without a visible label, but it still needs an `aria-label`. The label tells a sighted user what the field is for, and gives the input its accessible name. A placeholder does not count as a label. It disappears as soon as the user types and is unreliable for screen readers, so pair the input with a visible label.
         evidence:
           - href: https://www.w3.org/WAI/WCAG22/Understanding/labels-or-instructions.html
             role: WCAG 3.3.2 Labels or Instructions (A)

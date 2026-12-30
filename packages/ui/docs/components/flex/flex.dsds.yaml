@@ -62,7 +62,7 @@ sections:
             rel: same-as
       - id: flex-start-alignment-default
         level: should
-        statement: Don’t center content. Use the default `stretch` or `flex-start` when children differ in height and should sit at the start.
+        statement: Don’t center items by default. Use the default `stretch` or `flex-start` when children differ in height and should sit at the start. Set `alignItems="center"` only for a single row whose items share a centerline, such as an icon beside its text or a control beside its label.
         example:
           title: Start-aligned content
           ref:

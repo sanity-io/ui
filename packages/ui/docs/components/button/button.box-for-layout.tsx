@@ -8,7 +8,7 @@ export function Example({onSave}: {onSave: () => void}) {
   return (
     <Flex>
       <Box flexGrow={1}>
-        <Button fullWidth text="Save" onClick={onSave} />
+        <Button level="primary" fullWidth text="Save" onClick={onSave} />
       </Box>
     </Flex>
   )

@@ -20,9 +20,9 @@ sections:
       - level: should
         statement: Form submissions or other actions that take a long time.
       - level: should-not
-        statement: To fill in placeholder content prior to loading. Use a skeleton placeholder instead.
+        statement: Don't use Spinner to fill in placeholder content before the content loads.
       - level: should-not
-        statement: When progress is known. Use a progress bar pattern instead.
+        statement: Don't use Spinner when progress is known. A spinner can't show how far along the work is.
   - kind: guidelines
     for: agent
     framing: when-to-use

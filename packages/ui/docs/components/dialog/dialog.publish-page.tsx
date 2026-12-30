@@ -13,7 +13,7 @@ export function Example({page, onPublish}: {page: Page; onPublish: (page: Page) 
 
   return (
     <>
-      <Button text="Publish page…" onClick={() => setOpen(true)} />
+      <Button level="tertiary" text="Publish page…" onClick={() => setOpen(true)} />
       <Dialog open={open} onClose={() => setOpen(false)} header={`Publish '${page.title}'?`}>
         <Dialog.Content>
           <Text>The page goes live on your site straight away. You can unpublish it later.</Text>
@@ -21,7 +21,7 @@ export function Example({page, onPublish}: {page: Page; onPublish: (page: Page) 
         <Dialog.Footer>
           <Flex gap={3} justifyContent="flex-end">
             <Button text="Do not publish" level="secondary" onClick={() => setOpen(false)} />
-            <Button text="Publish page" onClick={handlePublish} />
+            <Button level="primary" text="Publish page" onClick={handlePublish} />
           </Flex>
         </Dialog.Footer>
       </Dialog>

@@ -1,3 +1,4 @@
+import {TrashIcon} from '@sanity/icons/Trash'
 import {Button, VisuallyHidden} from '@sanity/ui'
 
 // @audit-ignore-start
@@ -5,7 +6,7 @@ import {Button, VisuallyHidden} from '@sanity/ui'
 export function Wrong() {
   return (
     <VisuallyHidden>
-      <Button text="Delete" tone="critical" />
+      <Button level="tertiary" iconStart={TrashIcon} text="Delete" tone="critical" />
     </VisuallyHidden>
   )
 }
@@ -13,5 +14,5 @@ export function Wrong() {
 
 // ✓ show the action. Remove it from the page when it isn't needed.
 export function Example() {
-  return <Button text="Delete" tone="critical" />
+  return <Button level="tertiary" iconStart={TrashIcon} text="Delete" tone="critical" />
 }

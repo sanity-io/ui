@@ -1,4 +1,4 @@
-import {Container, VStack} from '@sanity/ui'
+import {Box, Container, VStack} from '@sanity/ui'
 
 // @audit-ignore-start
 // ✗ <Container size={2}><Container size={1}>…</Container></Container>
@@ -8,8 +8,8 @@ export function Example() {
   return (
     <Container size={2}>
       <VStack gap={3}>
-        <div>First block</div>
-        <div>Second block</div>
+        <Box>First block</Box>
+        <Box>Second block</Box>
       </VStack>
     </Container>
   )

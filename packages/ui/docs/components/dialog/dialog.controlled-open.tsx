@@ -10,6 +10,7 @@ export function Example({title, onDelete}: {title: string; onDelete: () => void}
   return (
     <>
       <Button
+        level="primary"
         text="Delete page"
         tone="critical"
         iconStart={TrashIcon}

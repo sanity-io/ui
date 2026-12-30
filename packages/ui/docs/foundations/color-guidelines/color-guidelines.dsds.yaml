@@ -55,14 +55,19 @@ sections:
     for: agent
     framing: how-to-use
     items:
-      - level: must
-        statement: Use semantic tokens when composing UI.
+      - id: use-semantic-tokens
+        level: must
+        statement: >-
+          Use semantic tokens when composing UI. Reach for a base palette token only when no semantic token covers the use case.
       - level: must
         statement: 'Use semantic values for CSS custom properties when composing custom components. For example, write `border: 1px solid var(--sui-separator-low)`.'
-      - level: must
+      - id: use-color-scheme-property
+        level: must
         statement: "Use CSS' `color-scheme` property to force light or dark. Set it on `:root` for the whole app, or on any other selector to change an element, such as `.panel { color-scheme: dark }`. Sanity UI follows the reader's system setting until you override it."
-      - level: must
-        statement: 'Check that a token exists before implementing For example, `--card-bg-color`, `--card-border-color` or `--card-fg-color` do not exist.'
+      - id: check-token-exists
+        level: must
+        statement: >-
+          Check that a token exists before you use it, and don't invent names. `--card-bg-color`, `--card-border-color`, `--card-fg-color`, `--card-muted-bg-color` and `--token-color-border` don't exist, so a declaration that uses one does nothing.
       - id: tone-over-custom-property
         level: should
         statement: Prefer a `tone` prop over a CSS custom property when one exists. Tone remaps the same variables across the whole subtree. The surface, its text and its separators then stay in step.
@@ -81,9 +86,22 @@ sections:
       - level: should
         statement: >-
           **Treat color as supportive:** Color is best used to reinforce meaning.
+  - kind: guidelines
+    for: all
+    framing: how-to-use
+    title: Dark mode
+    items:
       - level: should
         statement: >-
-          **Start with the semantic color:** Sanity UI's semantic palette covers most use cases. For edge cases the semantic set does not cover, pull from the full Base palette.
+          Don't add a theme provider. Sanity UI ships no dark mode switch, and dark mode follows the reader's system setting. If your app needs its own appearance setting, build it yourself by setting CSS `color-scheme` on `:root` to `light`, `dark` or `light dark` (the system setting).
+        tags: [visual-design]
+        refines:
+          - to: color-guidelines#use-color-scheme-property
+        example:
+          title: Switch the color scheme with color-scheme
+          ref:
+            href: ../foundations/color-guidelines/color-guidelines.scheme-toggle.tsx
+            rel: source
   - kind: definitions
     for: all
     title: Base color tokens
@@ -333,7 +351,7 @@ sections:
     items:
       - id: tone-signals-state
         level: must
-        statement: 'Use `tone` only to signal a state: `positive` for success, `caution` for a warning, `critical` for an error or a destructive action, and `suggest` for guidance or a soft nudge. When no state applies, use `neutral`, the default tone. Never apply a tone for decoration.'
+        statement: "Use `tone` only to signal a state: `positive` for success, `caution` for a warning, `critical` for an error or a destructive action, and `suggest` for guidance or a soft nudge. When no state applies, use the component's neutral tone: `neutral` on most components, and `default` on Card and Toast, which have it as their default. Never apply a tone for decoration."
         checks:
           - kind: discriminative
             href: ../../evals/cases.yaml

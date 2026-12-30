@@ -1,13 +1,12 @@
 kind: component
 id: icon-document-remove
 name: DocumentRemoveIcon
-description: Removing or deleting a document.
+description: Removing a document from a collection.
 metadata:
   status:
     status: stable
   group: icon
   aliases:
-    - Delete Document
     - Remove File
     - Discard
 sections:
@@ -17,8 +16,12 @@ sections:
     title: When to use
     items:
       - level: should
-        statement: For document removal or deletion
+        statement: For removing a document from a collection or list.
       - level: should-not
         statement: For general removal. Use RemoveIcon instead.
         alternatives:
           - to: icon-remove
+      - level: should-not
+        statement: For permanent deletion of a document. Use TrashIcon instead.
+        alternatives:
+          - to: icon-trash

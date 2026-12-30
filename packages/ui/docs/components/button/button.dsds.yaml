@@ -66,7 +66,7 @@ sections:
       - level: should
         statement: Use iconStart in Button for visual emphasis. Only when it doesn't hurt scannability. Keep icon/text button pairing to one button per group.
       - level: must-not
-        statement: "Don't place a tooltip on a disabled or loading button. Add visible text adjacent to a disabled or loading button when an explanation is needed."
+        statement: "Don't place a tooltip on a disabled or loading button."
         evidence:
           - href: https://www.w3.org/WAI/WCAG22/Understanding/keyboard.html
             role: WCAG 2.1.1 Keyboard (A)
@@ -107,9 +107,14 @@ sections:
             rel: source
       - level: must-not
         statement: Don't hide buttons that represent critical actions. Primary actions must be visible at all times.
-      - level: must-not
+      - id: critical-tone-needs-icon
+        level: must-not
         statement: 'Don''t use `tone="critical"` without an icon, such as `iconStart={ErrorOutlineIcon}`.'
         tags: [accessibility]
+        checks:
+          - kind: discriminative
+            role: classifier
+            href: ../../evals/cases.yaml
         refines:
           - to: color-guidelines#destructive-critical-tone
         example:
@@ -130,7 +135,7 @@ sections:
             href: ./button.level-one-primary.tsx
             rel: source
       - level: should
-        statement: Use `text='Label'` to set the button label. Children text nodes also work but text prop is the primary API. Never set both text and children.
+        statement: Use Button's `text` prop to set the button label. Children text nodes also work but text prop is the primary API. Never set both text and children.
         example:
           title: Set the label with the text prop
           ref:
@@ -201,7 +206,7 @@ imports:
     code: |-
       import { Button } from '@sanity/ui'
 
-      <Button text="Publish release" />
+      <Button level="primary" text="Publish release" />
     package: '@sanity/ui'
 traits:
   - traitType: state

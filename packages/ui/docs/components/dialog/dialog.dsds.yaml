@@ -44,7 +44,8 @@ sections:
     for: all
     framing: how-to-use
     items:
-      - level: must
+      - id: dialog-dismissible
+        level: must
         statement: Dialog must be cancelable or dismissible. Users should not be trapped into agreeing or initiating an action.
         tags: [interaction]
       - level: should
@@ -71,13 +72,10 @@ sections:
     framing: how-to-use
     items:
       - level: must
-        statement: Import `@sanity/ui/polyfills` once in the app's entry file. Without it, backdrop-click dismissal fails in Safari. Escape and the close button still work.
-        example:
-          title: 'Import the polyfills'
-          description: Import the polyfills before anything renders. This is the only setup Dialog needs for backdrop-click dismissal.
-          ref:
-            href: ./dialog.entry-polyfills.tsx
-            rel: source
+        statement: Dialog needs the polyfills set up once in the app's entry file. Without them, backdrop-click dismissal fails in Safari. Escape and the close button still work. Follow the `import-polyfills` step in the `getting-started` guide.
+        refs:
+          - to: getting-started#import-polyfills
+            rel: relates-to
       - level: must
         statement: Use Dialog, not Modal. Modal, Modal.Content, Modal.Footer and ModalProps no longer exist, and there is no alias.
       - level: must
@@ -88,10 +86,12 @@ sections:
         statement: Keep Dialog mounted and drive it with `open`. Conditional mounting skips the open and close transitions.
       - level: must-not
         statement: Don't pass a `width` prop. Set the width with `size`, or compose a Container inside Dialog.Content.
-      - level: must-not
-        statement: Don't add a focus trap, an Escape handler or backdrop-click handling. The native dialog element provides all three.
-      - level: must-not
-        statement: Don't focus the destructive action when a destructive Dialog opens. Focus Cancel or the dialog container, so an accidental Enter doesn't confirm the action.
+      - id: dialog-native-focus-trap-escape
+        level: must-not
+        statement: Don't add a focus trap or an Escape handler. The native dialog element provides both. Backdrop-click needs the polyfills setup (see the first guideline above). See the agent rules
+      - id: dialog-destructive-no-initial-focus
+        level: must-not
+        statement: Don't focus the destructive action when a destructive Dialog opens. On open, focus lands on the header Close button so an accidental Enter closes the Dialog instead of confirming the action.
   - kind: guidelines
     for: all
     title: Content
@@ -169,12 +169,9 @@ sections:
     for: all
     title: Setup
     items:
-      - title: Import the polyfills in the entry file
+      - title: Polyfills
         description: >-
-          Import the polyfills once in the app's entry file, before anything renders. Dialog sets `closedby="any"` so a backdrop click dismisses it. Safari doesn't support that attribute yet, and the polyfills in `@sanity/ui/polyfills` fill the gap. Without them, backdrop clicks don't dismiss the dialog in Safari.
-        ref:
-          href: ./dialog.entry-polyfills.tsx
-          rel: source
+          Dialog sets `closedby="any"` so a backdrop click dismisses it. Safari doesn't support that attribute yet. The polyfills fill the gap, and the setup is in the `getting-started` guide (`import-polyfills`), not repeated here.
 alternatives:
   - to: popover
     note: Use for non-essential secondary content that should not block the page
@@ -231,6 +228,7 @@ $extensions:
 
            ```tsx
            <Button onClick={() => setOpen(true)} text="Open dialog" />
+           {/* v3 (before): conditional mount */}
            {open && (
              <Dialog footer={footerContent} {...dialogProps}>
                {dialogContent}
@@ -241,7 +239,8 @@ $extensions:
            The v5 Dialog renders using the `open` prop, with subcomponents for the content and the footer:
 
            ```tsx
-           <Button onClick={() => setOpen(true)} text="Open dialog" />
+           <Button level="tertiary" onClick={() => setOpen(true)} text="Open dialog" />
+           {/* v5 (after): stays mounted, driven by open */}
            <Dialog open={open} {...dialogProps}>
              <Dialog.Content>{dialogContent}</Dialog.Content>
              <Dialog.Footer>{footerContent}</Dialog.Footer>

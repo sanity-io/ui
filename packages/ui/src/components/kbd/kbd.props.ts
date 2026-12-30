@@ -7,7 +7,7 @@ export interface KBDProps extends ComponentProps<'kbd'> {
   /**
    * Sets KBD's key label.
    */
-  text?: string
+  text: string
   /**
    * Not accepted.
    * @remarks Pass the key label via `text`.

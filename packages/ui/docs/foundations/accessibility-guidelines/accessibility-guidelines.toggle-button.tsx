@@ -8,6 +8,7 @@ export function Example() {
   return (
     <Box>
       <Button
+        level="tertiary"
         aria-controls="details-panel"
         aria-expanded={open}
         iconEnd={ChevronDownIcon}

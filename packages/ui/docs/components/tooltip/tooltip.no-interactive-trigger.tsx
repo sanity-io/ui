@@ -1,3 +1,4 @@
+import {ErrorOutlineIcon} from '@sanity/icons/ErrorOutline'
 import {Badge, PressArea, Tooltip} from '@sanity/ui'
 
 // @audit-ignore-start
@@ -10,7 +11,7 @@ export function Example() {
   return (
     <Tooltip content="Upload failed. The file is not saved.">
       <PressArea>
-        <Badge tone="critical" text="Failed" />
+        <Badge tone="critical" iconStart={ErrorOutlineIcon} text="Failed" />
       </PressArea>
     </Tooltip>
   )

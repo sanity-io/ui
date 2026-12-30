@@ -1,7 +1,9 @@
 // src/App.tsx — The document list
 import {AddIcon} from '@sanity/icons/Add'
+import {CheckmarkIcon} from '@sanity/icons/Checkmark'
 import {CloseIcon} from '@sanity/icons/Close'
 import {MenuIcon} from '@sanity/icons/Menu'
+import {WarningOutlineIcon} from '@sanity/icons/WarningOutline'
 import {
   Badge,
   Box,
@@ -9,6 +11,7 @@ import {
   Card,
   Container,
   Flex,
+  HStack,
   Heading,
   IconButton,
   List,
@@ -35,7 +38,8 @@ export default function App() {
 
       {sidebarOpen && (
         <Box
-          as="aside"
+          as="nav"
+          aria-label="Main navigation"
           borderRight={[false, false, false, true]}
           borderBottom={[true, true, true, false]}
           flexBasis={['auto', 'auto', 'auto', '260px']}
@@ -58,7 +62,7 @@ export default function App() {
             </Flex>
           </Box>
 
-          <Box as="nav" padding={3}>
+          <Box padding={3}>
             <List>
               <List.Item>
                 <List.ItemButton as="a" href="/documents" text="Documents" />
@@ -86,6 +90,7 @@ export default function App() {
         overflow="hidden"
       >
         <Flex
+          as="header"
           paddingY={3}
           paddingX={4}
           borderBottom
@@ -94,7 +99,7 @@ export default function App() {
           flexShrink={0}
           gap={2}
         >
-          <Flex alignItems="center" gap={3}>
+          <HStack gap={3}>
             {!sidebarOpen && (
               <Tooltip content="Show navigation">
                 <IconButton
@@ -108,17 +113,19 @@ export default function App() {
 
             <Box>
               <Heading as="h1" truncate={1} trim>
-                All Documents
+                All documents
               </Heading>
             </Box>
-          </Flex>
+          </HStack>
 
           <Flex display={['flex', 'none']} flexShrink={0}>
-            <IconButton aria-label="New document" icon={AddIcon} />
+            <Tooltip content="Create new document">
+              <IconButton aria-label="Create new document" icon={AddIcon} />
+            </Tooltip>
           </Flex>
 
           <Flex display={['none', 'flex']} flexShrink={0}>
-            <Button text="New document" iconStart={AddIcon} />
+            <Button level="primary" text="Create new document" iconStart={AddIcon} />
           </Flex>
         </Flex>
 
@@ -144,6 +151,7 @@ export default function App() {
 
                       <Badge
                         tone={doc.status === 'Published' ? 'positive' : 'caution'}
+                        iconStart={doc.status === 'Published' ? CheckmarkIcon : WarningOutlineIcon}
                         text={doc.status}
                       />
                     </Flex>

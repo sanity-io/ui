@@ -1,0 +1,60 @@
+kind: component
+id: menu-divider
+name: Menu.Divider
+description: A separator between groups of actions inside Menu.Content. It is a Divider without a margin prop.
+metadata:
+  tags: [menu-divider, divider, separator, menu, group, actions]
+  status:
+    status: beta
+  group: component.action
+sections:
+  - kind: guidelines
+    for: all
+    framing: when-to-use
+    title: When to use
+    items:
+      - level: should
+        statement: >-
+          To separate groups of related actions inside a Menu.
+        refines:
+          - to: menu#menu-destructive-last
+        example:
+          title: Divide edit actions from a destructive action
+          ref:
+            href: ./menu-divider.groups.tsx
+            rel: source
+      - level: should-not
+        statement: To separate content outside a Menu. Use Divider instead.
+        alternatives:
+          - to: divider
+  - kind: guidelines
+    for: all
+    framing: how-to-use
+    items:
+      - refs:
+          - to: menu#menu-content-only-menu-parts
+            rel: same-as
+      - level: must-not
+        statement: Don't pass `margin` to Menu.Divider. It has no margin prop.
+  - kind: section
+    for: agent
+    freeform:
+      - title: Props
+        body: |-
+          Menu.Divider has no props of its own, and no margin. Its only props are native `<hr>` attributes, which it forwards. It renders an `<hr>`.
+alternatives:
+  - to: divider
+refs:
+  - to: menu
+    rel: relates-to
+    note: The menu this divider belongs to.
+  - to: menu-content
+    rel: relates-to
+    note: The container that holds the divider.
+source:
+  - platform: react
+    href: packages/ui/src/components/menu/Menu.tsx
+imports:
+  - platform: react
+    code: import { Menu } from '@sanity/ui'
+    package: '@sanity/ui'

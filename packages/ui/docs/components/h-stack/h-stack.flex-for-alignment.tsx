@@ -4,7 +4,7 @@ export function Example() {
   return (
     <Flex gap={3} alignItems="flex-start" justifyContent="space-between">
       <Text>Label</Text>
-      <Button text="Save changes" />
+      <Button level="primary" text="Save changes" />
     </Flex>
   )
 }

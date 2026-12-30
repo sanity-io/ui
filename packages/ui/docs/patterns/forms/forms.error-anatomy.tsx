@@ -1,4 +1,5 @@
-import {Text, TextInput, VStack} from '@sanity/ui'
+import {ErrorOutlineIcon} from '@sanity/icons/ErrorOutline'
+import {HStack, Icon, Text, TextInput, VStack} from '@sanity/ui'
 
 // @audit-ignore-start
 // ✗ Vague, and no field or next step
@@ -6,9 +7,12 @@ export function Wrong() {
   return (
     <VStack gap={2}>
       <TextInput id="email" hasError aria-describedby="email-error" />
-      <Text id="email-error" size={1} tone="critical">
-        Invalid input.
-      </Text>
+      <HStack gap={2}>
+        <Icon icon={ErrorOutlineIcon} tone="critical" />
+        <Text id="email-error" size={1} tone="critical">
+          Invalid input.
+        </Text>
+      </HStack>
     </VStack>
   )
 }
@@ -22,9 +26,12 @@ export function Correct() {
         Email address
       </Text>
       <TextInput id="email" hasError aria-describedby="email-error" />
-      <Text id="email-error" size={1} tone="critical">
-        Email address is missing an @ symbol. Use the format name@example.com.
-      </Text>
+      <HStack gap={2}>
+        <Icon icon={ErrorOutlineIcon} tone="critical" />
+        <Text id="email-error" size={1} tone="critical">
+          Email address is missing an @ symbol. Use the format name@example.com.
+        </Text>
+      </HStack>
     </VStack>
   )
 }

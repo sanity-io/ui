@@ -17,19 +17,9 @@ sections:
     title: When to use
     items:
       - level: must-not
-        statement: In new code. Use HStack instead.
+        statement: Don't ever use in new code. Use HStack instead.
         alternatives:
           - to: h-stack
-  - kind: guidelines
-    for: all
-    framing: how-to-use
-    items:
-      - id: inline-new-code-hstack-instead
-        level: must-not
-        statement: "Do not use Inline in new code. Use HStack instead. HStack wraps its children by default, as Inline did. Use Flex only when you need alignment or spacing that HStack's defaults don't give."
-        alternatives:
-          - to: h-stack
-          - to: flex
   - kind: examples
     for: all
     items:

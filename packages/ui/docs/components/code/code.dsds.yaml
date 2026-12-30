@@ -40,6 +40,9 @@ sections:
           ref:
             href: ./code.language-highlighting.tsx
             rel: source
+      - id: code-language-values
+        level: should
+        statement: "Set `language` to a language name or alias. Sanity UI doesn't register languages itself and requires `refractor`, so a `language` the app hasn't registered renders plain, unhighlighted code. Common values: `javascript` (alias `js`), `typescript` (`ts`), `tsx`, `jsx`, `json`, `css`, `scss`, `bash` (`sh`, `shell`), `markup` (`html`, `xml`, `svg`), `yaml` (`yml`), `markdown` (`md`), `python` (`py`), `diff` and `sql`."
       - level: should
         statement: Set `inline` for code inside a sentence.
         example:
@@ -55,8 +58,6 @@ sections:
           ref:
             href: ./code.no-monospace-box.tsx
             rel: source
-      - level: must-not
-        statement: Don't add `onClick` or `tabIndex` to Code. Wrap Code in PressArea when necessary.
       - level: must-not
         statement: Don't set `maxWidth` with inline styles. Wrap Code in Box with `maxWidth` instead.
         example:
@@ -75,7 +76,7 @@ sections:
         refines:
           - to: accessibility-guidelines#second-channel-required
       - level: must-not
-        statement: Don't add `onClick` or `tabIndex` to Code. It has no keyboard handling or focus management. Wrap it in PressArea if the code needs a copy or select action.
+        statement: Don't add `onClick` or `tabIndex` to Code. Wrap Code in PressArea when necessary.
         refines:
           - to: accessibility-guidelines#layout-primitive-as-not-behavioral
 alternatives:

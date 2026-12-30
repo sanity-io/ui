@@ -51,7 +51,7 @@ sections:
       - level: should
         statement: In long lists (nav, settings panels), use a heading or label above each group. This lets users find sections without reading every item. The Divider marks the boundary; the heading names it.
       - level: should
-        statement: A label followed by a Divider followed by a field creates a false thematic break. Use VStack `gap={1}` to pair a label with its field.
+        statement: A label followed by a Divider followed by a field creates a false thematic break. Use VStack `gap={2}` to pair a label with its field.
         example:
           title: 'Pair a label with its field'
           ref:

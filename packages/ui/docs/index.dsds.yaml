@@ -11,7 +11,6 @@ entries:
         status: beta
       organization: Sanity
       url: https://www.sanity.io/docs/ui
-      version: 5.0.0-alpha.36
       platforms:
         - react
       sourceRoot: ../../..
@@ -50,15 +49,18 @@ shared:
           - id: wcag-22-aa-baseline
             level: must
             statement: WCAG 2.2 AA is a hard requirement for all work. Keyboard nav, screen reader support, and touch targets are required from the start.
+          - id: native-attributes-accepted
+            level: should
+            statement: Components accept the native HTML attributes of the element they render, such as `id`, `role`, `aria-*`, `data-*`, `tabIndex`, `ref` and event handlers. Props tables list only a component's own props, and leave native attributes out on purpose. Don't treat an attribute missing from a table as unsupported. Check the entry for exceptions, and don't use `style` or `className` to restyle a component.
           - id: every-choice-has-a-job
             level: should
             statement: Every design choice should have a job. Color communicates status. Motion marks a state change. Icons support recognition. Elevation signals layering. If a choice has no named job, leave it out.
           - refs:
               - to: content-guidelines#no-emojis
                 rel: same-as
-          - id: card-not-for-structural-regions
-            level: must-not
-            statement: Do not use `Card` for structural UI regions — toolbars, sidebars, nav headers, scroll wrappers. Card carries a visual surface (background, border, shadow); a structural region needs layout only. Use `Box` or `Flex` instead.
+          - refs:
+              - to: card#card-not-for-structural-regions
+                rel: same-as
           - id: layout-primitive-no-text-styles
             level: should
             statement: Box, Container, Flex and Grid set no text styles. They set no font size, line height, weight or color, and take no inline text styles. Use Text or Heading for text.
@@ -73,7 +75,7 @@ shared:
             level: must
             statement: 'Use the constrained token set: spacing scale, tone family, motion tokens, elevation levels. Do not invent custom values outside the system.'
           - level: should
-            statement: Design token values ship from `@sanity/design-tokens` as DTCG tokens and CSS custom properties. Each token group has a file in the package's `docs/tokens/` folder, with its values in `docs/tokens/dtcg/json/`. The groups are `color`, `container-widths`, `font-family`, `font-weight`, `radius`, `semantic`, `shadow`, `space` and `typography`.
+            statement: Design token values ship from `@sanity/design-tokens` as DTCG tokens and CSS custom properties. Each token group has a file in the package's `docs/tokens/` folder. The groups are `color`, `container-widths`, `font-family`, `font-weight`, `radius`, `semantic`, `shadow`, `space` and `typography`.
 
 refs:
   - href: ./components/avatar/avatar.dsds.yaml
@@ -169,6 +171,9 @@ refs:
   - href: ./components/menu-submenu/menu-submenu.dsds.yaml
     rel: file
     role: Menu.Submenu
+  - href: ./components/menu-divider/menu-divider.dsds.yaml
+    rel: file
+    role: Menu.Divider
   - href: ./components/popover/popover.dsds.yaml
     rel: file
     role: Popover
@@ -211,9 +216,15 @@ refs:
   - href: ./components/text-input/text-input.dsds.yaml
     rel: file
     role: TextInput
-  - href: ./components/toast/toast.dsds.yaml
+  - href: ./components/toaster/toaster.dsds.yaml
     rel: file
-    role: Toast
+    role: Toaster
+  - href: ./hooks/use-toast/use-toast.dsds.yaml
+    rel: file
+    role: useToast
+  - href: ./hooks/use-is-client/use-is-client.dsds.yaml
+    rel: file
+    role: useIsClient
   - href: ./components/search-input/search-input.dsds.yaml
     rel: file
     role: SearchInput

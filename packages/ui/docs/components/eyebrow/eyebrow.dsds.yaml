@@ -109,6 +109,8 @@ traits:
         description: Large. Above a prominent, large-size Heading.
       - id: '4'
         description: Extra large. Rare — hero sections with a large Heading below.
+      - id: '5'
+        description: Largest. Rare — only above a very large Heading.
   - traitType: variant
     kind: enum
     id: tone

@@ -70,10 +70,10 @@ sections:
             role: classifier
       - id: overflow-labels-stand-alone
         level: must
-        statement: Overflow menu labels must stand alone. No icon or tooltip in overflow menus. The label has to be self-sufficient.
+        statement: Overflow menu labels must stand alone. Don't add tooltips to overflow menu items. The label has to be self-sufficient.
       - id: toggle-labels-show-next-action
         level: must
-        statement: Toggle button labels show the next action. Sidebar shown → "Hide nav." Sidebar hidden → "Show nav." This does not apply to Switch, which names the setting.
+        statement: A show/hide button without `aria-pressed` names the next action. Sidebar shown → "Hide nav." Sidebar hidden → "Show nav." A toggle button that sets `aria-pressed` keeps one label in every state. This does not apply to Switch, which names the setting.
         checks:
           - kind: discriminative
             role: classifier
@@ -145,15 +145,14 @@ sections:
         statement: Use ellipsis (`…`) for clipped text. Use `clip` only for decorative elements.
       - id: system-labels-never-clip
         level: must
-        statement: Labels for critical afforances like buttons, menu items, headings must not clip.
-      - id: truncate-only-generated-text
+        statement: >-
+          Never truncate or clip critical labels, such as buttons, menu items, nav items and system-set headings.
+      - id: truncate-last-resort
         level: must
-        statement: Truncation is for user- or machine-generated text. Typed titles, auto-generated IDs, and long URLs.
-      - level: should
-        statement: Truncation is a last resort.
-      - id: shorten-before-truncating
-        level: should
-        statement: Shorten the text first. The best truncation is no truncation.
+        statement: >-
+          Truncate only as a last resort. Shorten the text first, because hidden text harms comprehension. Keep truncation for user- or machine-generated text, such as typed titles, IDs and long URLs, and for metadata and support labels.
+        checks:
+          - kind: manual
   - kind: guidelines
     for: all
     framing: how-to-use
@@ -167,9 +166,9 @@ sections:
       - id: status-message-past-tense
         level: should
         statement: 'Use past tense for done actions. For example: "Saved," "Published," "Deleted."'
-      - id: status-message-one-sentence
+      - id: status-message-length
         level: should
-        statement: Keep status messages to one sentence at most.
+        statement: Keep status messages to two sentences at most.
   - kind: guidelines
     for: all
     framing: how-to-use

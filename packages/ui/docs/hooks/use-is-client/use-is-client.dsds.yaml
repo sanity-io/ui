@@ -1,0 +1,44 @@
+kind: entry
+id: use-is-client
+name: useIsClient
+description: Returns false on the server and during hydration, and true once the component runs in the browser. Use it to render browser-only UI without a server mismatch.
+metadata:
+  tags: [use-is-client, hook, ssr, hydration, client, browser, server-rendering]
+  status:
+    status: stable
+sections:
+  - kind: guidelines
+    for: all
+    framing: when-to-use
+    title: When to use
+    items:
+      - level: should
+        statement: To render UI that needs the browser, such as something that reads window or document, only after the page has hydrated.
+      - level: should-not
+        statement: To hide content from search engines or from people without JavaScript. Render that content on the server and use the hook only for browser-only additions.
+  - kind: guidelines
+    for: all
+    framing: how-to-use
+    items:
+      - level: must
+        statement: Check the return value before rendering browser-only output. On the server and during the first client render, the value is false, so the server and client markup match.
+        example:
+          title: Render browser-only UI after hydration
+          ref:
+            href: ./use-is-client.guard-browser-only.tsx
+            rel: source
+      - level: must-not
+        statement: Don't read the value to pick between two different server and client markups for the same content. The first client render must match the server render, so gate additions instead of swapping the content.
+  - kind: section
+    for: agent
+    freeform:
+      - title: Returns
+        body: |-
+          `boolean`. `false` on the server and during hydration. `true` after the component runs in the browser.
+
+      - title: Parameters
+        body: |-
+          None.
+source:
+  - platform: react
+    href: ../../../src/hooks/useIsClient.ts

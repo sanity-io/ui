@@ -18,6 +18,7 @@ export function Example({
     <Flex gap={2} justifyContent="flex-end">
       <Button level="secondary" text="Cancel" onClick={onCancel} />
       <Button
+        level="primary"
         tone="critical"
         iconStart={ErrorOutlineIcon}
         text={`Delete ${count} items`}

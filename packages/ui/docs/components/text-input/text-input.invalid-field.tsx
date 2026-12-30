@@ -1,4 +1,5 @@
-import {Text, TextInput, VStack} from '@sanity/ui'
+import {ErrorOutlineIcon} from '@sanity/icons/ErrorOutline'
+import {HStack, Icon, Text, TextInput, VStack} from '@sanity/ui'
 
 // @audit-ignore-start
 // ✗ <TextInput hasError /> with no message. hasError colors the field and sets
@@ -12,9 +13,12 @@ export function Example() {
         Slug
       </Text>
       <TextInput id="slug" hasError aria-describedby="slug-error" />
-      <Text id="slug-error" size={1} tone="critical">
-        Use lowercase letters, numbers and hyphens only.
-      </Text>
+      <HStack gap={1}>
+        <Icon size={1} icon={ErrorOutlineIcon} tone="critical" />
+        <Text id="slug-error" size={1} tone="critical">
+          Use lowercase letters, numbers and hyphens only.
+        </Text>
+      </HStack>
     </VStack>
   )
 }

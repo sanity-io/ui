@@ -16,7 +16,7 @@ sections:
       - level: should
         statement: Body copy, descriptions, captions, and metadata — any text that is not a heading.
       - level: should-not
-        statement: Don't use Text to label a section in a Menu or above headings. Use Eyebrow instead.
+        statement: Don't use Text to label a section above headings. Use Eyebrow instead.
         alternatives:
           - to: eyebrow
       - level: should-not
@@ -74,7 +74,7 @@ sections:
             rel: source
       - id: text-tone-paired-with-icon-or-badge
         level: must-not
-        statement: 'Don''t give Text a non-neutral tone (suggest, positive, caution, critical) unless it sits beside a matching icon in the same UI region. When an icon can''t be added, lead the text with the state, as in "**Error:** Upload failed.".'
+        statement: 'Don''t give Text a non-neutral tone (suggest, positive, caution, critical) unless it sits beside a matching icon in the same UI region. Prefer an icon beside the text. When an icon can''t work, lead the text with the state, as in "**Error:** Upload failed.".'
         example:
           title: Pair a non-neutral tone with the state in words or an icon
           ref:
@@ -156,7 +156,7 @@ traits:
   - traitType: variant
     kind: enum
     id: truncate
-    description: 'Limits the text to a set number of lines and adds an ellipsis once it overflows. Takes a positive integer and accepts a responsive array (`truncate={[1, 1, 2]}`). Array rules are in the Responsive pattern (`responsive#responsive-array-truncate`). Unset means no truncation. Use it for metadata and support labels only — never for body text or a preview of it.'
+    description: 'Limits the text to a set number of lines and adds an ellipsis once it overflows. Takes a positive integer and accepts a responsive array (`truncate={[1, 1, 2]}`). Array rules are in the Responsive pattern (`responsive#responsive-array-null-keyword`). Unset means no truncation. Use it for metadata and support labels only — never for body text or a preview of it.'
     values:
       - id: '1'
         description: 'One line. Clipped with `text-overflow: ellipsis` and `white-space: nowrap`, applied through the `sui-text-overflow` class.'

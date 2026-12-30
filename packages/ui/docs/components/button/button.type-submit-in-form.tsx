@@ -12,7 +12,7 @@ export function Example({onSave}: {onSave: () => void}) {
         onSave()
       }}
     >
-      <Button type="submit" text="Save" />
+      <Button level="primary" type="submit" text="Save" />
     </form>
   )
 }

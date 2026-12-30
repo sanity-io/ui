@@ -92,8 +92,27 @@ sections:
     title: TypeScript configuration
     items:
       - level: must
-        statement: >-
-          For a new project, run `npx @sanity/ui@alpha init`. If it can't run, write `tsconfig.json` as shown in `project-files/tsconfig.json.example`. For an existing `tsconfig.json`, add only the required options, and don't replace the file.
+        statement: |-
+          For a new project, run `npx @sanity/ui@alpha init`. If it can't run, write this `tsconfig.json` in the project root, exactly as shown. For an existing `tsconfig.json`, add only the required options, and don't replace the file.
+
+          ```json
+          {
+            "compilerOptions": {
+              "target": "ES2022",
+              "lib": ["DOM", "DOM.Iterable", "ES2022"],
+              "module": "esnext",
+              "moduleResolution": "bundler",
+              "jsx": "react-jsx",
+              "strict": true,
+              "esModuleInterop": true,
+              "skipLibCheck": true,
+              "resolveJsonModule": true,
+              "isolatedModules": true,
+              "moduleDetection": "force"
+            },
+            "include": ["src", "app"]
+          }
+          ```
       - level: must
         statement: >-
           Keep `"jsx": "react-jsx"` in `compilerOptions`. Without it, every component fails with `TS17004`. `doctor` checks this option.
@@ -177,8 +196,11 @@ sections:
           ```
 
           Using npm or yarn? `npm install` or `yarn add` work too.
-      - title: 'Import the polyfills'
+      - id: import-polyfills
+        title: 'Import the polyfills'
         description: |-
+          Import the polyfills in your app's entry file. Tooltip and Dialog depend on them. Without them, tooltips don't show in browsers without the Interest Invokers API, and Dialog backdrop clicks don't dismiss in Safari.
+
           Import the polyfills in your app's entry file:
 
           ```js

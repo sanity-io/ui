@@ -4,7 +4,7 @@ import {Button, HStack} from '@sanity/ui'
 export function Example() {
   return (
     <HStack gap={2}>
-      <Button text="Save" />
+      <Button level="primary" text="Save" />
       <Button level="tertiary" text="Cancel" />
     </HStack>
   )
@@ -16,7 +16,7 @@ export function Wrong() {
   return (
     // @ts-expect-error padding is not an HStack prop
     <HStack gap={3} padding={4}>
-      <Button text="Save" />
+      <Button level="primary" text="Save" />
       <Button level="tertiary" text="Cancel" />
     </HStack>
   )

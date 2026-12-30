@@ -698,6 +698,110 @@ cases:
             </Text>
           )
         }
+  # ── badge-important-state-icon: icon recommended, text lead is the fallback ──
+  - kind: conforms
+    guidelines: ['badge-important-state-icon']
+    code:
+      - |
+        import { Badge } from '@sanity/ui-v5'
+        import { ErrorOutlineIcon } from '@sanity/icons/ErrorOutline'
+        export function UploadBadge() {
+          return <Badge tone="critical" iconStart={ErrorOutlineIcon} text="Failed" />
+        }
+      - |
+        import { Badge } from '@sanity/ui-v5'
+        export function UploadBadgeFallback() {
+          return <Badge tone="critical" text="Error: upload failed" />
+        }
+
+  - kind: violates
+    guidelines: ['badge-important-state-icon']
+    code:
+      # A toned state with no icon and no state in the words. Color is the only signal.
+      - |
+        import { Badge } from '@sanity/ui-v5'
+        export function PublishBadge() {
+          return <Badge tone="positive" text="Published" />
+        }
+      - |
+        import { Badge } from '@sanity/ui-v5'
+        export function ReviewBadge() {
+          return <Badge tone="caution" text="In review" />
+        }
+      - |
+        import { Badge } from '@sanity/ui-v5'
+        export function UploadBadge() {
+          return <Badge tone="critical" text="Failed" />
+        }
+      - |
+        import { Badge } from '@sanity/ui-v5'
+        export function NewBadge() {
+          return <Badge tone="suggest" text="Suggested" />
+        }
+  - kind: conforms
+    guidelines: ['badge-important-state-icon']
+    code:
+      - |
+        import { Badge } from '@sanity/ui-v5'
+        import { CheckmarkCircleIcon } from '@sanity/icons/CheckmarkCircle'
+        export function PublishBadge() {
+          return <Badge tone="positive" iconStart={CheckmarkCircleIcon} text="Published" />
+        }
+      - |
+        import { Badge } from '@sanity/ui-v5'
+        import { WarningOutlineIcon } from '@sanity/icons/WarningOutline'
+        export function ReviewBadge() {
+          return <Badge tone="caution" iconStart={WarningOutlineIcon} text="In review" />
+        }
+      - |
+        import { Badge } from '@sanity/ui-v5'
+        import { RocketIcon } from '@sanity/icons/Rocket'
+        export function NewBadge() {
+          return <Badge tone="suggest" iconStart={RocketIcon} text="Suggested" />
+        }
+      # A neutral Badge is plain metadata. It needs no icon.
+      - |
+        import { Badge } from '@sanity/ui-v5'
+        export function CategoryBadge({ category }) {
+          return <Badge text={category} />
+        }
+
+  # ── critical-tone-needs-icon: a critical Button carries an icon ──────────
+  - kind: violates
+    guidelines: ['critical-tone-needs-icon']
+    code:
+      - |
+        import { Button } from '@sanity/ui-v5'
+        export function DeleteButton({ onDelete }) {
+          return <Button text="Delete" tone="critical" onClick={onDelete} />
+        }
+      - |
+        import { Button } from '@sanity/ui-v5'
+        export function RemoveButton({ onRemove }) {
+          return <Button text="Remove member" tone="critical" level="secondary" onClick={onRemove} />
+        }
+  - kind: conforms
+    guidelines: ['critical-tone-needs-icon']
+    code:
+      - |
+        import { Button } from '@sanity/ui-v5'
+        import { TrashIcon } from '@sanity/icons/Trash'
+        export function DeleteButton({ onDelete }) {
+          return <Button text="Delete" tone="critical" iconStart={TrashIcon} onClick={onDelete} />
+        }
+      - |
+        import { Button } from '@sanity/ui-v5'
+        import { TrashIcon } from '@sanity/icons/Trash'
+        export function RemoveButton({ onRemove }) {
+          return <Button text="Remove member" tone="critical" level="secondary" iconStart={TrashIcon} onClick={onRemove} />
+        }
+      # Only a critical tone needs the icon. A default-tone Button stands on its label.
+      - |
+        import { Button } from '@sanity/ui-v5'
+        export function SaveButton({ onSave }) {
+          return <Button text="Save changes" onClick={onSave} />
+        }
+
   # ── action-labels → name-the-action ──────────────────────────────────────
   - kind: violates
     guidelines: ['name-the-action']
@@ -1579,36 +1683,36 @@ cases:
     guidelines: ['empty-no-matches']
     code:
       - |
-        import { Stack, Text } from '@sanity/ui-v5'
+        import { VStack, Text } from '@sanity/ui-v5'
         export function Results({ results }) {
-          return <Stack>{results.map((r) => <Text key={r.id}>{r.title}</Text>)}</Stack>
+          return <VStack>{results.map((r) => <Text key={r.id}>{r.title}</Text>)}</VStack>
         }
       - |
-        import { Stack, Text } from '@sanity/ui-v5'
+        import { VStack, Text } from '@sanity/ui-v5'
         export function Results({ results }) {
           if (results.length === 0) {
             return <Text size={1}>Oops! We looked everywhere but could not find a single thing that matches what you typed. Maybe check your spelling, try other keywords, or broaden your filters?</Text>
           }
-          return <Stack>{results.map((r) => <Text key={r.id}>{r.title}</Text>)}</Stack>
+          return <VStack>{results.map((r) => <Text key={r.id}>{r.title}</Text>)}</VStack>
         }
   - kind: conforms
     guidelines: ['empty-no-matches']
     code:
       - |
-        import { Stack, Text } from '@sanity/ui-v5'
+        import { VStack, Text } from '@sanity/ui-v5'
         export function Results({ query, results }) {
           if (results.length === 0) {
             return <Text size={1} muted>No results for "{query}".</Text>
           }
-          return <Stack>{results.map((r) => <Text key={r.id}>{r.title}</Text>)}</Stack>
+          return <VStack>{results.map((r) => <Text key={r.id}>{r.title}</Text>)}</VStack>
         }
       - |
-        import { Stack, Text } from '@sanity/ui-v5'
+        import { VStack, Text } from '@sanity/ui-v5'
         export function Results({ results }) {
           if (results.length === 0) {
             return <Text size={1} muted>No matches found.</Text>
           }
-          return <Stack>{results.map((r) => <Text key={r.id}>{r.title}</Text>)}</Stack>
+          return <VStack>{results.map((r) => <Text key={r.id}>{r.title}</Text>)}</VStack>
         }
   - kind: violates
     guidelines: ['mark-optional-fields']

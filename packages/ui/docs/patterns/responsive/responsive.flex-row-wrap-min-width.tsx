@@ -8,8 +8,8 @@ export function Wrong() {
       <Box flexGrow={1} minWidth="0">
         <Heading as="h2">Document title</Heading>
       </Box>
-      <Button text="Edit" />
-      <Button text="Delete" />
+      <Button level="tertiary" text="Edit" />
+      <Button level="tertiary" text="Delete" />
     </Flex>
   )
 }
@@ -22,8 +22,8 @@ export function Correct() {
       <Box flexGrow={1} minWidth="200px">
         <Heading as="h2">Document title</Heading>
       </Box>
-      <Button text="Edit" />
-      <Button text="Delete" />
+      <Button level="tertiary" text="Edit" />
+      <Button level="tertiary" text="Delete" />
     </Flex>
   )
 }

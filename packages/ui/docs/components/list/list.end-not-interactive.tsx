@@ -1,3 +1,5 @@
+import {TrashIcon} from '@sanity/icons/Trash'
+import {WarningOutlineIcon} from '@sanity/icons/WarningOutline'
 import {Badge, Button, List} from '@sanity/ui'
 
 // @audit-ignore-start
@@ -6,7 +8,10 @@ export function Wrong() {
   return (
     <List>
       <List.Item>
-        <List.ItemButton text="Report" end={<Button text="Delete" tone="critical" />} />
+        <List.ItemButton
+          text="Report"
+          end={<Button level="tertiary" iconStart={TrashIcon} text="Delete" tone="critical" />}
+        />
       </List.Item>
     </List>
   )
@@ -18,7 +23,10 @@ export function Example() {
   return (
     <List>
       <List.Item>
-        <List.ItemButton text="Report" end={<Badge text="Draft" tone="caution" />} />
+        <List.ItemButton
+          text="Report"
+          end={<Badge iconStart={WarningOutlineIcon} text="Draft" tone="caution" />}
+        />
       </List.Item>
     </List>
   )

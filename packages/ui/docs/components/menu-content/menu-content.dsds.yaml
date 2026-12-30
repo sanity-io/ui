@@ -23,10 +23,9 @@ sections:
     for: all
     framing: how-to-use
     items:
-      - level: must
-        statement: Give Menu.Content an `aria-label` or `aria-labelledby`. The type requires one of them.
-      - level: must
-        statement: Put only Menu.Button, Menu.Submenu and Menu.Divider inside Menu.Content. Other children break the role="menu" pattern.
+      - refs:
+          - to: menu#menu-content-only-menu-parts
+            rel: same-as
         example:
           title: Hold only menu parts in Menu.Content
           ref:
@@ -46,14 +45,20 @@ sections:
     framing: how-to-use
     items:
       - level: must
-        statement: Menu.Content accepts `Popover.Content` props such as `placement` and `portal`, except `fullBleed` and `role`, which Menu sets. It needs `aria-label` or `aria-labelledby`.
-      - level: should
-        statement: Set `portal` on Menu.Content when an ancestor with `transform`, `filter` or `contain` breaks positioning, or when a nested Menu.Submenu needs portalling — submenus default `portal` to true when you omit it.
+        statement: Menu.Content accepts `Popover.Content` props such as `placement` and `portal`, except `fullBleed` and `role`, which Menu sets.
+      - refs:
+          - to: popover#portal-when-ancestor-clips
+            rel: same-as
         example:
           title: Portal the list out of a transformed ancestor
           ref:
             href: ./menu-content.portal.tsx
             rel: source
+      - refs:
+          - to: popover#portal-not-just-in-case
+            rel: same-as
+      - level: may
+        statement: A nested Menu.Content inside Menu.Submenu portals by default, because Menu.Submenu sets `portal` to true when you omit it. Set `portal={false}` to change that.
       - level: must-not
         statement: Don't set `role` on Menu.Content. The inner surface sets role="menu".
         example:
@@ -61,13 +66,22 @@ sections:
           ref:
             href: ./menu-content.no-role.tsx
             rel: source
+      - id: menu-closes-on-choice
+        level: must-not
+        statement: "Don't call `hidePopover()` in a Menu.Button's handler, and don't keep a ref on Menu.Content to close it. Menu closes itself when an item is chosen, so a handler only runs the action. A Menu.Button that opens a Menu.Submenu is the exception, because it opens the submenu instead of closing. Calling `hidePopover()` on a menu that has already closed throws an `InvalidStateError`."
+        example:
+          title: Run the action and let the menu close
+          ref:
+            href: ./menu-content.closes-on-choice.tsx
+            rel: source
   - kind: guidelines
     for: all
     title: Accessibility
     tags: [accessibility]
     items:
-      - level: must
-        statement: Name every Menu.Content with its trigger's text, through `aria-labelledby`, or with an `aria-label` that says what the menu does, such as 'Document actions'.
+      - id: menu-content-accessible-name
+        level: must
+        statement: Give every Menu.Content an accessible name. Use `aria-labelledby` to point at its trigger's text, or an `aria-label` that says what the menu does, such as 'Document actions'. The type requires one of them.
         example:
           title: Name the list with the trigger's id
           ref:

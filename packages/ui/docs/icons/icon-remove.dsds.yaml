@@ -8,7 +8,6 @@ metadata:
   group: icon
   aliases:
     - Minus
-    - Delete
     - Subtract
 sections:
   - kind: guidelines

@@ -14,14 +14,15 @@ entries:
         title: Accessibility
         tags: [accessibility]
         items:
-          - id: icon-accessible-name
-            level: must
-            statement: Give every meaningful icon an accessible name. A meaningful icon is one that conveys information or triggers an action with no visible text label beside it. Put aria-label on the interactive element around it (IconButton, Button, PressArea), or pass aria-label to Icon when it stands alone.
-            checks:
-              - kind: manual
+          - refs:
+              - to: accessibility-guidelines#icon-only-control-needs-name
+                rel: same-as
           - id: icon-decorative-hidden
             level: must
-            statement: "Hide decorative icons from assistive technology. When an icon accompanies a visible text label that already names the action, the icon adds no information. Icon, and a component's icon prop such as Button's `iconStart`, hide the icon on their own unless it has an aria-label. A raw icon component from @sanity/icons rendered by itself does not: give it aria-hidden."
+            statement: >-
+              Icon, and a component's icon prop such as Button's `iconStart`, hide a decorative icon on their own unless it has an `aria-label`. A raw icon component from @sanity/icons doesn't, so give it `aria-hidden`.
+            refines:
+              - to: accessibility-guidelines#decorative-graphics-hidden
             checks:
               - kind: manual
       - kind: guidelines
@@ -645,7 +646,7 @@ entries:
                 rel: relates-to
                 role: DocumentPdfIcon
           - term: DocumentRemoveIcon
-            definition: 'Removing or deleting a document.'
+            definition: 'Removing a document from a collection.'
           - refs:
               - to: icon-document-remove
                 rel: relates-to

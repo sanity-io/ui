@@ -69,7 +69,7 @@ sections:
     framing: how-to-use
     items:
       - level: must
-        statement: 'Pair tone="critical" with ErrorOutlineIcon, so the message does not rely on color alone. Lead the message with the state in words ("**Error:** …") only when an icon can''t be added.'
+        statement: 'Pair tone="critical" with ErrorOutlineIcon, so the message does not rely on color alone. Lead the message with the state in words ("**Error:** …") only as a fallback, when an icon can''t work.'
         refines:
           - to: accessibility-guidelines#second-channel-required
   - kind: section

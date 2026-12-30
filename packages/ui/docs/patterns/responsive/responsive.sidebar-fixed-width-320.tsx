@@ -28,11 +28,12 @@ export function Wrong2() {
 }
 // @audit-ignore-end
 
-// ✓ PASSES — both children claim a full row at narrow widths; sidebar takes 260px from 900px up
+// ✓ PASSES — the root stacks in a column below 900px, the sidebar sizes to its content there
+// and takes 260px from 900px up, and the content fills the rest
 export function Correct() {
   return (
-    <Flex flexWrap="wrap" minHeight="100dvh">
-      <Box flexBasis={['100%', '100%', '100%', '260px']} flexShrink={0}>
+    <Flex flexDirection={['column', 'column', 'column', 'row']} minHeight="100dvh">
+      <Box flexBasis={['auto', 'auto', 'auto', '260px']} flexShrink={0}>
         Sidebar
       </Box>
       <Box flexBasis={['100%', '100%', '100%', '0']} flexGrow={1} minWidth="0" overflow="hidden">

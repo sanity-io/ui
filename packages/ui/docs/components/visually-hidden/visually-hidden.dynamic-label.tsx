@@ -1,4 +1,4 @@
-import {Flex, Text, VisuallyHidden} from '@sanity/ui'
+import {HStack, Text, VisuallyHidden} from '@sanity/ui'
 
 // ✓ the count changes with the data, so the extra words sit in VisuallyHidden
 // @audit-ignore-start
@@ -6,12 +6,12 @@ import {Flex, Text, VisuallyHidden} from '@sanity/ui'
 // @audit-ignore-end
 export function Example({count}: {count: number}) {
   return (
-    <Flex alignItems="center" gap={2}>
+    <HStack gap={2}>
       <Text>Inbox</Text>
       <Text size={1}>
         {count}
         <VisuallyHidden> unread messages</VisuallyHidden>
       </Text>
-    </Flex>
+    </HStack>
   )
 }

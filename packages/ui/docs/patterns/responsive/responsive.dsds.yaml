@@ -11,27 +11,22 @@ sections:
     for: all
     framing: how-to-use
     items:
-      - level: must
+      - id: flex-wrap-for-reflow
+        level: must
         statement: Add `flexWrap="wrap"` to a horizontal `Flex` row of content that should flow onto the next line when space runs out, such as a toolbar, action bar or card actions, so it reflows at 320px without horizontal scrolling. Leave it off a row where one child should shrink and truncate instead, such as a heading beside a close button. Give that child `minWidth="0"`.
       - level: must
-        statement: Add `minWidth="0"` to any flex child that contains text. Without it the child cannot shrink below its content size, causing overflow past the viewport.
+        statement: Add `minWidth="0"` to a flex child that holds text and should shrink or truncate. Without it the child cannot shrink below its content size. Flex and Box already default their own `minWidth` to `0`, so this applies to their children.
       - id: top-layer-in-scroll
-        level: must
+        level: should-not
         statement: >-
-          Tooltip and Popover render in the browser's top layer, so a scrollable or `overflow: hidden` ancestor does not clip them. Set `portal` on Tooltip or on `Popover.Content` only when an ancestor with `transform`, `filter` or `contain` breaks their positioning.
+          Don't set `portal` to stop a scrollable or `overflow: hidden` ancestor from clipping a Tooltip or Popover. They render in the browser's top layer, so they aren't clipped that way.
       - id: outer-shell-min-height-full-page
         level: must
         statement: >-
           When the whole page should scroll and vertically oriented content can grow past the viewport, use `minHeight="100dvh"` on the outermost layout container, not `height="100dvh"`. `height` on the outer shell clips content that is taller than the viewport.
-      - id: outer-shell-height-internal-scroll
-        level: must
-        statement: >-
-          When the shell is sized to the viewport and only a region inside `main` scrolls, use `height="100dvh"` on the outermost `Flex`, a `Flex as="main"` column with `overflow="hidden"`, and a child `Box` with `flexGrow={1}` and `overflowY="auto"`. `minHeight="100dvh"` on the root lets the shell grow and inner scroll often fails. See layout guidelines and the example project walkthrough.
-        refs:
-          - to: layouts
-            rel: relates-to
-          - to: example-project
-            rel: relates-to
+      - refs:
+          - to: layouts#app-shell-internal-scroll
+            rel: same-as
       - level: should
         statement: Use `maxWidth` instead of `width` for sidebars, so the element can collapse responsively.
 
@@ -45,11 +40,12 @@ sections:
         statement: Use `gridTemplateColumns={['1fr', null, '1fr 1fr', 'repeat(3, 1fr)']}` for responsive card grids, or `repeat(auto-fill, minmax(240px, 1fr))` for fluid grids.
       - level: must-not
         statement: "Do not use `style={{ overflow: 'hidden', whiteSpace: 'nowrap', textOverflow: 'ellipsis' }}` — use `truncate={1}` on `Heading` or `Text` instead."
-      - level: must-not
-        statement: Do not use fixed pixel widths in `gridTemplateColumns`. Use `fr`, `auto`, or `minmax()` units.
+      - refs:
+          - to: grid#grid-columns-fluid-units
+            rel: same-as
       - level: must-not
         statement: >-
-          Do not give a sidebar a fixed `width` with `flexShrink={0}` at every width. It never collapses below that width, and the layout fails reflow at 320px. Use responsive `flexBasis`, `['100%', '100%', '100%', '260px']`, so the sidebar stacks on narrow screens, or switch it to an overlay below the desktop breakpoint.
+          Do not give a sidebar a fixed `width` with `flexShrink={0}` at every width. It never collapses below that width, and the layout fails reflow at 320px. Stack the shell in a column below the desktop breakpoint with `flexDirection={['column', 'column', 'column', 'row']}` on the root `Flex`, and give the sidebar a responsive `flexBasis`, `['auto', 'auto', 'auto', '260px']`, so it sizes to its content on narrow screens and keeps 260px from the desktop breakpoint up. Or switch it to an overlay below the desktop breakpoint.
 
   - kind: guidelines
     for: all
@@ -73,10 +69,6 @@ sections:
         level: must
         statement: >-
           Use `null` to skip a breakpoint. The prop keeps the previous breakpoint's value. This works on every responsive prop, including CSS values such as `width` and `flexBasis`. For example, `gap={[2, null, 4]}` is 2 from 320px and 4 from 600px.
-      - id: responsive-array-truncate
-        level: should
-        statement: >-
-          On `truncate`, which takes a number, a `null` array entry turns truncation off at that breakpoint. Don't use `null` in an array entry.
   - kind: examples
     for: all
     items:
@@ -86,7 +78,7 @@ sections:
           href: ./responsive.breakpoint-array-syntax.tsx
           rel: source
       - title: Null entries on keyword and CSS props
-        description: Keyword props keep the previous value. CSS props reset, so write every entry.
+        description: A null entry keeps the previous breakpoint's value on any responsive prop, including CSS values such as flexBasis.
         ref:
           href: ./responsive.breakpoint-null-entries.tsx
           rel: source
@@ -112,7 +104,7 @@ sections:
         refs:
           - to: responsive#responsive-array-shape
             rel: relates-to
-      - title: Stack column on mobile, row on desktop
+      - title: Column on mobile, row on desktop
         description: |-
           Change `flexDirection` and `gap` together at each breakpoint.
         refs:
@@ -130,7 +122,7 @@ sections:
             rel: source
       - title: Check fixed sidebar widths at 320px
         description: |-
-          A sidebar with a fixed width and no flex rules does not collapse, so at 320px the page scrolls sideways. Give both children a `flexBasis` per breakpoint. Each takes a full row on mobile, and the sidebar keeps 260px from 900px up.
+          A sidebar with a fixed width and no flex rules does not collapse, so at 320px the page scrolls sideways. Stack the root `Flex` in a column below 900px. The sidebar takes `flexBasis={['auto', 'auto', 'auto', '260px']}` and the content takes `flexBasis={['100%', '100%', '100%', '0']}` with `flexGrow={1}`. The sidebar keeps 260px from 900px up.
         refs:
           - href: ./responsive.sidebar-fixed-width-320.tsx
             rel: source
@@ -180,7 +172,7 @@ sections:
         refs:
           - href: ./responsive.truncate-text.tsx
             rel: source
-          - to: responsive#responsive-array-truncate
+          - to: responsive#responsive-array-null-keyword
             rel: relates-to
       - title: Keep toolbars from overflowing
         description: |-
@@ -205,7 +197,7 @@ sections:
           - [ ] Has `overflowY="auto"` if content scrolls
       - title: Main content area
         description: |-
-          - [ ] `flexGrow={1} flexShrink={1} flexBasis="0"` to fill remaining space
+          - [ ] `flexGrow={1}` and `flexBasis={['100%', '100%', '100%', '0']}` to fill remaining space
           - [ ] `minWidth="0"` to prevent text overflow
           - [ ] `overflow="hidden"` to contain long words and headings
       - title: Horizontal Flex rows of content (toolbar, action bar, card actions)
@@ -222,7 +214,7 @@ sections:
           - [ ] All gap values use scale tokens, not inline px values
       - title: Menus and popovers
         description: |-
-          - [ ] Any Tooltip or `Popover.Content` under a `transform`, `filter` or `contain` ancestor sets `portal`
+          - [ ] Any Tooltip or `Popover.Content` that a `transform`, `filter` or `contain` ancestor clips or misplaces sets `portal`; others don't toggle it
       - title: Grid
         description: |-
           - [ ] `gridTemplateColumns` uses `fr`, `auto`, or `minmax()` — not fixed pixel widths

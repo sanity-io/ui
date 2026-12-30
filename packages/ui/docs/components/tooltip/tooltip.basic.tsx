@@ -6,7 +6,7 @@ import {IconButton, Tooltip} from '@sanity/ui'
 export function Example() {
   return (
     <Tooltip content="Edit">
-      <IconButton icon={EditIcon} aria-label="Edit" />
+      <IconButton icon={EditIcon} aria-label="Edit" level="tertiary" />
     </Tooltip>
   )
 }

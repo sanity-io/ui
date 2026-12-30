@@ -2,7 +2,17 @@
 import {AddIcon} from '@sanity/icons/Add'
 import {CloseIcon} from '@sanity/icons/Close'
 import {MenuIcon} from '@sanity/icons/Menu'
-import {Box, Button, Flex, Heading, IconButton, List, SkipToContent, Tooltip} from '@sanity/ui'
+import {
+  Box,
+  Button,
+  Flex,
+  HStack,
+  Heading,
+  IconButton,
+  List,
+  SkipToContent,
+  Tooltip,
+} from '@sanity/ui'
 import {useState} from 'react'
 
 export default function App() {
@@ -14,7 +24,8 @@ export default function App() {
 
       {sidebarOpen && (
         <Box
-          as="aside"
+          as="nav"
+          aria-label="Main navigation"
           borderRight={[false, false, false, true]}
           borderBottom={[true, true, true, false]}
           flexBasis={['auto', 'auto', 'auto', '260px']}
@@ -37,7 +48,7 @@ export default function App() {
             </Flex>
           </Box>
 
-          <Box as="nav" padding={3}>
+          <Box padding={3}>
             <List>
               <List.Item>
                 <List.ItemButton as="a" href="/documents" text="Documents" />
@@ -65,6 +76,7 @@ export default function App() {
         overflow="hidden"
       >
         <Flex
+          as="header"
           paddingY={3}
           paddingX={4}
           borderBottom
@@ -72,7 +84,7 @@ export default function App() {
           justifyContent="space-between"
           gap={2}
         >
-          <Flex alignItems="center" gap={3}>
+          <HStack gap={3}>
             {!sidebarOpen && (
               <Tooltip content="Show navigation">
                 <IconButton
@@ -86,17 +98,19 @@ export default function App() {
 
             <Box>
               <Heading as="h1" truncate={1} trim>
-                All Documents
+                All documents
               </Heading>
             </Box>
-          </Flex>
+          </HStack>
 
           <Flex display={['flex', 'none']} flexShrink={0}>
-            <IconButton aria-label="New document" icon={AddIcon} />
+            <Tooltip content="Create new document">
+              <IconButton aria-label="Create new document" icon={AddIcon} />
+            </Tooltip>
           </Flex>
 
           <Flex display={['none', 'flex']} flexShrink={0}>
-            <Button text="New document" iconStart={AddIcon} />
+            <Button level="primary" text="Create new document" iconStart={AddIcon} />
           </Flex>
         </Flex>
       </Flex>

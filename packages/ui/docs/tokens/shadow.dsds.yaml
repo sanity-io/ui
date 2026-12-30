@@ -75,16 +75,20 @@ entries:
         for: all
         framing: how-to-use
         items:
-          - level: must
-            statement: Reference a named shadow level. Never paste an inline `box-shadow` onto a component.
+          - refs:
+              - to: elevation-guidelines#use-shadow-tokens
+                rel: same-as
           - level: must
             statement: Never rely on shadow alone to separate surfaces. Pair it with a tonal difference or a border, especially in dark mode, where shadows nearly vanish.
-          - level: should
-            statement: Assign a level by the element's role and stacking intent, not by look.
-          - level: should
-            statement: Use the lowest level that does the job. If everything is elevated, nothing reads as raised.
-          - level: should
-            statement: Let z-order follow the level. Don't fight it with ad hoc z-index values.
+          - refs:
+              - to: elevation-guidelines#choose-level-by-role
+                rel: same-as
+          - refs:
+              - to: elevation-guidelines#use-lowest-level
+                rel: same-as
+          - refs:
+              - to: elevation-guidelines#z-index-follows-elevation
+                rel: same-as
       - kind: section
         for: all
         freeform:

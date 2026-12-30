@@ -57,8 +57,9 @@ entries:
         items:
           - level: must
             statement: 'Pass weight as a named string — `weight="medium"` — not a number. The names are regular, medium, semibold, and bold. Each name maps to a numeric weight in the token file.'
-          - level: should
-            statement: Build hierarchy with size and weight before adding color.
+          - refs:
+              - to: typography-guidelines#size-and-weight-before-color
+                rel: same-as
           - level: should-not
             statement: Don't mix many weights at one level. It cancels the emphasis.
       - kind: guidelines

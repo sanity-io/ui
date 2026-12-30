@@ -4,7 +4,15 @@ import {Button} from '@sanity/ui'
 // @audit-ignore-start
 // ✗ Confirm is available before the reference count resolves.
 export function ConfirmImmediately({onConfirm}: {onConfirm: () => void}) {
-  return <Button text="Confirm" tone="critical" onClick={onConfirm} />
+  return (
+    <Button
+      level="primary"
+      text="Confirm"
+      tone="critical"
+      iconStart={TrashIcon}
+      onClick={onConfirm}
+    />
+  )
 }
 // @audit-ignore-end
 

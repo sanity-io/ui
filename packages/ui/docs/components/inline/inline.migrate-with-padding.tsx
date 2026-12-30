@@ -17,8 +17,8 @@ export function Example() {
   return (
     <Box padding={3}>
       <HStack gap={2}>
-        <Badge>One</Badge>
-        <Badge>Two</Badge>
+        <Badge text="One" />
+        <Badge text="Two" />
       </HStack>
     </Box>
   )

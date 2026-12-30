@@ -5,5 +5,5 @@ import {Button} from '@sanity/ui'
 // @audit-ignore-end
 // ✓ a Button for any action
 export function Example({onPublish}: {onPublish: () => void}) {
-  return <Button text="Publish" onClick={onPublish} />
+  return <Button level="primary" text="Publish" onClick={onPublish} />
 }

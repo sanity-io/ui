@@ -1,4 +1,4 @@
-import {Checkbox, Flex, Text, VStack} from '@sanity/ui'
+import {Checkbox, Flex, HStack, Text, VStack} from '@sanity/ui'
 
 // Row selection in a list of rows. Each Checkbox is named by its row's name text with
 // aria-labelledby, so screen readers announce "Select Ada Lovelace" without printing
@@ -25,7 +25,7 @@ export function Example({
 
   return (
     <VStack gap={2}>
-      <Flex alignItems="center" gap={3}>
+      <HStack gap={3}>
         <Checkbox
           aria-label="Select all rows"
           checked={allSelected}
@@ -35,7 +35,7 @@ export function Example({
         <Text size={1} muted>
           Name
         </Text>
-      </Flex>
+      </HStack>
       {rows.map((row) => (
         <Flex key={row.id} alignItems="center" gap={3}>
           <Checkbox

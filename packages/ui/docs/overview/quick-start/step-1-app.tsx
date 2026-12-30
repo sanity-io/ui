@@ -11,7 +11,8 @@ export default function App() {
 
       {sidebarOpen && (
         <Box
-          as="aside"
+          as="nav"
+          aria-label="Main navigation"
           borderRight={[false, false, false, true]}
           borderBottom={[true, true, true, false]}
           flexBasis={['auto', 'auto', 'auto', '260px']}
@@ -34,8 +35,8 @@ export default function App() {
         flexGrow={1}
         overflow="hidden"
       >
-        <Flex paddingY={3} paddingX={4} borderBottom>
-          <Heading as="h1">All Documents</Heading>
+        <Flex as="header" paddingY={3} paddingX={4} borderBottom>
+          <Heading as="h1">All documents</Heading>
         </Flex>
       </Flex>
     </Flex>

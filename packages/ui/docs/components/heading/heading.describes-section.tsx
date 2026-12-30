@@ -1,4 +1,4 @@
-import {Card, Heading, Text, VStack} from '@sanity/ui'
+import {Heading, Text, VStack} from '@sanity/ui'
 
 // @audit-ignore-start
 // ✗ <Heading as="h2" size={2}>Section 2</Heading> tells the reader nothing about the content
@@ -10,9 +10,7 @@ export function Example() {
       <Heading as="h2" size={2}>
         Publishing schedule
       </Heading>
-      <Card density="loose">
-        <Text size={1}>Documents publish at the time you set.</Text>
-      </Card>
+      <Text size={1}>Documents publish at the time you set.</Text>
     </VStack>
   )
 }

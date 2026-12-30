@@ -1,4 +1,5 @@
-import {Text, TextArea, VStack} from '@sanity/ui'
+import {ErrorOutlineIcon} from '@sanity/icons/ErrorOutline'
+import {HStack, Icon, Text, TextArea, VStack} from '@sanity/ui'
 
 // @audit-ignore-start
 // ✗ <TextArea hasError /> with no message
@@ -11,9 +12,12 @@ export function Example() {
         Description
       </Text>
       <TextArea id="description" hasError rows={4} aria-describedby="description-error" />
-      <Text id="description-error" size={1} tone="critical">
-        Add a description of at least 20 characters.
-      </Text>
+      <HStack gap={1}>
+        <Icon size={1} icon={ErrorOutlineIcon} tone="critical" />
+        <Text id="description-error" size={1} tone="critical">
+          Add a description of at least 20 characters.
+        </Text>
+      </HStack>
     </VStack>
   )
 }

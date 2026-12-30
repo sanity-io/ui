@@ -21,8 +21,6 @@ sections:
         statement: A row with no interaction. Use List.Item instead.
         alternatives:
           - to: list-item
-      - level: should-not
-        statement: A row containing more than one interactive control. Nested interactive elements inside a button or anchor break keyboard and screen-reader expectations. Use one press target per row.
   - kind: guidelines
     for: all
     framing: how-to-use
@@ -34,10 +32,14 @@ sections:
         statement: Pass the label as `text` and the secondary line as `subtext`. Both clamp to one line. Don't wrap them in Text.
       - level: should
         statement: Set `density` on each row to match the layout.
-      - level: should
-        statement: Pass `current={isActive}` to mark the active row. It sets `aria-current="true"` and styles the row only for `true`. Don't pass a string such as "page".
-      - level: must-not
-        statement: Keep buttons, links and other interactive elements out of List.ItemButton, including `start`, `end` and children.
+      - id: current-marks-active-row
+        level: must
+        statement: >-
+          Mark the active row with `current={isActive}`. It sets `aria-current="true"`, which the active style needs, so don't set `aria-current` yourself or pass a string such as "page".
+      - id: list-item-button-no-nested-controls
+        level: must-not
+        statement: >-
+          Don't put a button, link or other interactive element inside List.ItemButton, including in `start`, `end` and children. They render inside the row's own button or link, so keyboard and screen reader users can't reach the inner control reliably. Keep `start` and `end` to one non-interactive element each, such as a thumbnail, icon, badge or timestamp.
       - level: must-not
         statement: Don't use `density="compact"`. List.ItemButton accepts only `regular` and `loose`, and compact fails type-checking. Use `regular` for a sidebar or panel row. Card and Badge do support compact.
         example:

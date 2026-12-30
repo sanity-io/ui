@@ -7,7 +7,7 @@ export function Example() {
       <Text>Content stays start-aligned.</Text>
       <Flex gap={2}>
         <Button text="Cancel" level="tertiary" />
-        <Button text="Save" />
+        <Button level="primary" text="Save" />
       </Flex>
     </Flex>
   )

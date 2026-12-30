@@ -80,7 +80,7 @@ sections:
       - level: may
         statement: Set `id` on `Popover` to choose the id the content gets, and the `popoverTarget` the trigger points at. It defaults to a generated id. Set it when other code needs to find the content, such as `document.getElementById(id)?.hidePopover()`. `Popover.Content` takes no `id` or `popover` prop.
       - level: may
-        statement: Pass `onToggle` or `onBeforeToggle` to `Popover.Content` to react to the popover opening or closing. `event.newState` is `'open'` or `'closed'`. Popover runs its own handlers first and then yours.
+        statement: Pass `onToggle` or `onBeforeToggle` to `Popover.Content` to react to the popover opening or closing. `event.newState` is `'open'` or `'closed'`. The event type is React's `ToggleEvent<HTMLDivElement>`, with `oldState` and `newState` typed `'open' | 'closed'`. Popover runs its own handlers first and then yours.
         example:
           title: Track opens and closes with onToggle
           ref:
@@ -113,14 +113,19 @@ sections:
             rel: source
       - level: should
         statement: The content box has its own padding. Put the content straight inside; a padded wrapper doubles the padding.
-      - level: should
-        statement: Set portal only when an ancestor clips or misplaces the content.
+      - id: portal-when-ancestor-clips
+        level: should
+        statement: Set `portal` when an ancestor clips or misplaces the label or content.
+      - id: portal-not-just-in-case
+        level: should-not
+        statement: Don't turn on `portal` just in case. Don't toggle it unless you see a real positioning bug.
       - refs:
           - to: tooltip#nest-inside-popover-trigger
             rel: same-as
       - level: must-not
         statement: Don't set `popoverTarget` or `aria-expanded` on the trigger by hand. `Popover.Trigger` attaches them when it clones the trigger.
-      - level: must-not
+      - id: popover-browser-dismissal
+        level: must-not
         statement: Escape and outside-click dismissal come from the browser. Do not reimplement them.
 
 uses:
@@ -183,7 +188,7 @@ traits:
     kind: boolean
     id: portal
     description: >-
-      `Popover.Content` prop. Renders the floating content into document.body through a React portal instead of inline. Rarely needed. The content already sits in the browser's top layer, so overflow ancestors do not clip it. Use when an ancestor with transform, filter, or contain creates a containing block that breaks anchor positioning. Portalled content does not render during server-side rendering.
+      `Popover.Content` prop. Renders the floating content into document.body through a React portal instead of inline. Use only when an ancestor clips or misplaces the content. The content already sits in the browser's top layer, so overflow ancestors do not clip it. Portalled content does not render during server-side rendering.
   - traitType: variant
     kind: boolean
     id: fullBleed

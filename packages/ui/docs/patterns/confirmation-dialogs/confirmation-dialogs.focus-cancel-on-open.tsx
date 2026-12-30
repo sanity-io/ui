@@ -12,7 +12,7 @@ function FocusOnOpen({children}: {children: ReactNode}) {
     ref.current?.querySelector<HTMLElement>('button')?.focus()
   }, [])
 
-  return <div ref={ref}>{children}</div>
+  return <Box ref={ref}>{children}</Box>
 }
 
 export function DeleteRowConfirm({onConfirm, message}: {onConfirm: () => void; message: string}) {

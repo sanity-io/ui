@@ -1,9 +1,10 @@
 kind: component
-id: toast
-name: Toast
-description: Shows brief status messages about completed actions, warnings, or errors. Toasts appear one above another in the corner of the page, and close themselves unless they are told to stay open.
+id: toaster
+name: Toaster
+description: Hosts the toasts for the app and shows brief status messages about completed actions, warnings, or errors. Render one Toaster near the root, and any component inside it can push a toast with useToast(). Toasts appear one above another in the corner of the page, and close themselves unless they are told to stay open.
 metadata:
-  tags: [toast, notification, message, feedback, snackbar, published, error, warning]
+  aliases: [toast]
+  tags: [toaster, toast, notification, message, feedback, snackbar, published, error, warning]
   status:
     status: beta
   group: component.disclosure
@@ -13,6 +14,8 @@ sections:
     framing: when-to-use
     title: When to use
     items:
+      - level: should
+        statement: Render one Toaster near the root of the app, so every screen can push toasts through useToast().
       - level: should
         statement: To confirm an action that completed in the background, for example 'Document published'.
       - level: should
@@ -34,23 +37,38 @@ sections:
   - kind: guidelines
     for: all
     framing: how-to-use
+    title: Setup
+    items:
+      - refs:
+          - to: use-toast#use-toast-inside-toaster
+            rel: same-as
+        example:
+          title: Render Toaster once, near the root
+          ref:
+            href: ./toaster.root-setup.tsx
+            rel: source
+      - level: must-not
+        statement: Don't render a Toast element yourself. `Toast` is not exported. Push toasts through useToast(), and the Toaster renders them.
+      - level: must-not
+        statement: Don't add a live region around toasts. The Toaster already announces each toast, so a second copy is read out twice.
+  - kind: guidelines
+    for: all
+    framing: how-to-use
     title: Content
     items:
       - level: must
         statement: >-
           Use `title` as the primary method of communication. Add a `description` when additional context or supporting text is required.
       - refs:
-          - to: content-guidelines#status-message-specificity
+          - to: content-guidelines#status-message-length
             rel: same-as
-      - refs:
-          - to: content-guidelines#status-message-past-tense
-            rel: same-as
-      - level: should
-        statement: Keep the message to one sentence.
-      - level: must
+      - id: toast-title-states-result
+        level: must
         statement: >-
-          Put the state in the `title` in words. A Toast whose only signal is `tone` gives the state through color alone. Write "Upload failed. The file exceeds the size limit." Don't write "Error" or "Timed out" on its own.
+          Say what happened in the `title`, in the past tense, such as "3 items deleted" or "Upload failed. The file exceeds the size limit." Don't use a vague title, such as "Success", "Error" or "Timed out", and don't rely on `tone` alone to give the state.
         refines:
+          - to: content-guidelines#status-message-specificity
+          - to: content-guidelines#status-message-past-tense
           - to: accessibility-guidelines#second-channel-required
   - kind: guidelines
     for: all
@@ -79,11 +97,6 @@ sections:
     framing: how-to-use
     title: Agent checks
     items:
-      - level: should
-        statement: Use specific past-tense titles, such as '3 items deleted', instead of generic ones, such as 'Success'.
-      - level: must-not
-        statement: >-
-          Using vague titles like 'Success' or 'Error'. Instead: write the action and its result, such as 'Document published' or 'Upload failed. The file exceeds the size limit.'
       - level: must-not
         statement: 'Pushing a Toast for every item in a batch. Instead: push one Toast that summarizes the batch.'
   - kind: examples
@@ -92,19 +105,19 @@ sections:
       - title: Confirm a background action
         description: A Toaster near the root of the app, and a button that pushes a positive toast.
         ref:
-          href: ./toast.publish-success.tsx
+          href: ./toaster.publish-success.tsx
           rel: source
       - title: Keep a failure open until the user closes it
         description: 'A critical toast with `duration: Infinity`. It has no timer, and `closable` stays on.'
         ref:
-          href: ./toast.persistent-error.tsx
+          href: ./toaster.persistent-error.tsx
           rel: source
       - title: Set up the Toaster and update a toast
         description: >-
-          A Toaster near the root, and a Save button. Saving again pushes with the same id, so one toast updates instead of a second one stacking up. Import only `Toaster`, `useToast` and the `ToastTone` type from `@sanity/ui`. `Toast` is not exported, so `import { Toast }` fails, and don't render a Toast element yourself. `useToast()` throws when it is called outside a Toaster. `push` returns the toast's id. Pushing with that id again updates the same toast, restarts its timer, and moves it to the end of the list.
-          A Toast has no prop for an action, so don't put a button, link or other control in it. Don't add a live region for the message either. The Toaster already announces each toast, so a second copy is read out twice.
+          A Toaster near the root, and a Save button. Saving again pushes with the same id, so one toast updates instead of a second one stacking up. Import only `Toaster`, `useToast` and the `ToastTone` type from `@sanity/ui`. `push` returns the toast's id. Pushing with that id again updates the same toast, restarts its timer, and moves it to the end of the list.
+          A Toast has no prop for an action, so don't put a button, link or other control in it.
         ref:
-          href: ./toast.setup-usage.tsx
+          href: ./toaster.setup-usage.tsx
           rel: source
   - kind: guidelines
     for: all
@@ -126,8 +139,20 @@ sections:
           The default is 5000 ms, and a `duration` of 0 also falls back to it. Any critical message gets `duration: Infinity` with `closable` on, so it does not auto-hide. Infinity has no timer. For a failure the user must act on, see the persistent error example above.
           `onClose` runs when the user closes the toast and when its duration runs out. The Toaster removes the toast itself, so `onClose` only needs cleanup, such as clearing a pending state.
         ref:
-          href: ./toast.dismissal-timing.tsx
+          href: ./toaster.dismissal-timing.tsx
           rel: source
+  - kind: section
+    for: agent
+    freeform:
+      - title: Props
+        body: |-
+          - `children` (optional, `ReactNode`): the app content. Toaster renders it, then the toasts, so put the whole app inside it.
+
+          Toaster has no other props. Its toasts are created with `push()` from `useToast()`. See the `use-toast` entry for the push parameters.
+refs:
+  - to: use-toast
+    rel: relates-to
+    note: The hook that pushes a toast into the nearest Toaster.
 alternatives:
   - to: dialog
   - to: popover

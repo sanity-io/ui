@@ -115,25 +115,23 @@ entries:
         for: all
         framing: how-to-use
         items:
-          - level: must
-            statement: Pass spacing as an integer in braces — `padding={2}`, `gap={3}`. A string like `padding="2"` is a TypeScript error.
+          - refs:
+              - to: spacing-guidelines#spacing-is-an-integer-scale-token
+                rel: same-as
           - level: must
             statement: Take every value from the scale. The scale is a Fibonacci sequence. Read the value of each step from `https://unpkg.com/@sanity/design-tokens@0.1.0/dist/json/space.tokens.json`.
           - refs:
               - to: spacing-guidelines#inner-spacing-smaller-than-outer
                 rel: same-as
-          - level: should
-            statement: Prefer the parent's `gap` over a `margin` on each child.
-          - level: must-not
-            statement: Do not use steps `6`–`9` inside a component interior. Reserve them for page-level layout.
-          - level: must-not
-            statement: Do not hardcode the pixel values. Pass the step, so the value follows the token file when the scale changes.
-      - kind: guidelines
-        for: agent
-        framing: how-to-use
-        items:
-          - level: must
-            statement: Spacing props (padding, margin, gap, and their axis variants) take integer literals, not strings. `gap={3}` is correct; `gap='3'` and `gap='medium'` are TypeScript errors.
+          - refs:
+              - to: spacing-guidelines#gap-not-child-margin
+                rel: same-as
+          - refs:
+              - to: spacing-guidelines#large-steps-page-only
+                rel: same-as
+          - refs:
+              - to: spacing-guidelines#no-hardcoded-spacing
+                rel: same-as
       - kind: section
         for: all
         freeform:

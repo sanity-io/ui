@@ -11,8 +11,9 @@ sections:
     for: all
     framing: how-to-use
     items:
-      - level: must
-        statement: Keep tooltip text under 75 characters. This keeps the tooltip on one line at common widths. Shorter is fine.
+      - refs:
+          - to: tooltip#tooltip-text-length
+            rel: same-as
       - refs:
           - to: accessibility-guidelines#disabled-control-no-tooltip
             rel: same-as

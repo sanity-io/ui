@@ -1,4 +1,4 @@
-import {Button, Card, Flex, Heading, PressArea} from '@sanity/ui'
+import {Button, Card, HStack, Heading, PressArea} from '@sanity/ui'
 
 type RowProps = {title: string; onOpen: () => void; onEdit: () => void}
 
@@ -9,7 +9,7 @@ export function ButtonInside({title, onOpen, onEdit}: RowProps) {
     <PressArea onClick={onOpen}>
       <Card>
         <Heading as="h3">{title}</Heading>
-        <Button text="Quick edit" onClick={onEdit} />
+        <Button level="tertiary" text="Quick edit" onClick={onEdit} />
       </Card>
     </PressArea>
   )
@@ -19,13 +19,13 @@ export function ButtonInside({title, onOpen, onEdit}: RowProps) {
 // ✓ the secondary action sits outside the press surface, as a sibling
 export function Example({title, onOpen, onEdit}: RowProps) {
   return (
-    <Flex alignItems="center" gap={2}>
+    <HStack gap={2}>
       <PressArea onClick={onOpen} aria-label={`Open ${title}`}>
         <Card>
           <Heading as="h3">{title}</Heading>
         </Card>
       </PressArea>
-      <Button text="Quick edit" onClick={onEdit} />
-    </Flex>
+      <Button level="tertiary" text="Quick edit" onClick={onEdit} />
+    </HStack>
   )
 }

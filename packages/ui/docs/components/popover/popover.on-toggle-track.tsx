@@ -1,5 +1,5 @@
 import {ChevronDownIcon} from '@sanity/icons/ChevronDown'
-import {Button, Popover, Text} from '@sanity/ui'
+import {Button, Popover, Select, Text, VStack} from '@sanity/ui'
 import type {ToggleEvent} from 'react'
 
 // @audit-ignore-start
@@ -9,15 +9,27 @@ import type {ToggleEvent} from 'react'
 export function Example({track}: {track: (name: string) => void}) {
   function handleToggle(event: ToggleEvent<HTMLDivElement>) {
     track(event.newState === 'open' ? 'filter_opened' : 'filter_closed')
+    // Popover does not move focus on its own, so focus the first control on open.
+    if (event.newState !== 'open') return
+    event.currentTarget.querySelector<HTMLElement>('select, input, button')?.focus()
   }
 
   return (
     <Popover>
       <Popover.Trigger>
-        <Button text="Filter results" iconEnd={ChevronDownIcon} />
+        <Button level="tertiary" text="Filter results" iconEnd={ChevronDownIcon} />
       </Popover.Trigger>
       <Popover.Content onToggle={handleToggle}>
-        <Text size={1}>Filter by status, author and date.</Text>
+        <VStack gap={2}>
+          <Text as="label" size={1} htmlFor="on-toggle-status">
+            Status
+          </Text>
+          <Select id="on-toggle-status">
+            <option value="all">All</option>
+            <option value="draft">Draft</option>
+            <option value="published">Published</option>
+          </Select>
+        </VStack>
       </Popover.Content>
     </Popover>
   )

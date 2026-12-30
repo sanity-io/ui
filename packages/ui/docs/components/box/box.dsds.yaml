@@ -123,9 +123,6 @@ sections:
     tags: [accessibility]
     items:
       - refs:
-          - to: accessibility-guidelines#as-list-needs-li-children
-            rel: same-as
-      - refs:
           - to: semantics#landmark-requirements
             rel: same-as
       - refs:
@@ -135,9 +132,12 @@ sections:
           - to: accessibility-guidelines#layout-primitive-as-not-behavioral
             rel: same-as
       - level: must-not
-        statement: Do not use `as` to render `<ul>` or `<ol>`. Use VStack instead.
+        statement: Do not use `as` to render `<ul>` or `<ol>`. Use VStack as="ul" or as="ol" instead.
         alternatives:
           - to: v-stack
+        refs:
+          - to: accessibility-guidelines#as-list-needs-li-children
+            rel: relates-to
       - refs:
           - to: semantics#dom-order-is-reading-order
             rel: same-as

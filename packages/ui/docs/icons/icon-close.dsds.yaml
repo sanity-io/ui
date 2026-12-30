@@ -23,8 +23,9 @@ sections:
       - level: should
         statement: Removing a Card from view.
       - level: should-not
-        statement: For deleting or removing items. Use RemoveIcon instead.
+        statement: For deleting items. Use TrashIcon for permanent deletion or RemoveIcon for removal from a list.
         alternatives:
+          - to: icon-trash
           - to: icon-remove
       - level: should-not
         statement: For errors. Use ErrorOutlineIcon instead.

@@ -2,11 +2,12 @@ import {CopyIcon} from '@sanity/icons/Copy'
 import {EditIcon} from '@sanity/icons/Edit'
 import {EllipsisHorizontalIcon} from '@sanity/icons/EllipsisHorizontal'
 import {TrashIcon} from '@sanity/icons/Trash'
-import {Icon, IconButton, Menu} from '@sanity/ui'
-import {useRef} from 'react'
+import {Icon, IconButton, Menu, Tooltip} from '@sanity/ui'
 
-// A "more options" menu on a row. The IconButton in Menu.Trigger opens the menu. Each action
-// is a Menu.Button, and Menu.Divider separates the destructive action from the edit actions.
+// A "more options" menu on a row. The IconButton in Menu.Trigger opens the menu. Its aria-label
+// gives it an accessible name, and the Tooltip around it shows that label to sighted users on hover
+// and focus. Each action is a Menu.Button, and Menu.Divider separates the destructive action from
+// the edit actions. Menu closes itself when an action is chosen.
 export function Example({
   onEdit,
   onDuplicate,
@@ -16,36 +17,26 @@ export function Example({
   onDuplicate: () => void
   onDelete: () => void
 }) {
-  const contentRef = useRef<HTMLDivElement>(null)
-
-  // Menu does not close itself. Close it with hidePopover() after an item is chosen.
-  function choose(action: () => void) {
-    action()
-    contentRef.current?.hidePopover()
-  }
-
   return (
     <Menu>
       <Menu.Trigger>
-        <IconButton icon={EllipsisHorizontalIcon} aria-label="Document actions" />
+        <Tooltip content="Show document actions">
+          <IconButton icon={EllipsisHorizontalIcon} aria-label="Show document actions" />
+        </Tooltip>
       </Menu.Trigger>
-      <Menu.Content ref={contentRef} aria-label="Document actions">
-        <Menu.Button
-          text="Edit"
-          start={<Icon icon={EditIcon} size={1} />}
-          onClick={() => choose(onEdit)}
-        />
+      <Menu.Content aria-label="Document actions">
+        <Menu.Button text="Edit" start={<Icon icon={EditIcon} size={1} />} onClick={onEdit} />
         <Menu.Button
           text="Duplicate"
           start={<Icon icon={CopyIcon} size={1} />}
-          onClick={() => choose(onDuplicate)}
+          onClick={onDuplicate}
         />
         <Menu.Divider />
         <Menu.Button
           text="Delete"
           tone="critical"
           start={<Icon icon={TrashIcon} size={1} />}
-          onClick={() => choose(onDelete)}
+          onClick={onDelete}
         />
       </Menu.Content>
     </Menu>

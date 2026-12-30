@@ -1,3 +1,4 @@
+import {TrashIcon} from '@sanity/icons/Trash'
 import {Button, Link} from '@sanity/ui'
 
 // @audit-ignore-start
@@ -13,5 +14,13 @@ export function Wrong({onDelete}: {onDelete: () => void}) {
 
 // ✓ a Button runs the action
 export function Example({onDelete}: {onDelete: () => void}) {
-  return <Button text="Delete page" tone="critical" onClick={onDelete} />
+  return (
+    <Button
+      level="primary"
+      text="Delete page"
+      tone="critical"
+      iconStart={TrashIcon}
+      onClick={onDelete}
+    />
+  )
 }
