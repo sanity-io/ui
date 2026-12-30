@@ -53,6 +53,16 @@ sections:
             rel: source
         checks:
           - kind: manual
+      - id: gap-inherit-from-density
+        level: should
+        statement: To space the children of a Card, put them in a VStack or HStack with `gap="inherit"`. The stack then takes the gap that `density` sets on the Card, so its spacing follows the Card's density.
+        example:
+          title: A VStack inherits the Card's density gap
+          ref:
+            href: ./card.density-sets-spacing.tsx
+            rel: source
+        checks:
+          - kind: manual
       - level: should
         statement: Limit card content to a single topic or related information. Split different topics into separate cards.
         tags: [content]
