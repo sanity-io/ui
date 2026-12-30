@@ -16,6 +16,8 @@ const config: UserConfig = await defineConfig({
   tsconfig: 'tsconfig.dist.json',
   reactCompiler: {target: '19', transform: 'oxc'},
   clean: false,
+  // The generated list only covers CSS, and `@sanity/ui/polyfills` is imported for its side effects
+  sideEffects: false,
   exports: {devExports: 'source', customExports: {'./styles.css': stylesCssExport}},
 })
 

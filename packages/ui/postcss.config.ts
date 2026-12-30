@@ -21,13 +21,7 @@ const config = {
     } as Parameters<typeof prefixer>[0]),
     breakpoints,
     autoprefixer,
-    ...(process.env['NODE_ENV'] === 'production'
-      ? [
-          cssnano({
-            preset: 'default',
-          }),
-        ]
-      : []),
+    ...(process.env['NODE_ENV'] === 'production' ? [cssnano()] : []),
   ] as AcceptedPlugin[],
 }
 
