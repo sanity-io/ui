@@ -20,16 +20,7 @@ sections:
         alternatives:
           - to: text-area
       - level: should-not
-        statement: For selecting an option from a fixed list. Use Select instead.
-        alternatives:
-          - to: select
-  - kind: guidelines
-    for: agent
-    framing: when-to-use
-    title: When to use
-    items:
-      - level: should-not
-        statement: Don't use TextInput to pick from a fixed set of options. Use Select or Radio instead.
+        statement: For selecting from a fixed set of options. Use Select or Radio instead.
         alternatives:
           - to: select
           - to: radio

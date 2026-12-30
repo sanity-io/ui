@@ -42,10 +42,12 @@ sections:
         statement: A form field with a disabled input must have helper text. It says why the input is off and what turns it on.
       - id: pair-with-visible-label
         level: must
-        statement: Within a form, give every field a visible label. A Select or SearchInput used outside a form, such as in a filter bar or a toolbar search, may go without a visible label, but it still needs an `aria-label`. The label tells a sighted user what the field is for, and gives the input its accessible name. A placeholder does not count as a label. It disappears as soon as the user types and is unreliable for screen readers, so pair the input with a visible label.
+        statement: Give every input field a label screen readers can access. Link the two with with `id` and `htmlFor`. Within a form, labels should always be visible. The label tells a user what the field is for, and gives the input its accessible name. A placeholder does not count as a label. Labels can be hidden with VisuallyHidden in cases outside of forms, such as a row checkbox in a table, a search input, or a select used to choose filter options. Only use `aria-label` or `aria-labelledby` as a fallback when there is no visible text to link.
         evidence:
           - href: https://www.w3.org/WAI/WCAG22/Understanding/labels-or-instructions.html
             role: WCAG 3.3.2 Labels or Instructions (A)
+          - href: https://www.w3.org/WAI/WCAG22/Understanding/name-role-value.html
+            role: WCAG 4.1.2 Name, Role, Value (A)
       - refs:
           - to: content-guidelines#sentence-case-all-system-set
             rel: same-as
@@ -127,7 +129,7 @@ sections:
             role: WCAG 4.1.2 Name, Role, Value (A)
       - id: error-prop-needs-visible-message
         level: should
-        statement: When setting `hasError`, always render a visible error message near the field. The prop sets the error styling and `aria-invalid`, but it adds no description, so link the message with `aria-describedby`.
+        statement: 'A field in an error state needs the error described in text, linked to the field with `aria-describedby` so assistive technology announces the error with the field. Write the message to the Error messaging rules: name what failed, and state the next step (`error-messaging#name-what-failed`).'
       - id: border-contrast
         level: should
         statement: Field border color contrast must reach 3:1 against its background.
@@ -151,10 +153,6 @@ sections:
         statement: Use `aria-label` or `aria-labelledby` only when the label content can't be restructured that way — for example, when the descriptive text already exists elsewhere in the DOM. Both attributes forward straight to the underlying `<input>`, but they create a second source of the accessible name that can drift out of sync with the visible label.
         refines:
           - to: forms#aria-label-overrides-name
-      - id: error-described-in-text
-        level: should
-        statement: |-
-          A field in an error state needs the error described in text, linked to the field with `aria-describedby` so assistive technology announces the error with the field. Write the message to the Error messaging rules: name what failed, and state the next step (`error-messaging#name-what-failed`).
         example:
           title: Label the field and describe its error in text
           description: A labeled field with its error linked by aria-describedby. The first version has no name, and it shows the error only in color.
@@ -291,8 +289,6 @@ sections:
             href: ./forms.error-anatomy.tsx
             rel: source
       - refs:
-          - to: error-messaging#error-message-length
-            rel: same-as
           - to: content-guidelines#sentence-case-all-system-set
             rel: same-as
   - kind: guidelines

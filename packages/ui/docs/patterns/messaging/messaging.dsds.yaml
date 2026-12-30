@@ -17,10 +17,6 @@ sections:
       - refs:
           - to: accessibility-guidelines#disabled-control-no-tooltip
             rel: same-as
-      - level: should
-        statement: 'Start with a verb for action tooltips. For example: "Edit profile," not "Profile editor."'
-        refines:
-          - to: content-guidelines#start-with-a-verb
       - id: tooltip-no-restating-visible-text
         level: must-not
         statement: Don't restate visible text. If the button says "Delete," the tooltip adds detail, not a repeat. An icon-only control has no visible text, so its tooltip gives its name.
@@ -33,10 +29,9 @@ sections:
     framing: how-to-use
     items:
       - level: must
-        statement: 'The title names the action and the thing. For example: "Delete ''About us'' page?" Not "Are you sure?"'
-      - refs:
+        statement: 'Prompting the user to take an action must describe what the action and its target. For example: "Delete ''About us'' page?" Not "Are you sure?"'
+        refines:
           - to: content-guidelines#name-the-action
-            rel: same-as
       - level: must
         statement: The cancel button says "Cancel."
       - level: should

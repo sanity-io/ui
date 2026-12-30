@@ -43,9 +43,6 @@ sections:
           ref:
             href: ./spinner.with-label.tsx
             rel: source
-      - level: must
-        statement: >-
-          Don't rely on Spinner's motion to convey loading. Pair with text. Under reduced motion, Spinner stops after one short iteration and renders still. The paired text label, or an `aria-live` announcement, tells the user that work is in progress.
       - level: should
         statement: Show the spinner only after a short delay (~200ms) to avoid a flash for operations that complete quickly. If the operation finishes before the delay, skip the spinner.
       - level: should

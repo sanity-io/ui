@@ -42,14 +42,16 @@ sections:
     framing: how-to-use
     items:
       - level: must
-        statement: Place SkipToContent before every other focusable element, so it's the first thing Tab reaches. Make it the first child of `body`, or of the app's root element when the app mounts there. SkipToContent is absolutely positioned, so as a child of a layout `Flex` it takes no layout space.
+        statement: Make SkipToContent the first child of `body`, or the app's root element when the app mounts there. SkipToContent is absolutely positioned, so as a child of a layout `Flex` it takes no layout space.
+        refines:
+          - to: accessibility-guidelines#skip-link-first
         example:
           title: 'Place the skip link first'
           ref:
             href: ./skip-to-content.page-structure.tsx
             rel: source
       - level: must
-        statement: Point href at a focusable element. The target (typically main) should have tabIndex={-1}. Without it, activation does not move focus.
+        statement: Point `href` at a focusable element. The target (typically main) should have tabIndex={-1}. Without it, activation does not move focus.
       - level: must-not
         statement: "Don't hide SkipToContent with display: none or aria-hidden — the clip-rect technique keeps it focusable."
       - level: must-not
@@ -58,13 +60,6 @@ sections:
     for: agent
     framing: how-to-use
     items:
-      - level: must
-        statement: 'Use `href`, not `hash`. `hash` is not a prop, so passing it is a TypeScript error. Write `<SkipToContent href="#main" label="Skip to content" />`. The `sanity-ui/no-skip-to-content-hash` ESLint rule autofixes `hash` to `href`.'
-        example:
-          title: 'Use href, not hash'
-          ref:
-            href: ./skip-to-content.href.tsx
-            rel: source
       - level: must
         statement: 'Include the leading `#` in `href`. Without it, `href="main"` compiles but links to a relative URL instead of the same-page fragment, and no build error reports it.'
         example:

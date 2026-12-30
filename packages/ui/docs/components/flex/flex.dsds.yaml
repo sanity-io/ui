@@ -98,10 +98,6 @@ sections:
           - kind: discriminative
             href: ../../evals/cases.yaml
             role: classifier
-      - id: flex-reverse-order
-        refs:
-          - to: semantics#dom-order-is-reading-order
-            rel: same-as
       - id: flex-no-onclick
         level: must-not
         statement: 'Flex carries no `onClick` handler; it is a layout element, not an interactive one. Wrap the Flex in a PressArea to make the whole container clickable.'
@@ -122,9 +118,7 @@ sections:
     items:
       - level: must-not
         statement: >-
-          Do not use `align` or `justify` as prop names. Use `alignItems` and `justifyContent`.
-      - level: must-not
-        statement: Do not use `direction` or `wrap` as prop names. Use `flexDirection` and `flexWrap`.
+          Don't use `align`, `justify`, `direction` or `wrap` as prop names. Use full CSS names: `alignItems`, `justifyContent`, flexDirection`, and `flexWrap`.
 
   - kind: guidelines
     for: all

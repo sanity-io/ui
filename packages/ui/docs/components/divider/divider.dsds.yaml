@@ -16,13 +16,17 @@ sections:
       - level: should
         statement: To visually and semantically break up sections of content in a vertical layout.
       - level: should
-        statement: Between groups of items in a list or menu where a clear boundary helps scanning.
+        statement: Between groups of items in a list where a clear boundary helps scanning.
       - level: should
         statement: To mark a thematic shift in content — for example, between a primary action group and a destructive action.
       - level: should-not
         statement: As a spacing tool. Use VStack gap prop for vertical spacing instead.
         alternatives:
           - to: v-stack
+      - level: must-not
+        statement: To break up groups of menu buttons in a menu. Use Menu.Divider instead.
+        alternatives:
+          - to: menu-divider
   - kind: guidelines
     for: all
     framing: how-to-use
@@ -63,8 +67,6 @@ sections:
     title: Accessibility
     tags: [accessibility]
     items:
-      - level: should
-        statement: Use Divider only when the content on either side is distinct, not for visual spacing alone. It renders as `<hr>`, which carries the implicit ARIA role `separator`, so screen readers announce it as a thematic break.
       - id: divider-not-focusable
         level: should
         statement: Don't add `onClick` or other event handlers to Divider. It is not focusable and has no keyboard interaction.

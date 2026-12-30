@@ -99,7 +99,9 @@ sections:
     items:
       - id: destructive-title-names-target
         level: must
-        statement: 'Destructive-action Dialogs must name the action and its target in the title. For example, "Delete [PAGE NAME]?", not a vague title like "Delete?". The consequence goes in the body, not the title: what will be lost and whether it can be recovered.'
+        statement: 'Destructive-action Dialogs must name the action and its target in the title. For example, "Delete [PAGE NAME]?", not a vague title like "Delete?". The result of the action must be described in Dialog''s body.'
+        refines:
+          - to: content-guidelines#name-the-action
         example:
           title: 'Name the action and its target'
           ref:
@@ -109,17 +111,13 @@ sections:
           - kind: discriminative
             href: ../../evals/cases.yaml
             role: classifier
-        tags: [content]
       - level: must
         statement: Dialog body text must present the full details of what will happen — for example, listing every item being deleted and whether the data is recoverable.
-        tags: [content]
-      - tags: [content]
-        refs:
+      - refs:
           - to: color-guidelines#destructive-critical-tone
             rel: same-as
       - level: should
         statement: Treat each Dialog as a mini, self-contained surface. Include everything the user needs in the Dialog itself, repeating information from the surrounding page when needed for understanding.
-        tags: [content]
       - id: dialog-buttons-reinforce-the-action
         level: should
         statement: Dialog buttons should reinforce the action. The confirmation button for a dialog to delete 2 items should be labeled, "Delete 2 items". The cancel button should be labeled, "Do not delete". Do not use vague button labels, such as "Yes"/"No".

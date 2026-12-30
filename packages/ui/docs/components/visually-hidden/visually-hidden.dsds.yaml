@@ -43,7 +43,7 @@ sections:
       - level: should-not
         statement: To hide decorative imagery. Use aria-hidden='true' on the visual instead.
       - level: should-not
-        statement: For collapsible UI. Use hidden on the wrapping element or conditional rendering.
+        statement: For toggling visibility, such as collapsible UI. Use hidden on the wrapping element or conditional rendering.
   - kind: guidelines
     for: agent
     framing: when-to-use
@@ -61,8 +61,6 @@ sections:
         statement: 'Pair VisuallyHidden with content that must reach assistive technology but not sighted users: per-row context on a control that already has a visible label, or status text backing a color-only indicator.'
       - level: should
         statement: Use sentence-case, action-describing text. 'Close dialog' not 'Close'.
-      - level: must-not
-        statement: Don't use VisuallyHidden to hide content you'll show later. Use conditional rendering or hidden.
       - level: must-not
         statement: Don't put interactive elements (button, a) inside VisuallyHidden. They remain keyboard-reachable and the user sees a focus ring on invisible content.
         example:

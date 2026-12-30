@@ -187,7 +187,8 @@ sections:
     for: all
     framing: how-to-use
     items:
-      - level: must
+      - id: text-resize-without-loss
+        level: must
         statement: 'Text must resize and reflow. Set text in the `px` tokens. Text must resize to 200% without loss of content or function, and reflow at a 320px viewport with no horizontal scroll. The consuming app must not ship `user-scalable=no` or `maximum-scale=1`.'
         evidence:
           - href: https://www.w3.org/WAI/WCAG22/Understanding/resize-text.html
@@ -206,7 +207,7 @@ sections:
     items:
       - id: skip-link-first
         level: must
-        statement: Place a skip link first in the layout, as the first focusable element, pointing at the main region's `id`. Use `SkipToContent`.
+        statement: Place a skip link as the first focusable element, pointing at the main region's `id`. Use `SkipToContent`.
         evidence:
           - href: https://www.w3.org/WAI/WCAG22/Understanding/bypass-blocks.html
             role: WCAG 2.4.1 Bypass Blocks (A)
