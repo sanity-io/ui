@@ -27,7 +27,7 @@ catalog:
   '@sanity/icons': ^5.4.1
   '@sanity/logos': ^2.2.6
   '@sanity/pandacss-tsdown-plugin': ^0.4.3
-  '@sanity/tsdown-config': ^0.36.0
+  '@sanity/tsdown-config': ^0.36.1
   '@types/node': ^26.6.12
   '@types/react': ^19.3.4
   '@types/react-dom': ^19.3.0
