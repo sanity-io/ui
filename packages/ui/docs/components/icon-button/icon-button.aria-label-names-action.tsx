@@ -12,6 +12,7 @@ export function Example({onDelete}: {onDelete: () => void}) {
         icon={TrashIcon}
         aria-label="Delete document"
         tone="critical"
+        level="primary"
         onClick={onDelete}
       />
     </Tooltip>

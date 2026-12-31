@@ -25,12 +25,12 @@ export function Correct({isDesktop}: {isDesktop: boolean}) {
       {isDesktop ? (
         <Button level="tertiary" text="Edit" />
       ) : (
-        <IconButton icon={EditIcon} aria-label="Edit" />
+        <IconButton icon={EditIcon} level="tertiary" aria-label="Edit" />
       )}
       {isDesktop ? (
         <Button level="tertiary" text="Delete" tone="critical" iconStart={TrashIcon} />
       ) : (
-        <IconButton icon={TrashIcon} aria-label="Delete" tone="critical" />
+        <IconButton icon={TrashIcon} level="primary" aria-label="Delete" tone="critical" />
       )}
       <Popover id="more-actions">
         <Popover.Trigger>

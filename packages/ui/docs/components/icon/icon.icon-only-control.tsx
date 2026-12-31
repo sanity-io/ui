@@ -10,7 +10,7 @@ export function Example({onDelete}: {onDelete: () => void}) {
     <IconButton
       icon={TrashIcon}
       aria-label="Delete item"
-      level="tertiary"
+      level="primary"
       tone="critical"
       onClick={onDelete}
     />

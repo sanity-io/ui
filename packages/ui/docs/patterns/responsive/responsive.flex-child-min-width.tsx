@@ -7,7 +7,7 @@ export function Wrong() {
   return (
     <Flex gap={3}>
       <Heading as="h2">A very long document title that overflows</Heading>
-      <IconButton icon={CloseIcon} aria-label="Close" />
+      <IconButton icon={CloseIcon} level="tertiary" aria-label="Close" />
     </Flex>
   )
 }
@@ -24,7 +24,7 @@ export function Correct() {
         </Heading>
       </Box>
       <Box flexShrink={0}>
-        <IconButton icon={CloseIcon} aria-label="Close" />
+        <IconButton icon={CloseIcon} level="tertiary" aria-label="Close" />
       </Box>
     </Flex>
   )

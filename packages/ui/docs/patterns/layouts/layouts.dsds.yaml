@@ -173,17 +173,6 @@ sections:
           href: ../../overview/quick-start/step-3-sidebar.tsx
           rel: source
 
-traits:
-  - traitType: state
-    kind: boolean
-    id: sidebar-visible
-    name: Sidebar visible
-    description: The sidebar (Navigation or Inspection) is shown. The Navigation toggle shows a close icon and its aria-label and tooltip read "Hide navigation." The Inspection toggle sets `aria-pressed={true}` and keeps the same label as when hidden.
-  - traitType: state
-    kind: boolean
-    id: sidebar-hidden
-    name: Sidebar hidden
-    description: The sidebar (Navigation or Inspection) is hidden and its contents are removed from the tab order. The Navigation toggle shows a menu/hamburger icon and its aria-label and tooltip read "Show navigation." The Inspection toggle shows an inspector/panel icon, sets `aria-pressed={false}` and keeps the same label as when visible.
 uses:
   - to: button
     note: Required part.

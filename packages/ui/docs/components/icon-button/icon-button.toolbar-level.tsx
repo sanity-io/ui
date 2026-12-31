@@ -19,7 +19,7 @@ export function Example({
   return (
     <Flex gap={1}>
       <Tooltip content="Add item">
-        <IconButton icon={AddIcon} aria-label="Add item" onClick={onAdd} />
+        <IconButton icon={AddIcon} aria-label="Add item" level="tertiary" onClick={onAdd} />
       </Tooltip>
       <Tooltip content="Edit item">
         <IconButton icon={EditIcon} aria-label="Edit item" level="tertiary" onClick={onEdit} />
