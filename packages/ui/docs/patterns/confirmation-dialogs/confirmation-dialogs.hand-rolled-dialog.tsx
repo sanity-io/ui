@@ -26,7 +26,7 @@ export function DeleteDialog({
   onConfirm: () => void
 }) {
   return (
-    <Dialog header="Delete document?" open={open} onClose={onCancel}>
+    <Dialog header="Delete 'About us' document?" open={open} onClose={onCancel}>
       <Dialog.Content>
         <Text>This can't be undone.</Text>
       </Dialog.Content>

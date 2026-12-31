@@ -17,6 +17,7 @@ export function Example({onDismiss}: {onDismiss: () => void}) {
         icon={CloseIcon}
         aria-label="Dismiss banner"
         data-testid="dismiss-banner"
+        level="tertiary"
         onClick={onDismiss}
       />
     </Tooltip>

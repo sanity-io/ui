@@ -35,7 +35,7 @@ entries:
           - id: icon-only-when-recognised
             level: must
             statement: Use icons within IconButton only for universally recognised actions (close, search, add) and in toolbars where space is constrained. Add a Tooltip for sighted users. The Tooltip does not name the control, so it doesn't replace the aria-label.
-            refs:
+          - refs:
               - to: accessibility-guidelines#icon-only-control-needs-name
                 rel: same-as
           - id: icon-size-in-ui

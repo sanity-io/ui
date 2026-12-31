@@ -103,22 +103,7 @@ sections:
     tags: [accessibility]
     items:
       - refs:
-          - to: forms#label-available-to-screen-readers
-            rel: same-as
-      - refs:
-          - to: forms#programmatic-name-required
-            rel: same-as
-      - refs:
-          - to: forms#border-contrast
-            rel: same-as
-      - refs:
-          - to: forms#placeholder-contrast
-            rel: same-as
-      - refs:
           - to: error-messaging#name-what-failed
-            rel: same-as
-      - refs:
-          - to: forms#error-described-in-text
             rel: same-as
       - level: should
         statement: 'Mark an invalid field with `hasError`. It sets the error styling and `aria-invalid`, but renders no message. Add the error text yourself.'

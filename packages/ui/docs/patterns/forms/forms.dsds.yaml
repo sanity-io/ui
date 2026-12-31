@@ -42,10 +42,12 @@ sections:
         statement: A form field with a disabled input must have helper text. It says why the input is off and what turns it on.
       - id: pair-with-visible-label
         level: must
-        statement: Within a form, give every field a visible label. A Select or SearchInput used outside a form, such as in a filter bar or a toolbar search, may go without a visible label, but it still needs an `aria-label`. The label tells a sighted user what the field is for, and gives the input its accessible name. A placeholder does not count as a label. It disappears as soon as the user types and is unreliable for screen readers, so pair the input with a visible label.
+        statement: Give every input field a label screen readers can access. Link the two with `id` and `htmlFor`. Within a form, labels should always be visible. The label tells a user what the field is for, and gives the input its accessible name. A placeholder does not count as a label. Labels can be hidden with VisuallyHidden in cases outside of forms, such as a row checkbox in a table, a search input, or a select used to choose filter options. Only use `aria-label` or `aria-labelledby` as a fallback when there is no visible text to link.
         evidence:
           - href: https://www.w3.org/WAI/WCAG22/Understanding/labels-or-instructions.html
             role: WCAG 3.3.2 Labels or Instructions (A)
+          - href: https://www.w3.org/WAI/WCAG22/Understanding/name-role-value.html
+            role: WCAG 4.1.2 Name, Role, Value (A)
       - refs:
           - to: content-guidelines#sentence-case-all-system-set
             rel: same-as
@@ -104,9 +106,6 @@ sections:
     title: Accessibility
     tags: [accessibility]
     items:
-      - id: aria-label-overrides-name
-        level: must
-        statement: "`aria-label` overrides the accessible name screen readers announce. Prefer wrapping a fully descriptive `label` in `VisuallyHidden` first, and use `aria-label` only when that isn't practical. Checkbox, Radio and Switch forward it directly to the underlying `<input>`."
       - id: aria-labelledby-references-name
         level: must
         statement: "`aria-labelledby` takes another element's `id` and uses that element's text as the control's accessible name, as an alternative to `aria-label`. Use it when the more specific descriptive text already exists elsewhere in the DOM. Checkbox, Radio and Switch forward it directly to the underlying `<input>`."
@@ -116,56 +115,25 @@ sections:
         evidence:
           - href: https://www.w3.org/WAI/WCAG22/Understanding/label-in-name.html
             role: WCAG 2.5.3 Label in Name (A)
-      - id: label-available-to-screen-readers
-        level: must
-        statement: Give every form field a label that screen readers can reach. Keep the label visible by default. Hide it with VisuallyHidden only where the layout already shows what the field is for, such as a row checkbox in a table.
-      - id: programmatic-name-required
-        level: should
-        statement: An input with no programmatic name is a critical violation. Link a visible label to the input with `id` and `htmlFor`, or have the input render its own `<label>`. Use `aria-label` or `aria-labelledby` only when there is no visible text to link.
-        evidence:
-          - href: https://www.w3.org/WAI/WCAG22/Understanding/name-role-value.html
-            role: WCAG 4.1.2 Name, Role, Value (A)
       - id: error-prop-needs-visible-message
         level: should
-        statement: When setting `hasError`, always render a visible error message near the field. The prop sets the error styling and `aria-invalid`, but it adds no description, so link the message with `aria-describedby`.
+        statement: 'A field in an error state needs the error described in text, linked to the field with `aria-describedby` so assistive technology announces the error with the field. Write the message to the Error messaging rules: name what failed, and state the next step (`error-messaging#name-what-failed`).'
       - id: border-contrast
-        level: should
+        level: must
         statement: Field border color contrast must reach 3:1 against its background.
-        evidence:
-          - href: https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html
-            role: WCAG 1.4.11 Non-text Contrast (AA)
+        refines:
+          - to: accessibility-guidelines#contrast-minimums
       - id: placeholder-contrast
-        level: should
+        level: must
         statement: Placeholder text needs a minimum 4.5:1 color contrast.
-        evidence:
-          - href: https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html
-            role: WCAG 1.4.3 Contrast (Minimum) (AA)
+        refines:
+          - to: accessibility-guidelines#contrast-minimums
       - id: field-group-name
         level: should
         statement: '**A field inside a group still needs its own name.** A`legend` only names the group. Fields in a group require their own labels, or point at the legend with `aria-labelledby`.'
       - id: error-state-never-disabled
         level: must-not
         statement: Never disable an input that is in an error or critical state. A disabled control cannot receive focus. The user cannot reach the field to correct the problem. Assistive technology skips disabled inputs, which strands the error message without the element it describes. Keep the field enabled and carry the problem through tone, an accessible description, and visible text. When a field must stop accepting input, clear the error state first, or mark it read-only instead.
-      - id: form-aria-label-fallback
-        level: should
-        statement: Use `aria-label` or `aria-labelledby` only when the label content can't be restructured that way — for example, when the descriptive text already exists elsewhere in the DOM. Both attributes forward straight to the underlying `<input>`, but they create a second source of the accessible name that can drift out of sync with the visible label.
-        refines:
-          - to: forms#aria-label-overrides-name
-      - id: error-described-in-text
-        level: should
-        statement: |-
-          A field in an error state needs the error described in text, linked to the field with `aria-describedby` so assistive technology announces the error with the field. Write the message to the Error messaging rules: name what failed, and state the next step (`error-messaging#name-what-failed`).
-        example:
-          title: Label the field and describe its error in text
-          description: A labeled field with its error linked by aria-describedby. The first version has no name, and it shows the error only in color.
-          ref:
-            href: ./forms.error-described-in-text.tsx
-            rel: source
-        evidence:
-          - href: https://www.w3.org/WAI/WCAG22/Understanding/error-identification.html
-            role: WCAG 3.3.1 Error Identification (A)
-          - href: https://www.w3.org/WAI/WCAG22/Understanding/error-suggestion.html
-            role: WCAG 3.3.3 Error Suggestion (AA)
   - kind: guidelines
     for: all
     framing: how-to-use
@@ -174,9 +142,12 @@ sections:
       - refs:
           - to: error-messaging#name-what-failed
             rel: same-as
-      - refs:
-          - to: error-messaging#state-next-step
-            rel: same-as
+        example:
+          title: Error copy
+          description: Name the field, state the cause, and say what to do next.
+          ref:
+            href: ./forms.error-anatomy.tsx
+            rel: source
       - refs:
           - to: error-messaging#field-error-names-field
             rel: same-as
@@ -193,12 +164,13 @@ sections:
       - refs:
           - to: content-guidelines#status-message-specificity
             rel: same-as
+      - refs:
           - to: content-guidelines#no-exclamation-marks
             rel: same-as
       - level: should-not
         statement: Don't use placeholders to carry required format rules. If the format matters, use helper text below the field. It stays visible after the user starts typing, unlike a placeholder.
       - refs:
-          - to: content-guidelines#voice-kind
+          - to: error-messaging#dont-blame-the-user
             rel: same-as
   - kind: guidelines
     for: all
@@ -276,28 +248,6 @@ sections:
   - kind: guidelines
     for: all
     framing: how-to-use
-    title: Error copy
-    items:
-      - id: error-anatomy
-        refs:
-          - to: error-messaging#name-what-failed
-            rel: same-as
-          - to: error-messaging#state-next-step
-            rel: same-as
-        example:
-          title: Error copy
-          description: Name the field, state the cause, and say what to do next.
-          ref:
-            href: ./forms.error-anatomy.tsx
-            rel: source
-      - refs:
-          - to: error-messaging#error-message-length
-            rel: same-as
-          - to: content-guidelines#sentence-case-all-system-set
-            rel: same-as
-  - kind: guidelines
-    for: all
-    framing: how-to-use
     title: Empty states
     items:
       - id: empty-select-default
@@ -336,24 +286,6 @@ sections:
           ref:
             href: ./forms.button-verb.tsx
             rel: source
-  - kind: guidelines
-    for: all
-    framing: how-to-use
-    title: Voice
-    items:
-      - refs:
-          - to: content-guidelines#voice-direct
-            rel: same-as
-      - refs:
-          - to: content-guidelines#voice-plain
-            rel: same-as
-      - refs:
-          - to: content-guidelines#voice-specific
-            rel: same-as
-      - refs:
-          - to: content-guidelines#voice-kind
-            rel: same-as
-
 refs:
   - to: checkbox
     rel: relates-to

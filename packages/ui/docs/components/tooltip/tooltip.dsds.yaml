@@ -45,8 +45,10 @@ sections:
       - id: tooltip-text-length
         level: should
         statement: Keep tooltip text to 50 characters or fewer.
-      - level: should
-        statement: "Start with a verb if describing an action (for example, 'Edit profile' rather than 'Profile editor')."
+      - level: must
+        refs:
+          - to: content-guidelines#start-with-a-verb
+            rel: same-as
         example:
           title: Start the label with a verb
           ref:
@@ -94,12 +96,7 @@ sections:
           - to: getting-started#import-polyfills
             rel: relates-to
       - level: must
-        statement: Tooltip must appear on both hover and keyboard focus — not hover-only.
-        tags: [accessibility]
-      - level: must
-        statement: Tooltip wraps a single child element. It clones that child to inject aria-describedby — you do not need to wire it manually.
-      - level: must
-        statement: The child of Tooltip must be a single React element (not a string, fragment, or array).
+        statement: Wrap a single React element in Tooltip. Tooltip clones that child to inject aria-describedby. Don't wire it manually.
       - level: must
         statement: The child must render an element that accepts interestfor — in practice a button or an anchor with href. Button and IconButton both work; a Box, Text, or bare Icon does not.
       - level: must
@@ -109,9 +106,6 @@ sections:
           ref:
             href: ./tooltip.basic.tsx
             rel: source
-      - refs:
-          - to: popover#portal-when-ancestor-clips
-            rel: same-as
       - refs:
           - to: popover#portal-not-just-in-case
             rel: same-as

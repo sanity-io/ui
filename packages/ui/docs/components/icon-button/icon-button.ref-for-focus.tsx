@@ -12,7 +12,7 @@ export function Example({onAdd}: {onAdd: () => void}) {
 
   return (
     <Tooltip content="Add item">
-      <IconButton ref={ref} icon={AddIcon} aria-label="Add item" onClick={onAdd} />
+      <IconButton ref={ref} icon={AddIcon} aria-label="Add item" level="tertiary" onClick={onAdd} />
     </Tooltip>
   )
 }

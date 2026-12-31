@@ -49,3 +49,20 @@ sections:
       - id: no-raised-look-on-static
         level: must-not
         statement: Don't give non-elevated element a raised look. Elevation should only apply to elements that sit above the base layer.
+      - id: never-shadow-alone
+        level: must
+        statement: Never rely on shadow alone to separate surfaces. Pair it with a tonal difference or a border, especially in dark mode, where shadows nearly vanish.
+  - kind: guidelines
+    for: all
+    framing: how-to-use
+    title: Reading the levels
+    items:
+      - id: elevation-is-order-not-height
+        level: should
+        statement: Read elevation as order, not height. Higher levels sit in front of lower ones, and a higher level reads as more temporary.
+      - id: shared-light-source
+        level: should-not
+        statement: Don't mix in shadows from other sources. Every shadow token shares one light source from above, so a custom shadow breaks the set.
+      - id: base-and-resting-levels
+        level: should
+        statement: Use {shadow-0} for the flat base surface, {shadow-1} for resting cards and raised surfaces, and {shadow-2} for a hovered card.

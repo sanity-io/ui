@@ -29,10 +29,6 @@ sections:
         alternatives:
           - to: icon-star
       - level: should-not
-        statement: For new features. Use [TBD] instead.
-      - level: should-not
         statement: For bookmarks. Use BookmarkIcon instead.
       - level: should-not
         statement: For liking. Use HeartIcon instead.
-      - level: should-not
-        statement: For rating. Use [TBD] instead.

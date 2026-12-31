@@ -5,7 +5,7 @@ import {Button, Dialog, Flex, Text} from '@sanity/ui'
 // ✗ "Delete?" and "Yes" don't say what will be lost.
 // @audit-ignore-end
 // ✓ the title names the action and its target. The body says what goes and whether it can be recovered.
-// The buttons repeat the action: "Delete page" and "Do not delete", not "Yes" and "No".
+// The buttons repeat the action: "Delete page" and "Cancel", not "Yes" and "No".
 export function Example({
   title,
   onDelete,
@@ -22,7 +22,7 @@ export function Example({
       </Dialog.Content>
       <Dialog.Footer>
         <Flex gap={3} justifyContent="flex-end">
-          <Button text="Do not delete" level="secondary" onClick={onClose} />
+          <Button text="Cancel" level="secondary" onClick={onClose} />
           <Button
             text="Delete page"
             tone="critical"

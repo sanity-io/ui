@@ -40,14 +40,9 @@ sections:
       - refs:
           - to: color-guidelines#tone-signals-state
             rel: same-as
-      - id: text-body-start-aligned
-        level: should
-        statement: "Start-align body copy and descriptive Text instances by default. Sanity's typographic system prefers start alignment unless a specific layout (for example, a centered hero) justifies a different one."
-        example:
-          title: Body copy starts aligned by default
-          ref:
-            href: ./text.start-aligned.tsx
-            rel: source
+      - refs:
+          - to: typography-guidelines#start-align-text
+            rel: same-as
       - id: text-secondary-uses-muted
         level: should
         statement: Apply muted to secondary or helper text (timestamps, captions, metadata, helper messages) so it renders visually less prominent than the primary text nearby.
@@ -64,14 +59,9 @@ sections:
           ref:
             href: ./text.single-line-truncate.tsx
             rel: source
-      - id: text-no-center-aligned-paragraphs
-        level: must-not
-        statement: Don't center-align long blocks of paragraph text — this disrupts reading flow. Multi-line paragraph Text instances (three or more lines at the default viewport) should stay start-aligned.
-        example:
-          title: Keep multi-line paragraphs start-aligned
-          ref:
-            href: ./text.no-centered-paragraph.tsx
-            rel: source
+      - refs:
+          - to: typography-guidelines#no-center-aligned-paragraphs
+            rel: same-as
       - id: text-tone-paired-with-icon-or-badge
         level: must-not
         statement: 'Don''t give Text a non-neutral tone (suggest, positive, caution, critical) unless it sits beside a matching icon in the same UI region. Prefer an icon beside the text. When an icon can''t work, lead the text with the state, as in "**Error:** Upload failed.".'
@@ -95,8 +85,9 @@ sections:
     for: agent
     framing: how-to-use
     items:
-      - level: must-not
-        statement: Don't use inline font-size or color styles on Text. Use the size, weight, and tone props instead.
+      - refs:
+          - to: shared-foundations#prop-before-inline-style
+            rel: same-as
   - kind: guidelines
     for: all
     title: Content
@@ -117,25 +108,13 @@ sections:
     items:
       - level: must
         statement: Meet the contrast minimums for the text. Take care with `muted` on non-white backgrounds.
-        evidence:
-          - href: https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html
-            role: WCAG 1.4.3 Contrast (Minimum) (AA)
-      - level: must
-        statement: Text must remain legible at 200% browser zoom. Avoid fixed pixel units in overrides.
+        refines:
+          - to: accessibility-guidelines#contrast-minimums
+      - refs:
+          - to: accessibility-guidelines#text-resize-without-loss
+            rel: same-as
       - level: should
         statement: Text defaults to `<span>`. Use `as="p"` when the text should serve as a paragraph. Use `as="li"` inside lists.
-  - kind: section
-    for: all
-    freeform:
-      - title: Semantics
-        body: |-
-          `as` sets the HTML element Text renders. It defaults to `span` and accepts any
-          element type, so the element is yours to choose and yours to get right — Text
-          applies no semantics of its own beyond the tag you name.
-
-          - Use `as="p"` for a paragraph, and `as="li"` inside a list.
-          - Use `as="abbr"` for abbreviations and acronyms. Avoid shortening terms — internal terms and jargon above all.
-          - Use `as="dfn"` for terms a reader may not know on first read. Link to a dedicated page when a short definition doesn't work.
 alternatives:
   - to: heading
     note: Semantic page headings that define content hierarchy

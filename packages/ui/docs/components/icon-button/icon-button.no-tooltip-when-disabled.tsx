@@ -9,7 +9,13 @@ import {HStack, IconButton, Text} from '@sanity/ui'
 export function Example() {
   return (
     <HStack gap={2}>
-      <IconButton icon={TrashIcon} aria-label="Delete document" tone="critical" disabled />
+      <IconButton
+        icon={TrashIcon}
+        aria-label="Delete document"
+        tone="critical"
+        level="primary"
+        disabled
+      />
       <Text muted size={1}>
         Unpublish the document before you delete it.
       </Text>

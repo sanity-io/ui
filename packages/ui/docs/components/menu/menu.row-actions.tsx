@@ -21,7 +21,11 @@ export function Example({
     <Menu>
       <Menu.Trigger>
         <Tooltip content="Show document actions">
-          <IconButton icon={EllipsisHorizontalIcon} aria-label="Show document actions" />
+          <IconButton
+            icon={EllipsisHorizontalIcon}
+            level="tertiary"
+            aria-label="Show document actions"
+          />
         </Tooltip>
       </Menu.Trigger>
       <Menu.Content aria-label="Document actions">

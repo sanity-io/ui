@@ -25,7 +25,7 @@ sections:
     items:
       - id: name-what-failed
         level: must
-        statement: 'Name what failed: the thing, and what went wrong with it. Use plain words, with no error codes or stack traces. Use "Something went wrong" only as a last resort, when the cause is unknown.'
+        statement: 'Error messages must follow this structure: The first sentence describes what failed and how. The second sentence describes how the user can fix the issue. Use plain words, with no error codes or stack traces. Example: "The image failed to upload. Try a file under 10 MB." Use "Something went wrong" only as a last resort, when the cause is unknown. Link to docs or offer a "Details" toggle for longer context.'
         checks:
           - kind: discriminative
             role: classifier
@@ -33,13 +33,6 @@ sections:
         refines:
           - to: content-guidelines#plain-language
           - to: content-guidelines#status-message-specificity
-      - id: state-next-step
-        level: must
-        statement: 'State the next step when the user can act. Example: "The image failed to upload. Try a file under 10 MB."'
-        checks:
-          - kind: discriminative
-            role: classifier
-            href: ../../evals/cases.yaml
       - level: must
         statement: 'For errors the user can''t fix, say what happened. Never invent a step the user can''t take. Name who to contact instead. Example: "This didn''t save. We''re retrying — your work is safe."'
       - id: field-error-names-field
@@ -55,15 +48,18 @@ sections:
       - id: error-message-length
         level: should
         statement: Keep messages to two sentences at most. Link to docs or offer a "Details" toggle for longer context.
+        refines:
+          - to: content-guidelines#status-message-length
       - id: dont-blame-the-user
         level: must-not
-        statement: Frame errors as states, not faults. Use "This file type is not allowed," not "You sent a bad file."
+        statement: Don't blame the user. Frame errors as states, not faults. Use "This file type is not allowed," not "You sent a bad file," "You entered this incorrectly" or "INVALID INPUT."
         checks:
           - kind: discriminative
             role: classifier
             href: ../../evals/cases.yaml
-        refines:
-          - to: content-guidelines#voice-kind
+      - id: dont-apologize
+        level: must-not
+        statement: Don't apologize on the software's behalf. Say what happened and what to do next. Use "Email address must include an @ symbol," not "Sorry, that email looks wrong."
   - kind: guidelines
     for: agent
     framing: how-to-use

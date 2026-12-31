@@ -14,22 +14,13 @@ sections:
     title: When to use
     items:
       - level: should
-        statement: 'For freeform input of short text: names, titles, search queries.'
+        statement: 'For freeform input of short text: names, titles, slugs.'
       - level: should-not
         statement: For longer form, multi-line text where spell check is expected. Use TextArea instead.
         alternatives:
           - to: text-area
       - level: should-not
-        statement: For selecting an option from a fixed list. Use Select instead.
-        alternatives:
-          - to: select
-  - kind: guidelines
-    for: agent
-    framing: when-to-use
-    title: When to use
-    items:
-      - level: should-not
-        statement: Don't use TextInput to pick from a fixed set of options. Use Select or Radio instead.
+        statement: For selecting from a fixed set of options. Use Select or Radio instead.
         alternatives:
           - to: select
           - to: radio
@@ -108,21 +99,6 @@ sections:
     title: Accessibility
     tags: [accessibility]
     items:
-      - refs:
-          - to: forms#label-available-to-screen-readers
-            rel: same-as
-      - refs:
-          - to: forms#programmatic-name-required
-            rel: same-as
-      - refs:
-          - to: forms#border-contrast
-            rel: same-as
-      - refs:
-          - to: forms#placeholder-contrast
-            rel: same-as
-      - refs:
-          - to: forms#error-described-in-text
-            rel: same-as
       - level: should
         statement: 'Mark an invalid field with `hasError`. It colors the border and text and sets `aria-invalid="true"` on the input, but renders no message. Add the error text yourself.'
         refines:

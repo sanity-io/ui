@@ -75,11 +75,9 @@ sections:
     items:
       - level: must
         statement: The clear button is labelled "Clear search query" in English. The label is fixed and can't be changed through props, so use this component only where that English label is acceptable.
-      - level: should
-        statement: The clear button shows only when the field has a value and is editable. Don't expect it on an empty or read-only field.
       - id: search-input-has-accessible-name
         refs:
-          - to: forms#programmatic-name-required
+          - to: forms#pair-with-visible-label
             rel: same-as
         example:
           title: Name the search field

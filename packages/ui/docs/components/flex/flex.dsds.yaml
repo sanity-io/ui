@@ -80,15 +80,12 @@ sections:
             rel: source
         checks:
           - kind: manual
-      - tags: [content]
-        refs:
+      - refs:
           - to: shared-foundations#layout-primitive-no-text-styles
             rel: same-as
-      - id: flex-no-inline-styles
-        level: must-not
-        statement: Don't use the `style` attribute for anything a Flex prop or a dedicated component already provides.
-        refines:
-          - to: box#box-styling-props
+      - refs:
+          - to: shared-foundations#inline-style-replace-with-prop
+            rel: same-as
         example:
           title: Flex layout from props, not an inline style
           ref:
@@ -98,10 +95,6 @@ sections:
           - kind: discriminative
             href: ../../evals/cases.yaml
             role: classifier
-      - id: flex-reverse-order
-        refs:
-          - to: semantics#dom-order-is-reading-order
-            rel: same-as
       - id: flex-no-onclick
         level: must-not
         statement: 'Flex carries no `onClick` handler; it is a layout element, not an interactive one. Wrap the Flex in a PressArea to make the whole container clickable.'
@@ -122,9 +115,7 @@ sections:
     items:
       - level: must-not
         statement: >-
-          Do not use `align` or `justify` as prop names. Use `alignItems` and `justifyContent`.
-      - level: must-not
-        statement: Do not use `direction` or `wrap` as prop names. Use `flexDirection` and `flexWrap`.
+          Don't use `align`, `justify`, `direction` or `wrap` as prop names. Use full CSS names: `alignItems`, `justifyContent`, `flexDirection`, and `flexWrap`.
 
   - kind: guidelines
     for: all

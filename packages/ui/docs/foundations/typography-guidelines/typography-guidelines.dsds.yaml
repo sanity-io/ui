@@ -53,10 +53,6 @@ sections:
         statement: Build hierarchy with size and weight before adding color.
       - level: should-not
         statement: Don't use all-caps for body text or long strings. It harms legibility and breaks rhythm.
-      - level: should-not
-        statement: Don't center body copy.
-        refines:
-          - to: typography-guidelines#body-start-aligned
       - id: no-truncate-body-copy
         level: must-not
         statement: Don't truncate paragraph text. Clipping changes meaning.
@@ -446,17 +442,30 @@ sections:
     framing: how-to-use
     title: Alignment
     items:
-      - id: body-start-aligned
+      - id: start-align-text
         level: should
-        statement: Start-align body text by default. Left-aligned text in left-to-right scripts gives the eye a consistent return edge and supports readers with dyslexia.
+        statement: Start-align body text and titles by default. Left-aligned text in left-to-right scripts gives the eye a consistent return edge and supports readers with dyslexia.
+        example:
+          title: Body copy and titles start aligned by default
+          ref:
+            href: ./typography.start-aligned.tsx
+            rel: source
       - level: should
-        statement: Center short, standalone strings only, such as empty-state headings and modal titles.
+        statement: Center short, standalone strings only, such as empty-state headings.
       - level: should
         statement: Use end alignment for numbers in tables. Numerals align on the right edge, so columns of figures compare at a glance.
       - level: should-not
         statement: Don't justify text. It creates uneven word spacing and breaks the return edge the eye depends on.
       - level: should
         statement: Apply `align` to `Heading`, `Text` and `Eyebrow`. `Code` has no `align` prop.
+      - id: no-center-aligned-paragraphs
+        level: must-not
+        statement: Never center-align long blocks of paragraph text. This disrupts reading flow. Multi-line paragraph Text instances (three or more lines at the default viewport) should stay start-aligned.
+        example:
+          title: Keep multi-line paragraphs start-aligned
+          ref:
+            href: ./typography.no-centered-paragraph.tsx
+            rel: source
   - kind: definitions
     for: all
     title: Weight

@@ -68,8 +68,9 @@ sections:
           ref:
             href: ./icon.component-or-element.tsx
             rel: source
-      - level: must-not
-        statement: Don't set fontSize via inline styles. Use the `size` prop instead.
+      - refs:
+          - to: shared-foundations#prop-before-inline-style
+            rel: same-as
         example:
           title: Set the size with the size prop, not fontSize
           ref:
@@ -93,8 +94,6 @@ sections:
           ref:
             href: ./icon.icon-prop-not-symbol.tsx
             rel: source
-      - level: must-not
-        statement: 'Wrapping an icon in a Box with inline fontSize for sizing. Instead: Use <Icon icon={SomeIcon} size={3} />.'
   - kind: guidelines
     for: all
     title: Content guidelines
@@ -135,8 +134,6 @@ sections:
           - kind: manual
         refines:
           - to: accessibility-guidelines#decorative-graphics-hidden
-      - level: should
-        statement: 'Icon is not focusable. It sets no `tabindex`, and an SVG takes no keyboard focus.'
   - kind: examples
     for: agent
     items:

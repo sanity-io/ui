@@ -1,8 +1,8 @@
 // src/App.tsx — The document list
 import {AddIcon} from '@sanity/icons/Add'
 import {CheckmarkIcon} from '@sanity/icons/Checkmark'
-import {CloseIcon} from '@sanity/icons/Close'
 import {MenuIcon} from '@sanity/icons/Menu'
+import {PanelLeftIcon} from '@sanity/icons/PanelLeft'
 import {WarningOutlineIcon} from '@sanity/icons/WarningOutline'
 import {
   Badge,
@@ -54,7 +54,7 @@ export default function App() {
               <Tooltip content="Hide navigation">
                 <IconButton
                   level="tertiary"
-                  icon={CloseIcon}
+                  icon={PanelLeftIcon}
                   aria-label="Hide navigation"
                   onClick={() => setSidebarOpen(false)}
                 />

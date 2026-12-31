@@ -58,9 +58,7 @@ sections:
       - id: use-semantic-tokens
         level: must
         statement: >-
-          Use semantic tokens when composing UI. Reach for a base palette token only when no semantic token covers the use case.
-      - level: must
-        statement: 'Use semantic values for CSS custom properties when composing custom components. For example, write `border: 1px solid var(--sui-separator-low)`.'
+          Use semantic tokens when composing UI or custom components. For example, write `border: 1px solid var(--sui-separator-low)`. Use base palette tokens only when no semantic token covers the use case.
       - id: use-color-scheme-property
         level: must
         statement: "Use CSS' `color-scheme` property to force light or dark. Set it on `:root` for the whole app, or on any other selector to change an element, such as `.panel { color-scheme: dark }`. Sanity UI follows the reader's system setting until you override it."
@@ -93,7 +91,7 @@ sections:
     items:
       - level: should
         statement: >-
-          Don't add a theme provider. Sanity UI ships no dark mode switch, and dark mode follows the reader's system setting. If your app needs its own appearance setting, build it yourself by setting CSS `color-scheme` on `:root` to `light`, `dark` or `light dark` (the system setting).
+          When an app needs its own appearance setting, build it yourself by setting CSS `color-scheme` on `:root` to `light`, `dark` or `light dark` (the system setting). Sanity UI ships no dark mode switch, and dark mode follows the user's system setting.
         tags: [visual-design]
         refines:
           - to: color-guidelines#use-color-scheme-property

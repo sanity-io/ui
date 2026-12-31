@@ -76,10 +76,9 @@ sections:
           ref:
             href: ./select.default-option.tsx
             rel: source
-      - level: should
-        statement: Select's `density` sets its padding. `regular` is space 1 and `loose` is space 2.
-        refines:
+      - refs:
           - to: forms#density-matches-across-form
+            rel: same-as
         example:
           title: Use loose density across a form
           ref:
@@ -155,15 +154,8 @@ sections:
     tags: [accessibility]
     items:
       - refs:
-          - to: forms#label-available-to-screen-readers
+          - to: forms#error-prop-needs-visible-message
             rel: same-as
-      - refs:
-          - to: forms#programmatic-name-required
-            rel: same-as
-      - level: should
-        statement: '`hasError` sets `aria-invalid="true"` and recolors the border and the text. None of that says what is wrong.'
-        refines:
-          - to: forms#error-described-in-text
         example:
           title: Describe the error in text
           ref:
@@ -173,9 +165,6 @@ sections:
         statement: '**A disabled Select cannot be focused or clicked.** It leaves the tab order and sets `pointer-events: none`, so no hover or click reaches it and it is hidden from screen readers. Never rely on a disabled field to explain why it is unavailable.'
       - refs:
           - to: forms#error-prop-needs-visible-message
-            rel: same-as
-      - refs:
-          - to: forms#border-contrast
             rel: same-as
   - kind: examples
     for: all
