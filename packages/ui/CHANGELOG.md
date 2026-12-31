@@ -1,5 +1,12 @@
 # @sanity/ui
 
+## 5.0.0-alpha.39
+
+### Patch Changes
+
+- 5b12a53: Documentation refinements for greater consistency
+- 5b12a53: make `KBD`'s `text` prop required, since a `KBD` without it renders an empty key
+
 ## 5.0.0-alpha.38
 
 ### Patch Changes
