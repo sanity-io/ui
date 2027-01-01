@@ -1,14 +1,31 @@
-import {existsSync, writeFileSync} from 'node:fs'
+import {existsSync, readFileSync, writeFileSync} from 'node:fs'
 import {join} from 'node:path'
 
 import type {Framework} from './types.js'
 
 export const CONFIG_FILE = 'sanity-ui.json'
 
+export interface CssConfig {
+  scope?: string
+  out?: string
+  input?: string
+  theme?: string
+}
+
 export interface SanityUiConfig {
   $schema: string
   framework: Framework
   entry: string
+  css?: CssConfig
+}
+
+export function readConfig(cwd: string): SanityUiConfig | null {
+  const file = join(cwd, CONFIG_FILE)
+  if (!existsSync(file)) {
+    return null
+  }
+
+  return JSON.parse(readFileSync(file, 'utf8')) as SanityUiConfig
 }
 
 /**

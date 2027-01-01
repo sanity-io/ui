@@ -3,6 +3,7 @@ import {Children, cloneElement, useId, useState} from 'react'
 import {flushSync} from 'react-dom'
 
 import {useIsClient} from '../../hooks/useIsClient'
+import {usePortalContainer} from '../../portal/PortalProvider'
 import {getProps} from '../../utils/getProps'
 import {mergeTriggerProps} from '../../utils/mergeTriggerProps'
 import {renderPortal} from '../../utils/renderPortal'
@@ -62,6 +63,7 @@ function PopoverContent({
   const {id, setOpen} = usePopover('Popover.Content')
   const [load, setLoad] = useState(false)
   const isClient = useIsClient()
+  const portalContainer = usePortalContainer()
 
   return renderPortal(
     <div
@@ -93,6 +95,7 @@ function PopoverContent({
     </div>,
     isClient,
     portal,
+    portalContainer,
   )
 }
 

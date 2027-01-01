@@ -2,6 +2,7 @@ import clsx from 'clsx'
 import {Children, cloneElement, useId, useState} from 'react'
 
 import {useIsClient} from '../../hooks/useIsClient'
+import {usePortalContainer} from '../../portal/PortalProvider'
 import {getProps} from '../../utils/getProps'
 import {mergeTriggerProps} from '../../utils/mergeTriggerProps'
 import {renderPortal} from '../../utils/renderPortal'
@@ -31,6 +32,7 @@ function TooltipRoot({
   const reactId = useId()
   const popoverContext = usePopoverContext()
   const isClient = useIsClient()
+  const portalContainer = usePortalContainer()
   const [dismissed, setDismissed] = useState(false)
   const id = idProp || reactId
   const anchorId = popoverContext?.id ?? id
@@ -90,6 +92,7 @@ function TooltipRoot({
         </div>,
         isClient,
         portal,
+        portalContainer,
       )}
     </>
   )

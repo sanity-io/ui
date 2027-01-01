@@ -1,0 +1,28 @@
+{
+  "name": "scoped-css-poc",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "tsc -b && vite build",
+    "build:css": "sanity-ui css build",
+    "dev": "vite --port 3010 --strictPort",
+    "prebuild": "pnpm run build:css",
+    "predev": "pnpm run build:css",
+    "preview": "vite preview --port 3010 --strictPort"
+  },
+  "dependencies": {
+    "@sanity/icons": "catalog:",
+    "@sanity/ui": "workspace:*",
+    "react": "catalog:",
+    "react-dom": "catalog:"
+  },
+  "devDependencies": {
+    "@types/node": "^24.12.2",
+    "@types/react": "catalog:",
+    "@types/react-dom": "catalog:",
+    "@vitejs/plugin-react": "catalog:",
+    "typescript": "~6.0.2",
+    "vite": "catalog:"
+  }
+}
