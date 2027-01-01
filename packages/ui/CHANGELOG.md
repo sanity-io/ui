@@ -1,5 +1,11 @@
 # @sanity/ui
 
+## 4.4.19
+
+### Patch Changes
+
+- [#3564](https://github.com/sanity-io/ui/pull/3564) [`af04af0`](https://github.com/sanity-io/ui/commit/af04af071efb0fca7c6bb1205801c41ee9d1ff27) Thanks [@squiggler-app](https://github.com/apps/squiggler-app)! - Update dependencies.
+
 ## 4.4.18
 
 ### Patch Changes
