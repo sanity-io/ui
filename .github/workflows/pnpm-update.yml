@@ -1,0 +1,65 @@
+name: pnpm update
+
+on:
+  schedule:
+    - cron: '0 5 * * 1-5' # Weekdays at 05:00 UTC (06:00 Europe/Oslo in winter)
+  workflow_dispatch:
+    inputs:
+      allow-immature-versions:
+        description: >-
+          Allow versions younger than the minimum release age. The update PR then adds
+          minimumReleaseAgeExclude entries that need human review, because the minimum release age
+          gate protects against supply-chain worm attacks.
+        type: boolean
+        required: false
+        default: false
+
+concurrency:
+  group: ${{ github.workflow }}
+
+permissions:
+  contents: read # for checkout
+
+jobs:
+  update:
+    if: github.repository == 'sanity-io/ui' # Don't run on forks
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/create-github-app-token@v3
+        id: app-token
+        with:
+          client-id: ${{ vars.ECOSPARK_CLIENT_ID }}
+          private-key: ${{ secrets.ECOSPARK_APP_PRIVATE_KEY }}
+          permission-contents: write # to push the update branch
+          permission-pull-requests: write # to open the pull request
+
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - uses: pnpm/setup@v3
+        with:
+          runtime: node@lts
+          cache: true
+          save-cache: false
+          install: false # pnpm/update deletes node_modules and installs from scratch
+
+      - uses: pnpm/update@5bd0720faaf9d3a74c4f8363b069a602a532ac4b # v0.1.1
+        env:
+          # Without strict mode pnpm resolves versions that are too new anyway, and adds them to
+          # `minimumReleaseAgeExclude`. Fail instead, the next run retries once they have matured.
+          # Only a manual run that opts in turns this off. Unset or empty also means non-strict.
+          PNPM_CONFIG_MINIMUM_RELEASE_AGE_STRICT: ${{ github.event_name == 'workflow_dispatch' && inputs.allow-immature-versions == true && 'false' || 'true' }}
+        with:
+          token: ${{ steps.app-token.outputs.token }}
+          base: main
+          update-deps: ranges
+          changesets: true
+          commit-message: 'chore(deps): update dependencies (pnpm update)'
+          pr-title: 'chore(deps): update dependencies (pnpm update)'
+          # Lint errors without a safe fix are left for CI to report on the pull request.
+          # The app token can't push workflow changes, so formatting must not touch those files.
+          post-update: |
+            pnpm lint --fix || echo "::warning::oxlint reported errors it could not fix"
+            pnpm format
+            git restore .github/workflows
